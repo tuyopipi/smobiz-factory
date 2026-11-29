@@ -785,3 +785,12 @@
 3. 霊園・納骨堂のAI検索対策（永代供養の費用と条件。葬儀社 PR #88 と分ける）【業種別】
 4. 化粧品・健康食品のネットショップのAI検索対策：薬機法・健康増進法の表示の範囲で効能を書かない書き方（subscription-products-ai-search と分け、表示の言葉に絞る）【EC】
 5. 次の月曜（11-30）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける。Businesses in ChatGPT〔2026-11-10〕を反映）
+| 2026-11-29 14時 | rental-space-meeting-room-ai-search | 貸し会議室・レンタルスペースのAI検索対策：定員・料金・キャンセル・利用ルールをAIに正しく読ませる手順（業種別。booking-page-ai-search〔予約ページ一般〕・pricing-page-ai-search〔BtoB の料金ページ〕・business-hours-holidays-ai-search・access-directions-parking-ai-search・wedding-venue-ai-search とは分け、部屋ごとの事実に絞る。上位記事16本〔uravation レンタルスペース・コワーキング（2026-09-28）・会議HACK! 集客（2024-11-05、2025-02-03更新）・会議室.COM 一覧（2022-08-03）・ゴールドオンライン（2022-12-20）・Web幹事 予約数（2026-05-28更新）・スペースマーケットマガジン（2026-01-09）・キャククル（2026-11-13更新）／VenueScanner（10-15）・Rookoo（08-10）・OfficeRnD（2025-05-30、07-10更新）・Cvent（2026-05-07）・Hospitality Net 2本（06-02・09-09）・MeetingPackage（日付なし、2023年頃）・Tagvenue（09-18）〕の抜け〔構造化データのコードなし・WordPress手順なし・宿泊とキャンセル料の決まりなし・確かめ方なし・英語はホテル宴会場と自社サービスの紹介が中心〕を埋めた。質問の型6行、部屋ごとの事実の表7行（レイアウト別定員・税込・追加料金・端子・できないこと・入室）、財務省 総額表示、厚労省 生食発0131第2号（H30-01-31：旅館業・宿泊の定義〔寝具、時間の長短にかかわらず〕）・施行状況②（2021-03 調査、レンタルスペース〔一軒家〕が区別困難な形態）、消費者契約法9条1項1号・9条2項（2023-06、BUSINESS LAWYERS 2024-10-23更新）、消費者庁 検討会の委員意見書、キャンセルの表の例、schema.org V30.1〔maximumAttendeeCapacity は Place/Event、maximumPhysicalAttendeeCapacity は Event のみ〕・schema-dts 2.1.0〔MeetingRoom は Accommodation の下位〕、JSON-LD 例（LocalBusiness＋MeetingRoom、日英）、Nurevo の webmcp_canary_schema_graph フィルターで MeetingRoom を足す PHP（org_id でつなぐ、構造化データを出さないページでは呼ばれない）、WordPress 7手順〔「その他」→LocalBusiness、部屋・プランごとのサービス、0.9.1 併用〕、Cvent 2026 Planner Sourcing Report（84%・36%、同社ブログ経由）、チェックリスト10、確かめ方、FAQ 7問）。2言語（ja・en） | 業種別 | content/daily-20261129-14 |
+メモ：2026-11-29 14時の回は、Googleビジネスプロフィールの貸し会議室のカテゴリ名、ポータルの情報がAIにどう使われるか、AIで会議室を探す人の割合、時間料金の相場、小さな部屋の消防法上の収容人員の扱い、Google が MeetingRoom を何かに使うかは確認できず書いていない。消費者庁の委員意見書は日付が本文になく、日付を書いていない。英語版は日本の法令を例として1つの表にまとめ、他国の法令は書いていない。今日の8時・11時の回は記録がなく、今日の1本目として業種別にした。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に rental-space-meeting-room-ai-search を追加、ja/en のみ。次は agency-reviews-testimonials-ai-search）
+次の候補：
+1. 制作会社向け：飲食店のクライアントのメニュー更新を月額サービスにする（restaurant-ai-search のメニュー・アレルギー表の運用に絞る）【制作会社向け】
+2. 霊園・納骨堂のAI検索対策（永代供養の費用と条件。葬儀社 PR #88 と分ける）【業種別】
+3. 化粧品・健康食品のネットショップのAI検索対策：薬機法・健康増進法の表示の範囲で効能を書かない書き方【EC】
+4. コワーキングスペース・シェアオフィスのAI検索対策（法人登記・住所利用の条件、ドロップインと月額。rental-space-meeting-room-ai-search と分ける）【業種別】
+5. 次の月曜（11-30）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける。Businesses in ChatGPT〔2026-11-10〕を反映）
