@@ -813,3 +813,12 @@
 3. お寺・神社のAI検索対策（ご祈祷・法要の受付、拝観時間、御朱印。cemetery-columbarium-ai-search の境内墓地と分ける）【業種別】
 4. 制作会社向け：美容室・サロンのクライアントのメニューと料金の月次更新（hair-salon-ai-search と分け、スタイリスト別料金・指名料の運用に絞る。今回の記事の型を業種を変えて繰り返さないよう、答える質問を変える）【制作会社向け】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-01 14時 | coworking-shared-office-ai-search | コワーキングスペース・シェアオフィスのAI検索対策：プラン・住所利用・法人登記・利用時間（業種別。rental-space-meeting-room-ai-search〔時間貸しの会議室：レイアウト別定員・キャンセル・宿泊〕・pricing-page-ai-search・business-hours-holidays-ai-search・multi-location-business-ai-search とは分け、プラン別〔ドロップイン・フリー席・固定席・個室・住所利用〕の事実表、住所利用・登記・郵便物・許認可の決まり、スタッフのいる時間と会員の時間の書き分け、LocalBusiness＋amenityFeature＋hasOfferCatalog の JSON-LD、webmcp_canary_business_node の PHP に絞る。上位記事8本〔Uravation コワーキング（2026-09-28）・アットホーム シェアオフィス（2023-03-30更新）・マネーフォワード VO許認可（2024-09-26、2026-10-22更新）・マネーフォワード VO登記（2020-01-30、2026-10-22更新）・GMO AIかんたん集客 ローカルAIO（08-07、11-27更新）／OfficeRnD（2025-05-30、07-10更新）・Cobot #70（2026-07-09）・Allwork.Space（2026-01-03）〕の抜け〔コードなし・WordPress手順なし・犯収法や商業登記法の根拠なし・運営者がサイトに書く形の説明なし・確かめ方なし〕を埋めた。出典：経済産業省 郵便物受取サービス業者（3条件、特定事業者、取引時確認・記録7年・疑わしい取引の届出）と同Q&A（令和2年4月、名称を問わない、確認事項）、商業登記法27条（e-Gov）、大阪府 宅建業の事務所の独立性（2023-07-07更新）、schema-dts 2.1.0（コワーキングの型なし）、財務省 総額表示、Google AI features、Cobot が紹介した SOCi 2026（ChatGPT 1.2% vs Google ローカル 35.9%）。ja/en のみ） |
+メモ：2026-12-01 14時の回は、schema.org/CoworkingSpace のページが取得の許可待ちで読めず、型の有無は schema-dts 2.1.0 の型定義で確認した。人材派遣の事業所面積・法人口座の審査・Googleビジネスプロフィールのカテゴリ名・ドロップインの相場は一次情報を確認できず書いていない。英語の上位記事のうち ezeep・Optix・Spacebring・Office Evolution は読み切れなかった。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に coworking-shared-office-ai-search を追加、ja/en のみ。次は ai-crawlers-javascript-rendering・images-video-ai-search ほか、ja/en のみの記事の公開順）
+次の候補：
+1. 化粧品・健康食品のネットショップのAI検索対策：薬機法・健康増進法の表示の範囲で効能を書かない書き方【EC】（agency-regulated-industry-clients-ai-search〔制作会社の確認手順〕と分け、店の商品ページの書き方に絞る）
+2. お寺・神社のAI検索対策（ご祈祷・法要の受付、拝観時間、御朱印。cemetery-columbarium-ai-search の境内墓地と分ける）【業種別】
+3. 制作会社向け：美容室・サロンのクライアントのメニューと料金の月次更新（hair-salon-ai-search と分け、スタイリスト別料金・指名料の運用に絞る。agency-restaurant-menu-update-service と答える質問を変える）【制作会社向け】
+4. 税理士・会計事務所のAI検索対策（報酬の表示・対応業務・顧問の範囲。未マージPR #63 の士業記事と重ならない形で）【業種別】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
