@@ -822,3 +822,12 @@
 3. 制作会社向け：美容室・サロンのクライアントのメニューと料金の月次更新（hair-salon-ai-search と分け、スタイリスト別料金・指名料の運用に絞る。agency-restaurant-menu-update-service と答える質問を変える）【制作会社向け】
 4. 税理士・会計事務所のAI検索対策（報酬の表示・対応業務・顧問の範囲。未マージPR #63 の士業記事と重ならない形で）【業種別】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-01 17時 | cosmetics-supplements-shop-ai-search | 化粧品・健康食品のネットショップのAI検索対策：薬機法・健康増進法の範囲で商品情報をAIに読ませる手順（EC・業種別。online-shop-ai-search〔店全体の OnlineStore・返品・配送〕・agency-regulated-industry-clients-ai-search〔制作会社の確認の流れと契約〕・subscription-products-ai-search〔定期便〕とは分け、商品の区分ごとの言える範囲、言い換え表、AIが拾う場所〔商品名・カテゴリ名・レビュー・代替テキスト〕の確認表、Product の JSON-LD、WooCommerce＋Nurevo で商品名とカテゴリ名がそのまま llms.txt と OfferCatalog に出ること、AIの回答で効能が言われていないかの確かめ方に絞る。上位記事11本〔Uravation コスメLLMO（2026-10-20）・Uravation 薬局（09-05更新）・仁頼 EC AIO（11-27更新）・ECのミカタ LISUTO（2025-10-07）・課題解決プラットフォーム EC AIO（10-20更新）・ネットショップ担当者フォーラム 機械良文（2023-03-01）／CommerceShop（2026-06-30）・Yotpo（2025-12-23）・eCommerce Fastlane（2026-09-10）・New Hope（2026-09-17）・Personal Care Insights（2026-06-10）〕の抜け〔一次情報へのリンクなし・健康増進法なし・JSON-LDなし・WordPress手順なし・商品名やレビューの確認なし・測り方なし〕を埋めた。出典：医薬品等適正広告基準（H29 薬生発0929第4号）、大阪府 化粧品の効能効果の範囲（56項目）、厚労省 課徴金制度（4.5%、225万円未満は命じない）、静岡県・関東信越厚生局 健康増進法65条（打消し表示では判断が変わらない）、消費者庁 誇大表示の禁止ページ、FDA 化粧品か医薬品か（2024-09-11）・しわ対策製品・構造・機能表示と届出（30日以内）、FTC Health Products Compliance Guidance、Google AI features・merchant listing。ja/en のみ） |
+メモ：2026-12-01 17時の回は、消費者庁「健康食品に関する景品表示法及び健康増進法上の留意事項」（令和4年12月5日一部改定）と「健康増進法第65条第1項の適用に関するQ&A」（令和6年7月）のPDFが取得の許可待ちで読めず、静岡県と関東信越厚生局のページで条文と打消し表示の扱いを確認した。機能性表示食品の表示の文言、eCFR 101.93 の本文は読めず、書いていない。上位記事のうち stellagent（別ホストへ転送）・shopos・Beauty Independent は読めなかった。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に cosmetics-supplements-shop-ai-search を追加、ja/en のみ。次は ai-crawlers-javascript-rendering・images-video-ai-search ほか、ja/en のみの記事の公開順）
+次の候補：
+1. お寺・神社のAI検索対策（ご祈祷・法要の受付、拝観時間、御朱印。cemetery-columbarium-ai-search の境内墓地と分ける）【業種別】
+2. 制作会社向け：美容室・サロンのクライアントのメニューと料金の月次更新（hair-salon-ai-search と分け、スタイリスト別料金・指名料の運用に絞る）【制作会社向け】
+3. 税理士・会計事務所のAI検索対策（報酬の表示・対応業務・顧問の範囲。未マージPR #63 の士業記事と重ならない形で）【業種別】
+4. 食品・お菓子のネットショップのAI検索対策（アレルゲン・賞味期限・配送温度帯。今回の健康食品の記事と分け、効能ではなく食品表示と配送の事実に絞る）【EC】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
