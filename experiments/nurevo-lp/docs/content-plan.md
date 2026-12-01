@@ -794,3 +794,13 @@
 3. 化粧品・健康食品のネットショップのAI検索対策：薬機法・健康増進法の表示の範囲で効能を書かない書き方【EC】
 4. コワーキングスペース・シェアオフィスのAI検索対策（法人登記・住所利用の条件、ドロップインと月額。rental-space-meeting-room-ai-search と分ける）【業種別】
 5. 次の月曜（11-30）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける。Businesses in ChatGPT〔2026-11-10〕を反映）
+| 2026-12-01 8時 | cemetery-columbarium-ai-search | 霊園・納骨堂のAI検索対策：永代供養の費用と、合祀までの年数・人数・管理費の条件をAIに正しく読ませる手順（業種別。butsudan-gravestone-shop-ai-search〔石材店の工事と価格〕・葬儀社 PR #88・pricing-page-ai-search・faq-page-ai-search・access-directions-parking-ai-search とは分け、経営する側の事実＝経営主体と許可、最初・毎年・あとで払うお金、合祀までの年数・人数・管理費の止まり方・未払い・解約・延長、種類ごとの表に絞る。上位記事12本〔uravation 霊園・墓石（2026-09-27）・キャククル 霊園の集客（upd 2026-10-29）・キャククル 納骨堂・永代供養墓（2020-08-20, upd 2026-10-29）・サングローブ 石材店（upd 2025-10-29）・renue 墓石×AI（2026-09-16）／5WPR 葬儀AI可視性指数 v2（2026-10-29、10-28測定）・Tribute Technology（2025-07-10）・Funeral Guide（2025-11-04）・Parting Pro（2026-06-23）・PlotBox（2023-08-03）・webcemeteries（2025-02-14）・Texta（日付なし）〕の抜け〔永代供養・樹木葬・納骨堂の条件の表なし・構造化データなし・WordPress手順なし・指針と標準契約約款なし・確かめ方なし〕を埋めた。出典：墓地埋葬法 第2条5・6項、第10条1項（厚労省の条文ページ）／厚労省「墓地経営・管理の指針等について」（生衛発第1764号、2000-12-06：重要事項の書面、標準契約約款、埋蔵管理委託型 第2条2項「○年を経過したときは…合葬墓又は納骨堂に焼骨を移すことができる」、使用権型 第9条 管理料未払い）／国民生活センター 墓 1,046・1,018・1,077件（2026-07-31更新）／鎌倉新書 第16回（2025-03-14、n=1,475：樹木葬48.5%・一般墓17.0%・納骨堂16.1%・合祀墓14.6%、平均 155.7・67.8・79.3万円）／Google「AI 機能とウェブサイト」（2025-12-31）／5WPR（288回答、ブランドサイト45%、AI概要58/59）。構造化データは LocalBusiness＋additionalType Cemetery＋Service（Nurevo は「その他」→ LocalBusiness、フィルターで additionalType）。ja・en と41言語のうち ja/en のみ） |
+メモ：2026-12-01 8時の回は、Googleビジネスプロフィールの霊園のカテゴリ、AIでお墓を探す人の割合の調査、永代使用料の消費税の扱い、合祀までの年数の相場、合祀後に遺骨を取り出せるかの一般論、年間管理費の相場、最新の衛生行政報告例の墓地・納骨堂の数（e-Stat で照合できず）は確認できず書いていない。鎌倉新書 第17回（2026）は一次ページが見つからず使っていない。11-30（月）の書き直しの回は記録がない。
+翻訳の補完ログ：2026-12-01 agency-reviews-testimonials-ai-search に39言語を追加（41言語。メールの型・推薦文の記録の型・JSのコードブロックは、pl・cs・sk・sl・hr・sr・ru・bg・uk では訳し、他の言語は英語のまま）。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧から agency-reviews-testimonials-ai-search を除き、cemetery-columbarium-ai-search を追加、ja/en のみ。次は ai-crawlers-javascript-rendering・images-video-ai-search ほか、ja/en のみの記事の公開順）
+次の候補：
+1. 制作会社向け：飲食店のクライアントのメニュー更新を月額サービスにする（restaurant-ai-search のメニュー・アレルギー表の運用に絞る）【制作会社向け】
+2. 化粧品・健康食品のネットショップのAI検索対策：薬機法・健康増進法の表示の範囲で効能を書かない書き方【EC】
+3. コワーキングスペース・シェアオフィスのAI検索対策（法人登記・住所利用の条件、ドロップインと月額。rental-space-meeting-room-ai-search と分ける）【業種別】
+4. お寺・神社のAI検索対策（ご祈祷・法要の受付、拝観時間、御朱印。cemetery-columbarium-ai-search の境内墓地と分ける）【業種別】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
