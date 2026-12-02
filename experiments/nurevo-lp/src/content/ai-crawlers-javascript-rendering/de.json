@@ -1,0 +1,269 @@
+{
+ "title": "Führen KI-Crawler JavaScript aus? Was ChatGPT sieht | Nurevo",
+ "description": "Tests zeigen: ChatGPT, Claude und Perplexity führen kein JavaScript aus. So prüfen Sie das initiale HTML, finden versteckte Fakten in WordPress und beheben sie.",
+ "h1": "Führen KI-Crawler JavaScript aus? So prüfen Sie, was ChatGPT und Perplexity auf Ihrer Website tatsächlich sehen",
+ "lead": "Planen Sie so, als würden ChatGPT, Claude und Perplexity nur das initiale HTML Ihrer Seite lesen – den Text, den der Server sendet, bevor irgendein JavaScript läuft. Die Analyse von Vercel aus dem Jahr 2024 und mehrere Tests aus dem Jahr 2026 ergaben, dass diese Crawler und Assistenten kein JavaScript ausführten. Google (AI Overviews, AI Mode) verarbeitet JavaScript über seine Such-Pipeline; wenn aber andere KI-Tools Ihre Preise, Öffnungszeiten, Ihr Einzugsgebiet oder Ihre FAQ-Antworten zitieren sollen, gehören diese Fakten als einfacher Text ins initiale HTML. Dieser Leitfaden zeigt, wie Sie das prüfen und wo WordPress-Websites Fakten gern hinter JavaScript verstecken.",
+ "intro": [
+  "Verfasst am 26. November 2026 (JST). Er richtet sich an alle, die ihre eigene Website betreiben, und an Agenturen, die Websites erstellen oder pflegen. Die Befehle laufen in einem Terminal; es gibt auch Prüfungen, die ohne Befehle auskommen.",
+  "KI-Unternehmen ändern ihre Systeme ohne Ankündigung, und die hier zitierten Tests sind jeweils Momentaufnahmen. KI-Antworten schwanken zudem je nach Tag und Formulierung. Fakten im initialen HTML sind eine Voraussetzung dafür, gelesen zu werden, keine Garantie, in KI-Antworten zu erscheinen."
+ ],
+ "sections": [
+  {
+   "heading": "Was die Top-Artikel abdecken – und was ihnen fehlt",
+   "paragraphs": [
+    "Am 26. November 2026 haben wir vier japanische und acht englische Artikel gelesen, die bei Suchanfragen wie „do AI crawlers render JavaScript“ gut platziert sind: auf Japanisch [Ahrefs](https://ahrefs.com/ja/aeo/technical-aeo) (28. Sep. 2026), [Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/) (aktualisiert am 5. Sep.), [Web Tan Forums Übersetzung von Moz](https://webtan.impress.co.jp/e/2026/06/29/52793) (29. Jun.) und [Kinsta](https://kinsta.com/jp/blog/aeo-wordpress/) (15. Jun.); auf Englisch [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler), [Hall](https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering), [searchVIU](https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/) (aktualisiert am 3. Nov.), [Advanced Web Ranking](https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read) (20. Aug.), [Go Fish Digital](https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/) (11. Sep.) sowie die Tests von [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) und [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html).",
+    "Sie sind sich weitgehend einig, dass die wichtigsten KI-Crawler kein JavaScript ausführen und kritische Inhalte auf dem Server gerendert werden sollten. Einiges kommt zu kurz oder fehlt:"
+   ],
+   "table": {
+    "head": [
+     "Was fehlt",
+     "Was dieser Leitfaden ergänzt"
+    ],
+    "rows": [
+     [
+      "Viele stützen sich auf eine einzige Quelle, die Analyse von Vercel vom Dezember 2024",
+      "Eine Tabelle, die sie drei Tests aus 2026 gegenüberstellt, einschließlich der Punkte, in denen die Tests sich widersprechen"
+     ],
+     [
+      "Googles Index und ein Live-Abruf durch Gemini werden gleichgesetzt",
+      "Eine klare Trennung zwischen „aus einem Index gelesen“ und „live abgerufen“"
+     ],
+     [
+      "Die Prüfung wird auf „Quelltext anzeigen“ reduziert",
+      "Vier Prüfungen (curl, Browser, Search Console, Serverlogs) und was jede verraten kann und was nicht"
+     ],
+     [
+      "Keine WordPress-Besonderheiten",
+      "Eine Tabelle, wo WordPress-Websites Fakten hinter JavaScript legen, und in welcher Reihenfolge man das behebt"
+     ],
+     [
+      "„Ich habe die URL in die KI eingefügt und die Zusammenfassung stimmte“ gilt als Beweis",
+      "Ein Fall, in dem die eigene Darstellung des Assistenten dem Serverlog widersprach, und wie man das Log prüft"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Die Antwort: Welche KI-Tools JavaScript ausführen (soweit bekannt)",
+   "paragraphs": [
+    "Zunächst: Das initiale HTML ist der Text, den Ihr Server als Erstes sendet. Ein Browser führt danach JavaScript aus, um Listen zu laden, Bewertungen einzubetten, Karten zu zeichnen und so weiter. Ein Crawler, der kein JavaScript ausführt, sieht nie, was nachträglich hinzugefügt wurde.",
+    "OpenAI und Perplexity veröffentlichen die Namen und Zwecke ihrer Crawler ([OpenAI: Crawler](https://developers.openai.com/api/docs/bots), [Perplexity: Crawler](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)). Wie Uravation anmerkt, beschreiben diese Seiten Zwecke, versprechen aber nichts zu JavaScript ([Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/)); das tatsächliche Verhalten muss daher aus externen Messungen und Tests abgeleitet werden."
+   ],
+   "table": {
+    "head": [
+     "KI",
+     "Vercel (Dez. 2024, Crawler-Traffic)",
+     "Tests 2026 (Live-Abruf einer Seite)"
+    ],
+    "rows": [
+     [
+      "ChatGPT (GPTBot, OAI-SearchBot, ChatGPT-User)",
+      "Führt kein JavaScript aus. Ruft in 11,50 % der Anfragen JS-Dateien ab, ohne sie auszuführen",
+      "Las in allen drei Tests nur das initiale HTML"
+     ],
+     [
+      "Claude (ClaudeBot u. a.)",
+      "Führt kein JavaScript aus. JS-Dateien in 23,84 % der Anfragen",
+      "Las in allen drei Tests nur das initiale HTML"
+     ],
+     [
+      "Perplexity (PerplexityBot u. a.)",
+      "Führt kein JavaScript aus",
+      "Gab im Test von SearchEngineWorld den Wert aus dem initialen HTML wieder; die Anfragen bei RESONEO waren fehlerhaft, daher kein Urteil"
+     ],
+     [
+      "Gemini / Google",
+      "Nutzt die Infrastruktur von Googlebot mit vollständigem JavaScript-Rendering",
+      "Gemini las beim Live-Abruf nur das initiale HTML (drei Tests). RESONEO schloss aus seinen Logs, dass AI Mode den Index nutzte und nicht live abrief"
+     ],
+     [
+      "Microsoft Copilot",
+      "(nicht erfasst)",
+      "Tests widersprechen sich: Einer sah, wie das Skript abgerufen, aber nicht ausgeführt wurde, andere sahen, dass JavaScript ausgeführt wurde"
+     ],
+     [
+      "Grok",
+      "(nicht erfasst)",
+      "Führte in manchen Fällen JavaScript aus, antwortete in einem Test aber trotzdem mit dem Wert aus dem initialen HTML"
+     ]
+    ]
+   },
+   "after": [
+    "Quellen: [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (17. Dez. 2024), [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test) (9. Jun. 2026, 12 Assistenten, je ein Prompt), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (März 2026, sechs Assistenten), [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) (Januar 2026). Im Test von SearchEngineWorld gaben fünf Assistenten (DeepSeek, ERNIE, Qwen, Kimi und Mistral) den nur per JavaScript erzeugten Wert wieder. Jeder Test nutzte eine Seite zu einem Zeitpunkt; die Ergebnisse ändern sich, wenn die Unternehmen ihre Systeme ändern.",
+    "Google schreibt in seinem Leitfaden zu generativen KI-Funktionen, dass es JavaScript verarbeitet, sofern es nicht blockiert ist ([Google: Website für generative KI-Funktionen optimieren](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), 10. Juli 2026), und die Google-Suche verarbeitet JavaScript über Crawling, Rendering und Indexierung ([Google: Grundlagen von JavaScript-SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). Seiten in Googles Index können also gelesen werden, nachdem JavaScript gelaufen ist. Erwarten Sie dasselbe nicht von ChatGPT, Claude oder Perplexity."
+   ]
+  },
+  {
+   "heading": "Prüfung 1: Das initiale HTML über die Kommandozeile ansehen",
+   "paragraphs": [
+    "Am zuverlässigsten ist es, das HTML zu speichern, das Ihr Server als Erstes sendet, und darin nach den Fakten zu suchen, die KI zitieren soll. curl führt kein JavaScript aus und sieht daher ungefähr das, was ein nicht rendernder Crawler sieht. Probieren Sie es auf den Seiten, die am ehesten zitiert werden sollen: Preise, Leistungen, FAQ, Standort."
+   ],
+   "code": "# 1) Save the HTML the server returns first (before any JavaScript runs)\nURL=\"https://example.com/pricing/\"\ncurl -sS -L --compressed -o initial.html \\\n  -w 'status=%{http_code} final=%{url_effective}\\n' \"$URL\"\n\n# 2) Are the facts you want AI to quote present as text in that HTML?\nfor WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do\n  if grep -qF \"$WORD\" initial.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 3) Is structured data (JSON-LD) in the initial HTML? (0 means no)\ngrep -o 'application/ld+json' initial.html | wc -l\n\n# 4) Does the same fact come back when you send an AI crawler's name? (a clue only)\nfor UA in \"ChatGPT-User/1.0\" \"OAI-SearchBot/1.0\" \"Claude-User/1.0\" \"PerplexityBot/1.0\"; do\n  printf '%-20s ' \"$UA\"\n  curl -sS -L --compressed -A \"$UA\" \"$URL\" | grep -cF '$49'\ndone",
+   "after": [
+    "Alles, was Schritt 2 als MISSING meldet, wird per JavaScript hinzugefügt, steckt in einem Bild oder steht auf einer anderen Seite. Ist eine Zahl durch Tags wie <span> zerteilt, suchen Sie nach einem kürzeren Stück (zum Beispiel nur „49“).",
+    "Schritt 4 ist nur ein Hinweis. Eine Anfrage, die lediglich den Namen eines Crawlers verwendet, kommt von einer anderen IP-Adresse als der echte Crawler, sodass Hoster oder CDN sie anders behandeln können. Liefert sie 403 oder andere Inhalte, prüfen Sie die Bot-Schutzebenen ([wie man prüft, ob ein CDN oder eine WAF KI-Crawler blockiert](/guide/agency-ai-crawler-blocking-audit))."
+   ]
+  },
+  {
+   "heading": "Prüfung 2: Ohne Kommandozeile",
+   "list": [
+    "Quelltext anzeigen: Klicken Sie in Chrome mit der rechten Maustaste und wählen Sie „Seitenquelltext anzeigen“ (Strg+U unter Windows, Option+Befehl+U auf dem Mac), dann suchen Sie mit Strg+F (Befehl+F) nach Ihrem Preis oder Ihrer Telefonnummer. Das ist das initiale HTML. Der Bereich „Untersuchen“ zeigt die Seite nach JavaScript und ist daher nicht der richtige Vergleich.",
+    "Seite mit deaktiviertem JavaScript laden: Drücken Sie bei geöffneten DevTools Strg+Umschalt+P (Befehl+Umschalt+P), tippen Sie „Disable JavaScript“, wählen Sie es aus und laden Sie neu. Listen, Bewertungen, Karten oder Zahlen, die verschwinden, werden per JavaScript hinzugefügt. Schalten Sie anschließend mit „Enable JavaScript“ zurück.",
+    "Google gesondert prüfen: Nutzen Sie in der Search Console die URL-Prüfung, klicken Sie auf „Live-URL testen“ und dann auf „Getestete Seite anzeigen“, um das HTML nach Googles Verarbeitung zu sehen. Das ist Googles Sicht, nicht die anderer KI-Tools.",
+    "Eine KI zu fragen ist eine letzte Prüfung, kein Beweis: Eine URL in einen Assistenten einzufügen geht schnell, aber seine eigene Darstellung ist unzuverlässig. Im Test von SearchEngineWorld teilte Perplexity dem Nutzer mit, es könne nicht auf die Seite zugreifen, während der Testserver einen erfolgreichen Abruf (HTTP 200) protokollierte ([SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test))."
+   ]
+  },
+  {
+   "heading": "Prüfung 3: Die echten Abrufe im Serverlog ansehen",
+   "paragraphs": [
+    "Wenn Sie das Zugriffslog Ihres Servers lesen können, zählen Sie, welche URLs KI-Crawler tatsächlich angefordert haben. In den meisten Hosting-Verwaltungsoberflächen lässt sich das Log herunterladen."
+   ],
+   "code": "# What did AI crawlers request? (combined log format, path in column 7)\n# A request for a .js file or /wp-json/ after the page is NOT proof the script ran.\ngrep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \\\n  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30",
+   "after": [
+    "Eine Anfrage nach einer .js-Datei im Anschluss an die Seite beweist nicht, dass das Skript ausgeführt wurde. In den Daten von Vercel riefen die Crawler von ChatGPT und Claude JavaScript-Dateien ab, führten sie aber nicht aus ([Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)). Ein Log verrät, ob ein Crawler kam und was Sie ausgeliefert haben, mehr nicht."
+   ]
+  },
+  {
+   "heading": "Wo WordPress-Websites Fakten hinter JavaScript verstecken",
+   "paragraphs": [
+    "WordPress baut die Inhalte von Beiträgen und Seiten auf dem Server (in PHP) zu HTML zusammen, sodass normaler Fließtext im initialen HTML steht. Das Risiko liegt in dem, was Plugins, Widgets und Einbettungen von Drittanbietern nachträglich hinzufügen. Gehen Sie diese Tabelle mit den obigen Prüfungen für Ihre eigene Website durch."
+   ],
+   "table": {
+    "head": [
+     "Wo",
+     "Was oft passiert",
+     "Lösung"
+    ],
+    "rows": [
+     [
+      "Tabs und Akkordeons (z. B. FAQ-Aufklapper)",
+      "Meist steht der Text im HTML und wird nur per CSS ausgeblendet. Lädt die Antwort erst nach einem Klick, steht sie nicht darin",
+      "Suchen Sie im Quelltext nach dem Antworttext. Der Core-Block „Details“ behält seinen Inhalt im HTML"
+     ],
+     [
+      "„Mehr laden“, Endlos-Scrollen und gefilterte Listen (Preise, Speisekarten, Angebote, Fallstudien)",
+      "Nur die ersten Einträge stehen im HTML; der Rest wird später geladen",
+      "Stellen Sie wichtige Preise und Bedingungen zusätzlich als Tabelle in den Fließtext. Machen Sie weitere Einträge über paginierte URLs erreichbar"
+     ],
+     [
+      "Eingebettete Bewertungen, Instagram, Google Maps, Buchungs-Widgets",
+      "Werden über Skripte oder iframes von Drittanbietern angezeigt und sind daher nicht Teil des Texts Ihrer Seite",
+      "Schreiben Sie das Wesentliche (Öffnungszeiten, Adresse, Buchungsregeln) als Text in den Fließtext ([Leitfaden zu Buchungsseiten](/guide/booking-page-ai-search))"
+     ],
+     [
+      "Strukturierte Daten (JSON-LD), die über Google Tag Manager eingefügt werden",
+      "Werden per JavaScript hinzugefügt und stehen daher nicht im initialen HTML",
+      "Geben Sie sie serverseitig über Ihr Theme, Ihr SEO-Plugin oder ein Schema-Plugin aus"
+     ],
+     [
+      "Hochzählende Zahlen, Slider, Text in Pop-ups",
+      "Je nach Umsetzung enthält das initiale HTML „0“ oder gar nichts",
+      "Suchen Sie die Zahl mit Prüfung 1. Fehlt sie, nennen Sie denselben Fakt im Fließtext"
+     ],
+     [
+      "Mit CSS ::before/::after erzeugter Text, Text in Bildern (Preisbanner)",
+      "Aus anderen Gründen als JavaScript schwer als Text lesbar. Im Test von Writesonic las keiner von sechs Assistenten ::before/::after-Text",
+      "Schreiben Sie Preise und Bedingungen als Fließtext; geben Sie Bildern einen beschreibenden Alt-Text"
+     ],
+     [
+      "Headless WordPress (WordPress als Inhaltsspeicher, Frontend in React oder Next.js)",
+      "Baut das Frontend die Seiten im Browser, ist das initiale HTML fast leer",
+      "Nutzen Sie serverseitiges Rendering (SSR) oder statische Generierung (SSG). Auch Vercel rät für kritische Inhalte zu serverseitigem Rendering"
+     ],
+     [
+      "Bot-Prüfungen, die JavaScript erfordern (Challenges von CDN oder Sicherheits-Plugin)",
+      "Der Crawler sieht immer nur die Challenge-Seite",
+      "Prüfen Sie, wie KI-Such-Crawler behandelt werden ([so prüfen Sie es](/guide/agency-ai-crawler-blocking-audit))"
+     ]
+    ]
+   },
+   "after": [
+    "Zu verstecktem Text: Im Test von Writesonic wurde per CSS display:none ausgeblendeter Text von fünf der sechs Assistenten gelesen ([Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)). Aufklapper sind an sich nicht das Problem; entscheidend ist, ob der Antworttext im HTML steht."
+   ]
+  },
+  {
+   "heading": "Die Reihenfolge der Korrekturen",
+   "list": [
+    "Legen Sie fest, mit welchen Fakten KI antworten soll: Preise inklusive Steuern, Öffnungszeiten und Ruhetage, Einzugsgebiet, FAQ-Antworten, grundlegende Unternehmensangaben. Fünf bis zehn pro Seite.",
+    "Prüfen Sie mit Prüfung 1 oder 2, ob jeder Fakt im initialen HTML steht. Wenn nicht, schreiben Sie ihn zuerst als Text in den Fließtext. Das ist die einfachste Lösung und wirkt bei jedem KI-Tool.",
+    "Lassen Sie strukturierte Daten und llms.txt vom Server ausliefern. Fügen Sie sie über einen Tag Manager ein, verlagern Sie sie in Ihr Theme oder ein Plugin.",
+    "Behalten Sie Einbettungen und dynamische Listen ruhig bei, aber ergänzen Sie deren Kernpunkte im Fließtext. Liefern Sie Bots keine anderen Inhalte aus: Sonst driften auseinander, was Menschen sehen und was KI liest. Senden Sie allen dasselbe HTML.",
+    "Ist die Website headless oder wird im Browser aufgebaut, fragen Sie Ihre Entwickler, ob sie auf serverseitiges Rendering oder vorab erzeugtes HTML umgestellt werden kann.",
+    "Führen Sie nach der Korrektur die Prüfungen 1 bis 3 erneut durch und halten Sie fest, was Sie wann geändert haben. Messen Sie das Erscheinen in KI-Antworten erneut mit denselben Fragen ([wie man KI-Sichtbarkeit misst](/guide/measure-ai-visibility))."
+   ]
+  },
+  {
+   "heading": "WordPress-Schritte mit Nurevo AEO",
+   "paragraphs": [
+    "Das kostenlose Plugin [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) erzeugt strukturierte Daten (JSON-LD) und llms.txt auf Ihrem eigenen Server. Das JSON-LD wird in das HTML der Seite geschrieben, sodass auch Crawler, die nie JavaScript ausführen, es erhalten, und auch der Nurevo-FAQ-Block wird auf dem Server zu HTML gerendert."
+   ],
+   "list": [
+    "Installieren Sie das Plugin und geben Sie Ihre Unternehmensdaten ein (Name, Adresse, Telefon, Öffnungszeiten, Leistungen). Es ergänzt nur, was fehlt, und arbeitet mit Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK und VK All in One Expansion Unit zusammen, ohne strukturierte Daten doppelt auszugeben.",
+    "Rufen Sie eine öffentliche Seite mit Prüfung 1 ab und bestätigen Sie, dass application/ld+json vorhanden ist und /llms.txt sich öffnet.",
+    "Haben Sie dieselben strukturierten Daten auch über einen Tag Manager eingefügt, behalten Sie nur eine der beiden Varianten.",
+    "Schreiben Sie FAQs mit dem Nurevo-FAQ-Block (oder im Fließtext) und bestätigen Sie mit Prüfung 2, dass der Antworttext im Quelltext steht.",
+    "Der Browser-Tag von Nurevo ist standardmäßig deaktiviert und wird für AEO nicht genutzt. Sie können ihn ausgeschaltet lassen."
+   ],
+   "after": [
+    "Tarife: Free (0 USD), Standard (20 USD/Monat) und Pro (ab 99 USD/Monat). Pro misst, ob Sie in KI-Antworten erscheinen (derzeit für Perplexity, in der Beta). Die [kostenlose Prüfung](/check) zeigt den Zustand Ihrer Startseite, robots.txt und llms.txt."
+   ]
+  },
+  {
+   "heading": "Checkliste",
+   "list": [
+    "Für jede Seite, die zitiert werden soll, haben Sie fünf bis zehn Fakten notiert, mit denen KI antworten soll",
+    "Diese Fakten stehen als Text im Seitenquelltext (dem initialen HTML)",
+    "Preise, Öffnungszeiten und Kontaktdaten bleiben erhalten, wenn die Seite mit deaktiviertem JavaScript lädt",
+    "Strukturierte Daten (JSON-LD) stehen im initialen HTML und werden nicht nur über einen Tag Manager eingefügt",
+    "/llms.txt öffnet sich und ist aktuell",
+    "Die Kernpunkte eingebetteter Bewertungen, Karten, Buchungs-Widgets und Social-Media-Feeds stehen auch im Fließtext",
+    "Wichtige Bedingungen aus „Mehr laden“-Listen stehen auch als Tabelle im Fließtext",
+    "Kein Preis und keine Bedingung existiert nur in einem Bild oder einer CSS-Dekoration",
+    "Anfragen mit den Namen von KI-Crawlern erhalten dieselben Inhalte (kein 403, keine Challenge-Seite)",
+    "Sie haben Datum und Änderungen protokolliert und eine erneute Messung mit denselben Fragen eingeplant"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Lesen Google AI Overviews und AI Mode Inhalte, die per JavaScript hinzugefügt werden?",
+   "a": "Google sagt, dass es JavaScript verarbeitet, sofern es nicht blockiert ist. Erwarten Sie dasselbe nicht von ChatGPT, Claude oder Perplexity; halten Sie wichtige Fakten daher auch im initialen HTML bereit."
+  },
+  {
+   "q": "Übersieht KI FAQ-Antworten, die in einem Akkordeon versteckt sind?",
+   "a": "Steht der Antworttext im HTML und ist nur per CSS ausgeblendet, kann er gelesen werden. Lädt er erst nach einem Klick, ist er nicht vorhanden. Suchen Sie im Seitenquelltext nach dem Antworttext, um sicherzugehen."
+  },
+  {
+   "q": "Sind über Google Tag Manager eingefügte strukturierte Daten verschwendet?",
+   "a": "Google, das JavaScript verarbeitet, liest sie möglicherweise, Crawler ohne JavaScript-Ausführung jedoch nicht. Wenn Sie sie serverseitig über Ihr Theme oder ein Plugin ausgeben, erreichen Sie beide."
+  },
+  {
+   "q": "Ist eine mit einem Page Builder erstellte WordPress-Website sicher?",
+   "a": "Die meisten Page Builder erzeugen HTML auf dem Server, sodass normaler Text und Überschriften im initialen HTML stehen. Manche Widgets und Einbettungen laden jedoch später; prüfen Sie daher jede Komponente mit Prüfung 1 oder 2."
+  },
+  {
+   "q": "Wenn ich llms.txt veröffentliche, kann ich das JavaScript-Problem ignorieren?",
+   "a": "Nein. llms.txt hilft als Wegweiser zu Ihrer Website, aber KI zitiert meist einzelne Seiten. Die Fakten müssen zuerst im initialen HTML dieser Seiten stehen."
+  },
+  {
+   "q": "Ich habe meine URL in ChatGPT eingefügt und die Zusammenfassung stimmte. Ist alles in Ordnung?",
+   "a": "Ein Erfolg bedeutet nicht, dass sich andere Seiten oder andere Tage genauso verhalten. Die eigenen Darstellungen von Assistenten haben Serverlogs schon widersprochen; verlässliche Prüfungen sind daher der Seitenquelltext und das Zugriffslog."
+  },
+  {
+   "q": "Wenn meine Fakten im initialen HTML stehen, erscheine ich dann in KI-Antworten?",
+   "a": "Das lässt sich nicht garantieren. Damit ist nur die Voraussetzung erfüllt, gelesen zu werden; KI-Antworten ändern sich mit dem Tag, der Formulierung und dem, was andere Websites sagen. Messen Sie nach der Korrektur erneut mit denselben Fragen."
+  }
+ ],
+ "relatedHeading": "Verwandte Leitfäden",
+ "cta": {
+  "heading": "Prüfen Sie, was KI auf Ihrer Website sehen kann",
+  "body": "Die kostenlose Prüfung braucht keine Anmeldung: Geben Sie eine URL ein und sehen Sie den Zustand der strukturierten Daten, von llms.txt und des Zugangs für KI-Crawler. Unter WordPress gibt das kostenlose Plugin strukturierte Daten und llms.txt von Ihrem Server aus.",
+  "label": "KI-Lesbarkeit kostenlos prüfen",
+  "href": "/check",
+  "secondary": {
+   "label": "Kostenloses Plugin testen",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT, GPTBot und OAI-SearchBot sind Marken von OpenAI; Claude von Anthropic; Perplexity von Perplexity AI; Google, Gemini und Chrome von Google LLC; Microsoft Copilot von Microsoft; Grok von xAI; Vercel und Next.js von Vercel, Inc.; Cloudflare von Cloudflare, Inc. WordPress ist eine Marke der WordPress Foundation. Andere Produktnamen sind Marken ihrer jeweiligen Inhaber. Nurevo ist mit diesen Unternehmen weder verbunden noch wird es von ihnen unterstützt."
+}

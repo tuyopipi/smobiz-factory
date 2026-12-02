@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 爬虫会执行 JavaScript 吗？查看 ChatGPT 所见 | Nurevo AIO</title>
+<meta name="description" content="多项测试发现 ChatGPT、Claude 和 Perplexity 不执行 JavaScript。介绍如何检查 AI 读取的初始 HTML、WordPress 容易藏住信息的位置及修复方法。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://nurevo.jp/zh/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="ja" href="https://nurevo.jp/ja/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="en" href="https://nurevo.jp/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="ar" href="https://nurevo.jp/ar/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="bg" href="https://nurevo.jp/bg/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="ca" href="https://nurevo.jp/ca/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="cs" href="https://nurevo.jp/cs/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="da" href="https://nurevo.jp/da/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="de" href="https://nurevo.jp/de/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="el" href="https://nurevo.jp/el/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="es" href="https://nurevo.jp/es/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="et" href="https://nurevo.jp/et/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="fa" href="https://nurevo.jp/fa/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="fi" href="https://nurevo.jp/fi/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="fr" href="https://nurevo.jp/fr/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="fy" href="https://nurevo.jp/fy/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="gl" href="https://nurevo.jp/gl/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="gu" href="https://nurevo.jp/gu/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="he" href="https://nurevo.jp/he/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="hi" href="https://nurevo.jp/hi/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="hr" href="https://nurevo.jp/hr/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="hu" href="https://nurevo.jp/hu/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="id" href="https://nurevo.jp/id/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="it" href="https://nurevo.jp/it/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="ko" href="https://nurevo.jp/ko/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="lo" href="https://nurevo.jp/lo/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="nb" href="https://nurevo.jp/nb/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="nl" href="https://nurevo.jp/nl/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="pl" href="https://nurevo.jp/pl/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="pt-BR" href="https://nurevo.jp/pt-br/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="pt-PT" href="https://nurevo.jp/pt-pt/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="ro" href="https://nurevo.jp/ro/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="ru" href="https://nurevo.jp/ru/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="sk" href="https://nurevo.jp/sk/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="sl" href="https://nurevo.jp/sl/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="sr" href="https://nurevo.jp/sr/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="sv" href="https://nurevo.jp/sv/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="tr" href="https://nurevo.jp/tr/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="uk" href="https://nurevo.jp/uk/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="vi" href="https://nurevo.jp/vi/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="zh-Hans" href="https://nurevo.jp/zh/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="zh-Hant" href="https://nurevo.jp/zh-tw/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="de-AT" href="https://nurevo.jp/de/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="de-CH" href="https://nurevo.jp/de/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="en-GB" href="https://nurevo.jp/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="en-AU" href="https://nurevo.jp/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="en-CA" href="https://nurevo.jp/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="en-NZ" href="https://nurevo.jp/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="en-ZA" href="https://nurevo.jp/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="es-MX" href="https://nurevo.jp/es/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="es-AR" href="https://nurevo.jp/es/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="es-CL" href="https://nurevo.jp/es/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="es-CO" href="https://nurevo.jp/es/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="es-CR" href="https://nurevo.jp/es/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="es-EC" href="https://nurevo.jp/es/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="es-PE" href="https://nurevo.jp/es/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="es-VE" href="https://nurevo.jp/es/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="fr-BE" href="https://nurevo.jp/fr/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="fr-CA" href="https://nurevo.jp/fr/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="nl-BE" href="https://nurevo.jp/nl/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="zh-HK" href="https://nurevo.jp/zh-tw/guide/ai-crawlers-javascript-rendering/">
+<link rel="alternate" hreflang="x-default" href="https://nurevo.jp/ja/guide/ai-crawlers-javascript-rendering/">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6f4df6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nurevo AIO">
+<meta property="og:title" content="AI 爬虫会执行 JavaScript 吗？查看 ChatGPT 所见 | Nurevo AIO">
+<meta property="og:description" content="多项测试发现 ChatGPT、Claude 和 Perplexity 不执行 JavaScript。介绍如何检查 AI 读取的初始 HTML、WordPress 容易藏住信息的位置及修复方法。">
+<meta property="og:url" content="https://nurevo.jp/zh/guide/ai-crawlers-javascript-rendering/">
+<meta property="og:image" content="https://nurevo.jp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="bg_BG">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="da_DK">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="el_GR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="et_EE">
+<meta property="og:locale:alternate" content="fa_IR">
+<meta property="og:locale:alternate" content="fi_FI">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="fy_NL">
+<meta property="og:locale:alternate" content="gl_ES">
+<meta property="og:locale:alternate" content="gu_IN">
+<meta property="og:locale:alternate" content="he_IL">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="hr_HR">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="lo_LA">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sl_SI">
+<meta property="og:locale:alternate" content="sr_RS">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 爬虫会执行 JavaScript 吗？查看 ChatGPT 所见 | Nurevo AIO">
+<meta name="twitter:description" content="多项测试发现 ChatGPT、Claude 和 Perplexity 不执行 JavaScript。介绍如何检查 AI 读取的初始 HTML、WordPress 容易藏住信息的位置及修复方法。">
+<meta name="twitter:image" content="https://nurevo.jp/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap"></noscript>
+<style>:root{color-scheme:light;--ink:#171423;--muted:#5c5768;--line:#eee6ef;--purple:#6f4df6;--purple-d:#4b31c6;--wash:#f2edff;--bg:#fff9f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP",ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--purple-d)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:clamp(20px,5vw,32px)}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;border:1px solid var(--purple);color:var(--purple-d);background:#fff}
+.btn.primary{background:var(--purple-d);border-color:var(--purple-d);color:#fff}
+.btn.lg{padding:14px 22px;font-size:16px}
+.crumbs{font-size:13px;color:var(--muted);margin:26px 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.18;letter-spacing:-.02em;margin:8px 0 14px}
+h2{font-size:clamp(20px,3.4vw,24px);line-height:1.3;margin:0 0 10px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+.qa p{margin:0 0 12px}.qa p:last-child{margin-bottom:0}
+.cta{background:var(--wash);border-radius:18px;padding:28px;margin:34px 0;text-align:center}
+.cta p{margin:0 0 18px;color:var(--muted)}
+.related{margin:0 0 44px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}
+.foot{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted);text-align:center}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.6}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.table-wrap thead th{background:var(--wash)}
+.table-wrap caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--muted);padding-top:8px}
+.cta .btn+.btn{margin:8px 0 0 10px}
+.foot .note{margin:0 0 10px;font-size:12px}
+.qa pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;margin:0 0 12px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}.qa pre.code code{font:inherit;color:inherit;background:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nurevo.jp/#organization","name":"Nurevo AIO","legalName":"Bestie.合同会社","alternateName":"Bestie.合同会社","brand":{"@type":"Brand","name":"Nurevo AIO"},"url":"https://nurevo.jp/","logo":{"@type":"ImageObject","url":"https://nurevo.jp/assets/logo.png","width":128,"height":128},"email":"info@nurevo.jp","foundingDate":"2025-05","founder":{"@type":"Person","name":"橋本 剛"},"address":{"@type":"PostalAddress","streetAddress":"神田三崎町3-2-6","addressLocality":"千代田区","addressRegion":"東京都","addressCountry":"JP"},"sameAs":["https://wordpress.org/plugins/nurevo-webmcp/"]},{"@type":"WebSite","@id":"https://nurevo.jp/#website","name":"Nurevo AIO","url":"https://nurevo.jp/","publisher":{"@id":"https://nurevo.jp/#organization"},"inLanguage":["ja","en","ar","bg","ca","cs","da","de","el","es","et","fa","fi","fr","fy","gl","gu","he","hi","hr","hu","id","it","ko","lo","nb","nl","pl","pt-BR","pt-PT","ro","ru","sk","sl","sr","sv","tr","uk","vi","zh-Hans","zh-Hant"]},{"@type":"WebPage","@id":"https://nurevo.jp/zh/guide/ai-crawlers-javascript-rendering/#webpage","url":"https://nurevo.jp/zh/guide/ai-crawlers-javascript-rendering/","name":"AI 爬虫会执行 JavaScript 吗？查看 ChatGPT 所见 | Nurevo AIO","description":"多项测试发现 ChatGPT、Claude 和 Perplexity 不执行 JavaScript。介绍如何检查 AI 读取的初始 HTML、WordPress 容易藏住信息的位置及修复方法。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://nurevo.jp/#website"},"publisher":{"@id":"https://nurevo.jp/#organization"},"breadcrumb":{"@id":"https://nurevo.jp/zh/guide/ai-crawlers-javascript-rendering/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nurevo.jp/ogp.png","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://nurevo.jp/zh/guide/ai-crawlers-javascript-rendering/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nurevo.jp/zh/"},{"@type":"ListItem","position":2,"name":"AEO 指南","item":"https://nurevo.jp/zh/guide/"},{"@type":"ListItem","position":3,"name":"AI 爬虫会执行 JavaScript 吗？如何检查 ChatGPT 和 Perplexity 在你的网站上实际看到了什么","item":"https://nurevo.jp/zh/guide/ai-crawlers-javascript-rendering/"}]},{"@type":"FAQPage","@id":"https://nurevo.jp/zh/guide/ai-crawlers-javascript-rendering/#faq","mainEntity":[{"@type":"Question","name":"Google AI Overviews 和 AI 模式会读取 JavaScript 添加的内容吗？","acceptedAnswer":{"@type":"Answer","text":"Google 表示除非被屏蔽，否则会处理 JavaScript。不要指望 ChatGPT、Claude 或 Perplexity 也是如此，所以关键信息也要放进初始 HTML。"}},{"@type":"Question","name":"藏在折叠面板里的 FAQ 答案，AI 会漏掉吗？","acceptedAnswer":{"@type":"Answer","text":"如果答案文本在 HTML 中、只是用 CSS 隐藏，就可以被读取。如果要点击后才加载，那它就不在页面中。在页面源代码中搜索答案文本即可确认。"}},{"@type":"Question","name":"通过 Google Tag Manager 添加的结构化数据是白做了吗？","acceptedAnswer":{"@type":"Answer","text":"会处理 JavaScript 的 Google 可能会读取，但不运行 JavaScript 的爬虫读不到。通过主题或插件从服务器端输出，两者都能覆盖。"}},{"@type":"Question","name":"用页面构建器搭建的 WordPress 网站安全吗？","acceptedAnswer":{"@type":"Answer","text":"大多数页面构建器在服务器上生成 HTML，所以普通文本和标题都在初始 HTML 中。不过有些小工具和嵌入内容是稍后加载的，请用检查 1 或 2 逐个确认组件。"}},{"@type":"Question","name":"发布了 llms.txt，就可以不管 JavaScript 的问题了吗？","acceptedAnswer":{"@type":"Answer","text":"不行。llms.txt 作为网站导览有帮助，但 AI 通常引用的是具体页面。信息首先要在这些页面的初始 HTML 中。"}},{"@type":"Question","name":"我把网址贴给 ChatGPT，摘要是对的。这样就没问题了吗？","acceptedAnswer":{"@type":"Answer","text":"一次成功并不代表其他页面或其他日子也会一样。助手的自述曾与服务器日志相矛盾，因此页面源代码和访问日志才是可靠的检查依据。"}},{"@type":"Question","name":"信息在初始 HTML 中，就会出现在 AI 回答里吗？","acceptedAnswer":{"@type":"Answer","text":"这无法保证。这只是满足了被读取的前提；AI 的回答会随日期、措辞以及其他网站的说法而变化。修复后请用同样的问题重新测量。"}}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/zh/"><img src="/assets/logo.png" alt="" width="28" height="28">Nurevo AIO</a>
+  <a class="btn primary" href="/check?lang=zh">免费检测 AI 可读性</a>
+</div></header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="面包屑导航"><a href="/zh/">首页</a> <span aria-hidden="true">›</span> <a href="/zh/guide/">AEO 指南</a> <span aria-hidden="true">›</span> <span>AI 爬虫会执行 JavaScript 吗？如何检查 ChatGPT 和 Perplexity 在你的网站上实际看到了什么</span></nav>
+  <article>
+    <h1>AI 爬虫会执行 JavaScript 吗？如何检查 ChatGPT 和 Perplexity 在你的网站上实际看到了什么</h1>
+    <p class="lead">请按 ChatGPT、Claude 和 Perplexity 只读取页面初始 HTML 来规划，也就是在任何 JavaScript 运行之前服务器发送的文本。Vercel 2024 年的分析以及 2026 年的多项测试都发现，这些爬虫和助手并不执行 JavaScript。Google（AI Overviews、AI 模式）会通过其搜索流程处理 JavaScript，但如果你希望其他 AI 工具引用你的价格、营业时间、服务区域或 FAQ 答案，就要把这些信息以纯文本形式放进初始 HTML。本指南介绍如何检查，以及 WordPress 网站容易把信息藏在 JavaScript 后面的位置。</p>
+<p>撰写于 2026 年 11 月 26 日（日本时间）。本文面向自己运营网站的人，以及建设或维护网站的代理商。文中命令在终端中运行，也有不需要命令的检查方法。</p>
+<p>AI 公司会在不通知的情况下更改系统，文中引用的测试各自只反映某一时刻。AI 的回答也会因日期和措辞而变化。把信息放进初始 HTML 是被读取的前提，并不能保证出现在 AI 回答中。</p>
+<section class="qa"><h2>排名靠前的文章讲了什么、漏了什么</h2><p>2026 年 11 月 26 日，我们阅读了在“AI 爬虫是否渲染 JavaScript”等查询中排名靠前的 4 篇日文和 8 篇英文文章：日文有 <a href="https://ahrefs.com/ja/aeo/technical-aeo">Ahrefs</a>（2026 年 9 月 28 日）、<a href="https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/">Uravation</a>（9 月 5 日更新）、<a href="https://webtan.impress.co.jp/e/2026/06/29/52793">Web 担当者 Forum 翻译的 Moz 文章</a>（6 月 29 日）和 <a href="https://kinsta.com/jp/blog/aeo-wordpress/">Kinsta</a>（6 月 15 日）；英文有 <a href="https://vercel.com/blog/the-rise-of-the-ai-crawler">Vercel</a>、<a href="https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering">Hall</a>、<a href="https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/">searchVIU</a>（11 月 3 日更新）、<a href="https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read">Advanced Web Ranking</a>（8 月 20 日）、<a href="https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/">Go Fish Digital</a>（9 月 11 日），以及 <a href="https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test">SearchEngineWorld</a>、<a href="https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website">Writesonic</a> 和 <a href="https://think.resoneo.com/sentinel/geo-llm-crawler-report.html">RESONEO</a> 的测试。</p>
+<p>它们大体一致认为主要 AI 爬虫不执行 JavaScript，关键内容应在服务器端渲染。但有几点讲得不够或完全没讲：</p><div class="table-wrap"><table><thead><tr><th scope="col">缺少什么</th><th scope="col">本指南补充了什么</th></tr></thead><tbody><tr><th scope="row">很多文章只依赖单一来源：Vercel 2024 年 12 月的分析</th><td>一张表把它与 2026 年的三项测试并列，包括测试之间的分歧</td></tr><tr><th scope="row">把 Google 的索引和 Gemini 的实时抓取当成一回事</th><td>明确区分“从索引读取”和“实时抓取”</td></tr><tr><th scope="row">检查方法只剩“查看源代码”</th><td>四种检查（curl、浏览器、Search Console、服务器日志），以及各自能说明和不能说明什么</td></tr><tr><th scope="row">没有 WordPress 的具体内容</th><td>一张表列出 WordPress 网站把信息放在 JavaScript 后面的位置，以及修复顺序</td></tr><tr><th scope="row">把“我把 URL 贴给 AI，摘要是对的”当作证据</th><td>一个助手的自述与服务器日志相矛盾的案例，以及如何查看日志</td></tr></tbody></table></div></section>
+<section class="qa"><h2>结论：哪些 AI 工具执行 JavaScript（就目前所知）</h2><p>先说明，初始 HTML 是服务器最先发送的文本。之后浏览器运行 JavaScript 来加载列表、嵌入评价、绘制地图等。不执行 JavaScript 的爬虫永远看不到后来添加的内容。</p>
+<p>OpenAI 和 Perplexity 公开了其爬虫的名称和用途（<a href="https://developers.openai.com/api/docs/bots">OpenAI：爬虫</a>、<a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">Perplexity：爬虫</a>）。正如 Uravation 所指出，这些页面说明的是用途，并未就 JavaScript 作出任何承诺（<a href="https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/">Uravation</a>），因此实际行为只能通过外部测量和测试来推断。</p><div class="table-wrap"><table><thead><tr><th scope="col">AI</th><th scope="col">Vercel（2024 年 12 月，爬虫流量）</th><th scope="col">2026 年测试（实时抓取页面）</th></tr></thead><tbody><tr><th scope="row">ChatGPT（GPTBot、OAI-SearchBot、ChatGPT-User）</th><td>不执行 JavaScript。11.50% 的请求会获取 JS 文件，但不运行</td><td>三项测试中都只读取了初始 HTML</td></tr><tr><th scope="row">Claude（ClaudeBot 等）</th><td>不执行 JavaScript。23.84% 的请求获取 JS 文件</td><td>三项测试中都只读取了初始 HTML</td></tr><tr><th scope="row">Perplexity（PerplexityBot 等）</th><td>不执行 JavaScript</td><td>在 SearchEngineWorld 的测试中报告了初始 HTML 中的值；RESONEO 的请求格式有误，无法下结论</td></tr><tr><th scope="row">Gemini / Google</th><td>使用 Googlebot 的基础设施，完整渲染 JavaScript</td><td>Gemini 实时抓取时只读取了初始 HTML（三项测试）。RESONEO 根据日志推断，AI 模式使用的是索引，并未实时抓取</td></tr><tr><th scope="row">Microsoft Copilot</th><td>（未涵盖）</td><td>测试结果不一：一项看到它获取脚本但不运行，其他测试看到它运行了 JavaScript</td></tr><tr><th scope="row">Grok</th><td>（未涵盖）</td><td>有时会运行 JavaScript，但在一项测试中仍以初始 HTML 中的值作答</td></tr></tbody></table></div><p>来源：<a href="https://vercel.com/blog/the-rise-of-the-ai-crawler">Vercel</a>（2024 年 12 月 17 日）、<a href="https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test">SearchEngineWorld</a>（2026 年 6 月 9 日，12 个助手，各一个提示）、<a href="https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website">Writesonic</a>（2026 年 3 月，6 个助手）、<a href="https://think.resoneo.com/sentinel/geo-llm-crawler-report.html">RESONEO</a>（2026 年 1 月）。在 SearchEngineWorld 的测试中，有 5 个助手（DeepSeek、ERNIE、Qwen、Kimi 和 Mistral）确实报告了只有 JavaScript 才会生成的值。每项测试都只用了一个页面、一个时间点；各公司更改系统后结果也会改变。</p>
+<p>Google 在其生成式 AI 功能指南中表示，除非被屏蔽，否则会处理 JavaScript（<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google：针对生成式 AI 功能优化网站</a>，2026 年 7 月 10 日），Google 搜索通过抓取、渲染和编入索引来处理 JavaScript（<a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics">Google：JavaScript SEO 基础知识</a>）。因此，Google 索引中的页面可以在 JavaScript 运行后被读取。不要指望 ChatGPT、Claude 或 Perplexity 也是如此。</p></section>
+<section class="qa"><h2>检查 1：在命令行查看初始 HTML</h2><p>最可靠的检查方法是保存服务器最先发送的 HTML，并在其中搜索你希望 AI 引用的信息。curl 不运行 JavaScript，所以它看到的大致就是不渲染的爬虫所看到的。请在最希望被引用的页面上试试：价格、服务、FAQ、地址。</p><pre class="code" dir="ltr"><code># 1) 保存服务器最先返回的 HTML（任何 JavaScript 运行之前）
+URL="https://example.com/pricing/"
+curl -sS -L --compressed -o initial.html \
+  -w 'status=%{http_code} final=%{url_effective}\n' "$URL"
+
+# 2) 希望 AI 引用的信息是否以文本形式出现在该 HTML 中？
+for WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do
+  if grep -qF "$WORD" initial.html; then echo "found    $WORD"; else echo "MISSING  $WORD"; fi
+done
+
+# 3) 初始 HTML 中是否有结构化数据（JSON-LD）？（0 表示没有）
+grep -o 'application/ld+json' initial.html | wc -l
+
+# 4) 以 AI 爬虫的名称发送请求时，是否返回同样的信息？（仅作线索）
+for UA in "ChatGPT-User/1.0" "OAI-SearchBot/1.0" "Claude-User/1.0" "PerplexityBot/1.0"; do
+  printf '%-20s ' "$UA"
+  curl -sS -L --compressed -A "$UA" "$URL" | grep -cF '$49'
+done</code></pre><p>第 2 步报告为 MISSING 的内容，要么是由 JavaScript 添加的，要么在图片里，要么在其他页面上。如果数字被 &lt;span&gt; 等标签拆开，请搜索更短的片段（例如只搜“49”）。</p>
+<p>第 4 步只是线索。仅借用爬虫名称的请求，其 IP 地址与真正的爬虫不同，主机或 CDN 可能会区别对待。如果返回 403 或不同的内容，请检查各层机器人防护（<a href="/guide/agency-ai-crawler-blocking-audit/">如何检查 CDN 或 WAF 是否屏蔽 AI 爬虫</a>）。</p></section>
+<section class="qa"><h2>检查 2：不用命令行</h2><ol><li>查看源代码：在 Chrome 中右键选择“查看网页源代码”（Windows 为 Ctrl+U，Mac 为 Option+Command+U），然后用 Ctrl+F（Command+F）搜索你的价格或电话号码。这就是初始 HTML。“检查”面板显示的是 JavaScript 运行后的页面，不适合用来对比。</li><li>关闭 JavaScript 加载页面：打开开发者工具，按 Ctrl+Shift+P（Command+Shift+P），输入“Disable JavaScript”，选择后刷新。消失的列表、评价、地图或数字就是由 JavaScript 添加的。完成后用“Enable JavaScript”恢复。</li><li>单独检查 Google：在 Search Console 中使用网址检查，点击“测试实际网址”，再点“查看已测试的网页”，即可看到 Google 处理后的 HTML。这是 Google 的视角，而非其他 AI 工具的视角。</li><li>问 AI 是最后一步，不是证据：把 URL 贴给助手很方便，但它的自述并不可靠。在 SearchEngineWorld 的测试中，Perplexity 告诉用户无法访问页面，而测试服务器却记录了一次成功的抓取（HTTP 200）（<a href="https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test">SearchEngineWorld</a>）。</li></ol></section>
+<section class="qa"><h2>检查 3：在服务器日志中查看真实抓取</h2><p>如果你能读取服务器的访问日志，就统计一下 AI 爬虫实际请求了哪些 URL。大多数主机控制面板都可以下载日志。</p><pre class="code" dir="ltr"><code># AI 爬虫请求了什么？（combined 日志格式，路径在第 7 列）
+# 在页面之后请求 .js 文件或 /wp-json/，并不能证明脚本运行过。
+grep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \
+  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30</code></pre><p>在页面之后请求了 .js 文件，并不能证明脚本运行过。在 Vercel 的数据中，ChatGPT 和 Claude 的爬虫获取了 JavaScript 文件，但没有执行（<a href="https://vercel.com/blog/the-rise-of-the-ai-crawler">Vercel</a>）。日志只能告诉你爬虫是否来过、你返回了什么，仅此而已。</p></section>
+<section class="qa"><h2>WordPress 网站把信息藏在 JavaScript 后面的位置</h2><p>WordPress 在服务器上（用 PHP）把文章和页面内容生成 HTML，所以普通正文都在初始 HTML 中。风险在于插件、小工具和第三方嵌入内容后来添加的部分。请用上面的检查方法，在自己的网站上逐项对照这张表。</p><div class="table-wrap"><table><thead><tr><th scope="col">位置</th><th scope="col">常见情况</th><th scope="col">修复方法</th></tr></thead><tbody><tr><th scope="row">选项卡和折叠面板（如 FAQ 展开）</th><td>通常文本在 HTML 中，只是用 CSS 隐藏。如果答案要点击后才加载，就不在 HTML 中</td><td>在源代码中搜索答案文本。核心的“详情”区块会把内容保留在 HTML 中</td></tr><tr><th scope="row">“加载更多”、无限滚动和筛选列表（价格、菜单、房源、案例）</th><td>HTML 中只有前几项，其余稍后加载</td><td>把关键价格和条件也放进正文的表格中。让后续项目可通过分页 URL 访问</td></tr><tr><th scope="row">嵌入的评价、Instagram、Google 地图、预约小工具</th><td>由第三方脚本或 iframe 显示，不属于你页面的文本</td><td>把要点（营业时间、地址、预约规则）以文本写进正文（<a href="/zh/guide/booking-page-ai-search/">预约页面指南</a>）</td></tr><tr><th scope="row">通过 Google Tag Manager 添加的结构化数据（JSON-LD）</th><td>由 JavaScript 添加，因此不在初始 HTML 中</td><td>通过主题、SEO 插件或 schema 插件从服务器端输出</td></tr><tr><th scope="row">滚动计数的数字、轮播、弹窗内的文字</th><td>视实现方式而定，初始 HTML 中可能是“0”或什么都没有</td><td>用检查 1 搜索该数字。如果找不到，就在正文中写明同样的信息</td></tr><tr><th scope="row">用 CSS ::before/::after 绘制的文字、图片中的文字（价格横幅）</th><td>因 JavaScript 以外的原因难以作为文本读取。在 Writesonic 的测试中，6 个助手都没有读取 ::before/::after 的文字</td><td>把价格和条件写成正文文本；为图片添加描述性的 alt 文本</td></tr><tr><th scope="row">Headless WordPress（WordPress 作为内容库，前端用 React 或 Next.js）</th><td>如果前端在浏览器中构建页面，初始 HTML 几乎是空的</td><td>使用服务器端渲染（SSR）或静态生成（SSG）。Vercel 也建议关键内容采用服务器端渲染</td></tr><tr><th scope="row">需要 JavaScript 的机器人验证（CDN 或安全插件的质询）</th><td>爬虫只能看到质询页面</td><td>检查 AI 搜索爬虫受到怎样的对待（<a href="/guide/agency-ai-crawler-blocking-audit/">检查方法</a>）</td></tr></tbody></table></div><p>关于隐藏文本：在 Writesonic 的测试中，用 CSS display:none 隐藏的文本，6 个助手中有 5 个读取到了（<a href="https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website">Writesonic</a>）。展开式组件本身不是问题，关键在于答案文本是否在 HTML 中。</p></section>
+<section class="qa"><h2>修复顺序</h2><ol><li>确定你希望 AI 用哪些信息来回答：含税价格、营业时间与休息日、服务区域、FAQ 答案、公司基本信息。每页五到十条。</li><li>用检查 1 或 2 确认每条信息是否在初始 HTML 中。如果不在，先把它以文本写进正文。这是最简单的修复，对所有 AI 工具都有效。</li><li>让结构化数据和 llms.txt 从服务器端输出。如果是通过标签管理器添加的，请改为由主题或插件输出。</li><li>嵌入内容和动态列表可以保留，但要把要点补进正文。避免给机器人提供不同的内容：那会让人看到的和 AI 读到的逐渐脱节。给所有访问者发送同样的 HTML。</li><li>如果网站是 headless 或在浏览器中构建的，请询问开发者能否改为服务器端渲染或预先生成的 HTML。</li><li>修复后，再次运行检查 1 到 3，并记录改了什么、何时改的。用同样的问题重新测量 AI 中的出现情况（<a href="/zh/guide/measure-ai-visibility/">如何测量 AI 曝光度</a>）。</li></ol></section>
+<section class="qa"><h2>使用 Nurevo AEO 的 WordPress 步骤</h2><p>免费插件 <a href="https://wordpress.org/plugins/nurevo-webmcp/">Nurevo AEO</a> 在你自己的服务器上生成结构化数据（JSON-LD）和 llms.txt。JSON-LD 直接写入页面 HTML，因此从不运行 JavaScript 的爬虫也能获取，Nurevo FAQ 区块同样在服务器端渲染为 HTML。</p><ol><li>安装插件并输入商家信息（名称、地址、电话、营业时间、服务）。它只补充缺失的部分，可与 Yoast SEO、Rank Math、AIOSEO、SEO SIMPLE PACK 和 VK All in One Expansion Unit 并用，不会重复输出结构化数据。</li><li>用检查 1 获取一个公开页面，确认其中有 application/ld+json，且 /llms.txt 可以打开。</li><li>如果你同时还通过标签管理器添加了相同的结构化数据，请只保留其中一个。</li><li>用 Nurevo FAQ 区块（或在正文中）编写 FAQ，并用检查 2 确认答案文本在源代码中。</li><li>Nurevo 的浏览器标签默认关闭，AEO 不使用它。保持关闭即可。</li></ol><p>方案：Free（USD 0）、Standard（USD 20/月）和 Pro（USD 99/月起）。Pro 会测量你是否出现在 AI 回答中（目前针对 Perplexity，测试版）。<a href="/check?lang=zh">免费检测</a>可显示首页、robots.txt 和 llms.txt 的状态。</p></section>
+<section class="qa"><h2>检查清单</h2><ol><li>对每个希望被引用的页面，已列出 AI 应用来作答的五到十条信息</li><li>这些信息以文本形式存在于页面源代码（初始 HTML）中</li><li>关闭 JavaScript 加载页面时，价格、营业时间和联系方式仍然存在</li><li>结构化数据（JSON-LD）在初始 HTML 中，而不只是通过标签管理器添加</li><li>/llms.txt 可以打开，且内容是最新的</li><li>嵌入的评价、地图、预约小工具和社交动态的要点也写在了正文中</li><li>“加载更多”列表中的重要条件也放进了正文的表格</li><li>没有任何价格或条件只存在于图片或 CSS 装饰中</li><li>使用 AI 爬虫名称的请求得到相同的内容（没有 403，没有质询页面）</li><li>已记录日期和改动，并安排了用同样问题重新测量</li></ol></section>
+    <section class="qa"><h2>常见问题</h2><h3>Google AI Overviews 和 AI 模式会读取 JavaScript 添加的内容吗？</h3><p>Google 表示除非被屏蔽，否则会处理 JavaScript。不要指望 ChatGPT、Claude 或 Perplexity 也是如此，所以关键信息也要放进初始 HTML。</p>
+<h3>藏在折叠面板里的 FAQ 答案，AI 会漏掉吗？</h3><p>如果答案文本在 HTML 中、只是用 CSS 隐藏，就可以被读取。如果要点击后才加载，那它就不在页面中。在页面源代码中搜索答案文本即可确认。</p>
+<h3>通过 Google Tag Manager 添加的结构化数据是白做了吗？</h3><p>会处理 JavaScript 的 Google 可能会读取，但不运行 JavaScript 的爬虫读不到。通过主题或插件从服务器端输出，两者都能覆盖。</p>
+<h3>用页面构建器搭建的 WordPress 网站安全吗？</h3><p>大多数页面构建器在服务器上生成 HTML，所以普通文本和标题都在初始 HTML 中。不过有些小工具和嵌入内容是稍后加载的，请用检查 1 或 2 逐个确认组件。</p>
+<h3>发布了 llms.txt，就可以不管 JavaScript 的问题了吗？</h3><p>不行。llms.txt 作为网站导览有帮助，但 AI 通常引用的是具体页面。信息首先要在这些页面的初始 HTML 中。</p>
+<h3>我把网址贴给 ChatGPT，摘要是对的。这样就没问题了吗？</h3><p>一次成功并不代表其他页面或其他日子也会一样。助手的自述曾与服务器日志相矛盾，因此页面源代码和访问日志才是可靠的检查依据。</p>
+<h3>信息在初始 HTML 中，就会出现在 AI 回答里吗？</h3><p>这无法保证。这只是满足了被读取的前提；AI 的回答会随日期、措辞以及其他网站的说法而变化。修复后请用同样的问题重新测量。</p></section>
+  </article>
+  <aside class="cta">
+    <h2>检查 AI 能在你的网站上看到什么</h2>
+    <p>免费检测无需注册：输入网址即可查看结构化数据、llms.txt 和 AI 爬虫访问的状态。在 WordPress 上，这款免费插件会从你的服务器输出结构化数据和 llms.txt。</p>
+    <a class="btn primary lg" href="/check?lang=zh">免费检测 AI 可读性</a>
+    <a class="btn lg" href="https://wordpress.org/plugins/nurevo-webmcp/">试用免费插件</a>
+  </aside>
+  <nav class="related" aria-label="相关指南"><h2>相关指南</h2><ul><li><a href="/zh/guide/booking-page-ai-search/">如何写出 AI 能正确读取的预约页面：预约方式、截止时间、取消规则，以及 AI 内预约的机制</a></li><li><a href="/zh/guide/local-business-schema-seo-plugins/">免费为 Yoast SEO、Rank Math 或 AIOSEO 添加本地商家结构化数据</a></li><li><a href="/zh/guide/measure-ai-visibility/">如何衡量 AI 可见度：问题的选择、提问次数与数据解读</a></li></ul></nav>
+  <nav class="langs" aria-label="其他语言"><h2>其他语言</h2><ul><li><a href="/ja/guide/ai-crawlers-javascript-rendering/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/guide/ai-crawlers-javascript-rendering/" hreflang="en" lang="en">English</a></li><li><a href="/ar/guide/ai-crawlers-javascript-rendering/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/bg/guide/ai-crawlers-javascript-rendering/" hreflang="bg" lang="bg">Български</a></li><li><a href="/ca/guide/ai-crawlers-javascript-rendering/" hreflang="ca" lang="ca">Català</a></li><li><a href="/cs/guide/ai-crawlers-javascript-rendering/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/da/guide/ai-crawlers-javascript-rendering/" hreflang="da" lang="da">Dansk</a></li><li><a href="/de/guide/ai-crawlers-javascript-rendering/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/el/guide/ai-crawlers-javascript-rendering/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/es/guide/ai-crawlers-javascript-rendering/" hreflang="es" lang="es">Español</a></li><li><a href="/et/guide/ai-crawlers-javascript-rendering/" hreflang="et" lang="et">Eesti</a></li><li><a href="/fa/guide/ai-crawlers-javascript-rendering/" hreflang="fa" lang="fa">فارسی</a></li><li><a href="/fi/guide/ai-crawlers-javascript-rendering/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/fr/guide/ai-crawlers-javascript-rendering/" hreflang="fr" lang="fr">Français</a></li><li><a href="/fy/guide/ai-crawlers-javascript-rendering/" hreflang="fy" lang="fy">Frysk</a></li><li><a href="/gl/guide/ai-crawlers-javascript-rendering/" hreflang="gl" lang="gl">Galego</a></li><li><a href="/gu/guide/ai-crawlers-javascript-rendering/" hreflang="gu" lang="gu">ગુજરાતી</a></li><li><a href="/he/guide/ai-crawlers-javascript-rendering/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/guide/ai-crawlers-javascript-rendering/" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/hr/guide/ai-crawlers-javascript-rendering/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/guide/ai-crawlers-javascript-rendering/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/id/guide/ai-crawlers-javascript-rendering/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/guide/ai-crawlers-javascript-rendering/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ko/guide/ai-crawlers-javascript-rendering/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/lo/guide/ai-crawlers-javascript-rendering/" hreflang="lo" lang="lo">ລາວ</a></li><li><a href="/nb/guide/ai-crawlers-javascript-rendering/" hreflang="nb" lang="nb">Norsk bokmål</a></li><li><a href="/nl/guide/ai-crawlers-javascript-rendering/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/guide/ai-crawlers-javascript-rendering/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/guide/ai-crawlers-javascript-rendering/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/pt-pt/guide/ai-crawlers-javascript-rendering/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a></li><li><a href="/ro/guide/ai-crawlers-javascript-rendering/" hreflang="ro" lang="ro">Română</a></li><li><a href="/ru/guide/ai-crawlers-javascript-rendering/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/sk/guide/ai-crawlers-javascript-rendering/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sl/guide/ai-crawlers-javascript-rendering/" hreflang="sl" lang="sl">Slovenščina</a></li><li><a href="/sr/guide/ai-crawlers-javascript-rendering/" hreflang="sr" lang="sr">Српски</a></li><li><a href="/sv/guide/ai-crawlers-javascript-rendering/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/tr/guide/ai-crawlers-javascript-rendering/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/uk/guide/ai-crawlers-javascript-rendering/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/vi/guide/ai-crawlers-javascript-rendering/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/zh-tw/guide/ai-crawlers-javascript-rendering/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li></ul></nav>
+</main>
+<footer class="foot"><div class="wrap"><p class="note">ChatGPT、GPTBot 和 OAI-SearchBot 是 OpenAI 的商标；Claude 是 Anthropic 的商标；Perplexity 是 Perplexity AI 的商标；Google、Gemini 和 Chrome 是 Google LLC 的商标；Microsoft Copilot 是 Microsoft 的商标；Grok 是 xAI 的商标；Vercel 和 Next.js 是 Vercel, Inc. 的商标；Cloudflare 是 Cloudflare, Inc. 的商标。WordPress 是 WordPress 基金会的商标。其他产品名称是其各自所有者的商标。Nurevo 与上述公司无关联，也未获得其认可。</p><a href="/zh/">Nurevo AIO</a> ・ <a href="/en/terms/" hreflang="en">服务条款 (English)</a> ・ <a href="/en/privacy/" hreflang="en">隐私政策 (English)</a></div></footer>
+<script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

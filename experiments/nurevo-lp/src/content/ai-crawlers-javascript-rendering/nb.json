@@ -1,0 +1,269 @@
+{
+ "title": "Kjører AI-crawlere JavaScript? Se hva ChatGPT ser | Nurevo",
+ "description": "Tester viser at ChatGPT, Claude og Perplexity ikke kjører JavaScript. Slik sjekker du den første HTML-en AI leser, hvor WordPress skjuler fakta, og løsninger.",
+ "h1": "Kjører AI-crawlere JavaScript? Slik sjekker du hva ChatGPT og Perplexity faktisk ser på nettstedet ditt",
+ "lead": "Planlegg som om ChatGPT, Claude og Perplexity bare leser den første HTML-en på siden din, altså teksten serveren sender før noe JavaScript kjører. Vercels analyse fra 2024 og flere tester fra 2026 fant at disse crawlerne og assistentene ikke kjørte JavaScript. Google (AI Overviews, AI Mode) behandler JavaScript gjennom søkesystemet sitt, men vil du at andre AI-verktøy skal sitere prisene, åpningstidene, tjenesteområdet eller FAQ-svarene dine, må disse opplysningene stå som ren tekst i den første HTML-en. Denne guiden viser hvordan du sjekker, og hvor WordPress-nettsteder ofte gjemmer fakta bak JavaScript.",
+ "intro": [
+  "Skrevet 26. november 2026 (japansk tid). Guiden er for deg som driver ditt eget nettsted, og for byråer som bygger eller vedlikeholder nettsteder. Kommandoene kjøres i en terminal, og det finnes også sjekker som ikke krever kommandoer.",
+  "AI-selskaper endrer systemene sine uten varsel, og testene som siteres her, fanger hver sitt øyeblikk. AI-svar varierer også med dag og formulering. Å få opplysningene dine inn i den første HTML-en er en forutsetning for å bli lest, ikke en garanti for å dukke opp i AI-svar."
+ ],
+ "sections": [
+  {
+   "heading": "Hva toppartiklene dekker, og hva de går glipp av",
+   "paragraphs": [
+    "Den 26. november 2026 leste vi fire japanske og åtte engelske artikler som rangerer for søk som «do AI crawlers render JavaScript»: på japansk [Ahrefs](https://ahrefs.com/ja/aeo/technical-aeo) (28. sep. 2026), [Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/) (oppdatert 5. sep.), [Web Tan Forums oversettelse av Moz](https://webtan.impress.co.jp/e/2026/06/29/52793) (29. juni) og [Kinsta](https://kinsta.com/jp/blog/aeo-wordpress/) (15. juni); på engelsk [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler), [Hall](https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering), [searchVIU](https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/) (oppdatert 3. nov.), [Advanced Web Ranking](https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read) (20. aug.), [Go Fish Digital](https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/) (11. sep.), samt testene fra [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) og [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html).",
+    "De er stort sett enige om at de viktigste AI-crawlerne ikke kjører JavaScript, og at kritisk innhold bør gjengis på serveren. Flere ting er tynne eller mangler helt:"
+   ],
+   "table": {
+    "head": [
+     "Hva som mangler",
+     "Hva denne guiden tilfører"
+    ],
+    "rows": [
+     [
+      "Mange lener seg på én enkelt kilde, Vercels analyse fra desember 2024",
+      "En tabell som stiller den ved siden av tre tester fra 2026, også der testene er uenige"
+     ],
+     [
+      "Googles indeks og en direkte henting fra Gemini behandles som det samme",
+      "Et tydelig skille mellom «lest fra en indeks» og «hentet direkte»"
+     ],
+     [
+      "Sjekken reduseres til «se kildekoden»",
+      "Fire sjekker (curl, nettleser, Search Console, serverlogger) og hva hver av dem kan og ikke kan fortelle deg"
+     ],
+     [
+      "Ingenting spesifikt om WordPress",
+      "En tabell over hvor WordPress-nettsteder legger fakta bak JavaScript, og rekkefølgen for å rette det"
+     ],
+     [
+      "«Jeg limte inn URL-en i AI-en og sammendraget var riktig» regnes som bevis",
+      "Et tilfelle der assistentens egen forklaring motsa serverloggen, og hvordan du sjekker loggen"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Svaret: hvilke AI-verktøy kjører JavaScript (så langt man vet)",
+   "paragraphs": [
+    "Først: den første HTML-en er teksten serveren din sender først. Deretter kjører nettleseren JavaScript for å laste lister, bygge inn anmeldelser, tegne kart og så videre. En crawler som ikke kjører JavaScript, ser aldri det som ble lagt til etterpå.",
+    "OpenAI og Perplexity publiserer navnene på crawlerne sine og hva de brukes til ([OpenAI: crawlere](https://developers.openai.com/api/docs/bots), [Perplexity: crawlere](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)). Som Uravation påpeker, beskriver disse sidene formål og lover ingenting om JavaScript ([Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/)), så den faktiske oppførselen må utledes fra eksterne målinger og tester."
+   ],
+   "table": {
+    "head": [
+     "AI",
+     "Vercel (des. 2024, crawlertrafikk)",
+     "Tester fra 2026 (direkte henting av en side)"
+    ],
+    "rows": [
+     [
+      "ChatGPT (GPTBot, OAI-SearchBot, ChatGPT-User)",
+      "Kjører ikke JavaScript. Henter JS-filer i 11,50 % av forespørslene uten å kjøre dem",
+      "Leste bare den første HTML-en i alle tre testene"
+     ],
+     [
+      "Claude (ClaudeBot med flere)",
+      "Kjører ikke JavaScript. JS-filer i 23,84 % av forespørslene",
+      "Leste bare den første HTML-en i alle tre testene"
+     ],
+     [
+      "Perplexity (PerplexityBot med flere)",
+      "Kjører ikke JavaScript",
+      "Oppga verdien fra den første HTML-en i SearchEngineWorlds test; RESONEOs forespørsler var feilformede, så ingen konklusjon"
+     ],
+     [
+      "Gemini / Google",
+      "Bruker Googlebots infrastruktur, med full JavaScript-gjengivelse",
+      "Gemini leste bare den første HTML-en ved direkte henting (tre tester). RESONEO sluttet ut fra loggene at AI Mode brukte indeksen og ikke hentet direkte"
+     ],
+     [
+      "Microsoft Copilot",
+      "(ikke dekket)",
+      "Testene er uenige: én så den hente skriptet uten å kjøre det, andre så den kjøre JavaScript"
+     ],
+     [
+      "Grok",
+      "(ikke dekket)",
+      "Kjørte JavaScript i noen tilfeller, men svarte i én test likevel med verdien fra den første HTML-en"
+     ]
+    ]
+   },
+   "after": [
+    "Kilder: [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (17. des. 2024), [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test) (9. juni 2026, 12 assistenter, én ledetekst hver), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (mars 2026, seks assistenter), [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) (januar 2026). I SearchEngineWorlds test oppga fem assistenter (DeepSeek, ERNIE, Qwen, Kimi og Mistral) faktisk verdien som bare fantes i JavaScript. Hver test brukte én side på ett tidspunkt; resultatene vil endre seg når selskapene endrer systemene sine.",
+    "Google skriver i veiledningen sin for generative AI-funksjoner at den behandler JavaScript med mindre det er blokkert ([Google: Optimizing your website for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), 10. juli 2026), og Google Søk håndterer JavaScript gjennom gjennomsøking, gjengivelse og indeksering ([Google: Grunnleggende om JavaScript-SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). Sider i Googles indeks kan derfor leses etter at JavaScript har kjørt. Ikke forvent det samme av ChatGPT, Claude eller Perplexity."
+   ]
+  },
+  {
+   "heading": "Sjekk 1: se på den første HTML-en fra kommandolinjen",
+   "paragraphs": [
+    "Den mest pålitelige sjekken er å lagre HTML-en serveren sender først, og søke i den etter opplysningene du vil at AI skal sitere. curl kjører ikke JavaScript, så den ser omtrent det samme som en crawler som ikke gjengir sider. Prøv det på sidene du helst vil bli sitert fra: priser, tjenester, FAQ og adresse."
+   ],
+   "code": "# 1) Save the HTML the server returns first (before any JavaScript runs)\nURL=\"https://example.com/pricing/\"\ncurl -sS -L --compressed -o initial.html \\\n  -w 'status=%{http_code} final=%{url_effective}\\n' \"$URL\"\n\n# 2) Are the facts you want AI to quote present as text in that HTML?\nfor WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do\n  if grep -qF \"$WORD\" initial.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 3) Is structured data (JSON-LD) in the initial HTML? (0 means no)\ngrep -o 'application/ld+json' initial.html | wc -l\n\n# 4) Does the same fact come back when you send an AI crawler's name? (a clue only)\nfor UA in \"ChatGPT-User/1.0\" \"OAI-SearchBot/1.0\" \"Claude-User/1.0\" \"PerplexityBot/1.0\"; do\n  printf '%-20s ' \"$UA\"\n  curl -sS -L --compressed -A \"$UA\" \"$URL\" | grep -cF '$49'\ndone",
+   "after": [
+    "Alt som steg 2 melder som MISSING, legges til av JavaScript, ligger i et bilde eller står på en annen side. Hvis et tall er delt opp av tagger som <span>, søker du etter en kortere bit (for eksempel bare «49»).",
+    "Steg 4 er bare en pekepinn. En forespørsel som bare bruker navnet til en crawler, kommer fra en annen IP-adresse enn den ekte crawleren, så verten eller CDN-et kan behandle den annerledes. Hvis den gir 403 eller annet innhold, sjekker du lagene med bot-beskyttelse ([slik sjekker du om et CDN eller en WAF blokkerer AI-crawlere](/guide/agency-ai-crawler-blocking-audit))."
+   ]
+  },
+  {
+   "heading": "Sjekk 2: uten kommandolinjen",
+   "list": [
+    "Se kildekoden: i Chrome høyreklikker du og velger «Vis sidekilde» (Ctrl+U på Windows, Option+Command+U på Mac), og søker deretter med Ctrl+F (Command+F) etter prisen eller telefonnummeret ditt. Dette er den første HTML-en. «Inspiser»-panelet viser siden etter JavaScript, så det er ikke riktig sammenligningsgrunnlag.",
+    "Last inn siden med JavaScript slått av: med DevTools åpne trykker du Ctrl+Shift+P (Command+Shift+P), skriver «Disable JavaScript», velger det og laster inn på nytt. Lister, anmeldelser, kart eller tall som forsvinner, legges til av JavaScript. Slå det på igjen med «Enable JavaScript» når du er ferdig.",
+    "Sjekk Google for seg: i Search Console bruker du URL-inspeksjon, klikker «Test publisert nettadresse» og deretter «Vis testet side» for å se HTML-en etter at Google har behandlet den. Det er Googles bilde, ikke andre AI-verktøys.",
+    "Å spørre en AI er en siste sjekk, ikke et bevis: det går raskt å lime inn en URL i en assistent, men dens egen forklaring er upålitelig. I SearchEngineWorlds test fortalte Perplexity brukeren at den ikke fikk tilgang til siden, mens testserveren registrerte en vellykket henting (HTTP 200) ([SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test))."
+   ]
+  },
+  {
+   "heading": "Sjekk 3: se de faktiske hentingene i serverloggen",
+   "paragraphs": [
+    "Hvis du har tilgang til serverens tilgangslogg, kan du telle hvilke URL-er AI-crawlerne faktisk ba om. I de fleste kontrollpaneler hos webhotell kan du laste ned loggen."
+   ],
+   "code": "# What did AI crawlers request? (combined log format, path in column 7)\n# A request for a .js file or /wp-json/ after the page is NOT proof the script ran.\ngrep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \\\n  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30",
+   "after": [
+    "At en .js-fil blir forespurt etter siden, beviser ikke at skriptet kjørte. I Vercels data hentet crawlerne til ChatGPT og Claude JavaScript-filer, men kjørte dem ikke ([Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)). En logg forteller deg om en crawler kom innom og hva du returnerte, ikke noe mer."
+   ]
+  },
+  {
+   "heading": "Hvor WordPress-nettsteder gjemmer fakta bak JavaScript",
+   "paragraphs": [
+    "WordPress bygger innholdet i innlegg og sider til HTML på serveren (i PHP), så vanlig brødtekst står i den første HTML-en. Risikoen ligger i det utvidelser, widgeter og innbygginger fra tredjeparter legger til senere. Gå gjennom denne tabellen på ditt eget nettsted med sjekkene ovenfor."
+   ],
+   "table": {
+    "head": [
+     "Hvor",
+     "Hva som ofte skjer",
+     "Løsning"
+    ],
+    "rows": [
+     [
+      "Faner og trekkspill (f.eks. FAQ-brytere)",
+      "Vanligvis står teksten i HTML-en og er bare skjult med CSS. Lastes svaret først etter et klikk, står det ikke der",
+      "Søk etter svarteksten i kildekoden. Kjerneblokken Detaljer beholder innholdet i HTML-en"
+     ],
+     [
+      "«Last inn flere», uendelig rulling og filtrerte lister (priser, menyer, oppføringer, kundecaser)",
+      "Bare de første elementene står i HTML-en; resten lastes senere",
+      "Legg også viktige priser og vilkår i en tabell i brødteksten. Gjør flere elementer tilgjengelige via paginerte URL-er"
+     ],
+     [
+      "Innebygde anmeldelser, Instagram, Google Maps, bookingwidgeter",
+      "Vises via tredjepartsskript eller iframes, så de er ikke en del av sidens tekst",
+      "Skriv det viktigste (åpningstider, adresse, bookingregler) som tekst i brødteksten ([guide til bookingsider](/guide/booking-page-ai-search))"
+     ],
+     [
+      "Strukturerte data (JSON-LD) lagt til via Google Tag Manager",
+      "Legges til av JavaScript, så de står ikke i den første HTML-en",
+      "Skriv dem ut fra serveren via temaet, SEO-utvidelsen eller en schema-utvidelse"
+     ],
+     [
+      "Tall som teller opp, karuseller, tekst i popup-vinduer",
+      "Avhengig av hvordan det er bygget, kan den første HTML-en inneholde «0» eller ingenting",
+      "Søk etter tallet med Sjekk 1. Mangler det, oppgir du samme opplysning i brødteksten"
+     ],
+     [
+      "Tekst tegnet med CSS ::before/::after, tekst i bilder (prisbannere)",
+      "Vanskelig å lese som tekst av andre grunner enn JavaScript. I Writesonics test leste ingen av seks assistenter tekst fra ::before/::after",
+      "Skriv priser og vilkår som brødtekst; gi bilder beskrivende alt-tekst"
+     ],
+     [
+      "Headless WordPress (WordPress som innholdslager, frontend i React eller Next.js)",
+      "Hvis frontenden bygger sidene i nettleseren, er den første HTML-en nesten tom",
+      "Bruk serverside-gjengivelse (SSR) eller statisk generering (SSG). Vercel anbefaler også serverside-gjengivelse for kritisk innhold"
+     ],
+     [
+      "Botsjekker som krever JavaScript (utfordringer fra CDN eller sikkerhetsutvidelser)",
+      "Crawleren ser aldri annet enn utfordringssiden",
+      "Sjekk hvordan AI-søkecrawlere behandles ([slik sjekker du](/guide/agency-ai-crawler-blocking-audit))"
+     ]
+    ]
+   },
+   "after": [
+    "Om skjult tekst: i Writesonics test ble tekst skjult med CSS display:none lest av fem av seks assistenter ([Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)). Brytere er ikke problemet i seg selv; det som teller, er om svarteksten står i HTML-en."
+   ]
+  },
+  {
+   "heading": "Rekkefølgen for å rette opp",
+   "list": [
+    "Bestem hvilke opplysninger du vil at AI skal svare med: priser inkludert mva., åpningstider og stengte dager, tjenesteområde, FAQ-svar, grunnleggende firmaopplysninger. Fem til ti per side.",
+    "Bruk Sjekk 1 eller 2 for å se om hver opplysning står i den første HTML-en. Hvis ikke, skriver du den først inn i brødteksten som tekst. Det er den enkleste løsningen og fungerer for alle AI-verktøy.",
+    "Sørg for at strukturerte data og llms.txt kommer fra serveren. Legger du dem til via en tag manager, flytter du dem til temaet eller en utvidelse.",
+    "Behold gjerne innbygginger og dynamiske lister, men legg hovedpunktene inn i brødteksten. Unngå å gi roboter annet innhold: da kan det folk ser og det AI leser, gli fra hverandre. Send samme HTML til alle.",
+    "Hvis nettstedet er headless eller bygges i nettleseren, spør utvikleren om det kan gå over til serverside-gjengivelse eller ferdigbygd HTML.",
+    "Når du har rettet opp, kjører du Sjekk 1 til 3 på nytt og noterer hva du endret og når. Mål AI-synligheten på nytt med de samme spørsmålene ([hvordan du måler AI-synlighet](/guide/measure-ai-visibility))."
+   ]
+  },
+  {
+   "heading": "WordPress-steg med Nurevo AEO",
+   "paragraphs": [
+    "Den gratis utvidelsen [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) bygger strukturerte data (JSON-LD) og llms.txt på din egen server. JSON-LD skrives inn i sidens HTML, så crawlere som aldri kjører JavaScript, får den likevel, og Nurevo FAQ-blokken gjengis også til HTML på serveren."
+   ],
+   "list": [
+    "Installer utvidelsen og legg inn bedriftsopplysningene (navn, adresse, telefon, åpningstider, tjenester). Den fyller bare inn det som mangler, og fungerer sammen med Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK og VK All in One Expansion Unit uten å duplisere strukturerte data.",
+    "Hent en offentlig side med Sjekk 1 og bekreft at application/ld+json finnes og at /llms.txt åpnes.",
+    "Hvis du også la til de samme strukturerte dataene via en tag manager, beholder du bare én av de to.",
+    "Skriv FAQ med Nurevo FAQ-blokken (eller i brødteksten), og bruk Sjekk 2 for å bekrefte at svarteksten står i kildekoden.",
+    "Nurevos nettleser-tag er av som standard og brukes ikke til AEO. Du kan la den være av."
+   ],
+   "after": [
+    "Abonnementer: Free (USD 0), Standard (USD 20/måned) og Pro (fra USD 99/måned). Pro måler om du dukker opp i AI-svar (foreløpig på Perplexity, i beta). Den [gratis sjekken](/check) viser tilstanden til forsiden, robots.txt og llms.txt."
+   ]
+  },
+  {
+   "heading": "Sjekkliste",
+   "list": [
+    "For hver side du vil bli sitert fra, har du listet opp fem til ti opplysninger AI bør svare med",
+    "Disse opplysningene står som tekst i sidens kildekode (den første HTML-en)",
+    "Priser, åpningstider og kontaktinformasjon blir stående når siden lastes med JavaScript slått av",
+    "Strukturerte data (JSON-LD) står i den første HTML-en og legges ikke bare til via en tag manager",
+    "/llms.txt åpnes og er oppdatert",
+    "Hovedpunktene fra innebygde anmeldelser, kart, bookingwidgeter og sosiale feeder står også i brødteksten",
+    "Viktige vilkår fra «last inn flere»-lister står også i en tabell i brødteksten",
+    "Ingen pris eller vilkår finnes bare i et bilde eller i CSS-dekorasjon",
+    "Forespørsler med navn på AI-crawlere får samme innhold (ingen 403, ingen utfordringsside)",
+    "Du har notert dato og endringer, og planlagt en ny måling med de samme spørsmålene"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Leser Google AI Overviews og AI Mode innhold som legges til av JavaScript?",
+   "a": "Google sier at den behandler JavaScript med mindre det er blokkert. Ikke forvent det samme av ChatGPT, Claude eller Perplexity, så hold de viktigste opplysningene i den første HTML-en også."
+  },
+  {
+   "q": "Går AI glipp av FAQ-svar som er skjult i et trekkspill?",
+   "a": "Hvis svarteksten står i HTML-en og bare er skjult med CSS, kan den leses. Lastes den først etter et klikk, er den ikke der. Søk etter svarteksten i sidekilden for å være sikker."
+  },
+  {
+   "q": "Er strukturerte data som legges til via Google Tag Manager bortkastet?",
+   "a": "Google, som behandler JavaScript, kan lese dem, men crawlere som ikke kjører JavaScript, gjør det ikke. Skriver du dem ut fra serveren via temaet eller en utvidelse, når du begge."
+  },
+  {
+   "q": "Er et WordPress-nettsted bygget med en sidebygger trygt?",
+   "a": "De fleste sidebyggere genererer HTML på serveren, så vanlig tekst og overskrifter står i den første HTML-en. Noen widgeter og innbygginger lastes likevel senere, så sjekk hver komponent med Sjekk 1 eller 2."
+  },
+  {
+   "q": "Kan jeg se bort fra JavaScript-problemet hvis jeg publiserer llms.txt?",
+   "a": "Nei. llms.txt hjelper som en veiviser til nettstedet ditt, men AI siterer som regel enkeltsider. Opplysningene må først stå i den første HTML-en på de sidene."
+  },
+  {
+   "q": "Jeg limte inn URL-en min i ChatGPT, og sammendraget var riktig. Er alt i orden?",
+   "a": "Én vellykket gang betyr ikke at andre sider eller andre dager vil oppføre seg likt. Assistentenes egne forklaringer har motsagt serverlogger, så sidekilden og tilgangsloggen er de pålitelige sjekkene."
+  },
+  {
+   "q": "Hvis opplysningene mine står i den første HTML-en, dukker jeg da opp i AI-svar?",
+   "a": "Det kan ikke garanteres. Det oppfyller bare forutsetningen for å bli lest; AI-svar endrer seg med dagen, formuleringen og hva andre nettsteder sier. Mål på nytt med de samme spørsmålene etter at du har rettet opp."
+  }
+ ],
+ "relatedHeading": "Relaterte guider",
+ "cta": {
+  "heading": "Sjekk hva AI kan se på nettstedet ditt",
+  "body": "Den gratis sjekken krever ingen registrering: skriv inn en URL for å se tilstanden til strukturerte data, llms.txt og tilgangen for AI-crawlere. På WordPress skriver den gratis utvidelsen ut strukturerte data og llms.txt fra serveren din.",
+  "label": "Sjekk AI-lesbarheten gratis",
+  "href": "/check",
+  "secondary": {
+   "label": "Prøv den gratis utvidelsen",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT, GPTBot og OAI-SearchBot er varemerker for OpenAI; Claude for Anthropic; Perplexity for Perplexity AI; Google, Gemini og Chrome for Google LLC; Microsoft Copilot for Microsoft; Grok for xAI; Vercel og Next.js for Vercel, Inc.; Cloudflare for Cloudflare, Inc. WordPress er et varemerke for WordPress Foundation. Andre produktnavn er varemerker for sine respektive eiere. Nurevo har ingen tilknytning til og er ikke godkjent av disse selskapene."
+}

@@ -1,0 +1,269 @@
+{
+ "title": "Kas TI-roomikud käitavad JavaScripti? Mida ChatGPT näeb | Nurevo",
+ "description": "Testid näitavad, et ChatGPT, Claude ja Perplexity ei käita JavaScripti. Kuidas kontrollida TI loetavat algset HTML-i, WordPressi peidetud fakte ja parandusi.",
+ "h1": "Kas TI-roomikud käitavad JavaScripti? Kuidas kontrollida, mida ChatGPT ja Perplexity teie saidil tegelikult näevad",
+ "lead": "Planeerige nii, nagu loeksid ChatGPT, Claude ja Perplexity ainult teie lehe algset HTML-i ehk teksti, mille server saadab enne, kui ükski JavaScript käivitub. Verceli 2024. aasta analüüs ja mitu 2026. aastal tehtud testi leidsid, et need roomikud ja assistendid JavaScripti ei käitanud. Google (AI Overviews, AI Mode) töötleb JavaScripti oma otsinguprotsessi kaudu, kuid kui soovite, et ka teised TI-tööriistad tsiteeriksid teie hindu, lahtiolekuaegu, teeninduspiirkonda või KKK vastuseid, pange need faktid lihttekstina algsesse HTML-i. See juhend näitab, kuidas seda kontrollida ja kus WordPressi saidid kipuvad fakte JavaScripti taha peitma.",
+ "intro": [
+  "Kirjutatud 26. novembril 2026 (JST). Mõeldud neile, kes haldavad oma saiti, ning agentuuridele, kes saite ehitavad või hooldavad. Käsud käivitatakse terminalis, kuid on ka kontrolle, mis käske ei vaja.",
+  "TI-ettevõtted muudavad oma süsteeme ette teatamata ja siin tsiteeritud testid jäädvustavad igaüks ühe hetke. Ka TI vastused erinevad päeva ja sõnastuse järgi. Faktide olemasolu algses HTML-is on loetavuse eeltingimus, mitte garantii, et ilmute TI vastustes."
+ ],
+ "sections": [
+  {
+   "heading": "Mida parimad artiklid käsitlevad ja mis neil kahe silma vahele jääb",
+   "paragraphs": [
+    "26. novembril 2026 lugesime neli jaapani- ja kaheksa ingliskeelset artiklit, mis on kõrgel selliste päringute puhul nagu „do AI crawlers render JavaScript“: jaapani keeles [Ahrefs](https://ahrefs.com/ja/aeo/technical-aeo) (28. sept 2026), [Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/) (uuendatud 5. sept), [Web Tan Forumi Mozi tõlge](https://webtan.impress.co.jp/e/2026/06/29/52793) (29. juuni) ja [Kinsta](https://kinsta.com/jp/blog/aeo-wordpress/) (15. juuni); inglise keeles [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler), [Hall](https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering), [searchVIU](https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/) (uuendatud 3. nov), [Advanced Web Ranking](https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read) (20. aug), [Go Fish Digital](https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/) (11. sept) ning [SearchEngineWorldi](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test), [Writesonicu](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) ja [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) testid.",
+    "Üldjoontes ollakse ühel meelel, et peamised TI-roomikud JavaScripti ei käita ja et kriitiline sisu tuleks renderdada serveris. Mitu asja on aga pinnapealsed või puuduvad:"
+   ],
+   "table": {
+    "head": [
+     "Mis puudub",
+     "Mida see juhend lisab"
+    ],
+    "rows": [
+     [
+      "Paljud toetuvad ühele allikale, Verceli 2024. aasta detsembri analüüsile",
+      "Tabel, mis paneb selle kõrvuti kolme 2026. aasta testiga, sealhulgas kohtades, kus testid lahknevad"
+     ],
+     [
+      "Google'i indeksit ja Gemini reaalajas päringut käsitletakse ühe ja sama asjana",
+      "Selge vahe „indeksist loetud“ ja „reaalajas laaditud“ vahel"
+     ],
+     [
+      "Kontrollimine taandub soovitusele „vaadake lähtekoodi“",
+      "Neli kontrolli (curl, brauser, Search Console, serverilogid) ja mida igaüks neist saab ning ei saa öelda"
+     ],
+     [
+      "WordPressi-spetsiifikat pole",
+      "Tabel kohtadest, kus WordPressi saidid panevad fakte JavaScripti taha, ja parandamise järjekord"
+     ],
+     [
+      "„Kleepisin URL-i TI-sse ja kokkuvõte oli õige“ loetakse tõendiks",
+      "Juhtum, kus assistendi enda selgitus läks vastuollu serverilogiga, ja kuidas logi kontrollida"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Vastus: millised TI-tööriistad käitavad JavaScripti (niipalju kui teada)",
+   "paragraphs": [
+    "Kõigepealt: algne HTML on tekst, mille teie server esimesena saadab. Seejärel käitab brauser JavaScripti, et laadida loendeid, manustada arvustusi, joonistada kaarte jne. Roomik, mis JavaScripti ei käivita, ei näe kunagi seda, mis hiljem lisati.",
+    "OpenAI ja Perplexity avaldavad oma roomikute nimed ja eesmärgid ([OpenAI: roomikud](https://developers.openai.com/api/docs/bots), [Perplexity: roomikud](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)). Nagu Uravation märgib, kirjeldavad need lehed eesmärke, lubamata JavaScripti kohta midagi ([Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/)), seega tuleb tegelikku käitumist järeldada välistest mõõtmistest ja testidest."
+   ],
+   "table": {
+    "head": [
+     "TI",
+     "Vercel (dets 2024, roomikute liiklus)",
+     "2026. aasta testid (lehe laadimine reaalajas)"
+    ],
+    "rows": [
+     [
+      "ChatGPT (GPTBot, OAI-SearchBot, ChatGPT-User)",
+      "Ei käivita JavaScripti. Laadib JS-faile 11,50% päringutest, kuid ei käita neid",
+      "Luges kõigis kolmes testis ainult algset HTML-i"
+     ],
+     [
+      "Claude (ClaudeBot jt)",
+      "Ei käivita JavaScripti. JS-failid 23,84% päringutest",
+      "Luges kõigis kolmes testis ainult algset HTML-i"
+     ],
+     [
+      "Perplexity (PerplexityBot jt)",
+      "Ei käivita JavaScripti",
+      "Esitas SearchEngineWorldi testis algse HTML-i väärtuse; RESONEO päringud olid vigased, seega otsust pole"
+     ],
+     [
+      "Gemini / Google",
+      "Kasutab Googleboti taristut koos täieliku JavaScripti renderdamisega",
+      "Gemini luges reaalajas laadimisel ainult algset HTML-i (kolm testi). RESONEO järeldas oma logidest, et AI Mode kasutas indeksit ega laadinud lehte reaalajas"
+     ],
+     [
+      "Microsoft Copilot",
+      "(ei käsitletud)",
+      "Testid lahknevad: üks nägi, et see laadis skripti seda käitamata, teised nägid, et see käitas JavaScripti"
+     ],
+     [
+      "Grok",
+      "(ei käsitletud)",
+      "Käitas mõnel juhul JavaScripti, kuid ühes testis vastas siiski algse HTML-i väärtusega"
+     ]
+    ]
+   },
+   "after": [
+    "Allikad: [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (17. dets 2024), [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test) (9. juuni 2026, 12 assistenti, igaühele üks päring), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (märts 2026, kuus assistenti), [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) (jaanuar 2026). SearchEngineWorldi testis esitasid viis assistenti (DeepSeek, ERNIE, Qwen, Kimi ja Mistral) siiski ainult JavaScriptiga lisatud väärtuse. Iga test kasutas ühte lehte ühel hetkel; tulemused muutuvad, kui ettevõtted oma süsteeme muudavad.",
+    "Google ütleb oma generatiivsete TI-funktsioonide juhendis, et töötleb JavaScripti, kui see pole blokeeritud ([Google: Optimizing your website for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), 10. juuli 2026), ning Google'i otsing käsitleb JavaScripti roomamise, renderdamise ja indekseerimise kaudu ([Google: JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). Seega saab Google'i indeksis olevaid lehti lugeda pärast JavaScripti käivitumist. Ärge oodake sama ChatGPT-lt, Claude'ilt ega Perplexitylt."
+   ]
+  },
+  {
+   "heading": "Kontroll 1: vaadake algset HTML-i käsurealt",
+   "paragraphs": [
+    "Kõige usaldusväärsem kontroll on salvestada HTML, mille server esimesena saadab, ja otsida sealt fakte, mida soovite, et TI tsiteeriks. curl ei käita JavaScripti, seega näeb see umbes sama, mida renderdamata roomik. Proovige seda lehtedel, mille tsiteerimist kõige rohkem soovite: hinnad, teenused, KKK, asukoht."
+   ],
+   "code": "# 1) Save the HTML the server returns first (before any JavaScript runs)\nURL=\"https://example.com/pricing/\"\ncurl -sS -L --compressed -o initial.html \\\n  -w 'status=%{http_code} final=%{url_effective}\\n' \"$URL\"\n\n# 2) Are the facts you want AI to quote present as text in that HTML?\nfor WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do\n  if grep -qF \"$WORD\" initial.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 3) Is structured data (JSON-LD) in the initial HTML? (0 means no)\ngrep -o 'application/ld+json' initial.html | wc -l\n\n# 4) Does the same fact come back when you send an AI crawler's name? (a clue only)\nfor UA in \"ChatGPT-User/1.0\" \"OAI-SearchBot/1.0\" \"Claude-User/1.0\" \"PerplexityBot/1.0\"; do\n  printf '%-20s ' \"$UA\"\n  curl -sS -L --compressed -A \"$UA\" \"$URL\" | grep -cF '$49'\ndone",
+   "after": [
+    "Kõik, mille samm 2 märgib MISSING-uks, lisatakse JavaScriptiga, asub pildis või on teisel lehel. Kui number on jagatud siltidega nagu <span>, otsige lühemat osa (näiteks ainult „49“).",
+    "Samm 4 on ainult vihje. Päring, mis lihtsalt kasutab roomiku nime, tuleb teiselt IP-aadressilt kui päris roomik, nii et host või CDN võib seda teisiti kohelda. Kui saate vastuseks 403 või teistsuguse sisu, kontrollige robotitõrje kihte ([kuidas kontrollida, kas CDN või WAF blokeerib TI-roomikuid](/guide/agency-ai-crawler-blocking-audit))."
+   ]
+  },
+  {
+   "heading": "Kontroll 2: ilma käsurea",
+   "list": [
+    "Vaadake lähtekoodi: Chrome'is paremklõpsake ja valige „Kuva lehe allikas“ (Windowsis Ctrl+U, Macis Option+Command+U), seejärel otsige Ctrl+F (Command+F) abil oma hinda või telefoninumbrit. See on algne HTML. Paneel „Kontrolli“ näitab lehte pärast JavaScripti, seega pole see õige võrdlus.",
+    "Laadige leht väljalülitatud JavaScriptiga: avatud DevToolsiga vajutage Ctrl+Shift+P (Command+Shift+P), tippige „Disable JavaScript“, valige see ja laadige leht uuesti. Kaduvad loendid, arvustused, kaardid või numbrid lisatakse JavaScriptiga. Kui olete valmis, lülitage tagasi käsuga „Enable JavaScript“.",
+    "Kontrollige Google'it eraldi: Search Console'is kasutage URL-i kontrollimist, klõpsake „Testi reaalajas URL-i“ ja seejärel „Kuva testitud leht“, et näha HTML-i pärast Google'i töötlust. See on Google'i vaade, mitte teiste TI-tööriistade oma.",
+    "TI käest küsimine on viimane kontroll, mitte tõend: URL-i kleepimine assistenti on kiire, kuid tema enda selgitus pole usaldusväärne. SearchEngineWorldi testis ütles Perplexity kasutajale, et ei pääse lehele ligi, samal ajal kui testserver logis eduka laadimise (HTTP 200) ([SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test))."
+   ]
+  },
+  {
+   "heading": "Kontroll 3: vaadake tegelikke päringuid serverilogist",
+   "paragraphs": [
+    "Kui teil on ligipääs serveri juurdepääsulogile, loendage, milliseid URL-e TI-roomikud tegelikult küsisid. Enamik majutuse halduspaneele võimaldab logi alla laadida."
+   ],
+   "code": "# What did AI crawlers request? (combined log format, path in column 7)\n# A request for a .js file or /wp-json/ after the page is NOT proof the script ran.\ngrep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \\\n  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30",
+   "after": [
+    "Kui pärast lehte küsitakse .js-faili, ei tõesta see, et skript käivitus. Verceli andmetes laadisid ChatGPT ja Claude'i roomikud JavaScripti faile, kuid ei käitanud neid ([Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)). Logi ütleb teile, kas roomik käis ja mida te talle tagastasite, ei midagi enamat."
+   ]
+  },
+  {
+   "heading": "Kus WordPressi saidid fakte JavaScripti taha peidavad",
+   "paragraphs": [
+    "WordPress koostab postituste ja lehtede sisu HTML-iks serveris (PHP-s), seega on tavaline sisutekst algses HTML-is. Risk peitub selles, mida pluginad, vidinad ja kolmandate osapoolte manused hiljem lisavad. Käige see tabel oma saidil läbi, kasutades ülaltoodud kontrolle."
+   ],
+   "table": {
+    "head": [
+     "Kus",
+     "Mis tavaliselt juhtub",
+     "Parandus"
+    ],
+    "rows": [
+     [
+      "Vahekaardid ja akordionid (nt KKK lülitid)",
+      "Tavaliselt on tekst HTML-is ja ainult CSS-iga peidetud. Kui vastus laaditakse alles pärast klõpsu, siis seal seda pole",
+      "Otsige vastuse teksti lähtekoodist. Põhiplokk Details hoiab oma sisu HTML-is"
+     ],
+     [
+      "„Laadi rohkem“, lõputu kerimine ja filtreeritud loendid (hinnad, menüüd, kuulutused, juhtumiuuringud)",
+      "HTML-is on ainult paar esimest üksust; ülejäänud laaditakse hiljem",
+      "Pange peamised hinnad ja tingimused ka sisuteksti tabelisse. Tehke järgmised üksused kättesaadavaks lehekülgedeks jaotatud URL-ide kaudu"
+     ],
+     [
+      "Manustatud arvustused, Instagram, Google Maps, broneerimisvidinad",
+      "Neid kuvavad kolmandate osapoolte skriptid või iframe'id, seega pole need teie lehe teksti osa",
+      "Kirjutage olulisim (lahtiolekuajad, aadress, broneerimisreeglid) sisusse tekstina ([broneerimislehe juhend](/guide/booking-page-ai-search))"
+     ],
+     [
+      "Google Tag Manageri kaudu lisatud struktureeritud andmed (JSON-LD)",
+      "Lisatakse JavaScriptiga, seega pole algses HTML-is",
+      "Väljastage need serverist teema, SEO-plugina või skeemipluginaga"
+     ],
+     [
+      "Üles loendavad numbrid, liugurid, hüpikakende tekst",
+      "Olenevalt teostusest võib algne HTML sisaldada „0“ või üldse mitte midagi",
+      "Otsige numbrit Kontroll 1 abil. Kui see puudub, märkige sama fakt sisutekstis"
+     ],
+     [
+      "CSS ::before/::after abil joonistatud tekst, piltides olev tekst (hinnabännerid)",
+      "Raske tekstina lugeda muudel põhjustel kui JavaScript. Writesonicu testis ei lugenud ükski kuuest assistendist ::before/::after teksti",
+      "Kirjutage hinnad ja tingimused sisutekstina; andke piltidele kirjeldav alt-tekst"
+     ],
+     [
+      "Headless WordPress (WordPress sisuhoidlana, esiots Reactis või Next.js-is)",
+      "Kui esiots koostab lehed brauseris, on algne HTML peaaegu tühi",
+      "Kasutage serveripoolset renderdamist (SSR) või staatilist genereerimist (SSG). Ka Vercel soovitab kriitilise sisu jaoks serveripoolset renderdamist"
+     ],
+     [
+      "JavaScripti nõudvad robotikontrollid (CDN-i või turvaplugina väljakutsed)",
+      "Roomik näeb ainult väljakutselehte",
+      "Kontrollige, kuidas TI-otsingu roomikuid koheldakse ([kuidas kontrollida](/guide/agency-ai-crawler-blocking-audit))"
+     ]
+    ]
+   },
+   "after": [
+    "Peidetud tekstist: Writesonicu testis luges CSS-i display:none abil peidetud teksti viis assistenti kuuest ([Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)). Lülitid pole iseenesest probleem; oluline on see, kas vastuse tekst on HTML-is."
+   ]
+  },
+  {
+   "heading": "Parandamise järjekord",
+   "list": [
+    "Otsustage, milliste faktidega soovite, et TI vastaks: maksudega hinnad, lahtiolekuajad ja puhkepäevad, teeninduspiirkond, KKK vastused, ettevõtte põhiandmed. Viis kuni kümme lehe kohta.",
+    "Kasutage Kontrolli 1 või 2, et näha, kas iga fakt on algses HTML-is. Kui ei ole, kirjutage see kõigepealt tekstina sisusse. See on lihtsaim parandus ja toimib kõigi TI-tööriistade puhul.",
+    "Laske struktureeritud andmetel ja llms.txt-il tulla serverist. Kui lisate need sildihalduri kaudu, viige need teemasse või pluginasse.",
+    "Manused ja dünaamilised loendid võite soovi korral alles jätta, kuid lisage nende põhipunktid sisuteksti. Vältige robotitele erineva sisu serveerimist: nii hakkavad inimeste nähtav ja TI loetav teineteisest erinema. Saatke kõigile sama HTML.",
+    "Kui sait on headless või ehitatakse brauseris, küsige arendajalt, kas saab üle minna serveripoolsele renderdamisele või eelgenereeritud HTML-ile.",
+    "Pärast parandamist käivitage uuesti Kontrollid 1–3 ning pange kirja, mida ja millal muutsite. Mõõtke TI-s ilmumist uuesti samade küsimustega ([kuidas mõõta TI-nähtavust](/guide/measure-ai-visibility))."
+   ]
+  },
+  {
+   "heading": "WordPressi sammud Nurevo AEO-ga",
+   "paragraphs": [
+    "Tasuta plugin [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) koostab struktureeritud andmed (JSON-LD) ja llms.txt-i teie enda serveris. JSON-LD kirjutatakse lehe HTML-i, nii et ka roomikud, mis kunagi JavaScripti ei käita, saavad selle kätte, ja ka Nurevo FAQ plokk renderdatakse serveris HTML-iks."
+   ],
+   "list": [
+    "Paigaldage plugin ja sisestage oma ettevõtte andmed (nimi, aadress, telefon, lahtiolekuajad, teenused). See täidab ainult puuduva ja töötab koos Yoast SEO, Rank Mathi, AIOSEO, SEO SIMPLE PACKi ja VK All in One Expansion Unitiga, ilma struktureeritud andmeid dubleerimata.",
+    "Laadige avalik leht Kontroll 1 abil ja veenduge, et application/ld+json on olemas ja /llms.txt avaneb.",
+    "Kui lisasite samu struktureeritud andmeid ka sildihalduri kaudu, jätke alles ainult üks neist kahest.",
+    "Kirjutage KKK Nurevo FAQ plokiga (või sisutekstis) ja kasutage Kontrolli 2, et veenduda, et vastuse tekst on lähtekoodis.",
+    "Nurevo brauserisilt on vaikimisi välja lülitatud ja seda AEO jaoks ei kasutata. Võite selle välja lülitatuks jätta."
+   ],
+   "after": [
+    "Paketid: Free (0 USD), Standard (20 USD kuus) ja Pro (alates 99 USD kuus). Pro mõõdab, kas ilmute TI vastustes (praegu Perplexitys, beetaversioonis). [Tasuta kontroll](/check) näitab teie avalehe, robots.txt-i ja llms.txt-i olukorda."
+   ]
+  },
+  {
+   "heading": "Kontrollnimekiri",
+   "list": [
+    "Iga lehe jaoks, mille tsiteerimist soovite, olete kirja pannud viis kuni kümme fakti, millega TI peaks vastama",
+    "Need faktid on tekstina lehe lähtekoodis (algses HTML-is)",
+    "Hinnad, lahtiolekuajad ja kontaktandmed jäävad alles, kui leht laaditakse väljalülitatud JavaScriptiga",
+    "Struktureeritud andmed (JSON-LD) on algses HTML-is, mitte ainult sildihalduri kaudu lisatud",
+    "/llms.txt avaneb ja on ajakohane",
+    "Manustatud arvustuste, kaartide, broneerimisvidinate ja sotsiaalmeedia voogude põhipunktid on ka sisutekstis",
+    "„Laadi rohkem“ loendite olulised tingimused on ka sisuteksti tabelis",
+    "Ükski hind ega tingimus ei ole ainult pildis või CSS-kaunistuses",
+    "TI-roomikute nimedega päringud saavad sama sisu (ei mingit 403-t ega väljakutselehte)",
+    "Panite kirja kuupäeva ja muudatused ning planeerisite uue mõõtmise samade küsimustega"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Kas Google AI Overviews ja AI Mode loevad JavaScriptiga lisatud sisu?",
+   "a": "Google ütleb, et töötleb JavaScripti, kui see pole blokeeritud. Ärge oodake sama ChatGPT-lt, Claude'ilt ega Perplexitylt, seega hoidke põhifaktid ka algses HTML-is."
+  },
+  {
+   "q": "Kas TI jätab akordionisse peidetud KKK vastused märkamata?",
+   "a": "Kui vastuse tekst on HTML-is ja ainult CSS-iga peidetud, saab seda lugeda. Kui see laaditakse alles pärast klõpsu, seda seal pole. Kindluse mõttes otsige vastuse teksti lehe lähtekoodist."
+  },
+  {
+   "q": "Kas Google Tag Manageri kaudu lisatud struktureeritud andmed lähevad raisku?",
+   "a": "JavaScripti töötlev Google võib neid lugeda, kuid JavaScripti mitte käitavad roomikud ei loe. Kui väljastate need serverist teema või plugina kaudu, jõuavad need mõlemani."
+  },
+  {
+   "q": "Kas lehelooja abil tehtud WordPressi sait on ohutu?",
+   "a": "Enamik lehelooja tööriistu genereerib HTML-i serveris, seega on tavaline tekst ja pealkirjad algses HTML-is. Mõned vidinad ja manused laaditakse siiski hiljem, nii et kontrollige iga komponenti Kontrolli 1 või 2 abil."
+  },
+  {
+   "q": "Kui avaldan llms.txt-i, kas võin JavaScripti probleemi eirata?",
+   "a": "Ei. llms.txt aitab saidi juhisena, kuid TI tsiteerib tavaliselt üksikuid lehti. Faktid peavad olema kõigepealt nende lehtede algses HTML-is."
+  },
+  {
+   "q": "Kleepisin oma URL-i ChatGPT-sse ja kokkuvõte oli õige. Kas kõik on korras?",
+   "a": "Üks õnnestumine ei tähenda, et teised lehed või teised päevad käituvad samamoodi. Assistentide enda selgitused on läinud vastuollu serverilogidega, seega on usaldusväärsed kontrollid lehe lähtekood ja juurdepääsulogi."
+  },
+  {
+   "q": "Kui mu faktid on algses HTML-is, kas ilmun TI vastustes?",
+   "a": "Seda ei saa tagada. See täidab ainult loetavuse eeltingimuse; TI vastused muutuvad päeva, sõnastuse ja selle järgi, mida teised saidid ütlevad. Pärast parandamist mõõtke uuesti samade küsimustega."
+  }
+ ],
+ "relatedHeading": "Seotud juhendid",
+ "cta": {
+  "heading": "Kontrollige, mida TI teie saidil näeb",
+  "body": "Tasuta kontroll ei nõua registreerumist: sisestage URL ja näete struktureeritud andmete, llms.txt-i ja TI-roomikute ligipääsu olukorda. WordPressis väljastab tasuta plugin struktureeritud andmed ja llms.txt-i teie serverist.",
+  "label": "Tehke tasuta TI-loetavuse kontroll",
+  "href": "/check",
+  "secondary": {
+   "label": "Proovige tasuta pluginat",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT, GPTBot ja OAI-SearchBot on OpenAI kaubamärgid; Claude on Anthropicu, Perplexity Perplexity AI, Google, Gemini ja Chrome Google LLC, Microsoft Copilot Microsofti, Grok xAI, Vercel ja Next.js Vercel, Inc. ning Cloudflare Cloudflare, Inc. kaubamärgid. WordPress on WordPress Foundationi kaubamärk. Muud tootenimed on nende vastavate omanike kaubamärgid. Nurevo ei ole nende ettevõtetega seotud ega nende poolt heaks kiidetud."
+}

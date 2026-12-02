@@ -1,0 +1,269 @@
+{
+ "title": "AI 爬蟲會執行 JavaScript 嗎？查看 ChatGPT 所見 | Nurevo",
+ "description": "多項測試發現 ChatGPT、Claude 與 Perplexity 不執行 JavaScript。說明如何檢查 AI 讀取的初始 HTML、WordPress 容易藏住資訊的地方與修正方式。",
+ "h1": "AI 爬蟲會執行 JavaScript 嗎？如何檢查 ChatGPT 和 Perplexity 在你的網站上實際看到什麼",
+ "lead": "請以 ChatGPT、Claude 和 Perplexity 只讀取頁面初始 HTML 為前提來規劃，也就是在任何 JavaScript 執行之前，伺服器送出的文字。Vercel 2024 年的分析和 2026 年的多項測試都發現，這些爬蟲與助理並不執行 JavaScript。Google（AI Overviews、AI 模式）會透過其搜尋流程處理 JavaScript，但如果你希望其他 AI 工具引用你的價格、營業時間、服務範圍或 FAQ 答案，就要把這些資訊以純文字放進初始 HTML。本指南說明如何檢查，以及 WordPress 網站容易把資訊藏在 JavaScript 後面的地方。",
+ "intro": [
+  "撰寫於 2026 年 11 月 26 日（日本時間）。本文寫給自己經營網站的人，以及建置或維護網站的代理商。文中指令在終端機執行，也有不需要指令的檢查方式。",
+  "AI 公司會在未通知的情況下更改系統，文中引用的測試各自只反映某個時間點。AI 的回答也會因日期和用詞而不同。把資訊放進初始 HTML 是被讀取的前提，並不保證會出現在 AI 回答中。"
+ ],
+ "sections": [
+  {
+   "heading": "排名前面的文章談了什麼、漏了什麼",
+   "paragraphs": [
+    "2026 年 11 月 26 日，我們閱讀了在「AI 爬蟲是否渲染 JavaScript」等查詢中排名前面的 4 篇日文與 8 篇英文文章：日文有 [Ahrefs](https://ahrefs.com/ja/aeo/technical-aeo)（2026 年 9 月 28 日）、[Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/)（9 月 5 日更新）、[Web 擔當者 Forum 翻譯的 Moz 文章](https://webtan.impress.co.jp/e/2026/06/29/52793)（6 月 29 日）與 [Kinsta](https://kinsta.com/jp/blog/aeo-wordpress/)（6 月 15 日）；英文有 [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)、[Hall](https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering)、[searchVIU](https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/)（11 月 3 日更新）、[Advanced Web Ranking](https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read)（8 月 20 日）、[Go Fish Digital](https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/)（9 月 11 日），以及 [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test)、[Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) 和 [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) 的測試。",
+    "它們大致同意主要 AI 爬蟲不執行 JavaScript，關鍵內容應在伺服器端渲染。不過有幾點著墨不多或完全沒提："
+   ],
+   "table": {
+    "head": [
+     "缺少什麼",
+     "本指南補上什麼"
+    ],
+    "rows": [
+     [
+      "許多文章只依賴單一來源：Vercel 2024 年 12 月的分析",
+      "用一張表把它和 2026 年的三項測試並列，包括測試之間的分歧"
+     ],
+     [
+      "把 Google 的索引和 Gemini 的即時抓取當成同一件事",
+      "清楚區分「從索引讀取」與「即時抓取」"
+     ],
+     [
+      "檢查方式只剩「檢視原始碼」",
+      "四種檢查（curl、瀏覽器、Search Console、伺服器記錄檔），以及各自能說明與不能說明的事"
+     ],
+     [
+      "沒有 WordPress 的具體內容",
+      "一張表列出 WordPress 網站把資訊放在 JavaScript 後面的地方，以及修正順序"
+     ],
+     [
+      "把「我把 URL 貼給 AI，摘要是對的」當成證據",
+      "一個助理自述與伺服器記錄檔互相矛盾的案例，以及如何查看記錄檔"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "結論：哪些 AI 工具會執行 JavaScript（就目前所知）",
+   "paragraphs": [
+    "先說明，初始 HTML 是伺服器最先送出的文字。之後瀏覽器執行 JavaScript 來載入清單、嵌入評論、繪製地圖等。不執行 JavaScript 的爬蟲，永遠看不到之後才加上的內容。",
+    "OpenAI 和 Perplexity 公開了爬蟲的名稱與用途（[OpenAI：爬蟲](https://developers.openai.com/api/docs/bots)、[Perplexity：爬蟲](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)）。如 Uravation 所指出，這些頁面說明的是用途，並未對 JavaScript 做任何承諾（[Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/)），因此實際行為只能從外部量測與測試推斷。"
+   ],
+   "table": {
+    "head": [
+     "AI",
+     "Vercel（2024 年 12 月，爬蟲流量）",
+     "2026 年測試（即時抓取頁面）"
+    ],
+    "rows": [
+     [
+      "ChatGPT（GPTBot、OAI-SearchBot、ChatGPT-User）",
+      "不執行 JavaScript。11.50% 的請求會抓取 JS 檔但不執行",
+      "三項測試都只讀取初始 HTML"
+     ],
+     [
+      "Claude（ClaudeBot 等）",
+      "不執行 JavaScript。23.84% 的請求抓取 JS 檔",
+      "三項測試都只讀取初始 HTML"
+     ],
+     [
+      "Perplexity（PerplexityBot 等）",
+      "不執行 JavaScript",
+      "在 SearchEngineWorld 的測試中回報了初始 HTML 的值；RESONEO 的請求格式有誤，無法判定"
+     ],
+     [
+      "Gemini / Google",
+      "使用 Googlebot 的基礎架構，完整渲染 JavaScript",
+      "Gemini 即時抓取時只讀取初始 HTML（三項測試）。RESONEO 從記錄檔推斷，AI 模式使用的是索引，並未即時抓取"
+     ],
+     [
+      "Microsoft Copilot",
+      "（未涵蓋）",
+      "測試結果不一：一項看到它抓取腳本但不執行，其他測試看到它執行了 JavaScript"
+     ],
+     [
+      "Grok",
+      "（未涵蓋）",
+      "有時會執行 JavaScript，但在一項測試中仍以初始 HTML 的值回答"
+     ]
+    ]
+   },
+   "after": [
+    "來源：[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)（2024 年 12 月 17 日）、[SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test)（2026 年 6 月 9 日，12 個助理，各一個提示）、[Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)（2026 年 3 月，6 個助理）、[RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html)（2026 年 1 月）。在 SearchEngineWorld 的測試中，有 5 個助理（DeepSeek、ERNIE、Qwen、Kimi 與 Mistral）確實回報了只有 JavaScript 才會產生的值。每項測試都只用一個頁面、一個時間點；各公司更改系統後結果也會改變。",
+    "Google 在其生成式 AI 功能指南中表示，除非遭到封鎖，否則會處理 JavaScript（[Google：針對生成式 AI 功能最佳化網站](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)，2026 年 7 月 10 日），而 Google 搜尋透過檢索、轉譯和建立索引來處理 JavaScript（[Google：JavaScript SEO 基本知識](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)）。因此 Google 索引中的頁面可以在 JavaScript 執行後被讀取。別期待 ChatGPT、Claude 或 Perplexity 也一樣。"
+   ]
+  },
+  {
+   "heading": "檢查 1：用命令列查看初始 HTML",
+   "paragraphs": [
+    "最可靠的檢查是把伺服器最先送出的 HTML 存下來，在裡面搜尋你希望 AI 引用的資訊。curl 不執行 JavaScript，所以它看到的大致就是不渲染的爬蟲看到的內容。請在最希望被引用的頁面上試試看：價格、服務、FAQ、地點。"
+   ],
+   "code": "# 1) 儲存伺服器最先回傳的 HTML（在任何 JavaScript 執行之前）\nURL=\"https://example.com/pricing/\"\ncurl -sS -L --compressed -o initial.html \\\n  -w 'status=%{http_code} final=%{url_effective}\\n' \"$URL\"\n\n# 2) 希望 AI 引用的資訊是否以文字出現在該 HTML 中？\nfor WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do\n  if grep -qF \"$WORD\" initial.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 3) 初始 HTML 中是否有結構化資料（JSON-LD）？（0 代表沒有）\ngrep -o 'application/ld+json' initial.html | wc -l\n\n# 4) 以 AI 爬蟲名稱送出請求時，是否回傳同樣的資訊？（僅供參考線索）\nfor UA in \"ChatGPT-User/1.0\" \"OAI-SearchBot/1.0\" \"Claude-User/1.0\" \"PerplexityBot/1.0\"; do\n  printf '%-20s ' \"$UA\"\n  curl -sS -L --compressed -A \"$UA\" \"$URL\" | grep -cF '$49'\ndone",
+   "after": [
+    "步驟 2 回報為 MISSING 的內容，可能是由 JavaScript 加上的、放在圖片裡，或在其他頁面上。如果數字被 <span> 等標籤拆開，請搜尋較短的片段（例如只搜「49」）。",
+    "步驟 4 只是線索。只借用爬蟲名稱的請求，IP 位址與真正的爬蟲不同，主機或 CDN 可能會有不同處理。如果回傳 403 或不同內容，請檢查各層機器人防護（[如何檢查 CDN 或 WAF 是否封鎖 AI 爬蟲](/guide/agency-ai-crawler-blocking-audit)）。"
+   ]
+  },
+  {
+   "heading": "檢查 2：不用命令列",
+   "list": [
+    "檢視原始碼：在 Chrome 中按右鍵選「檢視網頁原始碼」（Windows 為 Ctrl+U，Mac 為 Option+Command+U），再用 Ctrl+F（Command+F）搜尋你的價格或電話號碼。這就是初始 HTML。「檢查」面板顯示的是 JavaScript 執行後的頁面，不適合拿來比較。",
+    "關閉 JavaScript 載入頁面：開啟開發人員工具，按 Ctrl+Shift+P（Command+Shift+P），輸入「Disable JavaScript」，選取後重新載入。消失的清單、評論、地圖或數字，就是由 JavaScript 加上的。完成後用「Enable JavaScript」改回來。",
+    "另外檢查 Google：在 Search Console 使用網址檢查，點選「測試線上網址」，再點「查看已測試的網頁」，即可看到 Google 處理後的 HTML。這是 Google 的視角，不是其他 AI 工具的視角。",
+    "問 AI 是最後一步，不是證據：把 URL 貼給助理很快，但它的自述並不可靠。在 SearchEngineWorld 的測試中，Perplexity 告訴使用者無法存取頁面，測試伺服器卻記錄到一次成功的抓取（HTTP 200）（[SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test)）。"
+   ]
+  },
+  {
+   "heading": "檢查 3：從伺服器記錄檔看實際抓取",
+   "paragraphs": [
+    "如果你能讀取伺服器的存取記錄檔，就統計 AI 爬蟲實際請求了哪些 URL。大多數主機控制台都能下載記錄檔。"
+   ],
+   "code": "# AI 爬蟲請求了什麼？（combined 記錄格式，路徑在第 7 欄）\n# 在頁面之後請求 .js 檔或 /wp-json/，並不能證明腳本有執行。\ngrep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \\\n  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30",
+   "after": [
+    "在頁面之後請求了 .js 檔，並不能證明腳本有執行。在 Vercel 的資料中，ChatGPT 和 Claude 的爬蟲抓取了 JavaScript 檔，但沒有執行（[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)）。記錄檔只能告訴你爬蟲有沒有來、你回傳了什麼，僅此而已。"
+   ]
+  },
+  {
+   "heading": "WordPress 網站把資訊藏在 JavaScript 後面的地方",
+   "paragraphs": [
+    "WordPress 在伺服器上（用 PHP）把文章與頁面內容產生成 HTML，所以一般內文都在初始 HTML 中。風險在於外掛、小工具和第三方嵌入之後才加上的部分。請用上面的檢查方式，在自己的網站上逐項對照這張表。"
+   ],
+   "table": {
+    "head": [
+     "位置",
+     "常見狀況",
+     "修正方式"
+    ],
+    "rows": [
+     [
+      "分頁標籤與摺疊面板（如 FAQ 展開）",
+      "通常文字在 HTML 中，只是用 CSS 隱藏。如果答案要點擊後才載入，就不在 HTML 中",
+      "在原始碼中搜尋答案文字。核心的「詳細資料」區塊會把內容保留在 HTML 中"
+     ],
+     [
+      "「載入更多」、無限捲動與篩選清單（價格、菜單、物件、案例）",
+      "HTML 裡只有前幾項，其餘稍後載入",
+      "把關鍵價格與條件也放進內文表格。讓後續項目可透過分頁 URL 存取"
+     ],
+     [
+      "嵌入的評論、Instagram、Google 地圖、預約小工具",
+      "由第三方腳本或 iframe 顯示，不屬於你頁面的文字",
+      "把重點（營業時間、地址、預約規則）以文字寫進內文（[預約頁面指南](/guide/booking-page-ai-search)）"
+     ],
+     [
+      "透過 Google Tag Manager 加上的結構化資料（JSON-LD）",
+      "由 JavaScript 加上，所以不在初始 HTML 中",
+      "透過佈景主題、SEO 外掛或 schema 外掛從伺服器端輸出"
+     ],
+     [
+      "跳動計數的數字、輪播、彈出視窗內的文字",
+      "視實作方式而定，初始 HTML 可能是「0」或什麼都沒有",
+      "用檢查 1 搜尋該數字。如果找不到，就在內文寫出相同的資訊"
+     ],
+     [
+      "用 CSS ::before/::after 繪製的文字、圖片中的文字（價格橫幅）",
+      "因 JavaScript 以外的原因難以當作文字讀取。在 Writesonic 的測試中，6 個助理都沒有讀到 ::before/::after 的文字",
+      "把價格與條件寫成內文文字；為圖片加上描述性的 alt 文字"
+     ],
+     [
+      "Headless WordPress（WordPress 當作內容庫，前端用 React 或 Next.js）",
+      "如果前端在瀏覽器中建構頁面，初始 HTML 幾乎是空的",
+      "改用伺服器端渲染（SSR）或靜態產生（SSG）。Vercel 也建議關鍵內容採伺服器端渲染"
+     ],
+     [
+      "需要 JavaScript 的機器人驗證（CDN 或資安外掛的驗證挑戰）",
+      "爬蟲只看得到驗證頁面",
+      "檢查 AI 搜尋爬蟲受到什麼樣的處理（[檢查方式](/guide/agency-ai-crawler-blocking-audit)）"
+     ]
+    ]
+   },
+   "after": [
+    "關於隱藏文字：在 Writesonic 的測試中，用 CSS display:none 隱藏的文字，6 個助理中有 5 個讀到了（[Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)）。展開式元件本身不是問題，重點在於答案文字是否在 HTML 中。"
+   ]
+  },
+  {
+   "heading": "修正的順序",
+   "list": [
+    "決定你希望 AI 用哪些資訊回答：含稅價格、營業時間與公休日、服務範圍、FAQ 答案、公司基本資料。每頁五到十項。",
+    "用檢查 1 或 2 確認每項資訊是否在初始 HTML 中。如果沒有，先把它以文字寫進內文。這是最簡單的修正，對所有 AI 工具都有效。",
+    "讓結構化資料和 llms.txt 從伺服器端輸出。如果是透過代碼管理工具加上的，請改由佈景主題或外掛輸出。",
+    "嵌入內容和動態清單可以保留，但要把重點補進內文。避免對機器人提供不同的內容：那會讓人看到的和 AI 讀到的逐漸脫節。對所有人送出相同的 HTML。",
+    "如果網站是 headless 或在瀏覽器中建構，請詢問開發人員能否改成伺服器端渲染或預先產生的 HTML。",
+    "修正後再次執行檢查 1 到 3，並記錄改了什麼、何時改的。用同樣的問題重新量測在 AI 中的出現情況（[如何量測 AI 曝光度](/guide/measure-ai-visibility)）。"
+   ]
+  },
+  {
+   "heading": "使用 Nurevo AEO 的 WordPress 步驟",
+   "paragraphs": [
+    "免費外掛 [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) 在你自己的伺服器上產生結構化資料（JSON-LD）和 llms.txt。JSON-LD 直接寫進頁面 HTML，所以從不執行 JavaScript 的爬蟲也拿得到，Nurevo FAQ 區塊同樣在伺服器端渲染成 HTML。"
+   ],
+   "list": [
+    "安裝外掛並輸入商家資料（名稱、地址、電話、營業時間、服務）。它只補上缺少的部分，可與 Yoast SEO、Rank Math、AIOSEO、SEO SIMPLE PACK 和 VK All in One Expansion Unit 並用，不會重複輸出結構化資料。",
+    "用檢查 1 抓取一個公開頁面，確認有 application/ld+json，且 /llms.txt 能開啟。",
+    "如果你同時也透過代碼管理工具加上了相同的結構化資料，請只保留其中一個。",
+    "用 Nurevo FAQ 區塊（或在內文中）撰寫 FAQ，並用檢查 2 確認答案文字在原始碼中。",
+    "Nurevo 的瀏覽器標籤預設關閉，AEO 不會用到。維持關閉即可。"
+   ],
+   "after": [
+    "方案：Free（USD 0）、Standard（USD 20/月）和 Pro（USD 99/月起）。Pro 會量測你是否出現在 AI 回答中（目前針對 Perplexity，測試版）。[免費檢測](/check)會顯示首頁、robots.txt 和 llms.txt 的狀態。"
+   ]
+  },
+  {
+   "heading": "檢查清單",
+   "list": [
+    "每個希望被引用的頁面，都已列出 AI 應該用來回答的五到十項資訊",
+    "這些資訊以文字存在於頁面原始碼（初始 HTML）中",
+    "關閉 JavaScript 載入頁面時，價格、營業時間與聯絡方式仍然存在",
+    "結構化資料（JSON-LD）在初始 HTML 中，而不是只透過代碼管理工具加上",
+    "/llms.txt 能開啟，且內容是最新的",
+    "嵌入的評論、地圖、預約小工具與社群動態的重點也寫在內文中",
+    "「載入更多」清單中的重要條件也放進了內文表格",
+    "沒有任何價格或條件只存在於圖片或 CSS 裝飾中",
+    "以 AI 爬蟲名稱送出的請求會得到相同內容（沒有 403、沒有驗證頁面）",
+    "已記錄日期與變更內容，並排定用相同問題重新量測"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Google AI Overviews 和 AI 模式會讀取 JavaScript 加上的內容嗎？",
+   "a": "Google 表示除非遭到封鎖，否則會處理 JavaScript。別期待 ChatGPT、Claude 或 Perplexity 也一樣，所以關鍵資訊也要放進初始 HTML。"
+  },
+  {
+   "q": "藏在摺疊面板裡的 FAQ 答案，AI 會漏掉嗎？",
+   "a": "如果答案文字在 HTML 中、只是用 CSS 隱藏，就讀得到。如果要點擊後才載入，就不在頁面中。在頁面原始碼中搜尋答案文字即可確認。"
+  },
+  {
+   "q": "透過 Google Tag Manager 加上的結構化資料是白做了嗎？",
+   "a": "會處理 JavaScript 的 Google 可能會讀取，但不執行 JavaScript 的爬蟲讀不到。透過佈景主題或外掛從伺服器端輸出，兩邊都能顧到。"
+  },
+  {
+   "q": "用頁面編輯器架設的 WordPress 網站沒問題嗎？",
+   "a": "大多數頁面編輯器在伺服器上產生 HTML，所以一般文字和標題都在初始 HTML 中。不過部分小工具和嵌入內容是之後才載入，請用檢查 1 或 2 逐一確認各元件。"
+  },
+  {
+   "q": "公開了 llms.txt，就可以不管 JavaScript 的問題嗎？",
+   "a": "不行。llms.txt 作為網站導覽有幫助，但 AI 通常引用的是個別頁面。資訊首先要在那些頁面的初始 HTML 中。"
+  },
+  {
+   "q": "我把網址貼給 ChatGPT，摘要是對的。這樣就沒問題了嗎？",
+   "a": "一次成功不代表其他頁面或其他日子也會一樣。助理的自述曾與伺服器記錄檔互相矛盾，因此頁面原始碼和存取記錄檔才是可靠的檢查依據。"
+  },
+  {
+   "q": "資訊在初始 HTML 中，就會出現在 AI 回答裡嗎？",
+   "a": "這無法保證。這只是符合被讀取的前提；AI 的回答會隨日期、用詞以及其他網站的說法而改變。修正後請用相同問題重新量測。"
+  }
+ ],
+ "relatedHeading": "相關指南",
+ "cta": {
+  "heading": "檢查 AI 能在你的網站上看到什麼",
+  "body": "免費檢測免註冊：輸入網址即可查看結構化資料、llms.txt 與 AI 爬蟲存取的狀態。在 WordPress 上，這款免費外掛會從你的伺服器輸出結構化資料和 llms.txt。",
+  "label": "免費檢測 AI 可讀性",
+  "href": "/check",
+  "secondary": {
+   "label": "試用免費外掛",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT、GPTBot 和 OAI-SearchBot 是 OpenAI 的商標；Claude 是 Anthropic 的商標；Perplexity 是 Perplexity AI 的商標；Google、Gemini 和 Chrome 是 Google LLC 的商標；Microsoft Copilot 是 Microsoft 的商標；Grok 是 xAI 的商標；Vercel 和 Next.js 是 Vercel, Inc. 的商標；Cloudflare 是 Cloudflare, Inc. 的商標。WordPress 是 WordPress 基金會的商標。其他產品名稱是其各自所有者的商標。Nurevo 與上述公司無關聯，亦未獲其背書。"
+}

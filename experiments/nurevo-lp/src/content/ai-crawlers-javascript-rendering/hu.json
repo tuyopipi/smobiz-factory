@@ -1,0 +1,269 @@
+{
+ "title": "Futtatnak JavaScriptet az AI-robotok? Mit lát a ChatGPT | Nurevo",
+ "description": "Tesztek szerint a ChatGPT, a Claude és a Perplexity nem futtat JavaScriptet. Így ellenőrizze a kezdeti HTML-t, a WordPress rejtett tényeit és a javításokat.",
+ "h1": "Futtatnak JavaScriptet az AI-robotok? Így ellenőrizze, mit lát valójában a ChatGPT és a Perplexity az oldalán",
+ "lead": "Úgy tervezzen, mintha a ChatGPT, a Claude és a Perplexity csak az oldal kezdeti HTML-jét olvasná, vagyis azt a szöveget, amelyet a szerver még bármilyen JavaScript futása előtt elküld. A Vercel 2024-es elemzése és több 2026-os teszt is azt találta, hogy ezek a robotok és asszisztensek nem futtattak JavaScriptet. A Google (AI Overviews, AI Mode) a keresési folyamatán keresztül feldolgozza a JavaScriptet, de ha azt szeretné, hogy más AI-eszközök is idézzék az árait, nyitvatartását, szolgáltatási területét vagy GYIK-válaszait, ezeket a tényeket egyszerű szövegként tegye a kezdeti HTML-be. Ez az útmutató bemutatja, hogyan ellenőrizze ezt, és hol rejtik el a WordPress-oldalak jellemzően a tényeket JavaScript mögé.",
+ "intro": [
+  "Készült 2026. november 26-án (JST). Azoknak szól, akik saját oldalt üzemeltetnek, valamint az oldalakat építő vagy karbantartó ügynökségeknek. A parancsok terminálban futnak, de vannak parancsok nélküli ellenőrzések is.",
+  "Az AI-cégek előzetes bejelentés nélkül változtatnak a rendszereiken, és az itt idézett tesztek mindegyike egyetlen pillanatot rögzít. Az AI válaszai ráadásul naponta és a megfogalmazástól függően is változnak. Ha a tények a kezdeti HTML-ben vannak, az az olvasás előfeltétele, nem pedig garancia arra, hogy megjelenik az AI válaszaiban."
+ ],
+ "sections": [
+  {
+   "heading": "Mit tárgyalnak a vezető cikkek, és mi marad ki belőlük",
+   "paragraphs": [
+    "2026. november 26-án négy japán és nyolc angol cikket olvastunk el, amelyek olyan keresésekre rangsorolnak, mint a „do AI crawlers render JavaScript”: japánul az [Ahrefs](https://ahrefs.com/ja/aeo/technical-aeo) (2026. szept. 28.), az [Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/) (frissítve szept. 5.), a [Web Tan Forum Moz-fordítása](https://webtan.impress.co.jp/e/2026/06/29/52793) (jún. 29.) és a [Kinsta](https://kinsta.com/jp/blog/aeo-wordpress/) (jún. 15.); angolul a [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler), a [Hall](https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering), a [searchVIU](https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/) (frissítve nov. 3.), az [Advanced Web Ranking](https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read) (aug. 20.), a [Go Fish Digital](https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/) (szept. 11.), valamint a [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test), a [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) és a [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) tesztjei.",
+    "Nagyjából egyetértenek abban, hogy a fő AI-robotok nem futtatnak JavaScriptet, és hogy a kritikus tartalmat a szerveren kell renderelni. Több dolog azonban felszínes vagy hiányzik:"
+   ],
+   "table": {
+    "head": [
+     "Ami hiányzik",
+     "Amit ez az útmutató hozzátesz"
+    ],
+    "rows": [
+     [
+      "Sokan egyetlen forrásra, a Vercel 2024. decemberi elemzésére támaszkodnak",
+      "Egy táblázat, amely három 2026-os teszt mellé állítja, azt is megmutatva, hol nem egyeznek a tesztek"
+     ],
+     [
+      "A Google indexét és a Gemini élő lekérését ugyanannak tekintik",
+      "Egyértelmű különbségtétel az „indexből olvasott” és az „élőben lekért” között"
+     ],
+     [
+      "Az ellenőrzés a „nézze meg a forrást” tanácsra szűkül",
+      "Négy ellenőrzés (curl, böngésző, Search Console, szervernaplók), és hogy mindegyik mit tud és mit nem tud megmondani"
+     ],
+     [
+      "Nincsenek WordPress-specifikus részletek",
+      "Táblázat arról, hol rejtik a WordPress-oldalak a tényeket JavaScript mögé, és milyen sorrendben javítsa őket"
+     ],
+     [
+      "A „bemásoltam az URL-t az AI-ba, és az összefoglaló helyes volt” bizonyítéknak számít",
+      "Egy eset, amikor az asszisztens saját beszámolója ellentmondott a szervernaplónak, és hogyan ellenőrizze a naplót"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "A válasz: mely AI-eszközök futtatnak JavaScriptet (amennyire ismert)",
+   "paragraphs": [
+    "Először is: a kezdeti HTML az a szöveg, amelyet a szerver elsőként küld el. Ezután a böngésző JavaScriptet futtat, hogy listákat töltsön be, értékeléseket ágyazzon be, térképeket rajzoljon stb. Egy JavaScriptet nem futtató robot soha nem látja, amit utólag adtak hozzá.",
+    "Az OpenAI és a Perplexity közzéteszi robotjai nevét és célját ([OpenAI: robotok](https://developers.openai.com/api/docs/bots), [Perplexity: robotok](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)). Ahogy az Uravation is megjegyzi, ezek az oldalak célokat írnak le, a JavaScriptről nem ígérnek semmit ([Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/)), így a tényleges működésre külső mérésekből és tesztekből kell következtetni."
+   ],
+   "table": {
+    "head": [
+     "AI",
+     "Vercel (2024. dec., robotforgalom)",
+     "2026-os tesztek (egy oldal élő lekérése)"
+    ],
+    "rows": [
+     [
+      "ChatGPT (GPTBot, OAI-SearchBot, ChatGPT-User)",
+      "Nem futtat JavaScriptet. A kérések 11,50%-ában lekér JS-fájlokat, de nem futtatja őket",
+      "Mindhárom tesztben csak a kezdeti HTML-t olvasta"
+     ],
+     [
+      "Claude (ClaudeBot és mások)",
+      "Nem futtat JavaScriptet. JS-fájlok a kérések 23,84%-ában",
+      "Mindhárom tesztben csak a kezdeti HTML-t olvasta"
+     ],
+     [
+      "Perplexity (PerplexityBot és mások)",
+      "Nem futtat JavaScriptet",
+      "A SearchEngineWorld tesztjében a kezdeti HTML-ben lévő értéket adta meg; a RESONEO kérései hibásak voltak, így ott nincs eredmény"
+     ],
+     [
+      "Gemini / Google",
+      "A Googlebot infrastruktúráját használja, teljes JavaScript-rendereléssel",
+      "A Gemini élő lekéréskor csak a kezdeti HTML-t olvasta (három teszt). A RESONEO a naplói alapján arra következtetett, hogy az AI Mode az indexet használta, és nem kérte le élőben az oldalt"
+     ],
+     [
+      "Microsoft Copilot",
+      "(nem vizsgálták)",
+      "A tesztek ellentmondanak egymásnak: az egyik szerint lekérte a szkriptet, de nem futtatta, a többi szerint futtatta a JavaScriptet"
+     ],
+     [
+      "Grok",
+      "(nem vizsgálták)",
+      "Egyes esetekben futtatott JavaScriptet, de egy tesztben mégis a kezdeti HTML-ben lévő értékkel válaszolt"
+     ]
+    ]
+   },
+   "after": [
+    "Források: [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (2024. dec. 17.), [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test) (2026. jún. 9., 12 asszisztens, egy-egy prompt), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (2026. március, hat asszisztens), [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) (2026. január). A SearchEngineWorld tesztjében öt asszisztens (DeepSeek, ERNIE, Qwen, Kimi és Mistral) a csak JavaScripttel elérhető értéket adta meg. Minden teszt egyetlen oldalt vizsgált egyetlen pillanatban; az eredmények változni fognak, amikor a cégek módosítják rendszereiket.",
+    "A Google a generatív AI-funkciókról szóló útmutatójában azt írja, hogy feldolgozza a JavaScriptet, hacsak nincs blokkolva ([Google: Optimizing your website for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), 2026. július 10.), a Google Kereső pedig feltérképezéssel, rendereléssel és indexeléssel kezeli a JavaScriptet ([Google: JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). A Google indexében lévő oldalak tehát a JavaScript lefutása után is olvashatók. Ugyanezt ne várja a ChatGPT-től, a Claude-tól vagy a Perplexitytől."
+   ]
+  },
+  {
+   "heading": "1. ellenőrzés: nézze meg a kezdeti HTML-t parancssorból",
+   "paragraphs": [
+    "A legmegbízhatóbb ellenőrzés, ha elmenti a szerver által elsőként küldött HTML-t, és megkeresi benne azokat a tényeket, amelyeket az AI-val idéztetni szeretne. A curl nem futtat JavaScriptet, így nagyjából azt látja, amit egy renderelés nélküli robot. Próbálja ki azokon az oldalakon, amelyek idézését a legjobban szeretné: árak, szolgáltatások, GYIK, helyszín."
+   ],
+   "code": "# 1) Save the HTML the server returns first (before any JavaScript runs)\nURL=\"https://example.com/pricing/\"\ncurl -sS -L --compressed -o initial.html \\\n  -w 'status=%{http_code} final=%{url_effective}\\n' \"$URL\"\n\n# 2) Are the facts you want AI to quote present as text in that HTML?\nfor WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do\n  if grep -qF \"$WORD\" initial.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 3) Is structured data (JSON-LD) in the initial HTML? (0 means no)\ngrep -o 'application/ld+json' initial.html | wc -l\n\n# 4) Does the same fact come back when you send an AI crawler's name? (a clue only)\nfor UA in \"ChatGPT-User/1.0\" \"OAI-SearchBot/1.0\" \"Claude-User/1.0\" \"PerplexityBot/1.0\"; do\n  printf '%-20s ' \"$UA\"\n  curl -sS -L --compressed -A \"$UA\" \"$URL\" | grep -cF '$49'\ndone",
+   "after": [
+    "Amit a 2. lépés MISSING-ként jelez, azt JavaScript adja hozzá, képben van, vagy egy másik oldalon található. Ha egy számot címkék, például <span> darabolnak fel, keressen rövidebb részletre (például csak „49”-re).",
+    "A 4. lépés csak árulkodó jel. Az a kérés, amely csupán egy robot nevét használja, más IP-címről érkezik, mint a valódi robot, így a tárhely vagy a CDN másként kezelheti. Ha 403-at vagy eltérő tartalmat kap, ellenőrizze a botvédelmi rétegeket ([hogyan ellenőrizze, blokkolja-e egy CDN vagy WAF az AI-robotokat](/guide/agency-ai-crawler-blocking-audit))."
+   ]
+  },
+  {
+   "heading": "2. ellenőrzés: parancssor nélkül",
+   "list": [
+    "Forrás megtekintése: a Chrome-ban kattintson jobb gombbal, és válassza az „Oldal forrásának megtekintése” lehetőséget (Windowson Ctrl+U, Macen Option+Command+U), majd Ctrl+F (Command+F) segítségével keressen rá az árára vagy telefonszámára. Ez a kezdeti HTML. A „Vizsgálat” panel a JavaScript utáni oldalt mutatja, így az nem a megfelelő összehasonlítás.",
+    "Töltse be az oldalt kikapcsolt JavaScripttel: nyitott DevTools mellett nyomja meg a Ctrl+Shift+P (Command+Shift+P) billentyűkombinációt, írja be: „Disable JavaScript”, válassza ki, és töltse újra az oldalt. Az eltűnő listákat, értékeléseket, térképeket vagy számokat JavaScript adja hozzá. Ha végzett, kapcsolja vissza az „Enable JavaScript” paranccsal.",
+    "A Google-t külön ellenőrizze: a Search Console-ban használja az URL-vizsgálatot, kattintson az „Élő URL tesztelése”, majd a „Tesztelt oldal megtekintése” gombra, hogy lássa a HTML-t a Google feldolgozása után. Ez a Google nézete, nem más AI-eszközöké.",
+    "Az AI megkérdezése utolsó ellenőrzés, nem bizonyíték: egy URL bemásolása egy asszisztensbe gyors, de a saját beszámolója megbízhatatlan. A SearchEngineWorld tesztjében a Perplexity azt mondta a felhasználónak, hogy nem fér hozzá az oldalhoz, miközben a tesztszerver sikeres lekérést (HTTP 200) naplózott ([SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test))."
+   ]
+  },
+  {
+   "heading": "3. ellenőrzés: nézze meg a valódi lekéréseket a szervernaplóban",
+   "paragraphs": [
+    "Ha hozzáfér a szerver hozzáférési naplójához, számolja meg, mely URL-eket kérték le ténylegesen az AI-robotok. A legtöbb tárhely-vezérlőpult lehetővé teszi a napló letöltését."
+   ],
+   "code": "# What did AI crawlers request? (combined log format, path in column 7)\n# A request for a .js file or /wp-json/ after the page is NOT proof the script ran.\ngrep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \\\n  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30",
+   "after": [
+    "Ha az oldal után egy .js fájlt is lekérnek, az nem bizonyítja, hogy a szkript lefutott. A Vercel adataiban a ChatGPT és a Claude robotjai lekértek JavaScript-fájlokat, de nem futtatták őket ([Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)). A napló csak azt mondja meg, járt-e ott robot, és mit adott vissza neki, semmi többet."
+   ]
+  },
+  {
+   "heading": "Hol rejtik el a WordPress-oldalak a tényeket JavaScript mögé",
+   "paragraphs": [
+    "A WordPress a bejegyzések és oldalak tartalmát a szerveren (PHP-ben) állítja össze HTML-lé, így a szokásos törzsszöveg a kezdeti HTML-ben van. A kockázat abban rejlik, amit a bővítmények, widgetek és harmadik féltől származó beágyazások utólag adnak hozzá. Nézze végig ezt a táblázatot a saját oldalán a fenti ellenőrzésekkel."
+   ],
+   "table": {
+    "head": [
+     "Hol",
+     "Mi történik jellemzően",
+     "Javítás"
+    ],
+    "rows": [
+     [
+      "Fülek és harmonikák (pl. GYIK-lenyílók)",
+      "A szöveg általában a HTML-ben van, csak CSS-sel rejtik el. Ha a válasz csak kattintás után töltődik be, akkor nincs benne",
+      "Keressen rá a válasz szövegére a forrásban. A beépített Details blokk a tartalmát a HTML-ben tartja"
+     ],
+     [
+      "„Továbbiak betöltése”, végtelen görgetés és szűrt listák (árak, menük, hirdetések, esettanulmányok)",
+      "Csak az első néhány elem van a HTML-ben; a többi később töltődik be",
+      "A fő árakat és feltételeket táblázatban is tegye a törzsszövegbe. A további elemeket tegye elérhetővé lapozott URL-eken"
+     ],
+     [
+      "Beágyazott értékelések, Instagram, Google Maps, foglalási widgetek",
+      "Harmadik féltől származó szkriptek vagy iframe-ek jelenítik meg, így nem részei az oldal szövegének",
+      "Írja le a lényeget (nyitvatartás, cím, foglalási szabályok) szövegként a törzsben ([útmutató a foglalási oldalhoz](/guide/booking-page-ai-search))"
+     ],
+     [
+      "Google Tag Manageren keresztül hozzáadott strukturált adatok (JSON-LD)",
+      "JavaScript adja hozzá, így nincs benne a kezdeti HTML-ben",
+      "Adja ki a szerverről a témán, a SEO-bővítményen vagy egy sémabővítményen keresztül"
+     ],
+     [
+      "Felpörgő számlálók, csúszkák, felugró ablakok szövege",
+      "A megvalósítástól függően a kezdeti HTML „0”-t vagy semmit sem tartalmazhat",
+      "Keressen rá a számra az 1. ellenőrzéssel. Ha hiányzik, írja le ugyanazt a tényt a törzsszövegben"
+     ],
+     [
+      "CSS ::before/::after-rel rajzolt szöveg, képekben lévő szöveg (árbannerek)",
+      "Nem a JavaScript miatt nehéz szövegként olvasni. A Writesonic tesztjében a hat asszisztens egyike sem olvasta el a ::before/::after szöveget",
+      "Az árakat és feltételeket törzsszövegként írja le; a képeknek adjon leíró alt szöveget"
+     ],
+     [
+      "Headless WordPress (a WordPress csak tartalomtár, a front end React vagy Next.js)",
+      "Ha a front end a böngészőben állítja össze az oldalakat, a kezdeti HTML szinte üres",
+      "Használjon szerveroldali renderelést (SSR) vagy statikus generálást (SSG). A Vercel is szerveroldali renderelést javasol a kritikus tartalomhoz"
+     ],
+     [
+      "JavaScriptet igénylő botellenőrzések (CDN- vagy biztonsági bővítmény-kihívások)",
+      "A robot csak a kihívásoldalt látja",
+      "Ellenőrizze, hogyan kezelik az AI-keresőrobotokat ([hogyan ellenőrizze](/guide/agency-ai-crawler-blocking-audit))"
+     ]
+    ]
+   },
+   "after": [
+    "A rejtett szövegről: a Writesonic tesztjében a CSS display:none-nal elrejtett szöveget hat asszisztensből öt elolvasta ([Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)). A lenyílók önmagukban nem jelentenek gondot; az számít, hogy a válasz szövege benne van-e a HTML-ben."
+   ]
+  },
+  {
+   "heading": "A javítás sorrendje",
+   "list": [
+    "Döntse el, mely tényekkel válaszoljon az AI: bruttó árak, nyitvatartás és szünnapok, szolgáltatási terület, GYIK-válaszok, alapvető cégadatok. Oldalanként öt-tíz.",
+    "Az 1. vagy 2. ellenőrzéssel nézze meg, hogy minden tény benne van-e a kezdeti HTML-ben. Ha nincs, először írja be szövegként a törzsbe. Ez a legegyszerűbb javítás, és minden AI-eszköznél működik.",
+    "A strukturált adatok és az llms.txt a szerverről érkezzenek. Ha tagkezelőn keresztül adja hozzá őket, helyezze át a témába vagy egy bővítménybe.",
+    "A beágyazásokat és dinamikus listákat megtarthatja, de a lényegüket írja bele a törzsbe. Kerülje, hogy a botok más tartalmat kapjanak: így elválik egymástól, amit az emberek látnak, és amit az AI olvas. Mindenki ugyanazt a HTML-t kapja.",
+    "Ha az oldal headless vagy a böngészőben épül fel, kérdezze meg a fejlesztőt, át lehet-e állni szerveroldali renderelésre vagy előre generált HTML-re.",
+    "A javítás után futtassa újra az 1–3. ellenőrzést, és jegyezze fel, mit és mikor változtatott. Mérje újra az AI-megjelenéseket ugyanazokkal a kérdésekkel ([az AI-láthatóság mérése](/guide/measure-ai-visibility))."
+   ]
+  },
+  {
+   "heading": "WordPress-lépések a Nurevo AEO-val",
+   "paragraphs": [
+    "Az ingyenes [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) bővítmény a saját szerverén állítja elő a strukturált adatokat (JSON-LD) és az llms.txt-t. A JSON-LD az oldal HTML-jébe kerül, így azok a robotok is megkapják, amelyek soha nem futtatnak JavaScriptet, és a Nurevo FAQ blokk is a szerveren renderelődik HTML-lé."
+   ],
+   "list": [
+    "Telepítse a bővítményt, és adja meg a vállalkozás adatait (név, cím, telefon, nyitvatartás, szolgáltatások). Csak a hiányzó részeket tölti ki, és együttműködik a Yoast SEO, a Rank Math, az AIOSEO, a SEO SIMPLE PACK és a VK All in One Expansion Unit bővítményekkel a strukturált adatok megkettőzése nélkül.",
+    "Kérjen le egy nyilvános oldalt az 1. ellenőrzéssel, és győződjön meg róla, hogy az application/ld+json szerepel benne, és a /llms.txt megnyílik.",
+    "Ha ugyanezeket a strukturált adatokat tagkezelőn keresztül is hozzáadta, a kettő közül csak az egyiket tartsa meg.",
+    "A GYIK-et a Nurevo FAQ blokkal (vagy a törzsszövegben) írja meg, és a 2. ellenőrzéssel győződjön meg róla, hogy a válasz szövege benne van a forrásban.",
+    "A Nurevo böngészőcímkéje alapértelmezésben ki van kapcsolva, és az AEO-hoz nem használjuk. Kikapcsolva hagyhatja."
+   ],
+   "after": [
+    "Csomagok: Free (0 USD), Standard (20 USD/hó) és Pro (99 USD/hótól). A Pro azt méri, megjelenik-e az AI válaszaiban (jelenleg a Perplexityn, béta). Az [ingyenes ellenőrzés](/check) megmutatja a kezdőlap, a robots.txt és az llms.txt állapotát."
+   ]
+  },
+  {
+   "heading": "Ellenőrzőlista",
+   "list": [
+    "Minden oldalhoz, amelynek idézését szeretné, felsorolt öt-tíz tényt, amellyel az AI-nak válaszolnia kell",
+    "Ezek a tények szövegként benne vannak az oldal forrásában (a kezdeti HTML-ben)",
+    "Az árak, a nyitvatartás és az elérhetőségek megmaradnak, ha az oldal kikapcsolt JavaScripttel töltődik be",
+    "A strukturált adatok (JSON-LD) a kezdeti HTML-ben vannak, nem csak tagkezelőn keresztül kerülnek be",
+    "A /llms.txt megnyílik és naprakész",
+    "A beágyazott értékelések, térképek, foglalási widgetek és közösségimédia-hírfolyamok lényege a törzsszövegben is szerepel",
+    "A „Továbbiak betöltése” listák fontos feltételei táblázatban a törzsszövegben is szerepelnek",
+    "Egyetlen ár vagy feltétel sem létezik csak képben vagy CSS-díszítésben",
+    "Az AI-robotnevekkel küldött kérések ugyanazt a tartalmat kapják (nincs 403, nincs kihívásoldal)",
+    "Feljegyezte a dátumot és a változtatásokat, és beütemezte az újramérést ugyanazokkal a kérdésekkel"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Olvassák a Google AI Overviews és az AI Mode a JavaScripttel hozzáadott tartalmat?",
+   "a": "A Google szerint feldolgozza a JavaScriptet, hacsak nincs blokkolva. Ugyanezt ne várja a ChatGPT-től, a Claude-tól vagy a Perplexitytől, ezért a kulcsfontosságú tényeket a kezdeti HTML-ben is tartsa meg."
+  },
+  {
+   "q": "Elmulasztja az AI a harmonikában elrejtett GYIK-válaszokat?",
+   "a": "Ha a válasz szövege benne van a HTML-ben, és csak CSS-sel van elrejtve, olvasható. Ha csak kattintás után töltődik be, akkor nincs ott. A biztonság kedvéért keressen rá a válasz szövegére az oldal forrásában."
+  },
+  {
+   "q": "Kárba vesznek a Google Tag Manageren keresztül hozzáadott strukturált adatok?",
+   "a": "A JavaScriptet feldolgozó Google elolvashatja őket, de a JavaScriptet nem futtató robotok nem. Ha a szerverről adja ki őket a témán vagy egy bővítményen keresztül, mindkettőhöz eljutnak."
+  },
+  {
+   "q": "Biztonságos egy oldalépítővel készült WordPress-oldal?",
+   "a": "A legtöbb oldalépítő a szerveren generál HTML-t, így a szokásos szöveg és a címsorok a kezdeti HTML-ben vannak. Egyes widgetek és beágyazások azonban később töltődnek be, ezért minden komponenst ellenőrizzen az 1. vagy 2. ellenőrzéssel."
+  },
+  {
+   "q": "Ha közzéteszem az llms.txt-t, figyelmen kívül hagyhatom a JavaScript-problémát?",
+   "a": "Nem. Az llms.txt útmutatóként segít az oldalhoz, de az AI általában az egyes oldalakat idézi. A tényeknek először ezeknek az oldalaknak a kezdeti HTML-jében kell lenniük."
+  },
+  {
+   "q": "Bemásoltam az URL-t a ChatGPT-be, és az összefoglaló helyes volt. Rendben vagyok?",
+   "a": "Egyetlen siker nem jelenti, hogy más oldalak vagy más napok ugyanígy működnek. Az asszisztensek saját beszámolói már ellentmondtak a szervernaplóknak, ezért az oldal forrása és a hozzáférési napló a megbízható ellenőrzés."
+  },
+  {
+   "q": "Ha a tények a kezdeti HTML-ben vannak, megjelenek az AI válaszaiban?",
+   "a": "Ez nem garantálható. Ezzel csak az olvasás előfeltételét teljesíti; az AI válaszai a naptól, a megfogalmazástól és attól függően változnak, mit mondanak más oldalak. A javítás után mérjen újra ugyanazokkal a kérdésekkel."
+  }
+ ],
+ "relatedHeading": "Kapcsolódó útmutatók",
+ "cta": {
+  "heading": "Ellenőrizze, mit lát az AI az oldalán",
+  "body": "Az ingyenes ellenőrzéshez nem kell regisztrálni: adjon meg egy URL-t, és láthatja a strukturált adatok, az llms.txt és az AI-robotok hozzáférésének állapotát. WordPressen az ingyenes bővítmény a szerverről adja ki a strukturált adatokat és az llms.txt-t.",
+  "label": "Ingyenes AI-olvashatósági ellenőrzés",
+  "href": "/check",
+  "secondary": {
+   "label": "Próbálja ki az ingyenes bővítményt",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "A ChatGPT, a GPTBot és az OAI-SearchBot az OpenAI védjegye; a Claude az Anthropicé; a Perplexity a Perplexity AI-é; a Google, a Gemini és a Chrome a Google LLC-é; a Microsoft Copilot a Microsofté; a Grok az xAI-é; a Vercel és a Next.js a Vercel, Inc.-é; a Cloudflare a Cloudflare, Inc.-é. A WordPress a WordPress Foundation védjegye. Az egyéb terméknevek a megfelelő tulajdonosaik védjegyei. A Nurevo nem áll kapcsolatban ezekkel a cégekkel, és azok nem támogatják."
+}
