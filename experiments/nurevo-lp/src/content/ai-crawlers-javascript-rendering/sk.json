@@ -1,0 +1,269 @@
+{
+ "title": "Spúšťajú AI crawlery JavaScript? Zistite, čo vidí ChatGPT | Nurevo",
+ "description": "Testy opakovane ukazujú, že ChatGPT, Claude a Perplexity nespúšťajú JavaScript. Ako overiť počiatočné HTML, kde WordPress skrýva údaje a ako to opraviť.",
+ "h1": "Spúšťajú AI crawlery JavaScript? Ako overiť, čo ChatGPT a Perplexity na vašom webe naozaj vidia",
+ "lead": "Plánujte tak, akoby ChatGPT, Claude a Perplexity čítali len počiatočné HTML stránky, teda text, ktorý server pošle skôr, než sa spustí akýkoľvek JavaScript. Analýza Vercelu z roku 2024 a niekoľko testov z roku 2026 zistili, že tieto crawlery a asistenti JavaScript nespúšťali. Google (AI Overviews, AI Mode) spracúva JavaScript v rámci svojho vyhľadávania, no ak chcete, aby iné nástroje AI citovali vaše ceny, otváracie hodiny, oblasť pôsobenia alebo odpovede z FAQ, dajte tieto údaje do počiatočného HTML ako obyčajný text. Tento návod ukazuje, ako to overiť a kde weby na WordPresse zvyčajne schovávajú údaje za JavaScript.",
+ "intro": [
+  "Napísané 26. novembra 2026 (JST). Je určený ľuďom, ktorí prevádzkujú vlastný web, a agentúram, ktoré weby vytvárajú alebo spravujú. Príkazy sa spúšťajú v termináli, no sú tu aj kontroly, ktoré žiadne príkazy nevyžadujú.",
+  "Firmy z oblasti AI menia svoje systémy bez ohlásenia a citované testy zachytávajú vždy len jeden okamih. Odpovede AI sa líšia aj podľa dňa a formulácie. Dostať údaje do počiatočného HTML je predpoklad na to, aby boli prečítané, nie záruka, že sa objavíte v odpovediach AI."
+ ],
+ "sections": [
+  {
+   "heading": "Čo popredné články pokrývajú a čo im chýba",
+   "paragraphs": [
+    "26. novembra 2026 sme prečítali štyri japonské a osem anglických článkov, ktoré sa umiestňujú na dopyty ako „do AI crawlers render JavaScript“: po japonsky [Ahrefs](https://ahrefs.com/ja/aeo/technical-aeo) (28. 9. 2026), [Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/) (aktualizované 5. 9.), [preklad Moz na Web Tan Forum](https://webtan.impress.co.jp/e/2026/06/29/52793) (29. 6.) a [Kinsta](https://kinsta.com/jp/blog/aeo-wordpress/) (15. 6.); po anglicky [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler), [Hall](https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering), [searchVIU](https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/) (aktualizované 3. 11.), [Advanced Web Ranking](https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read) (20. 8.), [Go Fish Digital](https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/) (11. 9.) a testy od [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) a [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html).",
+    "Vo všeobecnosti sa zhodujú, že hlavné AI crawlery JavaScript nespúšťajú a že kľúčový obsah by sa mal vykresľovať na serveri. Niekoľko vecí je však opísaných slabo alebo úplne chýba:"
+   ],
+   "table": {
+    "head": [
+     "Čo chýba",
+     "Čo pridáva tento návod"
+    ],
+    "rows": [
+     [
+      "Mnohé vychádzajú z jediného zdroja, analýzy Vercelu z decembra 2024",
+      "Tabuľka, ktorá ju stavia vedľa troch testov z roku 2026, vrátane miest, kde sa testy rozchádzajú"
+     ],
+     [
+      "Index Googlu a živé stiahnutie stránky Gemini sa berú ako to isté",
+      "Jasné rozlíšenie medzi „čítaním z indexu“ a „živým stiahnutím“"
+     ],
+     [
+      "Kontrola sa zužuje na „zobraziť zdroj“",
+      "Štyri kontroly (curl, prehliadač, Search Console, serverové logy) a čo každá dokáže a nedokáže povedať"
+     ],
+     [
+      "Žiadne podrobnosti k WordPressu",
+      "Tabuľka miest, kde weby na WordPresse schovávajú údaje za JavaScript, a poradie opráv"
+     ],
+     [
+      "„Vložil som URL do AI a zhrnutie bolo správne“ sa berie ako dôkaz",
+      "Prípad, keď vlastný opis asistenta odporoval serverovému logu, a ako log overiť"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Odpoveď: ktoré nástroje AI spúšťajú JavaScript (podľa dostupných informácií)",
+   "paragraphs": [
+    "Najprv: počiatočné HTML je text, ktorý server pošle ako prvý. Prehliadač potom spustí JavaScript, aby načítal zoznamy, vložil recenzie, vykreslil mapy a podobne. Crawler, ktorý JavaScript nespúšťa, nikdy neuvidí, čo bolo pridané dodatočne.",
+    "OpenAI a Perplexity zverejňujú názvy a účel svojich crawlerov ([OpenAI: crawlery](https://developers.openai.com/api/docs/bots), [Perplexity: crawlery](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)). Ako upozorňuje Uravation, tieto stránky opisujú účel, ale nič nesľubujú ohľadom JavaScriptu ([Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/)), takže skutočné správanie treba odvodzovať z vonkajších meraní a testov."
+   ],
+   "table": {
+    "head": [
+     "AI",
+     "Vercel (dec. 2024, prevádzka crawlerov)",
+     "Testy z roku 2026 (živé stiahnutie stránky)"
+    ],
+    "rows": [
+     [
+      "ChatGPT (GPTBot, OAI-SearchBot, ChatGPT-User)",
+      "Nespúšťa JavaScript. Sťahuje súbory JS v 11,50 % požiadaviek bez ich spustenia",
+      "Vo všetkých troch testoch čítal len počiatočné HTML"
+     ],
+     [
+      "Claude (ClaudeBot a ďalšie)",
+      "Nespúšťa JavaScript. Súbory JS v 23,84 % požiadaviek",
+      "Vo všetkých troch testoch čítal len počiatočné HTML"
+     ],
+     [
+      "Perplexity (PerplexityBot a ďalšie)",
+      "Nespúšťa JavaScript",
+      "V teste SearchEngineWorld uviedol hodnotu z počiatočného HTML; požiadavky v teste RESONEO boli chybné, takže bez verdiktu"
+     ],
+     [
+      "Gemini / Google",
+      "Využíva infraštruktúru Googlebotu s plným vykresľovaním JavaScriptu",
+      "Gemini pri živom stiahnutí čítal len počiatočné HTML (tri testy). RESONEO z logov vyvodilo, že AI Mode použil index a stránku živo nesťahoval"
+     ],
+     [
+      "Microsoft Copilot",
+      "(nepokryté)",
+      "Testy sa rozchádzajú: jeden zaznamenal stiahnutie skriptu bez spustenia, iné spustenie JavaScriptu"
+     ],
+     [
+      "Grok",
+      "(nepokryté)",
+      "V niektorých prípadoch JavaScript spustil, no v jednom teste aj tak odpovedal hodnotou z počiatočného HTML"
+     ]
+    ]
+   },
+   "after": [
+    "Zdroje: [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (17. 12. 2024), [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test) (9. 6. 2026, 12 asistentov, po jednom prompte), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (marec 2026, šesť asistentov), [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) (január 2026). V teste SearchEngineWorld päť asistentov (DeepSeek, ERNIE, Qwen, Kimi a Mistral) uviedlo hodnotu dostupnú len cez JavaScript. Každý test použil jednu stránku v jednom okamihu; výsledky sa zmenia, keď firmy zmenia svoje systémy.",
+    "Google vo svojom návode k funkciám generatívnej AI uvádza, že JavaScript spracúva, ak nie je blokovaný ([Google: Optimizing your website for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), 10. júla 2026), a Vyhľadávanie Google spracúva JavaScript v rámci prehľadávania, vykresľovania a indexovania ([Google: základy JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). Stránky v indexe Googlu teda môžu byť čítané až po spustení JavaScriptu. To isté nečakajte od ChatGPT, Claude ani Perplexity."
+   ]
+  },
+  {
+   "heading": "Kontrola 1: pozrite si počiatočné HTML v príkazovom riadku",
+   "paragraphs": [
+    "Najspoľahlivejšia kontrola je uložiť HTML, ktoré server pošle ako prvé, a vyhľadať v ňom údaje, ktoré má AI citovať. curl JavaScript nespúšťa, takže vidí zhruba to isté čo crawler bez vykresľovania. Vyskúšajte to na stránkach, pri ktorých vám na citácii záleží najviac: cenník, služby, FAQ, poloha."
+   ],
+   "code": "# 1) Save the HTML the server returns first (before any JavaScript runs)\nURL=\"https://example.com/pricing/\"\ncurl -sS -L --compressed -o initial.html \\\n  -w 'status=%{http_code} final=%{url_effective}\\n' \"$URL\"\n\n# 2) Are the facts you want AI to quote present as text in that HTML?\nfor WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do\n  if grep -qF \"$WORD\" initial.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 3) Is structured data (JSON-LD) in the initial HTML? (0 means no)\ngrep -o 'application/ld+json' initial.html | wc -l\n\n# 4) Does the same fact come back when you send an AI crawler's name? (a clue only)\nfor UA in \"ChatGPT-User/1.0\" \"OAI-SearchBot/1.0\" \"Claude-User/1.0\" \"PerplexityBot/1.0\"; do\n  printf '%-20s ' \"$UA\"\n  curl -sS -L --compressed -A \"$UA\" \"$URL\" | grep -cF '$49'\ndone",
+   "after": [
+    "Čokoľvek krok 2 hlási ako MISSING, pridáva JavaScript, je to vnútri obrázka alebo je to na inej stránke. Ak je číslo rozdelené značkami ako <span>, hľadajte kratší úsek (napríklad len „49“).",
+    "Krok 4 je len vodítko. Požiadavka, ktorá iba používa názov crawlera, prichádza z inej IP adresy ako skutočný crawler, takže hosting alebo CDN s ňou môže zaobchádzať inak. Ak vráti 403 alebo iný obsah, skontrolujte vrstvy ochrany proti botom ([ako overiť, či CDN alebo WAF blokuje AI crawlery](/guide/agency-ai-crawler-blocking-audit))."
+   ]
+  },
+  {
+   "heading": "Kontrola 2: bez príkazového riadku",
+   "list": [
+    "Zobrazte zdroj: v Chrome kliknite pravým tlačidlom a zvoľte „Zobraziť zdrojový kód stránky“ (Ctrl+U vo Windows, Option+Command+U na Macu), potom pomocou Ctrl+F (Command+F) vyhľadajte cenu alebo telefónne číslo. To je počiatočné HTML. Panel „Preskúmať“ ukazuje stránku po spustení JavaScriptu, takže na toto porovnanie nie je vhodný.",
+    "Načítajte stránku s vypnutým JavaScriptom: s otvorenými DevTools stlačte Ctrl+Shift+P (Command+Shift+P), napíšte „Disable JavaScript“, vyberte to a obnovte stránku. Zoznamy, recenzie, mapy alebo čísla, ktoré zmiznú, pridáva JavaScript. Keď skončíte, zapnite ho späť cez „Enable JavaScript“.",
+    "Google overte zvlášť: v Search Console použite Kontrolu webovej adresy, kliknite na „Otestovať živú webovú adresu“ a potom na „Zobraziť testovanú stránku“, aby ste videli HTML po spracovaní Googlom. To je pohľad Googlu, nie iných nástrojov AI.",
+    "Otázka na AI je posledná kontrola, nie dôkaz: vložiť URL do asistenta je rýchle, ale jeho vlastný opis je nespoľahlivý. V teste SearchEngineWorld Perplexity používateľovi oznámil, že sa na stránku nedostane, zatiaľ čo testovací server zaznamenal úspešné stiahnutie (HTTP 200) ([SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test))."
+   ]
+  },
+  {
+   "heading": "Kontrola 3: skutočné stiahnutia v serverovom logu",
+   "paragraphs": [
+    "Ak máte prístup k prístupovému logu servera, spočítajte, ktoré URL AI crawlery skutočne požadovali. Väčšina hostingových panelov umožňuje log stiahnuť."
+   ],
+   "code": "# What did AI crawlers request? (combined log format, path in column 7)\n# A request for a .js file or /wp-json/ after the page is NOT proof the script ran.\ngrep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \\\n  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30",
+   "after": [
+    "Požiadavka na súbor .js po stránke nedokazuje, že sa skript spustil. V dátach Vercelu crawlery ChatGPT a Claude sťahovali súbory JavaScriptu, ale nespúšťali ich ([Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)). Log vám povie, či crawler prišiel a čo ste mu vrátili, nič viac."
+   ]
+  },
+  {
+   "heading": "Kde weby na WordPresse schovávajú údaje za JavaScript",
+   "paragraphs": [
+    "WordPress zostavuje obsah príspevkov a stránok do HTML na serveri (v PHP), takže bežný text obsahu je v počiatočnom HTML. Riziko je v tom, čo neskôr pridávajú pluginy, widgety a vložený obsah tretích strán. Prejdite si túto tabuľku na vlastnom webe pomocou vyššie uvedených kontrol."
+   ],
+   "table": {
+    "head": [
+     "Kde",
+     "Čo sa zvyčajne deje",
+     "Oprava"
+    ],
+    "rows": [
+     [
+      "Záložky a akordeóny (napr. rozbaľovacie FAQ)",
+      "Zvyčajne je text v HTML a len skrytý pomocou CSS. Ak sa odpoveď načíta až po kliknutí, v HTML nie je",
+      "Vyhľadajte text odpovede v zdroji. Základný blok Podrobnosti ponecháva obsah v HTML"
+     ],
+     [
+      "„Načítať ďalšie“, nekonečné posúvanie a filtrované zoznamy (ceny, menu, ponuky, referencie)",
+      "V HTML je len prvých pár položiek; zvyšok sa načíta neskôr",
+      "Kľúčové ceny a podmienky dajte aj do tabuľky v obsahu. Ďalšie položky sprístupnite cez stránkované URL"
+     ],
+     [
+      "Vložené recenzie, Instagram, Mapy Google, rezervačné widgety",
+      "Zobrazujú ich skripty tretích strán alebo iframe, takže nie sú súčasťou textu vašej stránky",
+      "Napíšte to podstatné (otváracie hodiny, adresu, pravidlá rezervácie) ako text v obsahu ([návod k rezervačnej stránke](/guide/booking-page-ai-search))"
+     ],
+     [
+      "Štruktúrované údaje (JSON-LD) pridané cez Google Tag Manager",
+      "Pridáva ich JavaScript, takže v počiatočnom HTML nie sú",
+      "Generujte ich zo servera cez šablónu, SEO plugin alebo plugin pre schémy"
+     ],
+     [
+      "Animované počítadlá, slidery, text vo vyskakovacích oknách",
+      "Podľa vyhotovenia môže počiatočné HTML obsahovať „0“ alebo vôbec nič",
+      "Vyhľadajte číslo Kontrolou 1. Ak chýba, uveďte rovnaký údaj v obsahu"
+     ],
+     [
+      "Text vykreslený cez CSS ::before/::after, text v obrázkoch (cenové bannery)",
+      "Ako text sa ťažko číta z iných dôvodov než kvôli JavaScriptu. V teste Writesonic neprečítal text z ::before/::after žiadny zo šiestich asistentov",
+      "Ceny a podmienky píšte ako text obsahu; obrázkom dajte opisný alternatívny text"
+     ],
+     [
+      "Headless WordPress (WordPress ako úložisko obsahu, front-end v Reacte alebo Next.js)",
+      "Ak front-end zostavuje stránky v prehliadači, počiatočné HTML je takmer prázdne",
+      "Použite vykresľovanie na serveri (SSR) alebo statické generovanie (SSG). Vercel tiež odporúča vykresľovať kľúčový obsah na serveri"
+     ],
+     [
+      "Overovanie botov, ktoré vyžaduje JavaScript (výzvy CDN alebo bezpečnostného pluginu)",
+      "Crawler vždy uvidí len stránku s výzvou",
+      "Skontrolujte, ako sa zaobchádza s crawlermi vyhľadávania AI ([ako to overiť](/guide/agency-ai-crawler-blocking-audit))"
+     ]
+    ]
+   },
+   "after": [
+    "K skrytému textu: v teste Writesonic prečítalo text skrytý cez CSS display:none päť zo šiestich asistentov ([Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)). Rozbaľovacie prvky samy osebe problémom nie sú; záleží na tom, či je text odpovede v HTML."
+   ]
+  },
+  {
+   "heading": "Poradie opráv",
+   "list": [
+    "Rozhodnite, ktorými údajmi má AI odpovedať: ceny vrátane dane, otváracie hodiny a zatváracie dni, oblasť pôsobenia, odpovede z FAQ, základné údaje o firme. Päť až desať na stránku.",
+    "Kontrolou 1 alebo 2 overte, či je každý údaj v počiatočnom HTML. Ak nie, najprv ho napíšte do obsahu ako text. To je najjednoduchšia oprava a funguje pre všetky nástroje AI.",
+    "Zabezpečte, aby štruktúrované údaje a llms.txt prichádzali zo servera. Ak ich pridávate cez správcu značiek, presuňte ich do šablóny alebo pluginu.",
+    "Vložený obsah a dynamické zoznamy si pokojne ponechajte, ale ich hlavné body pridajte do obsahu. Neposielajte botom iný obsah: to, čo vidia ľudia, a to, čo číta AI, sa potom rozchádza. Posielajte všetkým rovnaké HTML.",
+    "Ak je web headless alebo sa zostavuje v prehliadači, opýtajte sa vývojára, či sa dá prejsť na vykresľovanie na serveri alebo vopred zostavené HTML.",
+    "Po opravách znova vykonajte Kontroly 1 až 3 a zaznamenajte, čo a kedy ste zmenili. Znova zmerajte výskyt v AI s rovnakými otázkami ([ako merať viditeľnosť v AI](/guide/measure-ai-visibility))."
+   ]
+  },
+  {
+   "heading": "Postup vo WordPresse s Nurevo AEO",
+   "paragraphs": [
+    "Bezplatný plugin [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) vytvára štruktúrované údaje (JSON-LD) a llms.txt na vašom vlastnom serveri. JSON-LD sa zapisuje do HTML stránky, takže ho dostanú aj crawlery, ktoré JavaScript nikdy nespúšťajú, a blok Nurevo FAQ sa na serveri tiež vykresľuje do HTML."
+   ],
+   "list": [
+    "Nainštalujte plugin a zadajte údaje o firme (názov, adresu, telefón, otváracie hodiny, služby). Dopĺňa len to, čo chýba, a funguje spolu s Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK a VK All in One Expansion Unit bez duplikovania štruktúrovaných údajov.",
+    "Stiahnite verejnú stránku Kontrolou 1 a overte, že obsahuje application/ld+json a že sa /llms.txt otvorí.",
+    "Ak ste rovnaké štruktúrované údaje pridávali aj cez správcu značiek, ponechajte len jedno z oboch.",
+    "FAQ píšte blokom Nurevo FAQ (alebo v obsahu) a Kontrolou 2 overte, že je text odpovede v zdroji.",
+    "Prehliadačový tag Nurevo je predvolene vypnutý a na AEO sa nepoužíva. Môžete ho nechať vypnutý."
+   ],
+   "after": [
+    "Plány: Free (USD 0), Standard (USD 20/mesiac) a Pro (od USD 99/mesiac). Pro meria, či sa objavujete v odpovediach AI (zatiaľ v Perplexity, v beta verzii). [Bezplatná kontrola](/check) ukazuje stav vašej úvodnej stránky, robots.txt a llms.txt."
+   ]
+  },
+  {
+   "heading": "Kontrolný zoznam",
+   "list": [
+    "Pri každej stránke, ktorú chcete mať citovanú, máte spísaných päť až desať údajov, ktorými má AI odpovedať",
+    "Tieto údaje sú v zdroji stránky (počiatočnom HTML) ako text",
+    "Ceny, otváracie hodiny a kontakty zostanú aj po načítaní stránky s vypnutým JavaScriptom",
+    "Štruktúrované údaje (JSON-LD) sú v počiatočnom HTML, nie len pridávané cez správcu značiek",
+    "/llms.txt sa otvorí a je aktuálny",
+    "Hlavné body vložených recenzií, máp, rezervačných widgetov a sociálnych kanálov sú aj v obsahu",
+    "Dôležité podmienky zo zoznamov „načítať ďalšie“ sú aj v tabuľke v obsahu",
+    "Žiadna cena ani podmienka neexistuje len v obrázku alebo v CSS dekorácii",
+    "Požiadavky s názvami AI crawlerov dostávajú rovnaký obsah (žiadne 403, žiadna stránka s výzvou)",
+    "Zaznamenali ste dátum a zmeny a naplánovali nové meranie s rovnakými otázkami"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Čítajú Google AI Overviews a AI Mode obsah pridaný JavaScriptom?",
+   "a": "Google uvádza, že JavaScript spracúva, ak nie je blokovaný. To isté nečakajte od ChatGPT, Claude ani Perplexity, preto majte kľúčové údaje aj v počiatočnom HTML."
+  },
+  {
+   "q": "Prehliadne AI odpovede z FAQ skryté v akordeóne?",
+   "a": "Ak je text odpovede v HTML a len skrytý cez CSS, dá sa prečítať. Ak sa načíta až po kliknutí, v HTML nie je. Pre istotu vyhľadajte text odpovede v zdroji stránky."
+  },
+  {
+   "q": "Sú štruktúrované údaje pridané cez Google Tag Manager zbytočné?",
+   "a": "Google, ktorý JavaScript spracúva, ich prečítať môže, ale crawlery, ktoré JavaScript nespúšťajú, nie. Keď ich generujete zo servera cez šablónu alebo plugin, dostanú sa k obom."
+  },
+  {
+   "q": "Je web na WordPresse postavený v page builderi v poriadku?",
+   "a": "Väčšina page builderov generuje HTML na serveri, takže bežný text a nadpisy sú v počiatočnom HTML. Niektoré widgety a vložený obsah sa však načítavajú neskôr, preto každý komponent overte Kontrolou 1 alebo 2."
+  },
+  {
+   "q": "Keď zverejním llms.txt, môžem problém s JavaScriptom ignorovať?",
+   "a": "Nie. llms.txt pomáha ako sprievodca webom, ale AI zvyčajne cituje jednotlivé stránky. Údaje musia byť najprv v počiatočnom HTML týchto stránok."
+  },
+  {
+   "q": "Vložil som URL do ChatGPT a zhrnutie bolo správne. Som v poriadku?",
+   "a": "Jeden úspech neznamená, že sa iné stránky alebo iné dni budú správať rovnako. Vlastné opisy asistentov už odporovali serverovým logom, takže spoľahlivé kontroly sú zdroj stránky a prístupový log."
+  },
+  {
+   "q": "Keď budú moje údaje v počiatočnom HTML, objavím sa v odpovediach AI?",
+   "a": "To sa nedá zaručiť. Splníte tým len predpoklad na to, aby boli prečítané; odpovede AI sa menia podľa dňa, formulácie a toho, čo píšu iné weby. Po opravách merajte znova s rovnakými otázkami."
+  }
+ ],
+ "relatedHeading": "Súvisiace návody",
+ "cta": {
+  "heading": "Zistite, čo AI na vašom webe vidí",
+  "body": "Bezplatná kontrola nevyžaduje registráciu: zadajte URL a uvidíte stav štruktúrovaných údajov, llms.txt a prístupu AI crawlerov. Vo WordPresse bezplatný plugin generuje štruktúrované údaje a llms.txt z vášho servera.",
+  "label": "Skontrolovať čitateľnosť pre AI zadarmo",
+  "href": "/check",
+  "secondary": {
+   "label": "Vyskúšať bezplatný plugin",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT, GPTBot a OAI-SearchBot sú ochranné známky spoločnosti OpenAI; Claude spoločnosti Anthropic; Perplexity spoločnosti Perplexity AI; Google, Gemini a Chrome spoločnosti Google LLC; Microsoft Copilot spoločnosti Microsoft; Grok spoločnosti xAI; Vercel a Next.js spoločnosti Vercel, Inc.; Cloudflare spoločnosti Cloudflare, Inc. WordPress je ochranná známka WordPress Foundation. Ostatné názvy produktov sú ochranné známky príslušných vlastníkov. Nurevo nie je s týmito spoločnosťami spojené ani nimi podporované."
+}

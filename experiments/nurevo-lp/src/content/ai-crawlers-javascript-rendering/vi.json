@@ -1,0 +1,269 @@
+{
+ "title": "Trình thu thập AI có chạy JavaScript? Xem ChatGPT thấy gì | Nurevo",
+ "description": "Các thử nghiệm liên tục cho thấy ChatGPT, Claude và Perplexity không chạy JavaScript. Cách kiểm tra HTML ban đầu AI đọc, chỗ WordPress giấu thông tin và cách sửa.",
+ "h1": "Trình thu thập AI có chạy JavaScript không? Cách kiểm tra ChatGPT và Perplexity thực sự thấy gì trên website của bạn",
+ "lead": "Hãy lên kế hoạch như thể ChatGPT, Claude và Perplexity chỉ đọc HTML ban đầu của trang, tức văn bản máy chủ gửi đi trước khi bất kỳ JavaScript nào chạy. Phân tích năm 2024 của Vercel và một số thử nghiệm năm 2026 đều cho thấy các trình thu thập và trợ lý này không thực thi JavaScript. Google (AI Overviews, AI Mode) xử lý JavaScript qua quy trình tìm kiếm của mình, nhưng nếu muốn các công cụ AI khác trích dẫn giá, giờ mở cửa, khu vực phục vụ hay câu trả lời FAQ của bạn, hãy đặt những thông tin đó trong HTML ban đầu dưới dạng văn bản thuần. Hướng dẫn này chỉ cách kiểm tra, và những chỗ website WordPress hay giấu thông tin sau JavaScript.",
+ "intro": [
+  "Viết ngày 26 tháng 11 năm 2026 (JST). Bài dành cho người tự vận hành website và các agency xây dựng hoặc bảo trì website. Các lệnh chạy trong terminal, và cũng có những cách kiểm tra không cần lệnh.",
+  "Các công ty AI thay đổi hệ thống mà không báo trước, và mỗi thử nghiệm được trích dẫn ở đây chỉ ghi lại một thời điểm. Câu trả lời của AI cũng thay đổi theo ngày và cách diễn đạt. Đưa thông tin vào HTML ban đầu là điều kiện tiên quyết để được đọc, chứ không đảm bảo xuất hiện trong câu trả lời của AI."
+ ],
+ "sections": [
+  {
+   "heading": "Các bài viết hàng đầu nói gì, và bỏ sót gì",
+   "paragraphs": [
+    "Ngày 26 tháng 11 năm 2026, chúng tôi đã đọc bốn bài tiếng Nhật và tám bài tiếng Anh xếp hạng cho các truy vấn như “do AI crawlers render JavaScript”: tiếng Nhật có [Ahrefs](https://ahrefs.com/ja/aeo/technical-aeo) (28/9/2026), [Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/) (cập nhật 5/9), [bản dịch bài của Moz trên Web Tan Forum](https://webtan.impress.co.jp/e/2026/06/29/52793) (29/6) và [Kinsta](https://kinsta.com/jp/blog/aeo-wordpress/) (15/6); tiếng Anh có [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler), [Hall](https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering), [searchVIU](https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/) (cập nhật 3/11), [Advanced Web Ranking](https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read) (20/8), [Go Fish Digital](https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/) (11/9), cùng các thử nghiệm của [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) và [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html).",
+    "Nhìn chung chúng thống nhất rằng các trình thu thập AI chính không chạy JavaScript và nội dung quan trọng nên được render trên máy chủ. Một số điểm còn sơ sài hoặc bị bỏ sót:"
+   ],
+   "table": {
+    "head": [
+     "Điều còn thiếu",
+     "Hướng dẫn này bổ sung gì"
+    ],
+    "rows": [
+     [
+      "Nhiều bài chỉ dựa vào một nguồn duy nhất là phân tích tháng 12 năm 2024 của Vercel",
+      "Một bảng đặt nguồn đó cạnh ba thử nghiệm năm 2026, kể cả những chỗ các thử nghiệm mâu thuẫn"
+     ],
+     [
+      "Chỉ mục của Google và việc Gemini tải trang trực tiếp bị coi là một",
+      "Phân biệt rõ “đọc từ chỉ mục” và “tải trực tiếp”"
+     ],
+     [
+      "Việc kiểm tra bị rút gọn thành “xem mã nguồn”",
+      "Bốn cách kiểm tra (curl, trình duyệt, Search Console, nhật ký máy chủ) và mỗi cách cho biết được gì, không cho biết được gì"
+     ],
+     [
+      "Không có gì cụ thể cho WordPress",
+      "Một bảng về những chỗ website WordPress đặt thông tin sau JavaScript, và thứ tự sửa"
+     ],
+     [
+      "“Tôi dán URL vào AI và bản tóm tắt đúng” bị coi là bằng chứng",
+      "Một trường hợp lời tự thuật của trợ lý mâu thuẫn với nhật ký máy chủ, và cách kiểm tra nhật ký"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Câu trả lời: công cụ AI nào chạy JavaScript (theo những gì đã biết)",
+   "paragraphs": [
+    "Trước hết, HTML ban đầu là văn bản máy chủ của bạn gửi đi đầu tiên. Sau đó trình duyệt chạy JavaScript để tải danh sách, nhúng đánh giá, vẽ bản đồ, v.v. Trình thu thập không thực thi JavaScript sẽ không bao giờ thấy những gì được thêm vào sau.",
+    "OpenAI và Perplexity công bố tên và mục đích của các trình thu thập ([OpenAI: trình thu thập](https://developers.openai.com/api/docs/bots), [Perplexity: trình thu thập](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)). Như Uravation lưu ý, các trang này mô tả mục đích chứ không cam kết gì về JavaScript ([Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/)), nên hành vi thực tế phải suy ra từ các phép đo và thử nghiệm bên ngoài."
+   ],
+   "table": {
+    "head": [
+     "AI",
+     "Vercel (12/2024, lưu lượng trình thu thập)",
+     "Thử nghiệm 2026 (tải trực tiếp một trang)"
+    ],
+    "rows": [
+     [
+      "ChatGPT (GPTBot, OAI-SearchBot, ChatGPT-User)",
+      "Không thực thi JavaScript. Tải tệp JS trong 11,50% số yêu cầu nhưng không chạy",
+      "Chỉ đọc HTML ban đầu trong cả ba thử nghiệm"
+     ],
+     [
+      "Claude (ClaudeBot và các bot khác)",
+      "Không thực thi JavaScript. Tệp JS trong 23,84% số yêu cầu",
+      "Chỉ đọc HTML ban đầu trong cả ba thử nghiệm"
+     ],
+     [
+      "Perplexity (PerplexityBot và các bot khác)",
+      "Không thực thi JavaScript",
+      "Báo giá trị của HTML ban đầu trong thử nghiệm của SearchEngineWorld; yêu cầu trong thử nghiệm của RESONEO bị lỗi định dạng nên không có kết luận"
+     ],
+     [
+      "Gemini / Google",
+      "Dùng hạ tầng của Googlebot, render JavaScript đầy đủ",
+      "Gemini chỉ đọc HTML ban đầu khi tải trực tiếp (ba thử nghiệm). RESONEO suy ra từ nhật ký rằng AI Mode dùng chỉ mục và không tải trực tiếp"
+     ],
+     [
+      "Microsoft Copilot",
+      "(không đề cập)",
+      "Các thử nghiệm mâu thuẫn: một thử nghiệm thấy nó tải script mà không chạy, các thử nghiệm khác thấy nó chạy JavaScript"
+     ],
+     [
+      "Grok",
+      "(không đề cập)",
+      "Có chạy JavaScript trong một số trường hợp, nhưng trong một thử nghiệm vẫn trả lời bằng giá trị của HTML ban đầu"
+     ]
+    ]
+   },
+   "after": [
+    "Nguồn: [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (17/12/2024), [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test) (9/6/2026, 12 trợ lý, mỗi trợ lý một prompt), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (tháng 3 năm 2026, sáu trợ lý), [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) (tháng 1 năm 2026). Trong thử nghiệm của SearchEngineWorld, năm trợ lý (DeepSeek, ERNIE, Qwen, Kimi và Mistral) đã báo được giá trị chỉ có qua JavaScript. Mỗi thử nghiệm dùng một trang tại một thời điểm; kết quả sẽ thay đổi khi các công ty thay đổi hệ thống.",
+    "Google cho biết trong hướng dẫn về tính năng AI tạo sinh rằng họ xử lý JavaScript trừ khi bị chặn ([Google: Tối ưu hóa website cho các tính năng AI tạo sinh](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), 10/7/2026), và Google Tìm kiếm xử lý JavaScript qua thu thập, render và lập chỉ mục ([Google: Kiến thức cơ bản về SEO cho JavaScript](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). Vì vậy, các trang trong chỉ mục của Google có thể được đọc sau khi JavaScript đã chạy. Đừng kỳ vọng điều tương tự từ ChatGPT, Claude hay Perplexity."
+   ]
+  },
+  {
+   "heading": "Kiểm tra 1: xem HTML ban đầu bằng dòng lệnh",
+   "paragraphs": [
+    "Cách kiểm tra đáng tin cậy nhất là lưu HTML máy chủ gửi đi đầu tiên và tìm trong đó những thông tin bạn muốn AI trích dẫn. curl không chạy JavaScript, nên nó thấy gần giống những gì một trình thu thập không render thấy. Hãy thử với các trang bạn muốn được trích dẫn nhất: bảng giá, dịch vụ, FAQ, địa điểm."
+   ],
+   "code": "# 1) Lưu HTML máy chủ trả về đầu tiên (trước khi bất kỳ JavaScript nào chạy)\nURL=\"https://example.com/pricing/\"\ncurl -sS -L --compressed -o initial.html \\\n  -w 'status=%{http_code} final=%{url_effective}\\n' \"$URL\"\n\n# 2) Những thông tin bạn muốn AI trích dẫn có trong HTML đó dưới dạng văn bản không?\nfor WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do\n  if grep -qF \"$WORD\" initial.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 3) Dữ liệu có cấu trúc (JSON-LD) có trong HTML ban đầu không? (0 nghĩa là không)\ngrep -o 'application/ld+json' initial.html | wc -l\n\n# 4) Gửi kèm tên trình thu thập AI thì có nhận lại cùng thông tin không? (chỉ là manh mối)\nfor UA in \"ChatGPT-User/1.0\" \"OAI-SearchBot/1.0\" \"Claude-User/1.0\" \"PerplexityBot/1.0\"; do\n  printf '%-20s ' \"$UA\"\n  curl -sS -L --compressed -A \"$UA\" \"$URL\" | grep -cF '$49'\ndone",
+   "after": [
+    "Bất cứ thứ gì bước 2 báo là MISSING đều được thêm bằng JavaScript, nằm trong hình ảnh, hoặc ở trang khác. Nếu một con số bị tách ra bởi các thẻ như <span>, hãy tìm một đoạn ngắn hơn (ví dụ chỉ “49”).",
+    "Bước 4 chỉ là manh mối. Yêu cầu chỉ mượn tên trình thu thập sẽ đến từ địa chỉ IP khác với trình thu thập thật, nên nhà cung cấp hosting hoặc CDN có thể xử lý khác đi. Nếu nhận được 403 hoặc nội dung khác, hãy kiểm tra các lớp chống bot ([cách kiểm tra CDN hoặc WAF có chặn trình thu thập AI không](/guide/agency-ai-crawler-blocking-audit))."
+   ]
+  },
+  {
+   "heading": "Kiểm tra 2: không cần dòng lệnh",
+   "list": [
+    "Xem mã nguồn: trong Chrome, nhấp chuột phải và chọn “Xem nguồn trang” (Ctrl+U trên Windows, Option+Command+U trên Mac), rồi tìm bằng Ctrl+F (Command+F) giá hoặc số điện thoại của bạn. Đây là HTML ban đầu. Bảng “Kiểm tra” hiển thị trang sau khi JavaScript chạy, nên không phải là phép so sánh đúng.",
+    "Tải trang khi tắt JavaScript: mở DevTools, nhấn Ctrl+Shift+P (Command+Shift+P), gõ “Disable JavaScript”, chọn mục đó và tải lại. Danh sách, đánh giá, bản đồ hay con số nào biến mất là do JavaScript thêm vào. Khi xong, bật lại bằng “Enable JavaScript”.",
+    "Kiểm tra riêng Google: trong Search Console, dùng công cụ Kiểm tra URL, nhấp “Kiểm tra URL trực tiếp”, rồi “Xem trang đã kiểm tra” để thấy HTML sau khi Google xử lý. Đó là góc nhìn của Google, không phải của các công cụ AI khác.",
+    "Hỏi AI là bước kiểm tra cuối, không phải bằng chứng: dán URL vào một trợ lý thì nhanh, nhưng lời tự thuật của nó không đáng tin. Trong thử nghiệm của SearchEngineWorld, Perplexity nói với người dùng rằng nó không truy cập được trang, trong khi máy chủ thử nghiệm ghi nhận một lần tải thành công (HTTP 200) ([SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test))."
+   ]
+  },
+  {
+   "heading": "Kiểm tra 3: xem các lần tải thực tế trong nhật ký máy chủ",
+   "paragraphs": [
+    "Nếu đọc được nhật ký truy cập của máy chủ, hãy đếm những URL mà trình thu thập AI thực sự đã yêu cầu. Hầu hết bảng điều khiển hosting đều cho phép tải nhật ký về."
+   ],
+   "code": "# Trình thu thập AI đã yêu cầu gì? (định dạng log combined, đường dẫn ở cột 7)\n# Yêu cầu tới tệp .js hoặc /wp-json/ sau trang KHÔNG chứng minh script đã chạy.\ngrep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \\\n  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30",
+   "after": [
+    "Một yêu cầu tới tệp .js sau trang không chứng minh script đã chạy. Trong dữ liệu của Vercel, trình thu thập của ChatGPT và Claude đã tải tệp JavaScript nhưng không thực thi chúng ([Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)). Nhật ký cho bạn biết trình thu thập có ghé không và bạn đã trả về gì, không hơn."
+   ]
+  },
+  {
+   "heading": "Những chỗ website WordPress giấu thông tin sau JavaScript",
+   "paragraphs": [
+    "WordPress dựng nội dung bài viết và trang thành HTML trên máy chủ (bằng PHP), nên văn bản thân bài thông thường nằm trong HTML ban đầu. Rủi ro nằm ở những gì plugin, widget và nội dung nhúng của bên thứ ba thêm vào sau. Hãy duyệt bảng này trên website của bạn bằng các cách kiểm tra ở trên."
+   ],
+   "table": {
+    "head": [
+     "Ở đâu",
+     "Điều thường xảy ra",
+     "Cách sửa"
+    ],
+    "rows": [
+     [
+      "Tab và accordion (ví dụ nút bật/tắt FAQ)",
+      "Thường văn bản có trong HTML và chỉ bị ẩn bằng CSS. Nếu câu trả lời chỉ tải sau khi nhấp, thì nó không có",
+      "Tìm văn bản câu trả lời trong mã nguồn. Khối Details gốc giữ nội dung trong HTML"
+     ],
+     [
+      "“Tải thêm”, cuộn vô hạn và danh sách có bộ lọc (giá, thực đơn, tin đăng, dự án tiêu biểu)",
+      "Chỉ vài mục đầu có trong HTML; phần còn lại tải sau",
+      "Đặt thêm giá và điều kiện chính vào một bảng trong thân bài. Cho phép truy cập các mục tiếp theo qua URL phân trang"
+     ],
+     [
+      "Đánh giá nhúng, Instagram, Google Maps, widget đặt chỗ",
+      "Hiển thị bằng script hoặc iframe của bên thứ ba, nên không thuộc văn bản của trang bạn",
+      "Viết những điều cốt lõi (giờ, địa chỉ, quy định đặt chỗ) thành văn bản trong thân bài ([hướng dẫn trang đặt chỗ](/guide/booking-page-ai-search))"
+     ],
+     [
+      "Dữ liệu có cấu trúc (JSON-LD) thêm qua Google Tag Manager",
+      "Được thêm bằng JavaScript nên không có trong HTML ban đầu",
+      "Xuất từ máy chủ qua theme, plugin SEO hoặc plugin schema"
+     ],
+     [
+      "Số đếm tăng dần, slider, văn bản trong pop-up",
+      "Tùy cách xây dựng, HTML ban đầu có thể chứa “0” hoặc không có gì",
+      "Tìm con số bằng Kiểm tra 1. Nếu thiếu, hãy nêu cùng thông tin đó trong thân bài"
+     ],
+     [
+      "Văn bản vẽ bằng CSS ::before/::after, chữ trong hình ảnh (banner giá)",
+      "Khó đọc như văn bản vì những lý do ngoài JavaScript. Trong thử nghiệm của Writesonic, không trợ lý nào trong sáu trợ lý đọc được văn bản ::before/::after",
+      "Viết giá và điều kiện thành văn bản thân bài; đặt alt mô tả cho hình ảnh"
+     ],
+     [
+      "WordPress headless (WordPress làm kho nội dung, giao diện bằng React hoặc Next.js)",
+      "Nếu giao diện dựng trang trong trình duyệt, HTML ban đầu gần như trống",
+      "Dùng render phía máy chủ (SSR) hoặc tạo trang tĩnh (SSG). Vercel cũng khuyên render phía máy chủ cho nội dung quan trọng"
+     ],
+     [
+      "Kiểm tra bot yêu cầu JavaScript (thử thách của CDN hoặc plugin bảo mật)",
+      "Trình thu thập chỉ bao giờ thấy trang thử thách",
+      "Kiểm tra cách trình thu thập tìm kiếm AI được xử lý ([cách kiểm tra](/guide/agency-ai-crawler-blocking-audit))"
+     ]
+    ]
+   },
+   "after": [
+    "Về văn bản bị ẩn: trong thử nghiệm của Writesonic, văn bản ẩn bằng CSS display:none được năm trong sáu trợ lý đọc ([Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)). Bản thân nút bật/tắt không phải vấn đề; điều quan trọng là văn bản câu trả lời có nằm trong HTML hay không."
+   ]
+  },
+  {
+   "heading": "Thứ tự sửa",
+   "list": [
+    "Quyết định những thông tin bạn muốn AI dùng để trả lời: giá đã gồm thuế, giờ mở cửa và ngày nghỉ, khu vực phục vụ, câu trả lời FAQ, thông tin cơ bản về công ty. Từ năm đến mười mục mỗi trang.",
+    "Dùng Kiểm tra 1 hoặc 2 để xem từng thông tin có trong HTML ban đầu không. Nếu không, trước hết hãy viết nó thành văn bản trong thân bài. Đó là cách sửa đơn giản nhất và hiệu quả với mọi công cụ AI.",
+    "Cho dữ liệu có cấu trúc và llms.txt xuất từ máy chủ. Nếu bạn thêm chúng qua trình quản lý thẻ, hãy chuyển sang theme hoặc plugin.",
+    "Có thể giữ nội dung nhúng và danh sách động nếu muốn, nhưng hãy thêm điểm chính của chúng vào thân bài. Tránh phục vụ bot nội dung khác: điều đó khiến những gì người dùng thấy và những gì AI đọc dần lệch nhau. Hãy gửi cùng một HTML cho mọi người.",
+    "Nếu website là headless hoặc dựng trong trình duyệt, hãy hỏi lập trình viên xem có thể chuyển sang render phía máy chủ hoặc HTML dựng sẵn không.",
+    "Sau khi sửa, chạy lại Kiểm tra 1 đến 3 và ghi lại bạn đã thay đổi gì và khi nào. Đo lại sự xuất hiện trên AI bằng cùng các câu hỏi ([cách đo mức hiển thị trên AI](/guide/measure-ai-visibility))."
+   ]
+  },
+  {
+   "heading": "Các bước trên WordPress với Nurevo AEO",
+   "paragraphs": [
+    "Plugin miễn phí [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) tạo dữ liệu có cấu trúc (JSON-LD) và llms.txt ngay trên máy chủ của bạn. JSON-LD được ghi vào HTML của trang, nên cả những trình thu thập không bao giờ chạy JavaScript vẫn nhận được, và khối Nurevo FAQ cũng được render thành HTML trên máy chủ."
+   ],
+   "list": [
+    "Cài đặt plugin và nhập thông tin doanh nghiệp (tên, địa chỉ, điện thoại, giờ, dịch vụ). Plugin chỉ điền những gì còn thiếu, và hoạt động song song với Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK và VK All in One Expansion Unit mà không xuất trùng dữ liệu có cấu trúc.",
+    "Tải một trang công khai bằng Kiểm tra 1 và xác nhận có application/ld+json và /llms.txt mở được.",
+    "Nếu bạn cũng đang thêm cùng dữ liệu có cấu trúc qua trình quản lý thẻ, chỉ giữ lại một trong hai.",
+    "Viết FAQ bằng khối Nurevo FAQ (hoặc trong thân bài) và dùng Kiểm tra 2 để xác nhận văn bản câu trả lời có trong mã nguồn.",
+    "Thẻ trình duyệt của Nurevo tắt theo mặc định và không dùng cho AEO. Bạn có thể để tắt."
+   ],
+   "after": [
+    "Các gói: Free (USD 0), Standard (USD 20/tháng) và Pro (từ USD 99/tháng). Pro đo việc bạn có xuất hiện trong câu trả lời của AI không (hiện trên Perplexity, đang beta). [Công cụ kiểm tra miễn phí](/check) cho thấy tình trạng trang chủ, robots.txt và llms.txt của bạn."
+   ]
+  },
+  {
+   "heading": "Danh sách kiểm tra",
+   "list": [
+    "Với mỗi trang muốn được trích dẫn, bạn đã liệt kê năm đến mười thông tin AI nên dùng để trả lời",
+    "Những thông tin đó có trong mã nguồn trang (HTML ban đầu) dưới dạng văn bản",
+    "Giá, giờ và thông tin liên hệ vẫn còn khi tải trang với JavaScript bị tắt",
+    "Dữ liệu có cấu trúc (JSON-LD) có trong HTML ban đầu, không chỉ được thêm qua trình quản lý thẻ",
+    "/llms.txt mở được và được cập nhật",
+    "Điểm chính của đánh giá nhúng, bản đồ, widget đặt chỗ và nguồn cấp mạng xã hội cũng có trong thân bài",
+    "Các điều kiện quan trọng trong danh sách “tải thêm” cũng có trong một bảng ở thân bài",
+    "Không có giá hay điều kiện nào chỉ nằm trong hình ảnh hoặc trang trí CSS",
+    "Yêu cầu mang tên trình thu thập AI nhận được cùng nội dung (không 403, không trang thử thách)",
+    "Bạn đã ghi lại ngày và các thay đổi, và đã lên lịch đo lại bằng cùng các câu hỏi"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Google AI Overviews và AI Mode có đọc nội dung thêm bằng JavaScript không?",
+   "a": "Google cho biết họ xử lý JavaScript trừ khi bị chặn. Đừng kỳ vọng điều tương tự từ ChatGPT, Claude hay Perplexity, nên hãy giữ thông tin quan trọng trong cả HTML ban đầu."
+  },
+  {
+   "q": "AI có bỏ sót câu trả lời FAQ ẩn trong accordion không?",
+   "a": "Nếu văn bản câu trả lời có trong HTML và chỉ bị ẩn bằng CSS, nó có thể được đọc. Nếu nó chỉ tải sau khi nhấp, thì nó không có ở đó. Hãy tìm văn bản câu trả lời trong mã nguồn trang để chắc chắn."
+  },
+  {
+   "q": "Dữ liệu có cấu trúc thêm qua Google Tag Manager có bị lãng phí không?",
+   "a": "Google, vốn xử lý JavaScript, có thể đọc được, nhưng các trình thu thập không chạy JavaScript thì không. Xuất nó từ máy chủ qua theme hoặc plugin sẽ đến được cả hai."
+  },
+  {
+   "q": "Website WordPress xây bằng page builder có an toàn không?",
+   "a": "Hầu hết page builder tạo HTML trên máy chủ, nên văn bản và tiêu đề thông thường có trong HTML ban đầu. Tuy vậy, một số widget và nội dung nhúng tải sau, nên hãy kiểm tra từng thành phần bằng Kiểm tra 1 hoặc 2."
+  },
+  {
+   "q": "Nếu công bố llms.txt, tôi có thể bỏ qua vấn đề JavaScript không?",
+   "a": "Không. llms.txt hữu ích như một bản hướng dẫn về website, nhưng AI thường trích dẫn từng trang riêng lẻ. Thông tin cần có trong HTML ban đầu của những trang đó trước đã."
+  },
+  {
+   "q": "Tôi dán URL vào ChatGPT và bản tóm tắt đúng. Vậy là ổn chứ?",
+   "a": "Một lần thành công không có nghĩa các trang khác hay những ngày khác sẽ như vậy. Lời tự thuật của trợ lý từng mâu thuẫn với nhật ký máy chủ, nên mã nguồn trang và nhật ký truy cập mới là cách kiểm tra đáng tin cậy."
+  },
+  {
+   "q": "Nếu thông tin có trong HTML ban đầu, tôi sẽ xuất hiện trong câu trả lời của AI chứ?",
+   "a": "Điều đó không thể đảm bảo. Nó chỉ đáp ứng điều kiện tiên quyết để được đọc; câu trả lời của AI thay đổi theo ngày, cách diễn đạt và những gì các website khác nói. Hãy đo lại bằng cùng các câu hỏi sau khi sửa."
+  }
+ ],
+ "relatedHeading": "Hướng dẫn liên quan",
+ "cta": {
+  "heading": "Kiểm tra AI thấy được gì trên website của bạn",
+  "body": "Công cụ kiểm tra miễn phí không cần đăng ký: nhập URL để xem tình trạng dữ liệu có cấu trúc, llms.txt và quyền truy cập của trình thu thập AI. Trên WordPress, plugin miễn phí xuất dữ liệu có cấu trúc và llms.txt từ máy chủ của bạn.",
+  "label": "Kiểm tra khả năng đọc của AI miễn phí",
+  "href": "/check",
+  "secondary": {
+   "label": "Dùng thử plugin miễn phí",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT, GPTBot và OAI-SearchBot là nhãn hiệu của OpenAI; Claude của Anthropic; Perplexity của Perplexity AI; Google, Gemini và Chrome của Google LLC; Microsoft Copilot của Microsoft; Grok của xAI; Vercel và Next.js của Vercel, Inc.; Cloudflare của Cloudflare, Inc. WordPress là nhãn hiệu của WordPress Foundation. Các tên sản phẩm khác là nhãn hiệu của các chủ sở hữu tương ứng. Nurevo không liên kết với và không được các công ty này bảo trợ."
+}

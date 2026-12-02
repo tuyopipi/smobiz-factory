@@ -1,0 +1,269 @@
+{
+ "title": "Rulează crawlerele AI JavaScript? Ce vede de fapt ChatGPT | Nurevo",
+ "description": "Testele arată că ChatGPT, Claude și Perplexity nu rulează JavaScript. Cum verificați HTML-ul inițial citit de AI, unde ascunde WordPress informații și soluții.",
+ "h1": "Rulează crawlerele AI JavaScript? Cum verificați ce văd de fapt ChatGPT și Perplexity pe site-ul dumneavoastră",
+ "lead": "Planificați ca și cum ChatGPT, Claude și Perplexity ar citi doar HTML-ul inițial al paginii, adică textul pe care serverul îl trimite înainte să ruleze vreun JavaScript. Analiza Vercel din 2024 și mai multe teste din 2026 au constatat că aceste crawlere și asistenți nu executau JavaScript. Google (AI Overviews, AI Mode) procesează JavaScript prin fluxul său de căutare, dar dacă vreți ca alte instrumente AI să citeze prețurile, programul, zona deservită sau răspunsurile la întrebări frecvente, puneți aceste informații în HTML-ul inițial, ca text simplu. Acest ghid arată cum să verificați și unde tind site-urile WordPress să ascundă informații în spatele JavaScript.",
+ "intro": [
+  "Scris pe 26 noiembrie 2026 (JST). Se adresează celor care își administrează propriul site și agențiilor care construiesc sau întrețin site-uri. Comenzile rulează într-un terminal; există și verificări care nu necesită comenzi.",
+  "Companiile AI își schimbă sistemele fără anunț, iar testele citate aici surprind fiecare un singur moment. Răspunsurile AI variază și ele în funcție de zi și de formulare. Prezența informațiilor în HTML-ul inițial este o condiție prealabilă pentru a fi citit, nu o garanție că veți apărea în răspunsurile AI."
+ ],
+ "sections": [
+  {
+   "heading": "Ce acoperă articolele de top și ce le scapă",
+   "paragraphs": [
+    "Pe 26 noiembrie 2026 am citit patru articole în japoneză și opt în engleză care se clasează pentru căutări precum „do AI crawlers render JavaScript”: în japoneză, [Ahrefs](https://ahrefs.com/ja/aeo/technical-aeo) (28 sep. 2026), [Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/) (actualizat pe 5 sep.), [traducerea Moz de pe Web Tan Forum](https://webtan.impress.co.jp/e/2026/06/29/52793) (29 iun.) și [Kinsta](https://kinsta.com/jp/blog/aeo-wordpress/) (15 iun.); în engleză, [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler), [Hall](https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering), [searchVIU](https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/) (actualizat pe 3 nov.), [Advanced Web Ranking](https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read) (20 aug.), [Go Fish Digital](https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/) (11 sep.), precum și testele realizate de [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) și [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html).",
+    "În linii mari, sunt de acord că principalele crawlere AI nu rulează JavaScript și că conținutul esențial trebuie randat pe server. Mai multe lucruri sunt tratate superficial sau lipsesc:"
+   ],
+   "table": {
+    "head": [
+     "Ce lipsește",
+     "Ce adaugă acest ghid"
+    ],
+    "rows": [
+     [
+      "Multe se bazează pe o singură sursă, analiza Vercel din decembrie 2024",
+      "Un tabel care o pune alături de trei teste din 2026, inclusiv acolo unde testele nu concordă"
+     ],
+     [
+      "Indexul Google și o preluare live de către Gemini sunt tratate ca fiind același lucru",
+      "O separare clară între „citit dintr-un index” și „preluat live”"
+     ],
+     [
+      "Verificarea se reduce la „vizualizați sursa”",
+      "Patru verificări (curl, browser, Search Console, jurnalele serverului) și ce poate și ce nu poate spune fiecare"
+     ],
+     [
+      "Niciun detaliu specific WordPress",
+      "Un tabel cu locurile în care site-urile WordPress pun informații în spatele JavaScript și ordinea în care le remediați"
+     ],
+     [
+      "„Am lipit URL-ul în AI și rezumatul a fost corect” este tratat drept dovadă",
+      "Un caz în care relatarea asistentului a contrazis jurnalul serverului și cum verificați jurnalul"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Răspunsul: ce instrumente AI rulează JavaScript (din câte se știe)",
+   "paragraphs": [
+    "Mai întâi, HTML-ul inițial este textul pe care serverul îl trimite primul. Apoi browserul rulează JavaScript pentru a încărca liste, a încorpora recenzii, a desena hărți și așa mai departe. Un crawler care nu execută JavaScript nu vede niciodată ce s-a adăugat ulterior.",
+    "OpenAI și Perplexity publică numele și scopurile crawlerelor lor ([OpenAI: crawlere](https://developers.openai.com/api/docs/bots), [Perplexity: crawlere](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)). După cum observă Uravation, aceste pagini descriu scopuri, fără să promită ceva despre JavaScript ([Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/)), așa că comportamentul real trebuie dedus din măsurători și teste externe."
+   ],
+   "table": {
+    "head": [
+     "AI",
+     "Vercel (dec. 2024, traficul crawlerelor)",
+     "Teste din 2026 (preluarea live a unei pagini)"
+    ],
+    "rows": [
+     [
+      "ChatGPT (GPTBot, OAI-SearchBot, ChatGPT-User)",
+      "Nu execută JavaScript. Preia fișiere JS în 11,50% din cereri, fără să le ruleze",
+      "A citit doar HTML-ul inițial în toate cele trei teste"
+     ],
+     [
+      "Claude (ClaudeBot și altele)",
+      "Nu execută JavaScript. Fișiere JS în 23,84% din cereri",
+      "A citit doar HTML-ul inițial în toate cele trei teste"
+     ],
+     [
+      "Perplexity (PerplexityBot și altele)",
+      "Nu execută JavaScript",
+      "A raportat valoarea din HTML-ul inițial în testul SearchEngineWorld; cererile din testul RESONEO au fost defectuoase, deci niciun verdict"
+     ],
+     [
+      "Gemini / Google",
+      "Folosește infrastructura Googlebot, cu randare JavaScript completă",
+      "Gemini a citit doar HTML-ul inițial la preluarea live (trei teste). RESONEO a dedus din jurnale că AI Mode a folosit indexul și nu a preluat pagina live"
+     ],
+     [
+      "Microsoft Copilot",
+      "(neacoperit)",
+      "Testele nu concordă: unul a văzut că preia scriptul fără să-l ruleze, altele că rulează JavaScript"
+     ],
+     [
+      "Grok",
+      "(neacoperit)",
+      "A rulat JavaScript în unele cazuri, dar într-un test a răspuns totuși cu valoarea din HTML-ul inițial"
+     ]
+    ]
+   },
+   "after": [
+    "Surse: [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (17 dec. 2024), [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test) (9 iun. 2026, 12 asistenți, câte un prompt fiecare), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (martie 2026, șase asistenți), [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) (ianuarie 2026). În testul SearchEngineWorld, cinci asistenți (DeepSeek, ERNIE, Qwen, Kimi și Mistral) au raportat totuși valoarea disponibilă doar prin JavaScript. Fiecare test a folosit o singură pagină, într-un singur moment; rezultatele se vor schimba când companiile își vor schimba sistemele.",
+    "Google spune în ghidul său despre funcțiile AI generative că procesează JavaScript, dacă acesta nu este blocat ([Google: Optimizing your website for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), 10 iulie 2026), iar Google Search gestionează JavaScript prin accesare cu crawlere, randare și indexare ([Google: JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). Prin urmare, paginile din indexul Google pot fi citite după ce JavaScript a rulat. Nu vă așteptați la același lucru de la ChatGPT, Claude sau Perplexity."
+   ]
+  },
+  {
+   "heading": "Verificarea 1: priviți HTML-ul inițial din linia de comandă",
+   "paragraphs": [
+    "Cea mai sigură verificare este să salvați HTML-ul pe care serverul îl trimite primul și să căutați în el informațiile pe care vreți ca AI să le citeze. curl nu rulează JavaScript, așa că vede aproximativ ce vede un crawler care nu randează. Încercați pe paginile pe care vreți cel mai mult să fie citate: prețuri, servicii, întrebări frecvente, locație."
+   ],
+   "code": "# 1) Save the HTML the server returns first (before any JavaScript runs)\nURL=\"https://example.com/pricing/\"\ncurl -sS -L --compressed -o initial.html \\\n  -w 'status=%{http_code} final=%{url_effective}\\n' \"$URL\"\n\n# 2) Are the facts you want AI to quote present as text in that HTML?\nfor WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do\n  if grep -qF \"$WORD\" initial.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 3) Is structured data (JSON-LD) in the initial HTML? (0 means no)\ngrep -o 'application/ld+json' initial.html | wc -l\n\n# 4) Does the same fact come back when you send an AI crawler's name? (a clue only)\nfor UA in \"ChatGPT-User/1.0\" \"OAI-SearchBot/1.0\" \"Claude-User/1.0\" \"PerplexityBot/1.0\"; do\n  printf '%-20s ' \"$UA\"\n  curl -sS -L --compressed -A \"$UA\" \"$URL\" | grep -cF '$49'\ndone",
+   "after": [
+    "Tot ce pasul 2 raportează ca MISSING este adăugat prin JavaScript, se află într-o imagine sau se găsește pe altă pagină. Dacă un număr este împărțit de etichete precum <span>, căutați o bucată mai scurtă (de exemplu, doar „49”).",
+    "Pasul 4 este doar un indiciu. O cerere care doar folosește numele unui crawler vine de la o altă adresă IP decât crawlerul real, așa că gazda sau CDN-ul o pot trata diferit. Dacă primiți 403 sau un conținut diferit, verificați straturile de protecție împotriva boților ([cum verificați dacă un CDN sau WAF blochează crawlerele AI](/guide/agency-ai-crawler-blocking-audit))."
+   ]
+  },
+  {
+   "heading": "Verificarea 2: fără linia de comandă",
+   "list": [
+    "Vizualizați sursa: în Chrome, faceți clic dreapta și alegeți „Vizualizați sursa paginii” (Ctrl+U pe Windows, Option+Command+U pe Mac), apoi căutați cu Ctrl+F (Command+F) prețul sau numărul de telefon. Acesta este HTML-ul inițial. Panoul „Inspectați” arată pagina după JavaScript, deci nu este comparația potrivită.",
+    "Încărcați pagina cu JavaScript dezactivat: cu DevTools deschis, apăsați Ctrl+Shift+P (Command+Shift+P), tastați „Disable JavaScript”, selectați opțiunea și reîncărcați. Listele, recenziile, hărțile sau numerele care dispar sunt adăugate prin JavaScript. Când ați terminat, reveniți cu „Enable JavaScript”.",
+    "Verificați Google separat: în Search Console, folosiți Inspecția adresei URL, faceți clic pe „Testați adresa URL live”, apoi pe „Vedeți pagina testată” pentru a vedea HTML-ul după ce Google l-a procesat. Aceasta este perspectiva Google, nu a altor instrumente AI.",
+    "Întrebarea adresată unui AI este o ultimă verificare, nu o dovadă: să lipiți un URL într-un asistent e rapid, dar relatarea lui nu este de încredere. În testul SearchEngineWorld, Perplexity i-a spus utilizatorului că nu poate accesa pagina, în timp ce serverul de test a înregistrat o preluare reușită (HTTP 200) ([SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test))."
+   ]
+  },
+  {
+   "heading": "Verificarea 3: vedeți preluările reale în jurnalul serverului",
+   "paragraphs": [
+    "Dacă aveți acces la jurnalul de acces al serverului, numărați ce URL-uri au cerut efectiv crawlerele AI. Majoritatea panourilor de control ale găzduirii permit descărcarea jurnalului."
+   ],
+   "code": "# What did AI crawlers request? (combined log format, path in column 7)\n# A request for a .js file or /wp-json/ after the page is NOT proof the script ran.\ngrep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \\\n  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30",
+   "after": [
+    "O cerere pentru un fișier .js după pagină nu dovedește că scriptul a rulat. În datele Vercel, crawlerele ChatGPT și Claude au preluat fișiere JavaScript, dar nu le-au executat ([Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)). Un jurnal vă spune dacă a venit un crawler și ce i-ați returnat, nimic mai mult."
+   ]
+  },
+  {
+   "heading": "Unde ascund site-urile WordPress informații în spatele JavaScript",
+   "paragraphs": [
+    "WordPress construiește conținutul articolelor și paginilor în HTML pe server (în PHP), așa că textul obișnuit din corpul paginii se află în HTML-ul inițial. Riscul este în ce adaugă ulterior pluginurile, widgeturile și elementele încorporate de la terți. Parcurgeți acest tabel pe propriul site, folosind verificările de mai sus."
+   ],
+   "table": {
+    "head": [
+     "Unde",
+     "Ce se întâmplă de obicei",
+     "Soluție"
+    ],
+    "rows": [
+     [
+      "File și acordeoane (de ex. comutatoarele pentru întrebări frecvente)",
+      "De obicei textul este în HTML și doar ascuns cu CSS. Dacă răspunsul se încarcă abia după un clic, nu este",
+      "Căutați textul răspunsului în sursă. Blocul de bază Details își păstrează conținutul în HTML"
+     ],
+     [
+      "„Încarcă mai multe”, derulare infinită și liste filtrate (prețuri, meniuri, anunțuri, studii de caz)",
+      "Doar primele câteva elemente sunt în HTML; restul se încarcă ulterior",
+      "Puneți și într-un tabel în corpul paginii prețurile și condițiile esențiale. Faceți elementele suplimentare accesibile prin URL-uri paginate"
+     ],
+     [
+      "Recenzii încorporate, Instagram, Google Maps, widgeturi de rezervare",
+      "Sunt afișate de scripturi sau iframe-uri terțe, deci nu fac parte din textul paginii",
+      "Scrieți esențialul (program, adresă, reguli de rezervare) ca text în corpul paginii ([ghidul pentru pagina de rezervări](/guide/booking-page-ai-search))"
+     ],
+     [
+      "Date structurate (JSON-LD) adăugate prin Google Tag Manager",
+      "Sunt adăugate prin JavaScript, deci nu sunt în HTML-ul inițial",
+      "Generați-le de pe server prin temă, pluginul SEO sau un plugin de schema"
+     ],
+     [
+      "Numere animate care cresc, slidere, text din ferestre pop-up",
+      "În funcție de implementare, HTML-ul inițial poate conține „0” sau nimic",
+      "Căutați numărul cu Verificarea 1. Dacă lipsește, menționați aceeași informație în corpul paginii"
+     ],
+     [
+      "Text desenat cu CSS ::before/::after, text în imagini (bannere cu prețuri)",
+      "Greu de citit ca text din alte motive decât JavaScript. În testul Writesonic, niciunul dintre cei șase asistenți nu a citit textul din ::before/::after",
+      "Scrieți prețurile și condițiile ca text în corpul paginii; dați imaginilor un text alternativ descriptiv"
+     ],
+     [
+      "WordPress headless (WordPress ca depozit de conținut, front-end în React sau Next.js)",
+      "Dacă front-end-ul construiește paginile în browser, HTML-ul inițial este aproape gol",
+      "Folosiți randarea pe server (SSR) sau generarea statică (SSG). Și Vercel recomandă randarea pe server pentru conținutul esențial"
+     ],
+     [
+      "Verificări anti-bot care necesită JavaScript (provocări ale CDN-ului sau ale pluginurilor de securitate)",
+      "Crawlerul vede doar pagina de provocare",
+      "Verificați cum sunt tratate crawlerele de căutare AI ([cum verificați](/guide/agency-ai-crawler-blocking-audit))"
+     ]
+    ]
+   },
+   "after": [
+    "Despre textul ascuns: în testul Writesonic, textul ascuns cu CSS display:none a fost citit de cinci din șase asistenți ([Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)). Comutatoarele nu sunt problema în sine; ce contează este dacă textul răspunsului se află în HTML."
+   ]
+  },
+  {
+   "heading": "Ordinea în care remediați",
+   "list": [
+    "Decideți cu ce informații vreți să răspundă AI: prețuri cu taxe incluse, program și zile închise, zona deservită, răspunsuri la întrebări frecvente, date de bază despre companie. Cinci până la zece pe pagină.",
+    "Folosiți Verificarea 1 sau 2 pentru a vedea dacă fiecare informație se află în HTML-ul inițial. Dacă nu, scrieți-o mai întâi ca text în corpul paginii. Este cea mai simplă soluție și funcționează pentru orice instrument AI.",
+    "Faceți ca datele structurate și llms.txt să provină de pe server. Dacă le adăugați printr-un tag manager, mutați-le în temă sau într-un plugin.",
+    "Păstrați, dacă doriți, elementele încorporate și listele dinamice, dar adăugați punctele lor esențiale în corpul paginii. Evitați să serviți boților alt conținut: astfel, ce văd oamenii și ce citește AI ajung să difere. Trimiteți tuturor același HTML.",
+    "Dacă site-ul este headless sau construit în browser, întrebați dezvoltatorul dacă poate trece la randare pe server sau la HTML generat dinainte.",
+    "După remediere, rulați din nou Verificările 1-3 și notați ce ați schimbat și când. Măsurați din nou aparițiile în AI cu aceleași întrebări ([cum să măsurați vizibilitatea în AI](/guide/measure-ai-visibility))."
+   ]
+  },
+  {
+   "heading": "Pași în WordPress cu Nurevo AEO",
+   "paragraphs": [
+    "Pluginul gratuit [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) construiește datele structurate (JSON-LD) și llms.txt pe propriul server. JSON-LD este scris în HTML-ul paginii, așa că îl primesc și crawlerele care nu rulează niciodată JavaScript, iar blocul Nurevo FAQ este și el randat în HTML pe server."
+   ],
+   "list": [
+    "Instalați pluginul și introduceți datele afacerii (nume, adresă, telefon, program, servicii). Completează doar ce lipsește și funcționează împreună cu Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK și VK All in One Expansion Unit fără a dubla datele structurate.",
+    "Preluați o pagină publică cu Verificarea 1 și confirmați că application/ld+json este prezent și că /llms.txt se deschide.",
+    "Dacă adăugați aceleași date structurate și printr-un tag manager, păstrați doar una dintre cele două variante.",
+    "Scrieți întrebările frecvente cu blocul Nurevo FAQ (sau în corpul paginii) și folosiți Verificarea 2 pentru a confirma că textul răspunsului se află în sursă.",
+    "Eticheta de browser Nurevo este dezactivată implicit și nu este folosită pentru AEO. O puteți lăsa dezactivată."
+   ],
+   "after": [
+    "Planuri: Free (0 USD), Standard (20 USD/lună) și Pro (de la 99 USD/lună). Pro măsoară dacă apăreți în răspunsurile AI (momentan pe Perplexity, în beta). [Verificarea gratuită](/check) arată starea paginii principale, a robots.txt și a llms.txt."
+   ]
+  },
+  {
+   "heading": "Listă de verificare",
+   "list": [
+    "Pentru fiecare pagină pe care vreți să fie citată, ați listat cinci până la zece informații cu care ar trebui să răspundă AI",
+    "Aceste informații se află ca text în sursa paginii (HTML-ul inițial)",
+    "Prețurile, programul și datele de contact rămân când pagina se încarcă cu JavaScript dezactivat",
+    "Datele structurate (JSON-LD) se află în HTML-ul inițial, nu sunt adăugate doar printr-un tag manager",
+    "/llms.txt se deschide și este actualizat",
+    "Punctele esențiale din recenziile încorporate, hărți, widgeturile de rezervare și fluxurile sociale se află și în corpul paginii",
+    "Condițiile importante din listele „Încarcă mai multe” se află și într-un tabel în corpul paginii",
+    "Niciun preț sau condiție nu există doar într-o imagine sau într-un decor CSS",
+    "Cererile cu nume de crawlere AI primesc același conținut (fără 403, fără pagină de provocare)",
+    "Ați notat data și modificările și ați programat o nouă măsurare cu aceleași întrebări"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Citesc Google AI Overviews și AI Mode conținutul adăugat prin JavaScript?",
+   "a": "Google spune că procesează JavaScript, dacă acesta nu este blocat. Nu vă așteptați la același lucru de la ChatGPT, Claude sau Perplexity, așa că păstrați informațiile esențiale și în HTML-ul inițial."
+  },
+  {
+   "q": "Va rata AI răspunsurile la întrebări frecvente ascunse într-un acordeon?",
+   "a": "Dacă textul răspunsului se află în HTML și este doar ascuns cu CSS, poate fi citit. Dacă se încarcă abia după un clic, nu este acolo. Pentru siguranță, căutați textul răspunsului în sursa paginii."
+  },
+  {
+   "q": "Sunt irosite datele structurate adăugate prin Google Tag Manager?",
+   "a": "Google, care procesează JavaScript, le poate citi, dar crawlerele care nu rulează JavaScript nu le vor citi. Dacă le generați de pe server prin temă sau un plugin, ajung la ambele."
+  },
+  {
+   "q": "Este sigur un site WordPress construit cu un page builder?",
+   "a": "Majoritatea page builderelor generează HTML pe server, așa că textul obișnuit și titlurile se află în HTML-ul inițial. Totuși, unele widgeturi și elemente încorporate se încarcă ulterior, așa că verificați fiecare componentă cu Verificarea 1 sau 2."
+  },
+  {
+   "q": "Dacă public llms.txt, pot ignora problema JavaScript?",
+   "a": "Nu. llms.txt ajută ca ghid pentru site, dar AI citează de obicei pagini individuale. Informațiile trebuie să se afle mai întâi în HTML-ul inițial al acelor pagini."
+  },
+  {
+   "q": "Am lipit URL-ul în ChatGPT și rezumatul a fost corect. Sunt în regulă?",
+   "a": "Un singur succes nu înseamnă că alte pagini sau alte zile se vor comporta la fel. Relatările asistenților au contrazis jurnalele serverului, așa că sursa paginii și jurnalul de acces sunt verificările de încredere."
+  },
+  {
+   "q": "Dacă informațiile mele sunt în HTML-ul inițial, voi apărea în răspunsurile AI?",
+   "a": "Nu se poate garanta. Asta îndeplinește doar condiția prealabilă pentru a fi citit; răspunsurile AI se schimbă în funcție de zi, de formulare și de ce spun alte site-uri. După remediere, măsurați din nou cu aceleași întrebări."
+  }
+ ],
+ "relatedHeading": "Ghiduri conexe",
+ "cta": {
+  "heading": "Verificați ce poate vedea AI pe site-ul dumneavoastră",
+  "body": "Verificarea gratuită nu necesită înregistrare: introduceți un URL pentru a vedea starea datelor structurate, a llms.txt și a accesului crawlerelor AI. În WordPress, pluginul gratuit generează datele structurate și llms.txt de pe server.",
+  "label": "Verificați gratuit lizibilitatea pentru AI",
+  "href": "/check",
+  "secondary": {
+   "label": "Încercați pluginul gratuit",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT, GPTBot și OAI-SearchBot sunt mărci comerciale ale OpenAI; Claude, a Anthropic; Perplexity, a Perplexity AI; Google, Gemini și Chrome, ale Google LLC; Microsoft Copilot, a Microsoft; Grok, a xAI; Vercel și Next.js, ale Vercel, Inc.; Cloudflare, a Cloudflare, Inc. WordPress este marcă comercială a WordPress Foundation. Alte nume de produse sunt mărci comerciale ale proprietarilor lor. Nurevo nu este afiliată cu aceste companii și nu este susținută de acestea."
+}

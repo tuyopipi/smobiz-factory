@@ -1,0 +1,269 @@
+{
+ "title": "Izvršavaju li AI botovi JavaScript? Što zapravo vidi ChatGPT | Nurevo",
+ "description": "Testovi pokazuju da ChatGPT, Claude i Perplexity ne izvršavaju JavaScript. Kako provjeriti početni HTML, gdje WordPress skriva podatke i kako to ispraviti.",
+ "h1": "Izvršavaju li AI pretraživački botovi JavaScript? Kako provjeriti što ChatGPT i Perplexity zapravo vide na vašoj web-stranici",
+ "lead": "Planirajte kao da ChatGPT, Claude i Perplexity čitaju samo početni HTML vaše stranice, tj. tekst koji poslužitelj pošalje prije nego što se pokrene ikakav JavaScript. Vercelova analiza iz 2024. i nekoliko testova provedenih 2026. utvrdili su da ti botovi i asistenti nisu izvršavali JavaScript. Google (AI Overviews, AI Mode) obrađuje JavaScript kroz svoj pretraživački proces, ali ako želite da i drugi AI alati navode vaše cijene, radno vrijeme, područje usluge ili odgovore na česta pitanja, stavite te podatke u početni HTML kao običan tekst. Ovaj vodič pokazuje kako to provjeriti i gdje WordPress web-stranice obično skrivaju podatke iza JavaScripta.",
+ "intro": [
+  "Napisano 26. studenoga 2026. (JST). Namijenjeno je onima koji vode vlastitu web-stranicu i agencijama koje izrađuju ili održavaju web-stranice. Naredbe se pokreću u terminalu, a postoje i provjere bez naredbi.",
+  "AI tvrtke mijenjaju svoje sustave bez najave, a svaki ovdje citirani test bilježi jedan trenutak. Odgovori AI-ja razlikuju se i ovisno o danu i formulaciji. Podaci u početnom HTML-u preduvjet su da vas AI uopće pročita, a ne jamstvo pojavljivanja u odgovorima AI-ja."
+ ],
+ "sections": [
+  {
+   "heading": "Što pokrivaju najbolji članci, a što im nedostaje",
+   "paragraphs": [
+    "26. studenoga 2026. pročitali smo četiri japanska i osam engleskih članaka koji se rangiraju za upite poput „do AI crawlers render JavaScript“: na japanskom [Ahrefs](https://ahrefs.com/ja/aeo/technical-aeo) (28. ruj. 2026.), [Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/) (ažurirano 5. ruj.), [prijevod Moza na Web Tan Forumu](https://webtan.impress.co.jp/e/2026/06/29/52793) (29. lip.) i [Kinsta](https://kinsta.com/jp/blog/aeo-wordpress/) (15. lip.); na engleskom [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler), [Hall](https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering), [searchVIU](https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/) (ažurirano 3. stu.), [Advanced Web Ranking](https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read) (20. kol.), [Go Fish Digital](https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/) (11. ruj.) te testove [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) i [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html).",
+    "Uglavnom se slažu da glavni AI pretraživački botovi ne izvršavaju JavaScript i da ključni sadržaj treba renderirati na poslužitelju. Nekoliko stvari obrađeno je površno ili nedostaje:"
+   ],
+   "table": {
+    "head": [
+     "Što nedostaje",
+     "Što dodaje ovaj vodič"
+    ],
+    "rows": [
+     [
+      "Mnogi se oslanjaju na jedan izvor, Vercelovu analizu iz prosinca 2024.",
+      "Tablicu koja je stavlja uz bok trima testovima iz 2026., uključujući mjesta gdje se testovi razilaze"
+     ],
+     [
+      "Googleov indeks i dohvat uživo putem Geminija tretiraju se kao ista stvar",
+      "Jasnu razliku između „pročitano iz indeksa“ i „dohvaćeno uživo“"
+     ],
+     [
+      "Provjera se svodi na „pogledajte izvorni kod“",
+      "Četiri provjere (curl, preglednik, Search Console, zapisnici poslužitelja) i što svaka može, a što ne može pokazati"
+     ],
+     [
+      "Bez specifičnosti za WordPress",
+      "Tablicu mjesta na kojima WordPress web-stranice stavljaju podatke iza JavaScripta i redoslijed ispravaka"
+     ],
+     [
+      "„Zalijepio sam URL u AI i sažetak je bio točan“ smatra se dokazom",
+      "Slučaj u kojem je vlastita izjava asistenta proturječila zapisniku poslužitelja i kako provjeriti zapisnik"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Odgovor: koji AI alati izvršavaju JavaScript (koliko je poznato)",
+   "paragraphs": [
+    "Prvo: početni HTML je tekst koji vaš poslužitelj prvi pošalje. Preglednik zatim izvršava JavaScript kako bi učitao popise, ugradio recenzije, iscrtao karte i slično. Bot koji ne izvršava JavaScript nikad ne vidi ono što je dodano naknadno.",
+    "OpenAI i Perplexity objavljuju nazive i svrhe svojih botova ([OpenAI: botovi](https://developers.openai.com/api/docs/bots), [Perplexity: botovi](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)). Kako ističe Uravation, te stranice opisuju svrhe, a ne obećavaju ništa o JavaScriptu ([Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/)), pa se stvarno ponašanje mora zaključivati iz vanjskih mjerenja i testova."
+   ],
+   "table": {
+    "head": [
+     "AI",
+     "Vercel (pros. 2024., promet botova)",
+     "Testovi 2026. (dohvat stranice uživo)"
+    ],
+    "rows": [
+     [
+      "ChatGPT (GPTBot, OAI-SearchBot, ChatGPT-User)",
+      "Ne izvršava JavaScript. Dohvaća JS datoteke u 11,50 % zahtjeva, ali ih ne izvršava",
+      "U sva tri testa pročitao je samo početni HTML"
+     ],
+     [
+      "Claude (ClaudeBot i drugi)",
+      "Ne izvršava JavaScript. JS datoteke u 23,84 % zahtjeva",
+      "U sva tri testa pročitao je samo početni HTML"
+     ],
+     [
+      "Perplexity (PerplexityBot i drugi)",
+      "Ne izvršava JavaScript",
+      "U testu SearchEngineWorld naveo je vrijednost iz početnog HTML-a; zahtjevi u testu RESONEO bili su neispravni, pa nema zaključka"
+     ],
+     [
+      "Gemini / Google",
+      "Koristi Googlebotovu infrastrukturu s potpunim renderiranjem JavaScripta",
+      "Gemini je pri dohvatu uživo pročitao samo početni HTML (tri testa). RESONEO je iz svojih zapisnika zaključio da je AI Mode koristio indeks i nije dohvaćao uživo"
+     ],
+     [
+      "Microsoft Copilot",
+      "(nije obuhvaćeno)",
+      "Testovi se razilaze: jedan je vidio da dohvaća skriptu bez izvršavanja, drugi su vidjeli da izvršava JavaScript"
+     ],
+     [
+      "Grok",
+      "(nije obuhvaćeno)",
+      "U nekim je slučajevima izvršio JavaScript, ali je u jednom testu ipak odgovorio vrijednošću iz početnog HTML-a"
+     ]
+    ]
+   },
+   "after": [
+    "Izvori: [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (17. pros. 2024.), [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test) (9. lip. 2026., 12 asistenata, po jedan upit), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (ožujak 2026., šest asistenata), [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) (siječanj 2026.). U testu SearchEngineWorld pet asistenata (DeepSeek, ERNIE, Qwen, Kimi i Mistral) navelo je vrijednost koja je postojala samo u JavaScriptu. Svaki test koristio je jednu stranicu u jednom trenutku; rezultati će se promijeniti kad tvrtke promijene svoje sustave.",
+    "Google u svom vodiču za značajke generativnog AI-ja navodi da obrađuje JavaScript osim ako je blokiran ([Google: Optimizing your website for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), 10. srpnja 2026.), a Google Search obrađuje JavaScript kroz puzanje (crawling), renderiranje i indeksiranje ([Google: osnove JavaScript SEO-a](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). Stranice u Googleovu indeksu stoga se mogu pročitati nakon izvršavanja JavaScripta. Isto ne očekujte od ChatGPT-a, Claudea ili Perplexityja."
+   ]
+  },
+  {
+   "heading": "Provjera 1: pogledajte početni HTML iz naredbenog retka",
+   "paragraphs": [
+    "Najpouzdanija provjera je spremiti HTML koji poslužitelj prvi pošalje i u njemu potražiti podatke koje želite da AI navodi. curl ne izvršava JavaScript, pa vidi otprilike ono što vidi bot koji ne renderira. Isprobajte na stranicama za koje najviše želite da budu citirane: cjenik, usluge, česta pitanja, lokacija."
+   ],
+   "code": "# 1) Save the HTML the server returns first (before any JavaScript runs)\nURL=\"https://example.com/pricing/\"\ncurl -sS -L --compressed -o initial.html \\\n  -w 'status=%{http_code} final=%{url_effective}\\n' \"$URL\"\n\n# 2) Are the facts you want AI to quote present as text in that HTML?\nfor WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do\n  if grep -qF \"$WORD\" initial.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 3) Is structured data (JSON-LD) in the initial HTML? (0 means no)\ngrep -o 'application/ld+json' initial.html | wc -l\n\n# 4) Does the same fact come back when you send an AI crawler's name? (a clue only)\nfor UA in \"ChatGPT-User/1.0\" \"OAI-SearchBot/1.0\" \"Claude-User/1.0\" \"PerplexityBot/1.0\"; do\n  printf '%-20s ' \"$UA\"\n  curl -sS -L --compressed -A \"$UA\" \"$URL\" | grep -cF '$49'\ndone",
+   "after": [
+    "Sve što korak 2 prijavi kao MISSING dodaje JavaScript, nalazi se u slici ili je na drugoj stranici. Ako je broj razdvojen oznakama poput <span>, potražite kraći dio (na primjer samo „49“).",
+    "Korak 4 samo je naznaka. Zahtjev koji samo koristi naziv bota dolazi s druge IP adrese nego pravi bot, pa ga hosting ili CDN mogu drukčije tretirati. Ako vrati 403 ili drukčiji sadržaj, provjerite slojeve zaštite od botova ([kako provjeriti blokira li CDN ili WAF AI botove](/guide/agency-ai-crawler-blocking-audit))."
+   ]
+  },
+  {
+   "heading": "Provjera 2: bez naredbenog retka",
+   "list": [
+    "Pogledajte izvorni kod: u Chromeu kliknite desnom tipkom i odaberite „Prikaži izvorni kod stranice“ (Ctrl+U na Windowsima, Option+Command+U na Macu), zatim s Ctrl+F (Command+F) potražite svoju cijenu ili telefonski broj. To je početni HTML. Ploča „Pregledaj“ prikazuje stranicu nakon JavaScripta, pa nije prava usporedba.",
+    "Učitajte stranicu s isključenim JavaScriptom: s otvorenim DevToolsom pritisnite Ctrl+Shift+P (Command+Shift+P), upišite „Disable JavaScript“, odaberite to i ponovno učitajte stranicu. Popisi, recenzije, karte ili brojevi koji nestanu dodani su JavaScriptom. Kad završite, vratite ga s „Enable JavaScript“.",
+    "Google provjerite zasebno: u Search Consoleu upotrijebite Provjeru URL-a, kliknite „Testiraj URL uživo“, a zatim „Prikaži testiranu stranicu“ da biste vidjeli HTML nakon što ga je Google obradio. To je Googleov pogled, a ne pogled drugih AI alata.",
+    "Pitati AI posljednja je provjera, a ne dokaz: lijepljenje URL-a u asistenta je brzo, ali njegova vlastita izjava nije pouzdana. U testu SearchEngineWorld Perplexity je korisniku rekao da ne može pristupiti stranici, dok je testni poslužitelj zabilježio uspješan dohvat (HTTP 200) ([SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test))."
+   ]
+  },
+  {
+   "heading": "Provjera 3: pogledajte stvarne dohvate u zapisniku poslužitelja",
+   "paragraphs": [
+    "Ako možete čitati pristupni zapisnik svog poslužitelja, prebrojite koje su URL-ove AI botovi stvarno zatražili. Većina upravljačkih ploča hostinga omogućuje preuzimanje zapisnika."
+   ],
+   "code": "# What did AI crawlers request? (combined log format, path in column 7)\n# A request for a .js file or /wp-json/ after the page is NOT proof the script ran.\ngrep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \\\n  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30",
+   "after": [
+    "Zahtjev za .js datoteku nakon stranice ne dokazuje da se skripta izvršila. U Vercelovim podacima botovi ChatGPT-a i Claudea dohvaćali su JavaScript datoteke, ali ih nisu izvršavali ([Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)). Zapisnik vam govori je li bot došao i što ste mu vratili, ništa više."
+   ]
+  },
+  {
+   "heading": "Gdje WordPress web-stranice skrivaju podatke iza JavaScripta",
+   "paragraphs": [
+    "WordPress sadržaj objava i stranica gradi u HTML na poslužitelju (u PHP-u), pa je običan tekst u početnom HTML-u. Rizik je u onome što naknadno dodaju dodaci, widgeti i ugradnje trećih strana. Prođite kroz ovu tablicu na svojoj web-stranici pomoću gornjih provjera."
+   ],
+   "table": {
+    "head": [
+     "Gdje",
+     "Što se obično događa",
+     "Ispravak"
+    ],
+    "rows": [
+     [
+      "Kartice i harmonike (npr. preklopnici čestih pitanja)",
+      "Obično je tekst u HTML-u i samo skriven CSS-om. Ako se odgovor učita tek nakon klika, nije ondje",
+      "Potražite tekst odgovora u izvornom kodu. Osnovni blok Details zadržava sadržaj u HTML-u"
+     ],
+     [
+      "„Učitaj više“, beskonačno pomicanje i filtrirani popisi (cijene, jelovnici, oglasi, studije slučaja)",
+      "U HTML-u je samo prvih nekoliko stavki; ostale se učitavaju kasnije",
+      "Ključne cijene i uvjete stavite i u tablicu u tekstu. Daljnje stavke učinite dostupnima putem URL-ova sa straničenjem"
+     ],
+     [
+      "Ugrađene recenzije, Instagram, Google karte, widgeti za rezervacije",
+      "Prikazuju ih skripte ili iframeovi trećih strana, pa nisu dio teksta vaše stranice",
+      "Bitno (radno vrijeme, adresa, pravila rezervacije) napišite kao tekst ([vodič za stranice za rezervacije](/guide/booking-page-ai-search))"
+     ],
+     [
+      "Strukturirani podaci (JSON-LD) dodani putem Google Tag Managera",
+      "Dodaje ih JavaScript, pa nisu u početnom HTML-u",
+      "Ispisujte ih s poslužitelja putem teme, SEO dodatka ili dodatka za schema"
+     ],
+     [
+      "Brojači koji rastu, klizači, tekst u skočnim prozorima",
+      "Ovisno o izvedbi, početni HTML može sadržavati „0“ ili ništa",
+      "Potražite broj Provjerom 1. Ako nedostaje, isti podatak navedite u tekstu"
+     ],
+     [
+      "Tekst iscrtan CSS-om ::before/::after, tekst u slikama (cjenovni banneri)",
+      "Teško se čita kao tekst iz razloga koji nisu JavaScript. U testu Writesonic nijedan od šest asistenata nije pročitao tekst ::before/::after",
+      "Cijene i uvjete napišite kao tekst; slikama dodajte opisni alt tekst"
+     ],
+     [
+      "Headless WordPress (WordPress kao spremište sadržaja, sučelje u Reactu ili Next.js-u)",
+      "Ako sučelje gradi stranice u pregledniku, početni HTML gotovo je prazan",
+      "Koristite renderiranje na poslužitelju (SSR) ili statičko generiranje (SSG). I Vercel savjetuje renderiranje ključnog sadržaja na poslužitelju"
+     ],
+     [
+      "Provjere botova koje zahtijevaju JavaScript (izazovi CDN-a ili sigurnosnih dodataka)",
+      "Bot uvijek vidi samo stranicu s izazovom",
+      "Provjerite kako se tretiraju AI pretraživački botovi ([kako provjeriti](/guide/agency-ai-crawler-blocking-audit))"
+     ]
+    ]
+   },
+   "after": [
+    "O skrivenom tekstu: u testu Writesonic tekst skriven CSS-om display:none pročitalo je pet od šest asistenata ([Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)). Preklopnici sami po sebi nisu problem; važno je je li tekst odgovora u HTML-u."
+   ]
+  },
+  {
+   "heading": "Redoslijed ispravaka",
+   "list": [
+    "Odlučite kojim podacima želite da AI odgovara: cijene s porezom, radno vrijeme i neradni dani, područje usluge, odgovori na česta pitanja, osnovni podaci o tvrtki. Pet do deset po stranici.",
+    "Provjerom 1 ili 2 utvrdite je li svaki podatak u početnom HTML-u. Ako nije, najprije ga napišite u tekst stranice. To je najjednostavniji ispravak i djeluje za sve AI alate.",
+    "Neka strukturirane podatke i llms.txt šalje poslužitelj. Ako ih dodajete putem upravitelja oznaka, premjestite ih u temu ili dodatak.",
+    "Ugradnje i dinamične popise možete zadržati, ali njihove ključne točke dodajte u tekst. Izbjegavajte slanje drukčijeg sadržaja botovima: tako se ono što vide ljudi i ono što čita AI razilaze. Svima šaljite isti HTML.",
+    "Ako je web-stranica headless ili se gradi u pregledniku, pitajte programera može li prijeći na renderiranje na poslužitelju ili unaprijed izgrađeni HTML.",
+    "Nakon ispravaka ponovno pokrenite Provjere 1 do 3 i zabilježite što ste i kada promijenili. Pojavljivanje u AI-ju ponovno izmjerite istim pitanjima ([kako mjeriti vidljivost u AI-ju](/guide/measure-ai-visibility))."
+   ]
+  },
+  {
+   "heading": "Koraci u WordPressu s Nurevo AEO",
+   "paragraphs": [
+    "Besplatni dodatak [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) gradi strukturirane podatke (JSON-LD) i llms.txt na vašem poslužitelju. JSON-LD se upisuje u HTML stranice, pa ga dobivaju i botovi koji nikad ne izvršavaju JavaScript, a i blok Nurevo FAQ renderira se u HTML na poslužitelju."
+   ],
+   "list": [
+    "Instalirajte dodatak i unesite podatke o tvrtki (naziv, adresa, telefon, radno vrijeme, usluge). Popunjava samo ono što nedostaje i radi zajedno s Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK i VK All in One Expansion Unit bez dupliciranja strukturiranih podataka.",
+    "Provjerom 1 dohvatite javnu stranicu i potvrdite da je application/ld+json prisutan i da se /llms.txt otvara.",
+    "Ako ste iste strukturirane podatke dodavali i putem upravitelja oznaka, zadržite samo jedno od dvoga.",
+    "Česta pitanja napišite blokom Nurevo FAQ (ili u tekstu) i Provjerom 2 potvrdite da je tekst odgovora u izvornom kodu.",
+    "Nurevova oznaka za preglednik zadano je isključena i ne koristi se za AEO. Možete je ostaviti isključenom."
+   ],
+   "after": [
+    "Paketi: Free (0 USD), Standard (20 USD mjesečno) i Pro (od 99 USD mjesečno). Pro mjeri pojavljujete li se u odgovorima AI-ja (trenutačno na Perplexityju, u beta verziji). [Besplatna provjera](/check) prikazuje stanje vaše naslovne stranice, robots.txt i llms.txt."
+   ]
+  },
+  {
+   "heading": "Kontrolni popis",
+   "list": [
+    "Za svaku stranicu koju želite vidjeti citiranu naveli ste pet do deset podataka kojima AI treba odgovarati",
+    "Ti su podaci kao tekst u izvornom kodu stranice (početnom HTML-u)",
+    "Cijene, radno vrijeme i kontaktni podaci ostaju kad se stranica učita s isključenim JavaScriptom",
+    "Strukturirani podaci (JSON-LD) nalaze se u početnom HTML-u, a ne dodaju se samo putem upravitelja oznaka",
+    "/llms.txt se otvara i ažuran je",
+    "Ključne točke ugrađenih recenzija, karata, widgeta za rezervacije i feedova društvenih mreža nalaze se i u tekstu",
+    "Važni uvjeti s popisa „Učitaj više“ nalaze se i u tablici u tekstu",
+    "Nijedna cijena ili uvjet ne postoji samo u slici ili CSS ukrasu",
+    "Zahtjevi s nazivima AI botova dobivaju isti sadržaj (bez 403, bez stranice s izazovom)",
+    "Zabilježili ste datum i izmjene te zakazali ponovno mjerenje istim pitanjima"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Čitaju li Google AI Overviews i AI Mode sadržaj koji dodaje JavaScript?",
+   "a": "Google navodi da obrađuje JavaScript osim ako je blokiran. Isto ne očekujte od ChatGPT-a, Claudea ili Perplexityja, pa ključne podatke držite i u početnom HTML-u."
+  },
+  {
+   "q": "Hoće li AI propustiti odgovore na česta pitanja skrivene u harmonici?",
+   "a": "Ako je tekst odgovora u HTML-u i samo skriven CSS-om, može se pročitati. Ako se učita tek nakon klika, nije ondje. Za sigurnost potražite tekst odgovora u izvornom kodu stranice."
+  },
+  {
+   "q": "Jesu li strukturirani podaci dodani putem Google Tag Managera uzaludni?",
+   "a": "Google, koji obrađuje JavaScript, možda ih pročita, ali botovi koji ne izvršavaju JavaScript neće. Ispisivanje s poslužitelja putem teme ili dodatka doseže oboje."
+  },
+  {
+   "q": "Je li WordPress web-stranica izrađena graditeljem stranica sigurna?",
+   "a": "Većina graditelja stranica generira HTML na poslužitelju, pa su običan tekst i naslovi u početnom HTML-u. Neki se widgeti i ugradnje ipak učitavaju kasnije, pa svaku komponentu provjerite Provjerom 1 ili 2."
+  },
+  {
+   "q": "Ako objavim llms.txt, mogu li zanemariti problem s JavaScriptom?",
+   "a": "Ne. llms.txt pomaže kao vodič kroz web-stranicu, ali AI obično citira pojedinačne stranice. Podaci najprije moraju biti u početnom HTML-u tih stranica."
+  },
+  {
+   "q": "Zalijepio sam URL u ChatGPT i sažetak je bio točan. Je li sve u redu?",
+   "a": "Jedan uspjeh ne znači da će se druge stranice ili drugi dani ponašati jednako. Vlastite izjave asistenata već su proturječile zapisnicima poslužitelja, pa su izvorni kod stranice i pristupni zapisnik pouzdane provjere."
+  },
+  {
+   "q": "Ako su moji podaci u početnom HTML-u, hoću li se pojaviti u odgovorima AI-ja?",
+   "a": "To se ne može jamčiti. Time samo ispunjavate preduvjet da vas AI može pročitati; odgovori AI-ja mijenjaju se ovisno o danu, formulaciji i onome što govore druge web-stranice. Nakon ispravaka ponovno mjerite istim pitanjima."
+  }
+ ],
+ "relatedHeading": "Povezani vodiči",
+ "cta": {
+  "heading": "Provjerite što AI vidi na vašoj web-stranici",
+  "body": "Besplatna provjera ne zahtijeva registraciju: unesite URL i pogledajte stanje strukturiranih podataka, llms.txt i pristupa AI pretraživačkih botova. Na WordPressu besplatni dodatak ispisuje strukturirane podatke i llms.txt s vašeg poslužitelja.",
+  "label": "Besplatno provjerite čitljivost za AI",
+  "href": "/check",
+  "secondary": {
+   "label": "Isprobajte besplatni dodatak",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT, GPTBot i OAI-SearchBot zaštitni su znakovi tvrtke OpenAI; Claude tvrtke Anthropic; Perplexity tvrtke Perplexity AI; Google, Gemini i Chrome tvrtke Google LLC; Microsoft Copilot tvrtke Microsoft; Grok tvrtke xAI; Vercel i Next.js tvrtke Vercel, Inc.; Cloudflare tvrtke Cloudflare, Inc. WordPress je zaštitni znak zaklade WordPress Foundation. Ostali nazivi proizvoda zaštitni su znakovi svojih vlasnika. Nurevo nije povezan s tim tvrtkama niti ga one podržavaju."
+}

@@ -1,0 +1,269 @@
+{
+ "title": "Os crawlers de IA executam JavaScript? O que vê o ChatGPT | Nurevo",
+ "description": "Os testes mostram que ChatGPT, Claude e Perplexity não executam JavaScript. Como verificar o HTML inicial lido pela IA, onde o WordPress esconde dados e soluções.",
+ "h1": "Os crawlers de IA executam JavaScript? Como verificar o que o ChatGPT e o Perplexity veem realmente no seu site",
+ "lead": "Planeie como se o ChatGPT, o Claude e o Perplexity lessem apenas o HTML inicial da página, o texto que o servidor envia antes de ser executado qualquer JavaScript. A análise da Vercel de 2024 e vários testes realizados em 2026 concluíram que estes crawlers e assistentes não executavam JavaScript. A Google (AI Overviews, AI Mode) processa JavaScript através do seu pipeline de pesquisa, mas, se quer que outras ferramentas de IA citem os seus preços, horários, área de serviço ou respostas das FAQ, coloque esses dados no HTML inicial como texto simples. Este guia mostra como verificar e onde os sites WordPress tendem a esconder dados atrás de JavaScript.",
+ "intro": [
+  "Texto redigido a 26/11/2026 (hora do Japão). Destina-se a quem gere o seu próprio site e a agências que criam ou mantêm sites. Os comandos são executados num terminal, e há também verificações que não exigem comandos.",
+  "As empresas de IA alteram os seus sistemas sem aviso, e cada teste aqui citado capta um único momento. As respostas da IA também variam consoante o dia e a formulação. Ter os seus dados no HTML inicial é uma condição para ser lido, não uma garantia de aparecer nas respostas da IA."
+ ],
+ "sections": [
+  {
+   "heading": "O que os principais artigos abordam, e o que lhes falta",
+   "paragraphs": [
+    "A 26/11/2026 lemos quatro artigos em japonês e oito em inglês bem posicionados para pesquisas como “do AI crawlers render JavaScript”: em japonês, [Ahrefs](https://ahrefs.com/ja/aeo/technical-aeo) (28 set 2026), [Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/) (atualizado a 5 set), [a tradução do Moz no Web Tan Forum](https://webtan.impress.co.jp/e/2026/06/29/52793) (29 jun) e [Kinsta](https://kinsta.com/jp/blog/aeo-wordpress/) (15 jun); em inglês, [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler), [Hall](https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering), [searchVIU](https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/) (atualizado a 3 nov), [Advanced Web Ranking](https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read) (20 ago), [Go Fish Digital](https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/) (11 set) e os testes da [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test), da [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) e da [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html).",
+    "De um modo geral, concordam que os principais crawlers de IA não executam JavaScript e que o conteúdo crítico deve ser renderizado no servidor. Há vários aspetos pouco desenvolvidos ou ausentes:"
+   ],
+   "table": {
+    "head": [
+     "O que falta",
+     "O que este guia acrescenta"
+    ],
+    "rows": [
+     [
+      "Muitos baseiam-se numa única fonte, a análise da Vercel de dezembro de 2024",
+      "Uma tabela que a coloca ao lado de três testes de 2026, incluindo os pontos em que os testes divergem"
+     ],
+     [
+      "O índice da Google e a obtenção em tempo real pelo Gemini são tratados como a mesma coisa",
+      "Uma distinção clara entre “lido a partir de um índice” e “obtido em tempo real”"
+     ],
+     [
+      "A verificação reduz-se a “ver o código-fonte”",
+      "Quatro verificações (curl, navegador, Search Console, registos do servidor) e o que cada uma pode e não pode dizer"
+     ],
+     [
+      "Nada específico sobre WordPress",
+      "Uma tabela dos pontos em que os sites WordPress colocam dados atrás de JavaScript, e a ordem para os corrigir"
+     ],
+     [
+      "“Colei o URL na IA e o resumo estava certo” é tratado como prova",
+      "Um caso em que o relato do próprio assistente contradizia o registo do servidor, e como verificar o registo"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "A resposta: que ferramentas de IA executam JavaScript (tanto quanto se sabe)",
+   "paragraphs": [
+    "Antes de mais, o HTML inicial é o texto que o servidor envia primeiro. Depois, o navegador executa JavaScript para carregar listas, incorporar avaliações, desenhar mapas e assim por diante. Um crawler que não executa JavaScript nunca vê o que foi acrescentado depois.",
+    "A OpenAI e a Perplexity publicam os nomes e as finalidades dos seus crawlers ([OpenAI: crawlers](https://developers.openai.com/api/docs/bots), [Perplexity: crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)). Como nota a Uravation, estas páginas descrevem finalidades e não prometem nada quanto ao JavaScript ([Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/)), pelo que o comportamento real tem de ser inferido a partir de medições e testes externos."
+   ],
+   "table": {
+    "head": [
+     "IA",
+     "Vercel (dez 2024, tráfego de crawlers)",
+     "Testes de 2026 (obtenção de uma página em tempo real)"
+    ],
+    "rows": [
+     [
+      "ChatGPT (GPTBot, OAI-SearchBot, ChatGPT-User)",
+      "Não executa JavaScript. Descarrega ficheiros JS em 11,50% dos pedidos sem os executar",
+      "Leu apenas o HTML inicial nos três testes"
+     ],
+     [
+      "Claude (ClaudeBot e outros)",
+      "Não executa JavaScript. Ficheiros JS em 23,84% dos pedidos",
+      "Leu apenas o HTML inicial nos três testes"
+     ],
+     [
+      "Perplexity (PerplexityBot e outros)",
+      "Não executa JavaScript",
+      "Indicou o valor do HTML inicial no teste da SearchEngineWorld; os pedidos no teste da RESONEO estavam mal formados, pelo que não há veredicto"
+     ],
+     [
+      "Gemini / Google",
+      "Usa a infraestrutura do Googlebot, com renderização completa de JavaScript",
+      "O Gemini leu apenas o HTML inicial na obtenção em tempo real (três testes). A RESONEO deduziu dos seus registos que o AI Mode usou o índice e não obteve a página em tempo real"
+     ],
+     [
+      "Microsoft Copilot",
+      "(não abrangido)",
+      "Os testes divergem: num, descarregou o script sem o executar; noutros, executou JavaScript"
+     ],
+     [
+      "Grok",
+      "(não abrangido)",
+      "Executou JavaScript em alguns casos, mas num teste respondeu ainda assim com o valor do HTML inicial"
+     ]
+    ]
+   },
+   "after": [
+    "Fontes: [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (17 dez 2024), [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test) (9 jun 2026, 12 assistentes, um prompt cada), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (março de 2026, seis assistentes), [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) (janeiro de 2026). No teste da SearchEngineWorld, cinco assistentes (DeepSeek, ERNIE, Qwen, Kimi e Mistral) indicaram de facto o valor que só existia via JavaScript. Cada teste usou uma página num único momento; os resultados vão mudar quando as empresas alterarem os seus sistemas.",
+    "A Google afirma no seu guia sobre funcionalidades de IA generativa que processa JavaScript, a menos que esteja bloqueado ([Google: otimizar o seu website para funcionalidades de IA generativa](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), 10 de julho de 2026), e a Pesquisa Google trata o JavaScript através de rastreio, renderização e indexação ([Google: noções básicas de SEO para JavaScript](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). Por isso, as páginas no índice da Google podem ser lidas depois de o JavaScript ter sido executado. Não espere o mesmo do ChatGPT, do Claude ou do Perplexity."
+   ]
+  },
+  {
+   "heading": "Verificação 1: veja o HTML inicial na linha de comandos",
+   "paragraphs": [
+    "A verificação mais fiável é guardar o HTML que o servidor envia primeiro e procurar nele os dados que quer que a IA cite. O curl não executa JavaScript, pelo que vê aproximadamente o mesmo que um crawler que não renderiza. Experimente nas páginas que mais quer ver citadas: preços, serviços, FAQ, localização."
+   ],
+   "code": "# 1) Save the HTML the server returns first (before any JavaScript runs)\nURL=\"https://example.com/pricing/\"\ncurl -sS -L --compressed -o initial.html \\\n  -w 'status=%{http_code} final=%{url_effective}\\n' \"$URL\"\n\n# 2) Are the facts you want AI to quote present as text in that HTML?\nfor WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do\n  if grep -qF \"$WORD\" initial.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 3) Is structured data (JSON-LD) in the initial HTML? (0 means no)\ngrep -o 'application/ld+json' initial.html | wc -l\n\n# 4) Does the same fact come back when you send an AI crawler's name? (a clue only)\nfor UA in \"ChatGPT-User/1.0\" \"OAI-SearchBot/1.0\" \"Claude-User/1.0\" \"PerplexityBot/1.0\"; do\n  printf '%-20s ' \"$UA\"\n  curl -sS -L --compressed -A \"$UA\" \"$URL\" | grep -cF '$49'\ndone",
+   "after": [
+    "Tudo o que o passo 2 assinalar como MISSING é acrescentado por JavaScript, está dentro de uma imagem ou encontra-se noutra página. Se um número estiver partido por etiquetas como <span>, procure um fragmento mais curto (apenas “49”, por exemplo).",
+    "O passo 4 é apenas um indício. Um pedido que se limita a usar o nome de um crawler vem de um endereço IP diferente do crawler real, pelo que o alojamento ou a CDN podem tratá-lo de outra forma. Se devolver 403 ou conteúdo diferente, verifique as camadas de proteção contra bots ([como verificar se uma CDN ou um WAF bloqueia crawlers de IA](/guide/agency-ai-crawler-blocking-audit))."
+   ]
+  },
+  {
+   "heading": "Verificação 2: sem linha de comandos",
+   "list": [
+    "Veja o código-fonte: no Chrome, clique com o botão direito e escolha “Ver código-fonte da página” (Ctrl+U no Windows, Option+Command+U no Mac) e procure com Ctrl+F (Command+F) o seu preço ou número de telefone. Isto é o HTML inicial. O painel “Inspecionar” mostra a página depois do JavaScript, por isso não é a comparação certa.",
+    "Carregue a página com o JavaScript desativado: com as DevTools abertas, prima Ctrl+Shift+P (Command+Shift+P), escreva “Disable JavaScript”, selecione e recarregue. Listas, avaliações, mapas ou números que desaparecem são acrescentados por JavaScript. No fim, volte a ativar com “Enable JavaScript”.",
+    "Verifique a Google à parte: na Search Console, use a Inspeção de URL, clique em “Testar URL publicado” e depois em “Ver página testada” para ver o HTML depois de a Google o ter processado. É a perspetiva da Google, não a das outras ferramentas de IA.",
+    "Perguntar a uma IA é uma última verificação, não uma prova: colar um URL num assistente é rápido, mas o relato que ele faz de si próprio não é fiável. No teste da SearchEngineWorld, o Perplexity disse ao utilizador que não conseguia aceder à página enquanto o servidor de teste registava uma obtenção bem-sucedida (HTTP 200) ([SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test))."
+   ]
+  },
+  {
+   "heading": "Verificação 3: veja os pedidos reais no registo do servidor",
+   "paragraphs": [
+    "Se tiver acesso ao registo de acessos do servidor, conte quais os URLs que os crawlers de IA pediram efetivamente. A maioria dos painéis de controlo de alojamento permite descarregar o registo."
+   ],
+   "code": "# What did AI crawlers request? (combined log format, path in column 7)\n# A request for a .js file or /wp-json/ after the page is NOT proof the script ran.\ngrep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \\\n  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30",
+   "after": [
+    "Um pedido de um ficheiro .js depois da página não prova que o script foi executado. Nos dados da Vercel, os crawlers do ChatGPT e do Claude descarregavam ficheiros JavaScript mas não os executavam ([Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)). Um registo diz-lhe se um crawler passou e o que lhe devolveu, nada mais."
+   ]
+  },
+  {
+   "heading": "Onde os sites WordPress escondem dados atrás de JavaScript",
+   "paragraphs": [
+    "O WordPress gera o conteúdo de artigos e páginas em HTML no servidor (em PHP), pelo que o texto normal do corpo está no HTML inicial. O risco está no que plugins, widgets e incorporações de terceiros acrescentam depois. Percorra esta tabela no seu site usando as verificações acima."
+   ],
+   "table": {
+    "head": [
+     "Onde",
+     "O que costuma acontecer",
+     "Solução"
+    ],
+    "rows": [
+     [
+      "Separadores e acordeões (por exemplo, FAQ que abrem e fecham)",
+      "Normalmente o texto está no HTML e apenas oculto por CSS. Se a resposta só carregar depois de um clique, não está lá",
+      "Procure o texto da resposta no código-fonte. O bloco nativo Detalhes mantém o conteúdo no HTML"
+     ],
+     [
+      "“Carregar mais”, deslocamento infinito e listas filtradas (preços, menus, anúncios, casos de estudo)",
+      "Só os primeiros itens estão no HTML; os restantes carregam depois",
+      "Coloque também os principais preços e condições numa tabela no corpo. Torne os restantes itens acessíveis através de URLs paginados"
+     ],
+     [
+      "Avaliações incorporadas, Instagram, Google Maps, widgets de marcação",
+      "São apresentados por scripts ou iframes de terceiros, pelo que não fazem parte do texto da sua página",
+      "Escreva o essencial (horários, morada, regras de marcação) como texto no corpo ([guia da página de marcações](/guide/booking-page-ai-search))"
+     ],
+     [
+      "Dados estruturados (JSON-LD) adicionados através do Google Tag Manager",
+      "São acrescentados por JavaScript, pelo que não estão no HTML inicial",
+      "Gere-os no servidor através do tema, do plugin de SEO ou de um plugin de schema"
+     ],
+     [
+      "Números com contagem animada, sliders, texto dentro de pop-ups",
+      "Consoante a implementação, o HTML inicial pode conter “0” ou nada",
+      "Procure o número com a Verificação 1. Se não estiver lá, indique o mesmo dado no corpo"
+     ],
+     [
+      "Texto gerado com CSS ::before/::after, texto dentro de imagens (banners de preços)",
+      "Difícil de ler como texto por razões que não têm a ver com JavaScript. No teste da Writesonic, nenhum dos seis assistentes leu o texto de ::before/::after",
+      "Escreva preços e condições como texto no corpo; dê às imagens um texto alternativo descritivo"
+     ],
+     [
+      "WordPress headless (WordPress como repositório de conteúdo, front-end em React ou Next.js)",
+      "Se o front-end constrói as páginas no navegador, o HTML inicial fica quase vazio",
+      "Use renderização no servidor (SSR) ou geração estática (SSG). A Vercel também recomenda a renderização no servidor para conteúdo crítico"
+     ],
+     [
+      "Verificações anti-bot que exigem JavaScript (desafios da CDN ou de plugins de segurança)",
+      "O crawler só vê a página de desafio",
+      "Verifique como são tratados os crawlers de pesquisa por IA ([como verificar](/guide/agency-ai-crawler-blocking-audit))"
+     ]
+    ]
+   },
+   "after": [
+    "Sobre texto oculto: no teste da Writesonic, o texto oculto com CSS display:none foi lido por cinco dos seis assistentes ([Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)). Os elementos que abrem e fecham não são o problema em si; o que importa é se o texto da resposta está no HTML."
+   ]
+  },
+  {
+   "heading": "A ordem para corrigir",
+   "list": [
+    "Decida com que dados quer que a IA responda: preços com IVA incluído, horário de funcionamento e dias de encerramento, área de serviço, respostas das FAQ, dados básicos da empresa. Entre cinco e dez por página.",
+    "Use a Verificação 1 ou 2 para ver se cada dado está no HTML inicial. Se não estiver, comece por escrevê-lo no corpo como texto. É a solução mais simples e funciona para todas as ferramentas de IA.",
+    "Faça com que os dados estruturados e o llms.txt venham do servidor. Se os acrescenta através de um gestor de etiquetas, passe-os para o tema ou para um plugin.",
+    "Mantenha as incorporações e as listas dinâmicas se quiser, mas acrescente os seus pontos principais ao corpo. Evite servir conteúdo diferente aos bots: isso faz com que o que as pessoas veem e o que a IA lê se afastem. Envie o mesmo HTML a todos.",
+    "Se o site for headless ou construído no navegador, pergunte ao seu programador se é possível passar para renderização no servidor ou HTML pré-gerado.",
+    "Depois de corrigir, repita as Verificações 1 a 3 e registe o que alterou e quando. Volte a medir as presenças em IA com as mesmas perguntas ([como medir a visibilidade em IA](/guide/measure-ai-visibility))."
+   ]
+  },
+  {
+   "heading": "Passos no WordPress com o Nurevo AEO",
+   "paragraphs": [
+    "O plugin gratuito [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) gera dados estruturados (JSON-LD) e o llms.txt no seu próprio servidor. O JSON-LD é escrito no HTML da página, pelo que até os crawlers que nunca executam JavaScript o recebem, e o bloco Nurevo FAQ também é renderizado em HTML no servidor."
+   ],
+   "list": [
+    "Instale o plugin e introduza os dados do seu negócio (nome, morada, telefone, horários, serviços). Preenche apenas o que falta e funciona em conjunto com Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK e VK All in One Expansion Unit sem duplicar os dados estruturados.",
+    "Obtenha uma página pública com a Verificação 1 e confirme que application/ld+json está presente e que /llms.txt abre.",
+    "Se também acrescentava os mesmos dados estruturados através de um gestor de etiquetas, mantenha apenas um dos dois.",
+    "Escreva as FAQ com o bloco Nurevo FAQ (ou no corpo) e use a Verificação 2 para confirmar que o texto das respostas está no código-fonte.",
+    "A etiqueta de navegador do Nurevo está desativada por predefinição e não é usada para AEO. Pode deixá-la desativada."
+   ],
+   "after": [
+    "Planos: Free (USD 0), Standard (USD 20/mês) e Pro (a partir de USD 99/mês). O Pro mede se aparece nas respostas da IA (atualmente no Perplexity, em beta). A [verificação gratuita](/check) mostra o estado da sua página inicial, do robots.txt e do llms.txt."
+   ]
+  },
+  {
+   "heading": "Lista de verificação",
+   "list": [
+    "Para cada página que quer ver citada, listou entre cinco e dez dados com que a IA deve responder",
+    "Esses dados estão no código-fonte da página (o HTML inicial) como texto",
+    "Preços, horários e contactos mantêm-se quando a página carrega com o JavaScript desativado",
+    "Os dados estruturados (JSON-LD) estão no HTML inicial e não são apenas acrescentados através de um gestor de etiquetas",
+    "/llms.txt abre e está atualizado",
+    "Os pontos principais das avaliações incorporadas, mapas, widgets de marcação e feeds de redes sociais também estão no corpo",
+    "As condições importantes das listas com “Carregar mais” também estão numa tabela no corpo",
+    "Nenhum preço ou condição existe apenas dentro de uma imagem ou de uma decoração CSS",
+    "Os pedidos com nomes de crawlers de IA recebem o mesmo conteúdo (sem 403, sem página de desafio)",
+    "Registou a data e as alterações, e agendou uma nova medição com as mesmas perguntas"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "As Google AI Overviews e o AI Mode leem conteúdo acrescentado por JavaScript?",
+   "a": "A Google afirma que processa JavaScript, a menos que esteja bloqueado. Não espere o mesmo do ChatGPT, do Claude ou do Perplexity, por isso mantenha os dados principais também no HTML inicial."
+  },
+  {
+   "q": "A IA vai ignorar as respostas das FAQ escondidas num acordeão?",
+   "a": "Se o texto da resposta estiver no HTML e apenas oculto por CSS, pode ser lido. Se só carregar depois de um clique, não está lá. Para ter a certeza, procure o texto da resposta no código-fonte da página."
+  },
+  {
+   "q": "Os dados estruturados acrescentados através do Google Tag Manager são inúteis?",
+   "a": "A Google, que processa JavaScript, pode lê-los, mas os crawlers que não executam JavaScript não. Gerá-los no servidor através do tema ou de um plugin chega a ambos."
+  },
+  {
+   "q": "Um site WordPress feito com um construtor de páginas é seguro?",
+   "a": "A maioria dos construtores de páginas gera HTML no servidor, pelo que o texto normal e os títulos estão no HTML inicial. No entanto, alguns widgets e incorporações carregam depois, por isso verifique cada componente com a Verificação 1 ou 2."
+  },
+  {
+   "q": "Se publicar o llms.txt, posso ignorar a questão do JavaScript?",
+   "a": "Não. O llms.txt ajuda como guia do seu site, mas a IA costuma citar páginas individuais. Os dados têm de estar primeiro no HTML inicial dessas páginas."
+  },
+  {
+   "q": "Colei o meu URL no ChatGPT e o resumo estava certo. Está tudo bem?",
+   "a": "Um sucesso não significa que outras páginas ou outros dias se comportem da mesma forma. O relato dos próprios assistentes já contradisse registos de servidor, pelo que as verificações fiáveis são o código-fonte da página e o registo de acessos."
+  },
+  {
+   "q": "Se os meus dados estiverem no HTML inicial, vou aparecer nas respostas da IA?",
+   "a": "Isso não pode ser garantido. Apenas cumpre a condição para ser lido; as respostas da IA mudam com o dia, a formulação e o que dizem outros sites. Depois de corrigir, volte a medir com as mesmas perguntas."
+  }
+ ],
+ "relatedHeading": "Guias relacionados",
+ "cta": {
+  "heading": "Verifique o que a IA consegue ver no seu site",
+  "body": "A verificação gratuita não exige registo: introduza um URL para ver o estado dos dados estruturados, do llms.txt e do acesso dos crawlers de IA. No WordPress, o plugin gratuito gera dados estruturados e o llms.txt no seu servidor.",
+  "label": "Verifique gratuitamente a legibilidade para IA",
+  "href": "/check",
+  "secondary": {
+   "label": "Experimente o plugin gratuito",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT, GPTBot e OAI-SearchBot são marcas da OpenAI; Claude, da Anthropic; Perplexity, da Perplexity AI; Google, Gemini e Chrome, da Google LLC; Microsoft Copilot, da Microsoft; Grok, da xAI; Vercel e Next.js, da Vercel, Inc.; Cloudflare, da Cloudflare, Inc. WordPress é uma marca da WordPress Foundation. Os restantes nomes de produtos são marcas dos respetivos proprietários. A Nurevo não está associada a estas empresas nem é por elas apoiada."
+}

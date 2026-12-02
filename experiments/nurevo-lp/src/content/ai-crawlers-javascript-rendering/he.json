@@ -1,0 +1,269 @@
+{
+ "title": "האם סורקי AI מריצים JavaScript? בדקו מה ChatGPT רואה | Nurevo",
+ "description": "בדיקות מראות ש-ChatGPT, ‏Claude ו-Perplexity לא מריצים JavaScript. איך לבדוק את ה-HTML הראשוני ש-AI קורא, איפה WordPress מסתיר עובדות, ואיך מתקנים.",
+ "h1": "האם סורקי AI מריצים JavaScript? איך לבדוק מה ChatGPT ו-Perplexity באמת רואים באתר שלכם",
+ "lead": "תכננו בהנחה ש-ChatGPT, ‏Claude ו-Perplexity קוראים רק את ה-HTML הראשוני של העמוד, כלומר את הטקסט שהשרת שולח לפני שקוד JavaScript כלשהו רץ. הניתוח של Vercel מ-2024 וכמה בדיקות שנערכו ב-2026 מצאו שהסורקים והעוזרים האלה לא הריצו JavaScript. ‏Google ‏(AI Overviews, ‏AI Mode) מעבדת JavaScript דרך צינור החיפוש שלה, אבל אם אתם רוצים שכלי AI אחרים יצטטו את המחירים, שעות הפעילות, אזור השירות או התשובות לשאלות הנפוצות שלכם, שימו את העובדות האלה כטקסט רגיל ב-HTML הראשוני. המדריך מראה איך לבדוק, ואיפה אתרי WordPress נוטים לקבור עובדות מאחורי JavaScript.",
+ "intro": [
+  "נכתב ב-26 בנובמבר 2026 (שעון יפן). המדריך מיועד למי שמנהלים את האתר שלהם בעצמם ולסוכנויות שבונות או מתחזקות אתרים. הפקודות רצות בטרמינל, ויש גם בדיקות שלא דורשות פקודות.",
+  "חברות AI משנות את המערכות שלהן בלי הודעה, וכל בדיקה שמצוטטת כאן מתעדת רגע אחד. גם תשובות AI משתנות לפי היום והניסוח. הכנסת העובדות ל-HTML הראשוני היא תנאי מקדים לכך שייקראו, לא הבטחה להופעה בתשובות AI."
+ ],
+ "sections": [
+  {
+   "heading": "מה המאמרים המובילים מכסים, ומה הם מפספסים",
+   "paragraphs": [
+    "ב-26 בנובמבר 2026 קראנו ארבעה מאמרים ביפנית ושמונה באנגלית שמדורגים לשאילתות כמו \"do AI crawlers render JavaScript\": ביפנית, [Ahrefs](https://ahrefs.com/ja/aeo/technical-aeo) ‏(28 בספטמבר 2026), ‏[Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/) ‏(עודכן ב-5 בספטמבר), ‏[התרגום של Web Tan Forum למאמר של Moz](https://webtan.impress.co.jp/e/2026/06/29/52793) ‏(29 ביוני) ו-[Kinsta](https://kinsta.com/jp/blog/aeo-wordpress/) ‏(15 ביוני); באנגלית, [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler), ‏[Hall](https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering), ‏[searchVIU](https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/) ‏(עודכן ב-3 בנובמבר), ‏[Advanced Web Ranking](https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read) ‏(20 באוגוסט), ‏[Go Fish Digital](https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/) ‏(11 בספטמבר), והבדיקות של [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test), ‏[Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) ו-[RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html).",
+    "באופן כללי הם מסכימים שסורקי ה-AI העיקריים לא מריצים JavaScript ושתוכן קריטי צריך להיות מרונדר בשרת. כמה דברים דלים או חסרים:"
+   ],
+   "table": {
+    "head": [
+     "מה חסר",
+     "מה המדריך הזה מוסיף"
+    ],
+    "rows": [
+     [
+      "רבים נשענים על מקור יחיד, הניתוח של Vercel מדצמבר 2024",
+      "טבלה שמציבה אותו לצד שלוש בדיקות מ-2026, כולל הנקודות שבהן הבדיקות חלוקות"
+     ],
+     [
+      "האינדקס של Google ושליפה חיה של Gemini נחשבים לאותו דבר",
+      "הפרדה ברורה בין \"נקרא מאינדקס\" לבין \"נשלף בזמן אמת\""
+     ],
+     [
+      "הבדיקה מצטמצמת ל\"הצגת המקור\"",
+      "ארבע בדיקות (curl, דפדפן, Search Console, יומני שרת) ומה כל אחת יכולה ולא יכולה לגלות לכם"
+     ],
+     [
+      "אין פרטים ספציפיים ל-WordPress",
+      "טבלה של המקומות שבהם אתרי WordPress שמים עובדות מאחורי JavaScript, וסדר התיקון"
+     ],
+     [
+      "\"הדבקתי את ה-URL ב-AI והסיכום היה נכון\" נחשב להוכחה",
+      "מקרה שבו הדיווח של העוזר עצמו סתר את יומן השרת, ואיך לבדוק את היומן"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "התשובה: אילו כלי AI מריצים JavaScript (ככל הידוע)",
+   "paragraphs": [
+    "קודם כול, ה-HTML הראשוני הוא הטקסט שהשרת שולח ראשון. אחר כך הדפדפן מריץ JavaScript כדי לטעון רשימות, להטמיע ביקורות, לצייר מפות וכדומה. סורק שלא מריץ JavaScript לעולם לא רואה את מה שנוסף אחר כך.",
+    "OpenAI ו-Perplexity מפרסמות את שמות הסורקים שלהן ואת ייעודם ([OpenAI: סורקים](https://developers.openai.com/api/docs/bots), ‏[Perplexity: סורקים](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)). כפי ש-Uravation מציינת, העמודים האלה מתארים ייעוד ולא מבטיחים דבר לגבי JavaScript ‏([Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/)), כך שאת ההתנהגות בפועל יש להסיק ממדידות ובדיקות חיצוניות."
+   ],
+   "table": {
+    "head": [
+     "AI",
+     "Vercel ‏(דצמבר 2024, תעבורת סורקים)",
+     "בדיקות 2026 (שליפה חיה של עמוד)"
+    ],
+    "rows": [
+     [
+      "ChatGPT ‏(GPTBot, ‏OAI-SearchBot, ‏ChatGPT-User)",
+      "לא מריץ JavaScript. שולף קובצי JS ב-11.50% מהבקשות בלי להריץ אותם",
+      "קרא רק את ה-HTML הראשוני בכל שלוש הבדיקות"
+     ],
+     [
+      "Claude ‏(ClaudeBot ואחרים)",
+      "לא מריץ JavaScript. קובצי JS ב-23.84% מהבקשות",
+      "קרא רק את ה-HTML הראשוני בכל שלוש הבדיקות"
+     ],
+     [
+      "Perplexity ‏(PerplexityBot ואחרים)",
+      "לא מריץ JavaScript",
+      "דיווח על הערך מה-HTML הראשוני בבדיקה של SearchEngineWorld; בבדיקה של RESONEO הבקשות היו פגומות, כך שאין הכרעה"
+     ],
+     [
+      "Gemini / Google",
+      "משתמש בתשתית של Googlebot, עם רינדור JavaScript מלא",
+      "Gemini קרא רק את ה-HTML הראשוני בשליפה חיה (שלוש בדיקות). ‏RESONEO הסיקה מהיומנים שלה ש-AI Mode השתמש באינדקס ולא שלף בזמן אמת"
+     ],
+     [
+      "Microsoft Copilot",
+      "(לא נבדק)",
+      "הבדיקות חלוקות: באחת נראה ששלף את הסקריפט בלי להריץ אותו, באחרות נראה שהריץ JavaScript"
+     ],
+     [
+      "Grok",
+      "(לא נבדק)",
+      "הריץ JavaScript בחלק מהמקרים, אבל בבדיקה אחת בכל זאת ענה עם הערך מה-HTML הראשוני"
+     ]
+    ]
+   },
+   "after": [
+    "מקורות: [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) ‏(17 בדצמבר 2024), ‏[SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test) ‏(9 ביוני 2026, ‏12 עוזרים, פרומפט אחד לכל אחד), ‏[Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) ‏(מרץ 2026, שישה עוזרים), ‏[RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) ‏(ינואר 2026). בבדיקה של SearchEngineWorld, חמישה עוזרים (DeepSeek, ‏ERNIE, ‏Qwen, ‏Kimi ו-Mistral) כן דיווחו על הערך שמופיע רק דרך JavaScript. כל בדיקה השתמשה בעמוד אחד ברגע אחד; התוצאות ישתנו כשהחברות ישנו את המערכות שלהן.",
+    "Google אומרת במדריך שלה לתכונות AI גנרטיבי שהיא מעבדת JavaScript אלא אם הוא חסום ([Google: אופטימיזציה של האתר לתכונות AI גנרטיבי](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), ‏10 ביולי 2026), וחיפוש Google מטפל ב-JavaScript באמצעות סריקה, רינדור ואינדוקס ([Google: יסודות JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). לכן עמודים באינדקס של Google יכולים להיקרא אחרי ש-JavaScript רץ. אל תצפו לאותו דבר מ-ChatGPT, ‏Claude או Perplexity."
+   ]
+  },
+  {
+   "heading": "בדיקה 1: הסתכלו על ה-HTML הראשוני משורת הפקודה",
+   "paragraphs": [
+    "הבדיקה האמינה ביותר היא לשמור את ה-HTML שהשרת שולח ראשון ולחפש בו את העובדות שאתם רוצים ש-AI יצטט. ‏curl לא מריץ JavaScript, כך שהוא רואה בערך את מה שרואה סורק שלא מרנדר. נסו אותו על העמודים שהכי חשוב לכם שיצוטטו: מחירים, שירותים, שאלות נפוצות, מיקום."
+   ],
+   "code": "# 1) Save the HTML the server returns first (before any JavaScript runs)\nURL=\"https://example.com/pricing/\"\ncurl -sS -L --compressed -o initial.html \\\n  -w 'status=%{http_code} final=%{url_effective}\\n' \"$URL\"\n\n# 2) Are the facts you want AI to quote present as text in that HTML?\nfor WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do\n  if grep -qF \"$WORD\" initial.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 3) Is structured data (JSON-LD) in the initial HTML? (0 means no)\ngrep -o 'application/ld+json' initial.html | wc -l\n\n# 4) Does the same fact come back when you send an AI crawler's name? (a clue only)\nfor UA in \"ChatGPT-User/1.0\" \"OAI-SearchBot/1.0\" \"Claude-User/1.0\" \"PerplexityBot/1.0\"; do\n  printf '%-20s ' \"$UA\"\n  curl -sS -L --compressed -A \"$UA\" \"$URL\" | grep -cF '$49'\ndone",
+   "after": [
+    "כל מה ששלב 2 מדווח עליו כ-MISSING נוסף באמצעות JavaScript, נמצא בתוך תמונה או יושב בעמוד אחר. אם מספר מפוצל על ידי תגיות כמו <span>, חפשו חלק קצר יותר (רק \"49\", למשל).",
+    "שלב 4 הוא רק רמז. בקשה שרק משתמשת בשם של סורק מגיעה מכתובת IP שונה מזו של הסורק האמיתי, כך שהאחסון או ה-CDN עשויים להתייחס אליה אחרת. אם היא מחזירה 403 או תוכן שונה, בדקו את שכבות ההגנה מפני בוטים ([איך לבדוק אם CDN או WAF חוסמים סורקי AI](/guide/agency-ai-crawler-blocking-audit))."
+   ]
+  },
+  {
+   "heading": "בדיקה 2: בלי שורת הפקודה",
+   "list": [
+    "הציגו את המקור: ב-Chrome, לחצו לחיצה ימנית ובחרו \"View page source\" ‏(Ctrl+U ב-Windows, ‏Option+Command+U ב-Mac), ואז חפשו עם Ctrl+F ‏(Command+F) את המחיר או מספר הטלפון שלכם. זה ה-HTML הראשוני. חלונית \"Inspect\" מציגה את העמוד אחרי JavaScript, ולכן היא לא ההשוואה הנכונה.",
+    "טענו את העמוד כש-JavaScript כבוי: כש-DevTools פתוח, לחצו Ctrl+Shift+P ‏(Command+Shift+P), הקלידו \"Disable JavaScript\", בחרו בו וטענו מחדש. רשימות, ביקורות, מפות או מספרים שנעלמים נוספים באמצעות JavaScript. כשתסיימו, החזירו עם \"Enable JavaScript\".",
+    "בדקו את Google בנפרד: ב-Search Console, השתמשו ב-URL Inspection, לחצו \"Test live URL\" ואז \"View tested page\" כדי לראות את ה-HTML אחרי ש-Google עיבדה אותו. זו התצוגה של Google, לא של כלי AI אחרים.",
+    "לשאול AI זו בדיקה אחרונה, לא הוכחה: הדבקת URL בעוזר היא מהירה, אבל הדיווח שלו על עצמו לא אמין. בבדיקה של SearchEngineWorld, ‏Perplexity אמר למשתמש שהוא לא מצליח לגשת לעמוד, בזמן ששרת הבדיקה רשם שליפה מוצלחת (HTTP 200) ‏([SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test))."
+   ]
+  },
+  {
+   "heading": "בדיקה 3: ראו את השליפות האמיתיות ביומן השרת",
+   "paragraphs": [
+    "אם יש לכם גישה ליומן הגישה של השרת, ספרו אילו כתובות URL סורקי AI ביקשו בפועל. רוב לוחות הבקרה של חברות האחסון מאפשרים להוריד את היומן."
+   ],
+   "code": "# What did AI crawlers request? (combined log format, path in column 7)\n# A request for a .js file or /wp-json/ after the page is NOT proof the script ran.\ngrep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \\\n  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30",
+   "after": [
+    "בקשה לקובץ ‎.js אחרי העמוד לא מוכיחה שהסקריפט רץ. בנתונים של Vercel, הסורקים של ChatGPT ושל Claude שלפו קובצי JavaScript אבל לא הריצו אותם ([Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)). יומן מגלה לכם אם סורק הגיע ומה החזרתם לו, ותו לא."
+   ]
+  },
+  {
+   "heading": "איפה אתרי WordPress מסתירים עובדות מאחורי JavaScript",
+   "paragraphs": [
+    "WordPress בונה את תוכן הפוסטים והעמודים ל-HTML בשרת (ב-PHP), כך שטקסט גוף רגיל נמצא ב-HTML הראשוני. הסיכון טמון במה שתוספים, ווידג'טים והטמעות של צד שלישי מוסיפים מאוחר יותר. עברו על הטבלה הזו באתר שלכם בעזרת הבדיקות שלמעלה."
+   ],
+   "table": {
+    "head": [
+     "איפה",
+     "מה נוטה לקרות",
+     "תיקון"
+    ],
+    "rows": [
+     [
+      "לשוניות ואקורדיונים (למשל מתגי שאלות נפוצות)",
+      "בדרך כלל הטקסט נמצא ב-HTML ורק מוסתר ב-CSS. אם התשובה נטענת רק אחרי לחיצה, היא לא שם",
+      "חפשו את טקסט התשובה במקור. בלוק Details המובנה שומר את התוכן שלו ב-HTML"
+     ],
+     [
+      "\"טען עוד\", גלילה אינסופית ורשימות מסוננות (מחירים, תפריטים, מודעות, תיאורי מקרה)",
+      "רק הפריטים הראשונים נמצאים ב-HTML; השאר נטענים אחר כך",
+      "שימו את המחירים והתנאים העיקריים גם בטבלה בגוף העמוד. אפשרו גישה לפריטים נוספים דרך כתובות URL מעומדות"
+     ],
+     [
+      "ביקורות מוטמעות, Instagram, ‏Google Maps, ווידג'טים להזמנות",
+      "מוצגים על ידי סקריפטים או iframes של צד שלישי, ולכן אינם חלק מהטקסט של העמוד",
+      "כתבו את העיקר (שעות, כתובת, כללי הזמנה) כטקסט בגוף העמוד ([מדריך לעמוד הזמנות](/guide/booking-page-ai-search))"
+     ],
+     [
+      "נתונים מובנים (JSON-LD) שנוספים דרך Google Tag Manager",
+      "נוספים באמצעות JavaScript, ולכן אינם ב-HTML הראשוני",
+      "הפיקו אותם מהשרת דרך התבנית, תוסף ה-SEO או תוסף schema"
+     ],
+     [
+      "מספרים שעולים בהדרגה, סליידרים, טקסט בתוך חלונות קופצים",
+      "בהתאם לאופן הבנייה, ה-HTML הראשוני עשוי להכיל \"0\" או כלום",
+      "חפשו את המספר בבדיקה 1. אם הוא חסר, ציינו את אותה עובדה בגוף העמוד"
+     ],
+     [
+      "טקסט שמצויר באמצעות CSS ‏::before/::after, טקסט בתוך תמונות (באנרים של מחירים)",
+      "קשה לקרוא אותו כטקסט מסיבות שאינן קשורות ל-JavaScript. בבדיקה של Writesonic אף אחד משישה עוזרים לא קרא טקסט ::before/::after",
+      "כתבו מחירים ותנאים כטקסט בגוף העמוד; תנו לתמונות טקסט alt תיאורי"
+     ],
+     [
+      "WordPress ‏headless ‏(WordPress כמאגר תוכן, ממשק קדמי ב-React או Next.js)",
+      "אם הממשק הקדמי בונה את העמודים בדפדפן, ה-HTML הראשוני כמעט ריק",
+      "השתמשו ברינדור בצד השרת (SSR) או ביצירה סטטית (SSG). גם Vercel ממליצה על רינדור בצד השרת לתוכן קריטי"
+     ],
+     [
+      "בדיקות בוטים שדורשות JavaScript (אתגרים של CDN או של תוספי אבטחה)",
+      "הסורק רואה רק את עמוד האתגר",
+      "בדקו איך מטופלים סורקי חיפוש AI ([איך לבדוק](/guide/agency-ai-crawler-blocking-audit))"
+     ]
+    ]
+   },
+   "after": [
+    "לגבי טקסט מוסתר: בבדיקה של Writesonic, טקסט שהוסתר עם CSS ‏display:none נקרא על ידי חמישה משישה עוזרים ([Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)). מתגים אינם הבעיה כשלעצמם; מה שחשוב הוא אם טקסט התשובה נמצא ב-HTML."
+   ]
+  },
+  {
+   "heading": "סדר התיקונים",
+   "list": [
+    "החליטו באילו עובדות אתם רוצים ש-AI יענה: מחירים כולל מס, שעות פעילות וימי סגירה, אזור שירות, תשובות לשאלות נפוצות, פרטי חברה בסיסיים. חמש עד עשר לכל עמוד.",
+    "השתמשו בבדיקה 1 או 2 כדי לראות אם כל עובדה נמצאת ב-HTML הראשוני. אם לא, קודם כול כתבו אותה כטקסט בגוף העמוד. זה התיקון הפשוט ביותר והוא עובד עם כל כלי AI.",
+    "דאגו שהנתונים המובנים ו-llms.txt יגיעו מהשרת. אם אתם מוסיפים אותם דרך מנהל תגים, העבירו אותם לתבנית או לתוסף.",
+    "השאירו הטמעות ורשימות דינמיות אם תרצו, אבל הוסיפו את עיקריהן לגוף העמוד. הימנעו מהגשת תוכן שונה לבוטים: זה גורם למה שאנשים רואים ולמה ש-AI קורא להתרחק זה מזה. שלחו לכולם את אותו HTML.",
+    "אם האתר headless או נבנה בדפדפן, שאלו את המפתח אם אפשר לעבור לרינדור בצד השרת או ל-HTML שנבנה מראש.",
+    "אחרי התיקון, הריצו שוב את בדיקות 1 עד 3 ותעדו מה שיניתם ומתי. מדדו שוב את ההופעות ב-AI עם אותן שאלות ([איך למדוד נראות ב-AI](/guide/measure-ai-visibility))."
+   ]
+  },
+  {
+   "heading": "צעדי WordPress עם Nurevo AEO",
+   "paragraphs": [
+    "התוסף החינמי [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) בונה נתונים מובנים (JSON-LD) ו-llms.txt בשרת שלכם. ה-JSON-LD נכתב לתוך ה-HTML של העמוד, כך שגם סורקים שלעולם לא מריצים JavaScript מקבלים אותו, וגם בלוק Nurevo FAQ מרונדר ל-HTML בשרת."
+   ],
+   "list": [
+    "התקינו את התוסף והזינו את פרטי העסק (שם, כתובת, טלפון, שעות, שירותים). הוא ממלא רק את מה שחסר, ועובד לצד Yoast SEO, ‏Rank Math, ‏AIOSEO, ‏SEO SIMPLE PACK ו-VK All in One Expansion Unit בלי לשכפל נתונים מובנים.",
+    "שלפו עמוד ציבורי בבדיקה 1 ווודאו ש-application/ld+json קיים וש-‎/llms.txt נפתח.",
+    "אם הוספתם את אותם נתונים מובנים גם דרך מנהל תגים, השאירו רק אחד מהשניים.",
+    "כתבו שאלות נפוצות עם בלוק Nurevo FAQ (או בגוף העמוד) והשתמשו בבדיקה 2 כדי לוודא שטקסט התשובה נמצא במקור.",
+    "תג הדפדפן של Nurevo כבוי כברירת מחדל ואינו משמש ל-AEO. אפשר להשאיר אותו כבוי."
+   ],
+   "after": [
+    "תוכניות: Free ‏(USD 0), ‏Standard ‏(USD 20 לחודש) ו-Pro ‏(החל מ-USD 99 לחודש). ‏Pro מודדת אם אתם מופיעים בתשובות AI (כרגע ב-Perplexity, בגרסת beta). ‏[הבדיקה החינמית](/check) מציגה את מצב דף הבית, robots.txt ו-llms.txt שלכם."
+   ]
+  },
+  {
+   "heading": "רשימת תיוג",
+   "list": [
+    "לכל עמוד שאתם רוצים שיצוטט, רשמתם חמש עד עשר עובדות ש-AI צריך לענות בהן",
+    "העובדות האלה נמצאות כטקסט במקור העמוד (ה-HTML הראשוני)",
+    "מחירים, שעות ופרטי קשר נשארים כשהעמוד נטען עם JavaScript כבוי",
+    "הנתונים המובנים (JSON-LD) נמצאים ב-HTML הראשוני, ולא רק נוספים דרך מנהל תגים",
+    "‎/llms.txt נפתח ומעודכן",
+    "עיקרי הביקורות המוטמעות, המפות, ווידג'טי ההזמנה והפידים החברתיים נמצאים גם בגוף העמוד",
+    "תנאים חשובים מרשימות \"טען עוד\" נמצאים גם בטבלה בגוף העמוד",
+    "אין מחיר או תנאי שקיים רק בתוך תמונה או קישוט CSS",
+    "בקשות עם שמות של סורקי AI מקבלות את אותו תוכן (בלי 403, בלי עמוד אתגר)",
+    "תיעדתם את התאריך והשינויים, וקבעתם מדידה חוזרת עם אותן שאלות"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "האם Google AI Overviews ו-AI Mode קוראים תוכן שנוסף באמצעות JavaScript?",
+   "a": "Google אומרת שהיא מעבדת JavaScript אלא אם הוא חסום. אל תצפו לאותו דבר מ-ChatGPT, ‏Claude או Perplexity, ולכן השאירו את העובדות העיקריות גם ב-HTML הראשוני."
+  },
+  {
+   "q": "האם AI יפספס תשובות לשאלות נפוצות שמוסתרות באקורדיון?",
+   "a": "אם טקסט התשובה נמצא ב-HTML ורק מוסתר ב-CSS, אפשר לקרוא אותו. אם הוא נטען רק אחרי לחיצה, הוא לא שם. חפשו את טקסט התשובה במקור העמוד כדי לוודא."
+  },
+  {
+   "q": "האם נתונים מובנים שנוספים דרך Google Tag Manager הם בזבוז?",
+   "a": "Google, שמעבדת JavaScript, עשויה לקרוא אותם, אבל סורקים שלא מריצים JavaScript לא יקראו. הפקתם מהשרת דרך התבנית או תוסף מגיעה לשניהם."
+  },
+  {
+   "q": "האם אתר WordPress שנבנה עם בונה עמודים בטוח?",
+   "a": "רוב בוני העמודים מייצרים HTML בשרת, כך שטקסט וכותרות רגילים נמצאים ב-HTML הראשוני. עם זאת, חלק מהווידג'טים וההטמעות נטענים מאוחר יותר, לכן בדקו כל רכיב בבדיקה 1 או 2."
+  },
+  {
+   "q": "אם אפרסם llms.txt, אפשר להתעלם מסוגיית ה-JavaScript?",
+   "a": "לא. ‏llms.txt עוזר כמדריך לאתר, אבל AI מצטט בדרך כלל עמודים בודדים. העובדות צריכות להיות קודם כול ב-HTML הראשוני של העמודים האלה."
+  },
+  {
+   "q": "הדבקתי את ה-URL שלי ב-ChatGPT והסיכום היה נכון. אני בסדר?",
+   "a": "הצלחה אחת לא אומרת שעמודים אחרים או ימים אחרים יתנהגו אותו דבר. דיווחים של עוזרים על עצמם סתרו יומני שרת, ולכן מקור העמוד ויומן הגישה הם הבדיקות האמינות."
+  },
+  {
+   "q": "אם העובדות שלי נמצאות ב-HTML הראשוני, אופיע בתשובות AI?",
+   "a": "את זה אי אפשר להבטיח. זה רק עומד בתנאי המקדים לכך שהעמוד ייקרא; תשובות AI משתנות לפי היום, הניסוח ומה שאתרים אחרים אומרים. מדדו שוב עם אותן שאלות אחרי התיקון."
+  }
+ ],
+ "relatedHeading": "מדריכים קשורים",
+ "cta": {
+  "heading": "בדקו מה AI יכול לראות באתר שלכם",
+  "body": "הבדיקה החינמית לא דורשת הרשמה: הזינו URL כדי לראות את מצב הנתונים המובנים, llms.txt והגישה של סורקי AI. ב-WordPress, התוסף החינמי מפיק נתונים מובנים ו-llms.txt מהשרת שלכם.",
+  "label": "בדקו קריאוּת ל-AI בחינם",
+  "href": "/check",
+  "secondary": {
+   "label": "נסו את התוסף החינמי",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT, ‏GPTBot ו-OAI-SearchBot הם סימנים מסחריים של OpenAI; ‏Claude של Anthropic; ‏Perplexity של Perplexity AI; ‏Google, ‏Gemini ו-Chrome של Google LLC; ‏Microsoft Copilot של Microsoft; ‏Grok של xAI; ‏Vercel ו-Next.js של Vercel, Inc.; ‏Cloudflare של Cloudflare, Inc. ‏WordPress הוא סימן מסחרי של WordPress Foundation. שמות מוצרים אחרים הם סימנים מסחריים של בעליהם. Nurevo אינה קשורה לחברות אלה ואינה זוכה לתמיכתן."
+}

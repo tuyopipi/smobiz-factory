@@ -842,3 +842,12 @@
 3. 税理士・会計事務所のAI検索対策（報酬の表示・対応業務・顧問の範囲。未マージPR #63 の士業記事と重ならない形で）【業種別】
 4. 食品・お菓子のネットショップのAI検索対策（アレルゲン・賞味期限・配送温度帯）【EC】
 5. 「〇〇の代わり」「乗り換え」ページのAI検索対策（移行の手順・データの持ち出し・契約の切り替え時期。comparison-pages-ai-search と分け、乗り換える人の手順に絞る）【全業種】
+| 2026-12-02 8時 | temple-shrine-ai-search | お寺・神社のAI検索対策：ご祈祷・法要の受付、拝観時間、御朱印、臨時の変更をAIに正しく読ませる手順（業種別。cemetery-columbarium-ai-search〔境内墓地・永代供養〕・business-hours-holidays-ai-search・access-directions-parking-ai-search とは分け、参拝前に決める事実〔ご祈祷・法要の受付と予約、初穂料・祈祷料の目安、拝観時間と拝観料、御朱印の受付・書き置き・郵送、駐車場〕と、初詣・例祭・お盆の臨時の変更の書き方〔年と日付・何が変わるか・終わる日の表〕、名前の似た寺社との取り違え対策に絞る。上位記事12本を選び11本を読んだ〔uravation 神社・寺院（2026-10-14）・サングローブ 集客9選（2019-03-20、2026-07-17更新）・キャククル お寺（神社）の集客（2026-11-12更新）・aipicks 寺社のAI活用／AIツール7選（日付なし）・アシスト ChatGPT 中小企業（2025-12-31）／REACHRIGHT ChatGPT church（2026-04-12、11-30更新、自社調査で引用リンクの81%が教会のサイト）・REACHRIGHT AI SEO guide（04-08、11-30更新）・Nucleus SEO（08-16更新）・Texta Buddhist temples／shrines（2025-03）・Yoast church SEO（2025-08-14）。resourceumc.org は取得失敗〕の抜け〔構造化データの例なし・神社の型がないことに触れない・WordPress手順なし・臨時の変更の出し方なし・AIの答えの確かめ方なし〕を埋めた。出典：文化庁「宗教統計調査の主な結果」（令和7年12月、2024-12-31時点 神道系84,014・仏教系76,493の単位宗教法人）、schema-dts 2.1.0〔PlaceOfWorship の下に BuddhistTemple・Church・HinduTemple・Mosque・Synagogue、神社の型なし〕、Google AI features、Googleビジネス情報のガイドライン。構造化データは LocalBusiness＋additionalType（BuddhistTemple／PlaceOfWorship）＋Service、初穂料に決まりがなければ price を入れない。WordPress 7手順〔その他→LocalBusiness、webmcp_canary_business_node、0.9.1 併用〕、チェックリスト10、FAQ 7問。41言語（ja・en＋39言語） | 業種別 | content/daily-20261202-08 |
+メモ：2026-12-02 8時の回は、schema.org の PlaceOfWorship・BuddhistTemple のページが取得の許可待ちで読めず、型の関係は schema-dts 2.1.0 の型定義で確かめた。参拝者数・訪日客数・寺社のGoogleビジネスプロフィールのカテゴリは確認しておらず書いていない。翻訳の残りとして ai-crawlers-javascript-rendering に39言語を追加（41言語）。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧から ai-crawlers-javascript-rendering を除く。次は images-video-ai-search ほか、ja/en のみの記事の公開順）
+次の候補：
+1. 制作会社向け：美容室・サロンのクライアントのメニューと料金の月次更新（hair-salon-ai-search と分け、スタイリスト別料金・指名料の運用に絞る）【制作会社向け】
+2. 税理士・会計事務所のAI検索対策（報酬の表示・対応業務・顧問の範囲。未マージPR #63 の士業記事と重ならない形で）【業種別】
+3. 食品・お菓子のネットショップのAI検索対策（アレルゲン・賞味期限・配送温度帯）【EC】
+4. 「〇〇の代わり」「乗り換え」ページのAI検索対策（移行の手順・データの持ち出し・契約の切り替え時期）【全業種】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）

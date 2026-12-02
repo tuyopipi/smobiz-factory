@@ -1,0 +1,269 @@
+{
+ "title": "Crawler AI Menjalankan JavaScript? Cek yang Dilihat ChatGPT | Nurevo",
+ "description": "Pengujian menunjukkan ChatGPT, Claude, dan Perplexity tidak menjalankan JavaScript. Cara memeriksa HTML awal, tempat WordPress menyembunyikan fakta, dan solusinya.",
+ "h1": "Apakah crawler AI menjalankan JavaScript? Cara memeriksa apa yang sebenarnya dilihat ChatGPT dan Perplexity di situs Anda",
+ "lead": "Buat rencana dengan asumsi bahwa ChatGPT, Claude, dan Perplexity hanya membaca HTML awal halaman Anda, yaitu teks yang dikirim server sebelum JavaScript apa pun berjalan. Analisis Vercel pada 2024 dan beberapa pengujian pada 2026 menemukan bahwa crawler dan asisten ini tidak mengeksekusi JavaScript. Google (AI Overviews, AI Mode) memproses JavaScript melalui alur pencariannya, tetapi jika Anda ingin alat AI lain mengutip harga, jam buka, area layanan, atau jawaban FAQ Anda, letakkan fakta tersebut di HTML awal sebagai teks biasa. Panduan ini menunjukkan cara memeriksanya, dan di mana situs WordPress cenderung mengubur fakta di balik JavaScript.",
+ "intro": [
+  "Ditulis 26 November 2026 (JST). Panduan ini untuk orang yang mengelola situsnya sendiri dan agensi yang membangun atau merawat situs. Perintahnya dijalankan di terminal, dan ada juga pemeriksaan yang tidak memerlukan perintah.",
+  "Perusahaan AI mengubah sistemnya tanpa pemberitahuan, dan setiap pengujian yang dikutip di sini hanya merekam satu momen. Jawaban AI juga berbeda menurut hari dan susunan kata. Menempatkan fakta Anda di HTML awal adalah prasyarat untuk dibaca, bukan jaminan muncul di jawaban AI."
+ ],
+ "sections": [
+  {
+   "heading": "Apa yang dibahas artikel teratas, dan apa yang terlewat",
+   "paragraphs": [
+    "Pada 26 November 2026 kami membaca empat artikel berbahasa Jepang dan delapan berbahasa Inggris yang menempati peringkat untuk kueri seperti “do AI crawlers render JavaScript”: dalam bahasa Jepang, [Ahrefs](https://ahrefs.com/ja/aeo/technical-aeo) (28 Sep 2026), [Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/) (diperbarui 5 Sep), [terjemahan Moz oleh Web Tan Forum](https://webtan.impress.co.jp/e/2026/06/29/52793) (29 Jun), dan [Kinsta](https://kinsta.com/jp/blog/aeo-wordpress/) (15 Jun); dalam bahasa Inggris, [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler), [Hall](https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering), [searchVIU](https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/) (diperbarui 3 Nov), [Advanced Web Ranking](https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read) (20 Agu), [Go Fish Digital](https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/) (11 Sep), serta pengujian oleh [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website), dan [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html).",
+    "Secara umum mereka sepakat bahwa crawler AI utama tidak menjalankan JavaScript dan bahwa konten penting harus dirender di server. Beberapa hal masih tipis atau tidak ada:"
+   ],
+   "table": {
+    "head": [
+     "Yang kurang",
+     "Yang ditambahkan panduan ini"
+    ],
+    "rows": [
+     [
+      "Banyak yang bergantung pada satu sumber, analisis Vercel Desember 2024",
+      "Tabel yang menyandingkannya dengan tiga pengujian 2026, termasuk bagian di mana pengujian tidak sepakat"
+     ],
+     [
+      "Indeks Google dan pengambilan langsung oleh Gemini dianggap sama",
+      "Pemisahan yang jelas antara “dibaca dari indeks” dan “diambil langsung”"
+     ],
+     [
+      "Pemeriksaan disederhanakan menjadi “lihat sumber halaman”",
+      "Empat pemeriksaan (curl, browser, Search Console, log server) dan apa yang bisa dan tidak bisa diberitahukan masing-masing"
+     ],
+     [
+      "Tidak ada hal khusus WordPress",
+      "Tabel tempat situs WordPress menaruh fakta di balik JavaScript, dan urutan perbaikannya"
+     ],
+     [
+      "“Saya menempelkan URL ke AI dan ringkasannya benar” dianggap bukti",
+      "Kasus ketika penjelasan asisten sendiri bertentangan dengan log server, dan cara memeriksa log"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Jawabannya: alat AI mana yang menjalankan JavaScript (sejauh yang diketahui)",
+   "paragraphs": [
+    "Pertama, HTML awal adalah teks yang pertama kali dikirim server Anda. Browser lalu menjalankan JavaScript untuk memuat daftar, menyematkan ulasan, menggambar peta, dan sebagainya. Crawler yang tidak mengeksekusi JavaScript tidak pernah melihat apa yang ditambahkan sesudahnya.",
+    "OpenAI dan Perplexity memublikasikan nama dan tujuan crawler mereka ([OpenAI: crawler](https://developers.openai.com/api/docs/bots), [Perplexity: crawler](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)). Seperti dicatat Uravation, halaman-halaman ini menjelaskan tujuan, bukan menjanjikan apa pun soal JavaScript ([Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/)), jadi perilaku sebenarnya harus disimpulkan dari pengukuran dan pengujian pihak luar."
+   ],
+   "table": {
+    "head": [
+     "AI",
+     "Vercel (Des 2024, lalu lintas crawler)",
+     "Pengujian 2026 (pengambilan langsung halaman)"
+    ],
+    "rows": [
+     [
+      "ChatGPT (GPTBot, OAI-SearchBot, ChatGPT-User)",
+      "Tidak mengeksekusi JavaScript. Mengambil file JS pada 11,50% permintaan tanpa menjalankannya",
+      "Hanya membaca HTML awal di ketiga pengujian"
+     ],
+     [
+      "Claude (ClaudeBot dan lainnya)",
+      "Tidak mengeksekusi JavaScript. File JS pada 23,84% permintaan",
+      "Hanya membaca HTML awal di ketiga pengujian"
+     ],
+     [
+      "Perplexity (PerplexityBot dan lainnya)",
+      "Tidak mengeksekusi JavaScript",
+      "Melaporkan nilai HTML awal dalam pengujian SearchEngineWorld; permintaan RESONEO bermasalah, jadi tidak ada kesimpulan"
+     ],
+     [
+      "Gemini / Google",
+      "Menggunakan infrastruktur Googlebot, dengan rendering JavaScript penuh",
+      "Gemini hanya membaca HTML awal saat mengambil langsung (tiga pengujian). RESONEO menyimpulkan dari lognya bahwa AI Mode memakai indeks dan tidak mengambil langsung"
+     ],
+     [
+      "Microsoft Copilot",
+      "(tidak dicakup)",
+      "Pengujian tidak sepakat: satu melihatnya mengambil skrip tanpa menjalankannya, yang lain melihatnya menjalankan JavaScript"
+     ],
+     [
+      "Grok",
+      "(tidak dicakup)",
+      "Menjalankan JavaScript dalam beberapa kasus, tetapi dalam satu pengujian tetap menjawab dengan nilai HTML awal"
+     ]
+    ]
+   },
+   "after": [
+    "Sumber: [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (17 Des 2024), [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test) (9 Jun 2026, 12 asisten, masing-masing satu prompt), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (Maret 2026, enam asisten), [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) (Januari 2026). Dalam pengujian SearchEngineWorld, lima asisten (DeepSeek, ERNIE, Qwen, Kimi, dan Mistral) memang melaporkan nilai yang hanya ada lewat JavaScript. Setiap pengujian memakai satu halaman pada satu momen; hasilnya akan berubah ketika perusahaan mengubah sistemnya.",
+    "Google menyatakan dalam panduannya tentang fitur AI generatif bahwa ia memproses JavaScript kecuali diblokir ([Google: Optimizing your website for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), 10 Juli 2026), dan Google Penelusuran menangani JavaScript melalui crawling, rendering, dan pengindeksan ([Google: JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). Karena itu, halaman di indeks Google dapat dibaca setelah JavaScript berjalan. Jangan harapkan hal yang sama dari ChatGPT, Claude, atau Perplexity."
+   ]
+  },
+  {
+   "heading": "Pemeriksaan 1: lihat HTML awal dari command line",
+   "paragraphs": [
+    "Pemeriksaan paling andal adalah menyimpan HTML yang pertama kali dikirim server Anda dan mencari di dalamnya fakta yang ingin dikutip AI. curl tidak menjalankan JavaScript, jadi yang dilihatnya kurang lebih sama dengan yang dilihat crawler tanpa rendering. Cobalah pada halaman yang paling ingin Anda kutip: harga, layanan, FAQ, lokasi."
+   ],
+   "code": "# 1) Save the HTML the server returns first (before any JavaScript runs)\nURL=\"https://example.com/pricing/\"\ncurl -sS -L --compressed -o initial.html \\\n  -w 'status=%{http_code} final=%{url_effective}\\n' \"$URL\"\n\n# 2) Are the facts you want AI to quote present as text in that HTML?\nfor WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do\n  if grep -qF \"$WORD\" initial.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 3) Is structured data (JSON-LD) in the initial HTML? (0 means no)\ngrep -o 'application/ld+json' initial.html | wc -l\n\n# 4) Does the same fact come back when you send an AI crawler's name? (a clue only)\nfor UA in \"ChatGPT-User/1.0\" \"OAI-SearchBot/1.0\" \"Claude-User/1.0\" \"PerplexityBot/1.0\"; do\n  printf '%-20s ' \"$UA\"\n  curl -sS -L --compressed -A \"$UA\" \"$URL\" | grep -cF '$49'\ndone",
+   "after": [
+    "Apa pun yang dilaporkan langkah 2 sebagai MISSING ditambahkan oleh JavaScript, berada di dalam gambar, atau ada di halaman lain. Jika sebuah angka terpecah oleh tag seperti <span>, cari potongan yang lebih pendek (misalnya hanya “49”).",
+    "Langkah 4 hanyalah petunjuk. Permintaan yang sekadar memakai nama crawler berasal dari alamat IP yang berbeda dari crawler asli, sehingga host atau CDN bisa memperlakukannya berbeda. Jika hasilnya 403 atau konten yang berbeda, periksa lapisan perlindungan bot ([cara memeriksa apakah CDN atau WAF memblokir crawler AI](/guide/agency-ai-crawler-blocking-audit))."
+   ]
+  },
+  {
+   "heading": "Pemeriksaan 2: tanpa command line",
+   "list": [
+    "Lihat sumber halaman: di Chrome, klik kanan dan pilih “Lihat sumber halaman” (Ctrl+U di Windows, Option+Command+U di Mac), lalu cari harga atau nomor telepon Anda dengan Ctrl+F (Command+F). Inilah HTML awal. Panel “Inspect” menampilkan halaman setelah JavaScript, jadi bukan pembanding yang tepat.",
+    "Muat halaman dengan JavaScript nonaktif: dengan DevTools terbuka, tekan Ctrl+Shift+P (Command+Shift+P), ketik “Disable JavaScript”, pilih, lalu muat ulang. Daftar, ulasan, peta, atau angka yang hilang ditambahkan oleh JavaScript. Aktifkan kembali dengan “Enable JavaScript” setelah selesai.",
+    "Periksa Google secara terpisah: di Search Console, gunakan Inspeksi URL, klik “Uji URL langsung”, lalu “Lihat halaman yang diuji” untuk melihat HTML setelah diproses Google. Itu sudut pandang Google, bukan alat AI lain.",
+    "Bertanya ke AI adalah pemeriksaan terakhir, bukan bukti: menempelkan URL ke asisten memang cepat, tetapi penjelasannya sendiri tidak dapat diandalkan. Dalam pengujian SearchEngineWorld, Perplexity memberi tahu pengguna bahwa ia tidak dapat mengakses halaman, sementara server pengujian mencatat pengambilan yang berhasil (HTTP 200) ([SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test))."
+   ]
+  },
+  {
+   "heading": "Pemeriksaan 3: lihat pengambilan sebenarnya di log server",
+   "paragraphs": [
+    "Jika Anda bisa membaca log akses server, hitung URL mana yang benar-benar diminta crawler AI. Sebagian besar panel kontrol hosting memungkinkan Anda mengunduh log tersebut."
+   ],
+   "code": "# What did AI crawlers request? (combined log format, path in column 7)\n# A request for a .js file or /wp-json/ after the page is NOT proof the script ran.\ngrep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \\\n  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30",
+   "after": [
+    "Permintaan file .js setelah halaman tidak membuktikan bahwa skrip dijalankan. Dalam data Vercel, crawler ChatGPT dan Claude mengambil file JavaScript tetapi tidak mengeksekusinya ([Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)). Log memberi tahu Anda apakah crawler datang dan apa yang Anda kembalikan, tidak lebih."
+   ]
+  },
+  {
+   "heading": "Tempat situs WordPress menyembunyikan fakta di balik JavaScript",
+   "paragraphs": [
+    "WordPress menyusun konten pos dan halaman menjadi HTML di server (dengan PHP), jadi teks isi biasa ada di HTML awal. Risikonya ada pada apa yang ditambahkan kemudian oleh plugin, widget, dan sematan pihak ketiga. Telusuri tabel ini di situs Anda sendiri dengan pemeriksaan di atas."
+   ],
+   "table": {
+    "head": [
+     "Di mana",
+     "Yang biasanya terjadi",
+     "Perbaikan"
+    ],
+    "rows": [
+     [
+      "Tab dan akordeon (mis. toggle FAQ)",
+      "Biasanya teks ada di HTML dan hanya disembunyikan dengan CSS. Jika jawaban baru dimuat setelah diklik, teks itu tidak ada",
+      "Cari teks jawaban di sumber halaman. Blok inti Details menyimpan isinya di HTML"
+     ],
+     [
+      "“Muat lebih banyak”, gulir tanpa batas, dan daftar terfilter (harga, menu, listing, studi kasus)",
+      "Hanya beberapa item pertama yang ada di HTML; sisanya dimuat kemudian",
+      "Cantumkan juga harga dan ketentuan utama dalam tabel di isi halaman. Buat item berikutnya dapat dijangkau lewat URL berhalaman"
+     ],
+     [
+      "Ulasan tersemat, Instagram, Google Maps, widget reservasi",
+      "Ditampilkan oleh skrip pihak ketiga atau iframe, jadi bukan bagian dari teks halaman Anda",
+      "Tulis hal-hal penting (jam, alamat, aturan reservasi) sebagai teks di isi halaman ([panduan halaman reservasi](/guide/booking-page-ai-search))"
+     ],
+     [
+      "Data terstruktur (JSON-LD) yang ditambahkan lewat Google Tag Manager",
+      "Ditambahkan oleh JavaScript, jadi tidak ada di HTML awal",
+      "Keluarkan dari server melalui tema, plugin SEO, atau plugin schema"
+     ],
+     [
+      "Angka hitung naik, slider, teks di dalam pop-up",
+      "Tergantung cara pembuatannya, HTML awal bisa berisi “0” atau tidak berisi apa pun",
+      "Cari angkanya dengan Pemeriksaan 1. Jika tidak ada, tulis fakta yang sama di isi halaman"
+     ],
+     [
+      "Teks yang digambar dengan CSS ::before/::after, teks di dalam gambar (banner harga)",
+      "Sulit dibaca sebagai teks karena alasan selain JavaScript. Dalam pengujian Writesonic, tidak satu pun dari enam asisten membaca teks ::before/::after",
+      "Tulis harga dan ketentuan sebagai teks isi; beri gambar teks alt yang deskriptif"
+     ],
+     [
+      "WordPress headless (WordPress sebagai penyimpan konten, front end dengan React atau Next.js)",
+      "Jika front end membangun halaman di browser, HTML awal hampir kosong",
+      "Gunakan server-side rendering (SSR) atau static generation (SSG). Vercel juga menyarankan server-side rendering untuk konten penting"
+     ],
+     [
+      "Pemeriksaan bot yang memerlukan JavaScript (tantangan CDN atau plugin keamanan)",
+      "Crawler hanya pernah melihat halaman tantangan",
+      "Periksa bagaimana crawler pencarian AI diperlakukan ([cara memeriksanya](/guide/agency-ai-crawler-blocking-audit))"
+     ]
+    ]
+   },
+   "after": [
+    "Tentang teks tersembunyi: dalam pengujian Writesonic, teks yang disembunyikan dengan CSS display:none dibaca oleh lima dari enam asisten ([Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)). Toggle bukan masalah dengan sendirinya; yang penting adalah apakah teks jawaban ada di HTML."
+   ]
+  },
+  {
+   "heading": "Urutan perbaikan",
+   "list": [
+    "Tentukan fakta apa yang ingin dijadikan jawaban oleh AI: harga termasuk pajak, jam buka dan hari tutup, area layanan, jawaban FAQ, data dasar perusahaan. Lima sampai sepuluh per halaman.",
+    "Gunakan Pemeriksaan 1 atau 2 untuk melihat apakah setiap fakta ada di HTML awal. Jika tidak, tulis dulu di isi halaman sebagai teks. Itu perbaikan paling sederhana dan berlaku untuk semua alat AI.",
+    "Pastikan data terstruktur dan llms.txt berasal dari server. Jika Anda menambahkannya lewat tag manager, pindahkan ke tema atau plugin.",
+    "Silakan pertahankan sematan dan daftar dinamis, tetapi tambahkan poin pentingnya ke isi halaman. Hindari menyajikan konten berbeda untuk bot: hal itu membuat apa yang dilihat orang dan yang dibaca AI makin berbeda. Kirim HTML yang sama kepada semua.",
+    "Jika situsnya headless atau dibangun di browser, tanyakan kepada developer Anda apakah bisa beralih ke server-side rendering atau HTML yang dibangun sebelumnya.",
+    "Setelah memperbaiki, jalankan lagi Pemeriksaan 1 sampai 3 dan catat apa yang Anda ubah dan kapan. Ukur kembali kemunculan di AI dengan pertanyaan yang sama ([cara mengukur visibilitas AI](/guide/measure-ai-visibility))."
+   ]
+  },
+  {
+   "heading": "Langkah WordPress dengan Nurevo AEO",
+   "paragraphs": [
+    "Plugin gratis [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) membangun data terstruktur (JSON-LD) dan llms.txt di server Anda sendiri. JSON-LD ditulis ke dalam HTML halaman, sehingga crawler yang tidak pernah menjalankan JavaScript tetap mendapatkannya, dan blok Nurevo FAQ juga dirender menjadi HTML di server."
+   ],
+   "list": [
+    "Pasang plugin dan masukkan detail bisnis Anda (nama, alamat, telepon, jam buka, layanan). Plugin hanya mengisi yang belum ada, dan bekerja bersama Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK, dan VK All in One Expansion Unit tanpa menduplikasi data terstruktur.",
+    "Ambil halaman publik dengan Pemeriksaan 1 dan pastikan application/ld+json ada dan /llms.txt bisa dibuka.",
+    "Jika Anda juga menambahkan data terstruktur yang sama lewat tag manager, pertahankan hanya salah satunya.",
+    "Tulis FAQ dengan blok Nurevo FAQ (atau di isi halaman) dan gunakan Pemeriksaan 2 untuk memastikan teks jawabannya ada di sumber halaman.",
+    "Tag browser Nurevo nonaktif secara default dan tidak dipakai untuk AEO. Anda bisa membiarkannya nonaktif."
+   ],
+   "after": [
+    "Paket: Free (USD 0), Standard (USD 20/bulan), dan Pro (mulai USD 99/bulan). Pro mengukur apakah Anda muncul di jawaban AI (saat ini di Perplexity, versi beta). [Pemeriksaan gratis](/check) menampilkan kondisi halaman depan, robots.txt, dan llms.txt Anda."
+   ]
+  },
+  {
+   "heading": "Daftar periksa",
+   "list": [
+    "Untuk setiap halaman yang ingin dikutip, Anda sudah mendaftar lima sampai sepuluh fakta yang seharusnya dipakai AI untuk menjawab",
+    "Fakta-fakta itu ada di sumber halaman (HTML awal) sebagai teks",
+    "Harga, jam, dan detail kontak tetap ada saat halaman dimuat dengan JavaScript nonaktif",
+    "Data terstruktur (JSON-LD) ada di HTML awal, tidak hanya ditambahkan lewat tag manager",
+    "/llms.txt bisa dibuka dan sudah terbaru",
+    "Poin penting dari ulasan tersemat, peta, widget reservasi, dan feed media sosial juga ada di isi halaman",
+    "Ketentuan penting dari daftar “muat lebih banyak” juga ada dalam tabel di isi halaman",
+    "Tidak ada harga atau ketentuan yang hanya ada di dalam gambar atau dekorasi CSS",
+    "Permintaan dengan nama crawler AI mendapat konten yang sama (tanpa 403, tanpa halaman tantangan)",
+    "Anda mencatat tanggal dan perubahan, dan menjadwalkan pengukuran ulang dengan pertanyaan yang sama"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Apakah Google AI Overviews dan AI Mode membaca konten yang ditambahkan JavaScript?",
+   "a": "Google menyatakan bahwa ia memproses JavaScript kecuali diblokir. Jangan harapkan hal yang sama dari ChatGPT, Claude, atau Perplexity, jadi tetap simpan fakta utama di HTML awal juga."
+  },
+  {
+   "q": "Apakah AI akan melewatkan jawaban FAQ yang tersembunyi di akordeon?",
+   "a": "Jika teks jawaban ada di HTML dan hanya disembunyikan dengan CSS, teks itu bisa dibaca. Jika baru dimuat setelah diklik, teks itu tidak ada. Untuk memastikan, cari teks jawabannya di sumber halaman."
+  },
+  {
+   "q": "Apakah data terstruktur yang ditambahkan lewat Google Tag Manager sia-sia?",
+   "a": "Google, yang memproses JavaScript, mungkin membacanya, tetapi crawler yang tidak menjalankan JavaScript tidak akan membacanya. Mengeluarkannya dari server melalui tema atau plugin menjangkau keduanya."
+  },
+  {
+   "q": "Apakah situs WordPress yang dibuat dengan page builder aman?",
+   "a": "Sebagian besar page builder menghasilkan HTML di server, jadi teks dan judul biasa ada di HTML awal. Namun, beberapa widget dan sematan dimuat kemudian, jadi periksa setiap komponen dengan Pemeriksaan 1 atau 2."
+  },
+  {
+   "q": "Jika saya memublikasikan llms.txt, bolehkah saya mengabaikan masalah JavaScript?",
+   "a": "Tidak. llms.txt membantu sebagai panduan ke situs Anda, tetapi AI biasanya mengutip halaman satu per satu. Faktanya harus ada lebih dulu di HTML awal halaman-halaman itu."
+  },
+  {
+   "q": "Saya menempelkan URL saya ke ChatGPT dan ringkasannya benar. Apakah saya aman?",
+   "a": "Satu keberhasilan tidak berarti halaman lain atau hari lain akan berperilaku sama. Penjelasan asisten sendiri pernah bertentangan dengan log server, jadi sumber halaman dan log akses adalah pemeriksaan yang andal."
+  },
+  {
+   "q": "Jika fakta saya ada di HTML awal, apakah saya akan muncul di jawaban AI?",
+   "a": "Itu tidak bisa dijamin. Ini hanya memenuhi prasyarat untuk dibaca; jawaban AI berubah menurut hari, susunan kata, dan apa yang dikatakan situs lain. Ukur lagi dengan pertanyaan yang sama setelah memperbaiki."
+  }
+ ],
+ "relatedHeading": "Panduan terkait",
+ "cta": {
+  "heading": "Periksa apa yang bisa dilihat AI di situs Anda",
+  "body": "Pemeriksaan gratis tidak memerlukan pendaftaran: masukkan URL untuk melihat kondisi data terstruktur, llms.txt, dan akses crawler AI. Di WordPress, plugin gratis mengeluarkan data terstruktur dan llms.txt dari server Anda.",
+  "label": "Periksa keterbacaan AI secara gratis",
+  "href": "/check",
+  "secondary": {
+   "label": "Coba plugin gratisnya",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT, GPTBot, dan OAI-SearchBot adalah merek dagang OpenAI; Claude milik Anthropic; Perplexity milik Perplexity AI; Google, Gemini, dan Chrome milik Google LLC; Microsoft Copilot milik Microsoft; Grok milik xAI; Vercel dan Next.js milik Vercel, Inc.; Cloudflare milik Cloudflare, Inc. WordPress adalah merek dagang WordPress Foundation. Nama produk lain adalah merek dagang dari pemiliknya masing-masing. Nurevo tidak berafiliasi dengan atau didukung oleh perusahaan-perusahaan ini."
+}

@@ -1,0 +1,269 @@
+{
+ "title": "Fiere AI-crawlers JavaScript út? Sjoch wat ChatGPT sjocht | Nurevo",
+ "description": "Tests litte hieltyd sjen dat ChatGPT, Claude en Perplexity gjin JavaScript útfiere. Sa kontrolearje jo de earste HTML dy't AI lêst, en wêr't WordPress feiten ferstopt.",
+ "h1": "Fiere AI-crawlers JavaScript út? Sa kontrolearje jo wat ChatGPT en Perplexity werklik op jo webside sjogge",
+ "lead": "Gean derfan út dat ChatGPT, Claude en Perplexity allinnich de earste HTML fan jo side lêze: de tekst dy't de server stjoert foardat der JavaScript útfierd wurdt. De analyze fan Vercel út 2024 en ferskate tests út 2026 fûnen dat dizze crawlers en assistinten gjin JavaScript útfierden. Google (AI Overviews, AI Mode) ferwurket JavaScript fia syn syksysteem, mar as jo wolle dat oare AI-ark jo prizen, iepeningstiden, wurkgebiet of FAQ-antwurden oanhelje, set dy gegevens dan as gewoane tekst yn de earste HTML. Dizze gids lit sjen hoe't jo dat kontrolearje, en wêr't WordPress-websides feiten faak efter JavaScript ferstopje.",
+ "intro": [
+  "Skreaun op 26 novimber 2026 (Japanske tiid). Dizze gids is foar minsken dy't harren eigen webside beheare en foar buroos dy't websides bouwe of ûnderhâlde. De kommando's rinne yn in terminal, en der binne ek kontrôles dy't gjin kommando's nedich hawwe.",
+  "AI-bedriuwen feroarje harren systemen sûnder warskôging, en de tests dy't hjir oanhelle wurde, jouwe elk ien momint wer. AI-antwurden ferskille ek mei de dei en de formulearring. Jo gegevens yn de earste HTML krije is in betingst om lêzen te wurden, gjin garânsje dat jo yn AI-antwurden ferskine."
+ ],
+ "sections": [
+  {
+   "heading": "Wat de topartikels behannelje, en wat se misse",
+   "paragraphs": [
+    "Op 26 novimber 2026 lêsten wy fjouwer Japanske en acht Ingelske artikels dy't heech stean foar sykopdrachten as ‘do AI crawlers render JavaScript’: yn it Japansk [Ahrefs](https://ahrefs.com/ja/aeo/technical-aeo) (28 sep 2026), [Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/) (bywurke 5 sep), [de oersetting fan Moz troch Web Tan Forum](https://webtan.impress.co.jp/e/2026/06/29/52793) (29 jun) en [Kinsta](https://kinsta.com/jp/blog/aeo-wordpress/) (15 jun); yn it Ingelsk [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler), [Hall](https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering), [searchVIU](https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/) (bywurke 3 nov), [Advanced Web Ranking](https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read) (20 aug), [Go Fish Digital](https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/) (11 sep), en de tests fan [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) en [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html).",
+    "Se binne it yn grutte halen iens dat de wichtichste AI-crawlers gjin JavaScript útfiere en dat krityske ynhâld op de server renderd wurde moat. Ferskate dingen binne meager of ûntbrekke:"
+   ],
+   "table": {
+    "head": [
+     "Wat der ûntbrekt",
+     "Wat dizze gids tafoeget"
+    ],
+    "rows": [
+     [
+      "In protte leane op ien boarne, de analyze fan Vercel út desimber 2024",
+      "In tabel dy't dy njonken trije tests út 2026 set, ek dêr't de tests it net iens binne"
+     ],
+     [
+      "De yndeks fan Google en in streekrjochte opfraach troch Gemini wurde as itselde behannele",
+      "In dúdlik ûnderskie tusken ‘lêzen út in yndeks’ en ‘streekrjocht opfrege’"
+     ],
+     [
+      "Kontrolearjen wurdt werombrocht ta ‘besjoch de boarne’",
+      "Fjouwer kontrôles (curl, browser, Search Console, serverlogs) en wat elk wol en net fertelle kin"
+     ],
+     [
+      "Neat spesifyk oer WordPress",
+      "In tabel fan wêr't WordPress-websides feiten efter JavaScript sette, en de folchoarder om dat te ferhelpen"
+     ],
+     [
+      "‘Ik plakte de URL yn de AI en de gearfetting klopte’ wurdt as bewiis sjoen",
+      "In gefal dêr't it eigen ferslach fan de assistint yn striid wie mei de serverlog, en hoe't jo de log kontrolearje"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "It antwurd: hokker AI-ark JavaScript útfiere (foar safier bekend)",
+   "paragraphs": [
+    "Earst: de earste HTML is de tekst dy't jo server as earste stjoert. In browser fiert dan JavaScript út om listen te laden, beoardielingen yn te sluten, kaarten te tekenjen ensafuorthinne. In crawler dy't gjin JavaScript útfiert, sjocht nea wat der neitiid tafoege waard.",
+    "OpenAI en Perplexity publisearje de nammen en doelen fan harren crawlers ([OpenAI: crawlers](https://developers.openai.com/api/docs/bots), [Perplexity: crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)). Sa't Uravation opmerkt, beskriuwe dy siden doelen en beloofje se neat oer JavaScript ([Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/)), dus it eigentlike gedrach moat ôflaat wurde út mjittingen en tests fan bûtenôf."
+   ],
+   "table": {
+    "head": [
+     "AI",
+     "Vercel (des 2024, crawlerferkear)",
+     "Tests út 2026 (streekrjochte opfraach fan in side)"
+    ],
+    "rows": [
+     [
+      "ChatGPT (GPTBot, OAI-SearchBot, ChatGPT-User)",
+      "Fiert gjin JavaScript út. Hellet JS-bestannen op yn 11,50% fan de oanfragen sûnder se út te fieren",
+      "Lies yn alle trije tests allinnich de earste HTML"
+     ],
+     [
+      "Claude (ClaudeBot en oaren)",
+      "Fiert gjin JavaScript út. JS-bestannen yn 23,84% fan de oanfragen",
+      "Lies yn alle trije tests allinnich de earste HTML"
+     ],
+     [
+      "Perplexity (PerplexityBot en oaren)",
+      "Fiert gjin JavaScript út",
+      "Joech yn de test fan SearchEngineWorld de wearde út de earste HTML; de oanfragen fan RESONEO wiene misfoarme, dus gjin oardiel"
+     ],
+     [
+      "Gemini / Google",
+      "Brûkt de ynfrastruktuer fan Googlebot, mei folsleine JavaScript-rendering",
+      "Gemini lies by streekrjochte opfraach allinnich de earste HTML (trije tests). RESONEO konkludearre út syn logs dat AI Mode de yndeks brûkte en net streekrjocht opfrege"
+     ],
+     [
+      "Microsoft Copilot",
+      "(net behannele)",
+      "Tests binne it net iens: ien seach it skript ophelle wurden sûnder dat it útfierd waard, oaren seagen it JavaScript útfieren"
+     ],
+     [
+      "Grok",
+      "(net behannele)",
+      "Fierde yn guon gefallen JavaScript út, mar antwurde yn ien test dochs mei de wearde út de earste HTML"
+     ]
+    ]
+   },
+   "after": [
+    "Boarnen: [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (17 des 2024), [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test) (9 jun 2026, 12 assistinten, elk ien prompt), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (maart 2026, seis assistinten), [RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) (jannewaris 2026). Yn de test fan SearchEngineWorld joegen fiif assistinten (DeepSeek, ERNIE, Qwen, Kimi en Mistral) wol de wearde dy't allinnich yn JavaScript bestie. Elke test brûkte ien side op ien momint; de útkomsten sille feroarje as de bedriuwen harren systemen feroarje.",
+    "Google seit yn syn gids foar generative AI-funksjes dat it JavaScript ferwurket, útsein as dat blokkearre is ([Google: Optimizing your website for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), 10 july 2026), en Google Search behannelet JavaScript fia crawlen, renderjen en yndeksearjen ([Google: basis fan JavaScript-SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). Siden yn de yndeks fan Google kinne dus lêzen wurde neidat JavaScript útfierd is. Ferwachtsje itselde net fan ChatGPT, Claude of Perplexity."
+   ]
+  },
+  {
+   "heading": "Kontrôle 1: besjoch de earste HTML fia de kommandorigel",
+   "paragraphs": [
+    "De betrouberste kontrôle is de HTML dy't jo server as earste stjoert te bewarjen en dêryn te sykjen nei de gegevens dy't AI oanhelje moat. curl fiert gjin JavaScript út, dus it sjocht sawat wat in crawler sûnder rendering sjocht. Besykje it op de siden dêr't jo it leafst oanhelle wurde wolle: prizen, tsjinsten, FAQ, lokaasje."
+   ],
+   "code": "# 1) Save the HTML the server returns first (before any JavaScript runs)\nURL=\"https://example.com/pricing/\"\ncurl -sS -L --compressed -o initial.html \\\n  -w 'status=%{http_code} final=%{url_effective}\\n' \"$URL\"\n\n# 2) Are the facts you want AI to quote present as text in that HTML?\nfor WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do\n  if grep -qF \"$WORD\" initial.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 3) Is structured data (JSON-LD) in the initial HTML? (0 means no)\ngrep -o 'application/ld+json' initial.html | wc -l\n\n# 4) Does the same fact come back when you send an AI crawler's name? (a clue only)\nfor UA in \"ChatGPT-User/1.0\" \"OAI-SearchBot/1.0\" \"Claude-User/1.0\" \"PerplexityBot/1.0\"; do\n  printf '%-20s ' \"$UA\"\n  curl -sS -L --compressed -A \"$UA\" \"$URL\" | grep -cF '$49'\ndone",
+   "after": [
+    "Alles wat stap 2 as MISSING meldt, wurdt troch JavaScript tafoege, sit yn in ôfbylding of stiet op in oare side. As in getal troch tags as <span> opdield is, sykje dan nei in koarter stik (bygelyks allinnich ‘49’).",
+    "Stap 4 is allinnich in oanwizing. In oanfraach dy't inkeld de namme fan in crawler brûkt, komt fan in oar IP-adres as de echte crawler, dus de host of it CDN kin him oars behannelje. Jout it 403 of oare ynhâld, kontrolearje dan de lagen fan botbefeiliging ([hoe't jo kontrolearje oft in CDN of WAF AI-crawlers blokkearret](/guide/agency-ai-crawler-blocking-audit))."
+   ]
+  },
+  {
+   "heading": "Kontrôle 2: sûnder kommandorigel",
+   "list": [
+    "Besjoch de boarne: klik yn Chrome mei rjochts en kies ‘Paginabron bekijken’ (Ctrl+U op Windows, Option+Command+U op Mac), en sykje dan mei Ctrl+F (Command+F) nei jo priis of telefoannûmer. Dit is de earste HTML. It paniel ‘Inspecteren’ lit de side nei JavaScript sjen, dus dat is net de goede ferliking.",
+    "Laad de side mei JavaScript út: druk mei DevTools iepen op Ctrl+Shift+P (Command+Shift+P), typ ‘Disable JavaScript’, selektearje it en laad de side opnij. Listen, beoardielingen, kaarten of getallen dy't ferdwine, wurde troch JavaScript tafoege. Set it nei ôfrin wer oan mei ‘Enable JavaScript’.",
+    "Kontrolearje Google apart: brûk yn Search Console de URL-ynspeksje, klik op ‘Live URL testen’ en dan op ‘Geteste pagina bekijken’ om de HTML te sjen neidat Google him ferwurke hat. Dat is it byld fan Google, net dat fan oare AI-ark.",
+    "In AI freegje is in lêste kontrôle, gjin bewiis: in URL yn in assistint plakke giet fluch, mar syn eigen ferslach is net betrouber. Yn de test fan SearchEngineWorld fertelde Perplexity de brûker dat it de side net berikke koe, wylst de testserver in slagge opfraach (HTTP 200) registrearre ([SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test))."
+   ]
+  },
+  {
+   "heading": "Kontrôle 3: sjoch de echte opfragen yn jo serverlog",
+   "paragraphs": [
+    "As jo de tagongslog fan jo server lêze kinne, tel dan hokker URL's AI-crawlers werklik opfrege hawwe. By de measte hostingkontrôlepanielen kinne jo de log downloade."
+   ],
+   "code": "# What did AI crawlers request? (combined log format, path in column 7)\n# A request for a .js file or /wp-json/ after the page is NOT proof the script ran.\ngrep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \\\n  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30",
+   "after": [
+    "In oanfraach foar in .js-bestân nei de side bewiist net dat it skript útfierd is. Yn de gegevens fan Vercel hellen de crawlers fan ChatGPT en Claude JavaScript-bestannen op, mar fierden se net út ([Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)). In log fertelt jo oft der in crawler west hat en wat jo weromjûn hawwe, mear net."
+   ]
+  },
+  {
+   "heading": "Wêr't WordPress-websides feiten efter JavaScript ferstopje",
+   "paragraphs": [
+    "WordPress bout de ynhâld fan berjochten en siden op de server (yn PHP) om ta HTML, dus gewoane tekst stiet yn de earste HTML. It risiko sit yn wat plugins, widgets en ynslutingen fan tredden letter tafoegje. Rin dizze tabel op jo eigen webside nei mei de kontrôles hjirboppe."
+   ],
+   "table": {
+    "head": [
+     "Wêr",
+     "Wat der faak bart",
+     "Oplossing"
+    ],
+    "rows": [
+     [
+      "Ljeppers en akkordeons (bygelyks FAQ-útklapfjilden)",
+      "Meastal stiet de tekst yn de HTML en is er allinnich mei CSS ferstoppe. As it antwurd pas nei in klik laden wurdt, stiet it der net yn",
+      "Sykje yn de boarne nei de antwurdtekst. It standertblok Details hâldt syn ynhâld yn de HTML"
+     ],
+     [
+      "‘Mear laden’, einleas skowen en filtere listen (prizen, menu's, oanbod, praktykfoarbylden)",
+      "Allinnich de earste items steane yn de HTML; de rest wurdt letter laden",
+      "Set wichtige prizen en betingsten ek yn in tabel yn de tekst. Meitsje fierdere items berikber fia URL's mei siden"
+     ],
+     [
+      "Ynsletten beoardielingen, Instagram, Google Maps, reservearringswidgets",
+      "Wurde troch skripts of iframes fan tredden toand, dus se hearre net by de tekst fan jo side",
+      "Skriuw it wichtichste (iepeningstiden, adres, reservearringsregels) as tekst yn de side ([gids foar reservearringssiden](/guide/booking-page-ai-search))"
+     ],
+     [
+      "Strukturearre gegevens (JSON-LD) tafoege fia Google Tag Manager",
+      "Wurde troch JavaScript tafoege, dus se steane net yn de earste HTML",
+      "Jou se út fan de server fia jo tema, SEO-plugin of in schema-plugin"
+     ],
+     [
+      "Optellende getallen, sliders, tekst yn pop-ups",
+      "Ofhinklik fan de bou kin de earste HTML ‘0’ of hielendal neat befetsje",
+      "Sykje mei Kontrôle 1 nei it getal. Ûntbrekt it, set itselde feit dan yn de tekst"
+     ],
+     [
+      "Tekst tekene mei CSS ::before/::after, tekst yn ôfbyldings (priisbanners)",
+      "Dreech as tekst te lêzen om oare redenen as JavaScript. Yn de test fan Writesonic lies net ien fan seis assistinten ::before/::after-tekst",
+      "Skriuw prizen en betingsten as gewoane tekst; jou ôfbyldings beskriuwende alt-tekst"
+     ],
+     [
+      "Headless WordPress (WordPress as ynhâldsopslach, front-end yn React of Next.js)",
+      "As de front-end de siden yn de browser bout, is de earste HTML hast leech",
+      "Brûk server-side rendering (SSR) of statyske generaasje (SSG). Vercel advisearret ek server-side rendering foar krityske ynhâld"
+     ],
+     [
+      "Botkontrôles dy't JavaScript fereaskje (útdagings fan in CDN of befeiligingsplugin)",
+      "De crawler sjocht allinnich mar de útdagingsside",
+      "Kontrolearje hoe't AI-sykcrawlers behannele wurde ([hoe't jo dat kontrolearje](/guide/agency-ai-crawler-blocking-audit))"
+     ]
+    ]
+   },
+   "after": [
+    "Oer ferstoppe tekst: yn de test fan Writesonic waard tekst dy't mei CSS display:none ferstoppe wie troch fiif fan seis assistinten lêzen ([Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)). Útklapfjilden binne op harsels net it probleem; wat telt, is oft de antwurdtekst yn de HTML stiet."
+   ]
+  },
+  {
+   "heading": "De folchoarder om dingen te ferhelpen",
+   "list": [
+    "Beslis mei hokker gegevens AI antwurdzje moat: prizen ynklusyf btw, iepeningstiden en sletten dagen, wurkgebiet, FAQ-antwurden, basisgegevens fan it bedriuw. Fiif oant tsien per side.",
+    "Brûk Kontrôle 1 of 2 om te sjen oft elk gegeven yn de earste HTML stiet. As dat net sa is, skriuw it dan earst as tekst yn de side. Dat is de ienfâldichste oplossing en wurket foar alle AI-ark.",
+    "Soargje dat strukturearre gegevens en llms.txt fan de server komme. As jo se fia in tag manager tafoegje, ferpleats se dan nei jo tema of in plugin.",
+    "Hâld ynslutingen en dynamyske listen as jo wolle, mar set de haadpunten ek yn de tekst. Stjoer bots gjin oare ynhâld: dan kinne wat minsken sjogge en wat AI lêst útinoar rinne. Stjoer elkenien deselde HTML.",
+    "As de webside headless is of yn de browser boud wurdt, freegje jo ûntwikkeler dan oft dy oergean kin op server-side rendering of foarôf boude HTML.",
+    "Doch nei it ferheljen Kontrôle 1 oant en mei 3 opnij en notearje wat jo feroare hawwe en wannear. Mjit jo sichtberens yn AI-antwurden opnij mei deselde fragen ([hoe't jo AI-sichtberens mjitte](/guide/measure-ai-visibility))."
+   ]
+  },
+  {
+   "heading": "WordPress-stappen mei Nurevo AEO",
+   "paragraphs": [
+    "De fergese plugin [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) bout strukturearre gegevens (JSON-LD) en llms.txt op jo eigen server. De JSON-LD wurdt yn de HTML fan de side skreaun, dus crawlers dy't nea JavaScript útfiere krije him dochs, en it Nurevo FAQ-blok wurdt ek op de server nei HTML renderd."
+   ],
+   "list": [
+    "Ynstallearje de plugin en fier jo bedriuwsgegevens yn (namme, adres, telefoan, iepeningstiden, tsjinsten). Hy follet allinnich oan wat der mist, en wurket njonken Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK en VK All in One Expansion Unit sûnder strukturearre gegevens dûbel út te jaan.",
+    "Freegje mei Kontrôle 1 in iepenbiere side op en befêstigje dat application/ld+json der yn stiet en dat /llms.txt iepenet.",
+    "As jo deselde strukturearre gegevens ek fia in tag manager tafoegen, hâld dan mar ien fan beide.",
+    "Skriuw FAQ's mei it Nurevo FAQ-blok (of yn de tekst) en befêstigje mei Kontrôle 2 dat de antwurdtekst yn de boarne stiet.",
+    "De browsertag fan Nurevo stiet standert út en wurdt net foar AEO brûkt. Jo kinne him útlitte."
+   ],
+   "after": [
+    "Plannen: Free (USD 0), Standard (USD 20/moanne) en Pro (fan USD 99/moanne ôf). Pro mjit oft jo yn AI-antwurden ferskine (op it stuit op Perplexity, yn beta). De [fergese kontrôle](/check) lit de steat fan jo thússide, robots.txt en llms.txt sjen."
+   ]
+  },
+  {
+   "heading": "Kontrolelist",
+   "list": [
+    "Foar elke side dêr't jo oanhelle wurde wolle, hawwe jo fiif oant tsien gegevens op in rychje set dêr't AI mei antwurdzje moat",
+    "Dy gegevens steane as tekst yn de boarne fan de side (de earste HTML)",
+    "Prizen, iepeningstiden en kontaktgegevens bliuwe stean as de side mei JavaScript út laden wurdt",
+    "Strukturearre gegevens (JSON-LD) steane yn de earste HTML en wurde net allinnich fia in tag manager tafoege",
+    "/llms.txt iepenet en is aktueel",
+    "De haadpunten fan ynsletten beoardielingen, kaarten, reservearringswidgets en sosjale feeds steane ek yn de tekst",
+    "Wichtige betingsten út ‘mear laden’-listen steane ek yn in tabel yn de tekst",
+    "Gjin priis of betingst bestiet allinnich yn in ôfbylding of CSS-fersiering",
+    "Oanfragen mei nammen fan AI-crawlers krije deselde ynhâld (gjin 403, gjin útdagingsside)",
+    "Jo hawwe de datum en de wizigings notearre, en in nije mjitting mei deselde fragen ynpland"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Lêze Google AI Overviews en AI Mode ynhâld dy't troch JavaScript tafoege wurdt?",
+   "a": "Google seit dat it JavaScript ferwurket, útsein as dat blokkearre is. Ferwachtsje itselde net fan ChatGPT, Claude of Perplexity, dus hâld wichtige gegevens ek yn de earste HTML."
+  },
+  {
+   "q": "Mist AI FAQ-antwurden dy't yn in akkordeon ferstoppe sitte?",
+   "a": "As de antwurdtekst yn de HTML stiet en allinnich mei CSS ferstoppe is, kin er lêzen wurde. As er pas nei in klik laden wurdt, stiet er der net. Sykje yn de boarne fan de side nei de antwurdtekst om wis te wêzen."
+  },
+  {
+   "q": "Binne strukturearre gegevens dy't fia Google Tag Manager tafoege wurde fergees wurk?",
+   "a": "Google, dat JavaScript ferwurket, kin se lêze, mar crawlers dy't gjin JavaScript útfiere net. As jo se fia jo tema of in plugin fan de server útjouwe, berikke jo beide."
+  },
+  {
+   "q": "Is in WordPress-webside dy't mei in page builder boud is feilich?",
+   "a": "De measte page builders meitsje HTML op de server, dus gewoane tekst en kopteksten steane yn de earste HTML. Guon widgets en ynslutingen wurde lykwols letter laden, dus kontrolearje elk ûnderdiel mei Kontrôle 1 of 2."
+  },
+  {
+   "q": "As ik llms.txt publisearje, kin ik it JavaScript-probleem dan negearje?",
+   "a": "Nee. llms.txt helpt as wegwizer foar jo webside, mar AI hellet meastal yndividuele siden oan. De gegevens moatte earst yn de earste HTML fan dy siden stean."
+  },
+  {
+   "q": "Ik plakte myn URL yn ChatGPT en de gearfetting klopte. Is alles goed?",
+   "a": "Ien kear dat it slagget, betsjut net dat oare siden of oare dagen itselde dogge. De eigen ferslaggen fan assistinten hawwe yn striid west mei serverlogs, dus de boarne fan de side en de tagongslog binne de betroubere kontrôles."
+  },
+  {
+   "q": "As myn gegevens yn de earste HTML steane, ferskyn ik dan yn AI-antwurden?",
+   "a": "Dat kin net garandearre wurde. It foldocht allinnich oan de betingst om lêzen te wurden; AI-antwurden feroarje mei de dei, de formulearring en wat oare websides sizze. Mjit nei it ferheljen opnij mei deselde fragen."
+  }
+ ],
+ "relatedHeading": "Besibbe gidsen",
+ "cta": {
+  "heading": "Kontrolearje wat AI op jo webside sjen kin",
+  "body": "De fergese kontrôle hat gjin registraasje nedich: fier in URL yn om de steat fan de strukturearre gegevens, llms.txt en de tagong foar AI-crawlers te sjen. Op WordPress jout de fergese plugin strukturearre gegevens en llms.txt út fan jo eigen server.",
+  "label": "Kontrolearje de AI-lêsberens fergees",
+  "href": "/check",
+  "secondary": {
+   "label": "Besykje de fergese plugin",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT, GPTBot en OAI-SearchBot binne hannelsmerken fan OpenAI; Claude fan Anthropic; Perplexity fan Perplexity AI; Google, Gemini en Chrome fan Google LLC; Microsoft Copilot fan Microsoft; Grok fan xAI; Vercel en Next.js fan Vercel, Inc.; Cloudflare fan Cloudflare, Inc. WordPress is in hannelsmerk fan de WordPress Foundation. Oare produktnammen binne hannelsmerken fan harren respektivelike eigners. Nurevo is net oan dizze bedriuwen ferbûn en wurdt net troch harren stipe."
+}

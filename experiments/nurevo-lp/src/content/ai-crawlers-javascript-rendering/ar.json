@@ -1,0 +1,269 @@
+{
+ "title": "هل تشغّل زواحف الذكاء الاصطناعي JavaScript؟ ما يراه ChatGPT | Nurevo",
+ "description": "تُظهر الاختبارات أن ChatGPT وClaude وPerplexity لا تشغّل JavaScript. كيف تفحص HTML الأولي الذي يقرؤه الذكاء الاصطناعي، وأين يخفي WordPress الحقائق، وكيف تصلحه.",
+ "h1": "هل تشغّل زواحف الذكاء الاصطناعي JavaScript؟ كيف تتحقق مما يراه ChatGPT وPerplexity فعلًا في موقعك",
+ "lead": "خطّط على افتراض أن ChatGPT وClaude وPerplexity لا تقرأ إلا HTML الأولي لصفحتك، أي النص الذي يرسله الخادم قبل تشغيل أي JavaScript. وجد تحليل Vercel لعام 2024 وعدة اختبارات أُجريت في 2026 أن هذه الزواحف والمساعدات لم تنفّذ JavaScript. تعالج Google ‏(AI Overviews وAI Mode) لغة JavaScript عبر مسار البحث الخاص بها، لكن إن أردت أن تقتبس أدوات الذكاء الاصطناعي الأخرى أسعارك أو ساعات عملك أو نطاق خدمتك أو إجابات أسئلتك الشائعة، فضع هذه الحقائق نصًا عاديًا في HTML الأولي. يشرح هذا الدليل كيف تتحقق من ذلك، وأين تميل مواقع WordPress إلى دفن الحقائق خلف JavaScript.",
+ "intro": [
+  "كُتب في 26 نوفمبر 2026 (بتوقيت اليابان). وهو موجّه لمن يديرون مواقعهم بأنفسهم وللوكالات التي تبني المواقع أو تصونها. تُشغَّل الأوامر في الطرفية، وهناك أيضًا فحوص لا تحتاج إلى أوامر.",
+  "تغيّر شركات الذكاء الاصطناعي أنظمتها دون إعلان، وكل اختبار مذكور هنا يلتقط لحظة واحدة. كما تتفاوت إجابات الذكاء الاصطناعي بحسب اليوم والصياغة. وجود حقائقك في HTML الأولي شرط مسبق لقراءتها، لا ضمانة لظهورك في إجابات الذكاء الاصطناعي."
+ ],
+ "sections": [
+  {
+   "heading": "ما تغطيه المقالات الأعلى ترتيبًا وما يفوتها",
+   "paragraphs": [
+    "في 26 نوفمبر 2026 قرأنا أربع مقالات يابانية وثماني مقالات إنجليزية تتصدر نتائج استعلامات مثل «do AI crawlers render JavaScript»: باليابانية، [Ahrefs](https://ahrefs.com/ja/aeo/technical-aeo) ‏(28 سبتمبر 2026)، و[Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/) ‏(حُدّثت في 5 سبتمبر)، و[ترجمة Web Tan Forum لمقالة Moz](https://webtan.impress.co.jp/e/2026/06/29/52793) ‏(29 يونيو)، و[Kinsta](https://kinsta.com/jp/blog/aeo-wordpress/) ‏(15 يونيو)؛ وبالإنجليزية، [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)، و[Hall](https://usehall.com/guides/chatgpt-ai-crawlers-javascript-rendering)، و[searchVIU](https://www.searchviu.com/en/guides/ai-crawlers-javascript-rendering/) ‏(حُدّثت في 3 نوفمبر)، و[Advanced Web Ranking](https://www.advancedwebranking.com/blog/what-ai-search-crawlers-read) ‏(20 أغسطس)، و[Go Fish Digital](https://gofishdigital.com/blog/javascript-rendering-llm-visibility-answers-ai-cant-see/) ‏(11 سبتمبر)، واختبارات [SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test) و[Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) و[RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html).",
+    "تتفق هذه المقالات عمومًا على أن زواحف الذكاء الاصطناعي الرئيسية لا تشغّل JavaScript وأن المحتوى الحاسم ينبغي أن يُعرض على الخادم. لكن عدة أمور تبقى ضعيفة أو غائبة:"
+   ],
+   "table": {
+    "head": [
+     "ما الناقص",
+     "ما يضيفه هذا الدليل"
+    ],
+    "rows": [
+     [
+      "كثير منها يعتمد على مصدر واحد، هو تحليل Vercel في ديسمبر 2024",
+      "جدول يضعه إلى جانب ثلاثة اختبارات من 2026، بما في ذلك مواضع اختلاف الاختبارات"
+     ],
+     [
+      "يُعامَل فهرس Google والجلب المباشر من Gemini كأنهما شيء واحد",
+      "فصل واضح بين «القراءة من فهرس» و«الجلب المباشر»"
+     ],
+     [
+      "يُختزل الفحص في «عرض المصدر»",
+      "أربعة فحوص (curl، والمتصفح، وSearch Console، وسجلات الخادم) وما يستطيع كلٌّ منها إخبارك به وما لا يستطيع"
+     ],
+     [
+      "لا تفاصيل خاصة بـWordPress",
+      "جدول بالمواضع التي تضع فيها مواقع WordPress الحقائق خلف JavaScript، وترتيب إصلاحها"
+     ],
+     [
+      "تُعامَل عبارة «لصقتُ الرابط في الذكاء الاصطناعي وكان الملخص صحيحًا» كدليل",
+      "حالة ناقضت فيها رواية المساعد نفسه سجل الخادم، وكيف تفحص السجل"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "الإجابة: أي أدوات الذكاء الاصطناعي تشغّل JavaScript (بحسب المعروف)",
+   "paragraphs": [
+    "أولًا، HTML الأولي هو النص الذي يرسله خادمك أولًا. ثم يشغّل المتصفح JavaScript لتحميل القوائم وتضمين المراجعات ورسم الخرائط وما إلى ذلك. والزاحف الذي لا ينفّذ JavaScript لا يرى أبدًا ما أُضيف بعد ذلك.",
+    "تنشر OpenAI وPerplexity أسماء زواحفها وأغراضها ([OpenAI: الزواحف](https://developers.openai.com/api/docs/bots)، [Perplexity: الزواحف](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)). وكما تلاحظ Uravation، تصف هذه الصفحات الأغراض ولا تَعِد بشيء بخصوص JavaScript ‏([Uravation](https://uravation.com/llmo/javascript-spa-ai-crawler-rendering/))، لذا يجب استنتاج السلوك الفعلي من القياسات والاختبارات الخارجية."
+   ],
+   "table": {
+    "head": [
+     "الذكاء الاصطناعي",
+     "Vercel (ديسمبر 2024، حركة الزواحف)",
+     "اختبارات 2026 (جلب مباشر لصفحة)"
+    ],
+    "rows": [
+     [
+      "ChatGPT ‏(GPTBot، OAI-SearchBot، ChatGPT-User)",
+      "لا ينفّذ JavaScript. يجلب ملفات JS في 11.50% من الطلبات دون تشغيلها",
+      "قرأ HTML الأولي فقط في الاختبارات الثلاثة كلها"
+     ],
+     [
+      "Claude ‏(ClaudeBot وغيره)",
+      "لا ينفّذ JavaScript. ملفات JS في 23.84% من الطلبات",
+      "قرأ HTML الأولي فقط في الاختبارات الثلاثة كلها"
+     ],
+     [
+      "Perplexity ‏(PerplexityBot وغيره)",
+      "لا ينفّذ JavaScript",
+      "أورد القيمة الموجودة في HTML الأولي في اختبار SearchEngineWorld؛ وكانت طلباته في اختبار RESONEO مشوّهة، فلا حكم"
+     ],
+     [
+      "Gemini / Google",
+      "يستخدم بنية Googlebot، مع عرض كامل لـJavaScript",
+      "قرأ Gemini ‏HTML الأولي فقط عند الجلب المباشر (ثلاثة اختبارات). واستنتجت RESONEO من سجلاتها أن AI Mode استخدم الفهرس ولم يجلب مباشرة"
+     ],
+     [
+      "Microsoft Copilot",
+      "(غير مشمول)",
+      "الاختبارات متباينة: رآه أحدها يجلب السكربت دون تشغيله، ورأته أخرى يشغّل JavaScript"
+     ],
+     [
+      "Grok",
+      "(غير مشمول)",
+      "شغّل JavaScript في بعض الحالات، لكنه في أحد الاختبارات أجاب مع ذلك بالقيمة الموجودة في HTML الأولي"
+     ]
+    ]
+   },
+   "after": [
+    "المصادر: [Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) ‏(17 ديسمبر 2024)، و[SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test) ‏(9 يونيو 2026، 12 مساعدًا، موجّه واحد لكلٍّ منها)، و[Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) ‏(مارس 2026، ستة مساعدات)، و[RESONEO](https://think.resoneo.com/sentinel/geo-llm-crawler-report.html) ‏(يناير 2026). في اختبار SearchEngineWorld، أوردت خمسة مساعدات (DeepSeek وERNIE وQwen وKimi وMistral) القيمة التي لا تظهر إلا عبر JavaScript. استخدم كل اختبار صفحة واحدة في لحظة واحدة؛ وستتغير النتائج حين تغيّر الشركات أنظمتها.",
+    "تقول Google في دليلها لميزات الذكاء الاصطناعي التوليدي إنها تعالج JavaScript ما لم يكن محظورًا ([Google: تحسين موقعك لميزات الذكاء الاصطناعي التوليدي](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)، 10 يوليو 2026)، ويتعامل بحث Google مع JavaScript عبر الزحف والعرض والفهرسة ([Google: أساسيات JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). لذا يمكن قراءة الصفحات الموجودة في فهرس Google بعد تشغيل JavaScript. لا تتوقع الشيء نفسه من ChatGPT أو Claude أو Perplexity."
+   ]
+  },
+  {
+   "heading": "الفحص 1: اطّلع على HTML الأولي من سطر الأوامر",
+   "paragraphs": [
+    "أكثر الفحوص موثوقية أن تحفظ HTML الذي يرسله خادمك أولًا وتبحث فيه عن الحقائق التي تريد أن يقتبسها الذكاء الاصطناعي. لا يشغّل curl لغة JavaScript، فهو يرى تقريبًا ما يراه زاحف لا يعرض الصفحات. جرّبه على الصفحات التي تريد أكثر من غيرها أن يُستشهد بها: الأسعار، والخدمات، والأسئلة الشائعة، والموقع."
+   ],
+   "code": "# 1) Save the HTML the server returns first (before any JavaScript runs)\nURL=\"https://example.com/pricing/\"\ncurl -sS -L --compressed -o initial.html \\\n  -w 'status=%{http_code} final=%{url_effective}\\n' \"$URL\"\n\n# 2) Are the facts you want AI to quote present as text in that HTML?\nfor WORD in '$49' 'Closed Tuesdays' '555-0134' 'Free parking'; do\n  if grep -qF \"$WORD\" initial.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 3) Is structured data (JSON-LD) in the initial HTML? (0 means no)\ngrep -o 'application/ld+json' initial.html | wc -l\n\n# 4) Does the same fact come back when you send an AI crawler's name? (a clue only)\nfor UA in \"ChatGPT-User/1.0\" \"OAI-SearchBot/1.0\" \"Claude-User/1.0\" \"PerplexityBot/1.0\"; do\n  printf '%-20s ' \"$UA\"\n  curl -sS -L --compressed -A \"$UA\" \"$URL\" | grep -cF '$49'\ndone",
+   "after": [
+    "كل ما تُظهره الخطوة 2 على أنه MISSING إما أنه يُضاف عبر JavaScript، أو موجود داخل صورة، أو في صفحة أخرى. وإذا كان رقم ما مقسّمًا بوسوم مثل <span>، فابحث عن جزء أقصر (مثل \"49\" وحدها).",
+    "الخطوة 4 مجرد مؤشر. الطلب الذي يستعير اسم زاحف فقط يأتي من عنوان IP مختلف عن الزاحف الحقيقي، لذا قد تعامله الاستضافة أو شبكة CDN بشكل مختلف. وإذا أعاد 403 أو محتوى مختلفًا، فافحص طبقات الحماية من الروبوتات ([كيف تتحقق مما إذا كانت شبكة CDN أو جدار WAF يحجب زواحف الذكاء الاصطناعي](/guide/agency-ai-crawler-blocking-audit))."
+   ]
+  },
+  {
+   "heading": "الفحص 2: دون سطر الأوامر",
+   "list": [
+    "اعرض المصدر: في Chrome انقر بزر الفأرة الأيمن واختر «View page source» ‏(Ctrl+U على Windows، وOption+Command+U على Mac)، ثم ابحث بـCtrl+F ‏(Command+F) عن سعرك أو رقم هاتفك. هذا هو HTML الأولي. أما لوحة «Inspect» فتعرض الصفحة بعد JavaScript، فهي ليست المقارنة الصحيحة.",
+    "حمّل الصفحة مع إيقاف JavaScript: افتح DevTools واضغط Ctrl+Shift+P ‏(Command+Shift+P)، واكتب «Disable JavaScript»، واختره ثم أعد التحميل. القوائم أو المراجعات أو الخرائط أو الأرقام التي تختفي تُضاف عبر JavaScript. أعِد التشغيل بـ«Enable JavaScript» عند الانتهاء.",
+    "افحص Google على حدة: في Search Console استخدم URL Inspection، وانقر «Test live URL» ثم «View tested page» لترى HTML بعد أن عالجته Google. هذه رؤية Google، لا رؤية أدوات الذكاء الاصطناعي الأخرى.",
+    "سؤال الذكاء الاصطناعي فحص أخير لا دليل: لصق رابط في مساعد أمر سريع، لكن روايته عن نفسه غير موثوقة. في اختبار SearchEngineWorld، أخبر Perplexity المستخدم أنه لم يتمكن من الوصول إلى الصفحة، بينما سجّل خادم الاختبار جلبًا ناجحًا (HTTP 200) ‏([SearchEngineWorld](https://www.searchengineworld.com/do-ai-assistants-actually-render-your-javascript-when-grounding-we-put-it-to-the-test))."
+   ]
+  },
+  {
+   "heading": "الفحص 3: اطّلع على عمليات الجلب الحقيقية في سجل خادمك",
+   "paragraphs": [
+    "إن كنت تستطيع قراءة سجل الوصول في خادمك، فاحسب الروابط التي طلبتها زواحف الذكاء الاصطناعي فعلًا. تتيح معظم لوحات تحكم الاستضافة تنزيل السجل."
+   ],
+   "code": "# What did AI crawlers request? (combined log format, path in column 7)\n# A request for a .js file or /wp-json/ after the page is NOT proof the script ran.\ngrep -E 'ChatGPT-User|OAI-SearchBot|Claude-User|Claude-SearchBot|Perplexity-User|PerplexityBot' access.log \\\n  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30",
+   "after": [
+    "طلب ملف ‎.js بعد الصفحة لا يثبت أن السكربت شُغّل. في بيانات Vercel، جلبت زواحف ChatGPT وClaude ملفات JavaScript لكنها لم تنفّذها ([Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)). السجل يخبرك هل جاء زاحف وماذا أعدت إليه، لا أكثر."
+   ]
+  },
+  {
+   "heading": "أين تخفي مواقع WordPress الحقائق خلف JavaScript",
+   "paragraphs": [
+    "يبني WordPress محتوى المقالات والصفحات إلى HTML على الخادم (بلغة PHP)، لذا فإن النص العادي للمتن موجود في HTML الأولي. يكمن الخطر فيما تضيفه الإضافات والودجات والتضمينات الخارجية لاحقًا. راجع هذا الجدول على موقعك مستخدمًا الفحوص السابقة."
+   ],
+   "table": {
+    "head": [
+     "أين",
+     "ما يحدث غالبًا",
+     "الإصلاح"
+    ],
+    "rows": [
+     [
+      "التبويبات والأكورديونات (مثل مفاتيح الأسئلة الشائعة)",
+      "عادةً يكون النص في HTML ومخفيًا بـCSS فقط. أما إذا لم تُحمَّل الإجابة إلا بعد النقر فهي ليست فيه",
+      "ابحث عن نص الإجابة في المصدر. كتلة Details الأساسية تُبقي محتواها في HTML"
+     ],
+     [
+      "«تحميل المزيد» والتمرير اللانهائي والقوائم المفلترة (الأسعار، القوائم، الإعلانات، دراسات الحالة)",
+      "العناصر القليلة الأولى فقط في HTML؛ والباقي يُحمَّل لاحقًا",
+      "ضع الأسعار والشروط الأساسية في جدول ضمن المتن أيضًا. واجعل العناصر الإضافية متاحة عبر روابط مرقّمة الصفحات"
+     ],
+     [
+      "المراجعات المضمّنة وInstagram وGoogle Maps وودجات الحجز",
+      "تُعرض عبر سكربتات أو إطارات iframe خارجية، فهي ليست جزءًا من نص صفحتك",
+      "اكتب الأساسيات (الساعات، العنوان، قواعد الحجز) نصًا في المتن ([دليل صفحة الحجز](/guide/booking-page-ai-search))"
+     ],
+     [
+      "البيانات المنظمة (JSON-LD) المضافة عبر Google Tag Manager",
+      "تُضاف عبر JavaScript، فهي ليست في HTML الأولي",
+      "أخرجها من الخادم عبر القالب أو إضافة SEO أو إضافة schema"
+     ],
+     [
+      "الأرقام المتصاعدة والشرائح المنزلقة والنص داخل النوافذ المنبثقة",
+      "بحسب طريقة البناء، قد يحتوي HTML الأولي على «0» أو لا شيء على الإطلاق",
+      "ابحث عن الرقم بالفحص 1. وإن لم يوجد، فاذكر الحقيقة نفسها في المتن"
+     ],
+     [
+      "النص المرسوم بـCSS ‏::before/::after، والنص داخل الصور (لافتات الأسعار)",
+      "يصعب قراءته كنص لأسباب لا علاقة لها بـJavaScript. في اختبار Writesonic لم يقرأ أيٌّ من المساعدات الستة نص ::before/::after",
+      "اكتب الأسعار والشروط نصًا في المتن؛ وأعطِ الصور نصًا بديلًا (alt) وصفيًا"
+     ],
+     [
+      "WordPress بدون واجهة (WordPress كمخزن محتوى، والواجهة بـReact أو Next.js)",
+      "إذا كانت الواجهة تبني الصفحات في المتصفح، فإن HTML الأولي يكاد يكون فارغًا",
+      "استخدم العرض على الخادم (SSR) أو التوليد الثابت (SSG). وتنصح Vercel أيضًا بالعرض على الخادم للمحتوى الحاسم"
+     ],
+     [
+      "فحوص الروبوتات التي تتطلب JavaScript (تحديات CDN أو إضافات الأمان)",
+      "لا يرى الزاحف إلا صفحة التحدي",
+      "تحقق من طريقة التعامل مع زواحف بحث الذكاء الاصطناعي ([كيف تتحقق](/guide/agency-ai-crawler-blocking-audit))"
+     ]
+    ]
+   },
+   "after": [
+    "بشأن النص المخفي: في اختبار Writesonic، قرأت خمسة من ستة مساعدات النص المخفي بـCSS ‏display:none ‏([Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)). المفاتيح القابلة للطي ليست مشكلة في حد ذاتها؛ المهم هو هل نص الإجابة موجود في HTML."
+   ]
+  },
+  {
+   "heading": "ترتيب الإصلاح",
+   "list": [
+    "حدّد الحقائق التي تريد أن يجيب بها الذكاء الاصطناعي: الأسعار شاملة الضريبة، وساعات العمل وأيام الإغلاق، ونطاق الخدمة، وإجابات الأسئلة الشائعة، والبيانات الأساسية للشركة. من خمس إلى عشر حقائق لكل صفحة.",
+    "استخدم الفحص 1 أو 2 لترى هل كل حقيقة موجودة في HTML الأولي. وإن لم تكن، فاكتبها أولًا نصًا في المتن. هذا أبسط إصلاح ويصلح لكل أدوات الذكاء الاصطناعي.",
+    "اجعل البيانات المنظمة وllms.txt تصدر من الخادم. وإن كنت تضيفها عبر مدير وسوم، فانقلها إلى قالبك أو إلى إضافة.",
+    "احتفظ بالتضمينات والقوائم الديناميكية إن شئت، لكن أضف نقاطها الأساسية إلى المتن. وتجنب تقديم محتوى مختلف للروبوتات: فهذا يجعل ما يراه الناس وما يقرؤه الذكاء الاصطناعي يتباعدان. أرسل HTML نفسه للجميع.",
+    "إذا كان الموقع بدون واجهة أو مبنيًا في المتصفح، فاسأل مطوّرك هل يمكن نقله إلى العرض على الخادم أو HTML مُعدّ مسبقًا.",
+    "بعد الإصلاح، أعد تشغيل الفحوص 1 إلى 3 وسجّل ما غيّرته ومتى. ثم قِس ظهورك في الذكاء الاصطناعي مجددًا بالأسئلة نفسها ([كيف تقيس ظهورك في الذكاء الاصطناعي](/guide/measure-ai-visibility))."
+   ]
+  },
+  {
+   "heading": "خطوات WordPress مع Nurevo AEO",
+   "paragraphs": [
+    "تبني إضافة [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) المجانية البيانات المنظمة (JSON-LD) وllms.txt على خادمك أنت. يُكتب JSON-LD داخل HTML الصفحة، فتحصل عليه حتى الزواحف التي لا تشغّل JavaScript أبدًا، كما تُعرض كتلة Nurevo FAQ إلى HTML على الخادم أيضًا."
+   ],
+   "list": [
+    "ثبّت الإضافة وأدخل بيانات نشاطك (الاسم، العنوان، الهاتف، الساعات، الخدمات). فهي تملأ ما ينقص فقط، وتعمل إلى جانب Yoast SEO وRank Math وAIOSEO وSEO SIMPLE PACK وVK All in One Expansion Unit دون تكرار البيانات المنظمة.",
+    "اجلب صفحة عامة بالفحص 1 وتأكد من وجود application/ld+json ومن أن ‎/llms.txt يُفتح.",
+    "إذا كنت تضيف البيانات المنظمة نفسها عبر مدير وسوم أيضًا، فأبقِ واحدًا فقط من الاثنين.",
+    "اكتب الأسئلة الشائعة بكتلة Nurevo FAQ (أو في المتن) واستخدم الفحص 2 للتأكد من أن نص الإجابة في المصدر.",
+    "وسم المتصفح الخاص بـNurevo معطّل افتراضيًا ولا يُستخدم في AEO. يمكنك تركه معطّلًا."
+   ],
+   "after": [
+    "الخطط: Free ‏(USD 0)، وStandard ‏(USD 20 شهريًا)، وPro ‏(من USD 99 شهريًا). تقيس Pro هل تظهر في إجابات الذكاء الاصطناعي (حاليًا على Perplexity، كنسخة تجريبية beta). ويعرض [الفحص المجاني](/check) حالة صفحتك الرئيسية وrobots.txt وllms.txt."
+   ]
+  },
+  {
+   "heading": "قائمة التحقق",
+   "list": [
+    "لكل صفحة تريد أن يُستشهد بها، حدّدت من خمس إلى عشر حقائق ينبغي أن يجيب بها الذكاء الاصطناعي",
+    "هذه الحقائق موجودة نصًا في مصدر الصفحة (HTML الأولي)",
+    "تبقى الأسعار والساعات وبيانات الاتصال عند تحميل الصفحة مع إيقاف JavaScript",
+    "البيانات المنظمة (JSON-LD) موجودة في HTML الأولي، ولا تُضاف عبر مدير وسوم فقط",
+    "‎/llms.txt يُفتح ومحدَّث",
+    "النقاط الأساسية في المراجعات المضمّنة والخرائط وودجات الحجز وخلاصات وسائل التواصل موجودة في المتن أيضًا",
+    "الشروط المهمة في قوائم «تحميل المزيد» موجودة أيضًا في جدول ضمن المتن",
+    "لا يوجد سعر أو شرط داخل صورة أو زخرفة CSS فقط",
+    "الطلبات التي تحمل أسماء زواحف الذكاء الاصطناعي تحصل على المحتوى نفسه (لا 403، ولا صفحة تحدٍّ)",
+    "سجّلت التاريخ والتغييرات، وجدولت قياسًا جديدًا بالأسئلة نفسها"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "هل تقرأ Google AI Overviews وAI Mode المحتوى المضاف عبر JavaScript؟",
+   "a": "تقول Google إنها تعالج JavaScript ما لم يكن محظورًا. لا تتوقع الشيء نفسه من ChatGPT أو Claude أو Perplexity، لذا أبقِ الحقائق الأساسية في HTML الأولي أيضًا."
+  },
+  {
+   "q": "هل سيفوت الذكاء الاصطناعي إجابات الأسئلة الشائعة المخفية في أكورديون؟",
+   "a": "إذا كان نص الإجابة في HTML ومخفيًا بـCSS فقط، فيمكن قراءته. أما إذا لم يُحمَّل إلا بعد النقر، فهو غير موجود. ابحث عن نص الإجابة في مصدر الصفحة لتتأكد."
+  },
+  {
+   "q": "هل البيانات المنظمة المضافة عبر Google Tag Manager جهد ضائع؟",
+   "a": "قد تقرؤها Google، لأنها تعالج JavaScript، لكن الزواحف التي لا تشغّل JavaScript لن تقرأها. إخراجها من الخادم عبر القالب أو إضافة يصل إلى الطرفين."
+  },
+  {
+   "q": "هل موقع WordPress المبني بأداة بناء صفحات آمن؟",
+   "a": "معظم أدوات بناء الصفحات تولّد HTML على الخادم، فيكون النص العادي والعناوين في HTML الأولي. لكن بعض الودجات والتضمينات تُحمَّل لاحقًا، لذا افحص كل مكوّن بالفحص 1 أو 2."
+  },
+  {
+   "q": "إذا نشرتُ llms.txt، فهل يمكنني تجاهل مسألة JavaScript؟",
+   "a": "لا. يساعد llms.txt كدليل إلى موقعك، لكن الذكاء الاصطناعي يستشهد عادةً بصفحات فردية. يجب أن تكون الحقائق في HTML الأولي لتلك الصفحات أولًا."
+  },
+  {
+   "q": "لصقتُ رابطي في ChatGPT وكان الملخص صحيحًا. هل أنا بخير؟",
+   "a": "نجاح واحد لا يعني أن الصفحات الأخرى أو الأيام الأخرى ستسير بالطريقة نفسها. فقد ناقضت روايات المساعدات عن نفسها سجلات الخوادم، لذا فإن مصدر الصفحة وسجل الوصول هما الفحصان الموثوقان."
+  },
+  {
+   "q": "إذا كانت حقائقي في HTML الأولي، فهل سأظهر في إجابات الذكاء الاصطناعي؟",
+   "a": "لا يمكن ضمان ذلك. فهذا يستوفي فقط الشرط المسبق للقراءة؛ إذ تتغير إجابات الذكاء الاصطناعي بحسب اليوم والصياغة وما تقوله المواقع الأخرى. قِس مجددًا بالأسئلة نفسها بعد الإصلاح."
+  }
+ ],
+ "relatedHeading": "أدلة ذات صلة",
+ "cta": {
+  "heading": "تحقق مما يستطيع الذكاء الاصطناعي رؤيته في موقعك",
+  "body": "لا يحتاج الفحص المجاني إلى تسجيل: أدخل رابطًا لترى حالة بياناته المنظمة وllms.txt ووصول زواحف الذكاء الاصطناعي. وعلى WordPress، تُخرج الإضافة المجانية البيانات المنظمة وllms.txt من خادمك.",
+  "label": "افحص قابلية القراءة للذكاء الاصطناعي مجانًا",
+  "href": "/check",
+  "secondary": {
+   "label": "جرّب الإضافة المجانية",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT وGPTBot وOAI-SearchBot علامات تجارية لشركة OpenAI؛ وClaude لشركة Anthropic؛ وPerplexity لشركة Perplexity AI؛ وGoogle وGemini وChrome لشركة Google LLC؛ وMicrosoft Copilot لشركة Microsoft؛ وGrok لشركة xAI؛ وVercel وNext.js لشركة Vercel, Inc.؛ وCloudflare لشركة Cloudflare, Inc. ‏WordPress علامة تجارية لمؤسسة WordPress Foundation. وأسماء المنتجات الأخرى علامات تجارية لمالكيها. لا ترتبط Nurevo بهذه الشركات ولا تحظى بتأييدها."
+}
