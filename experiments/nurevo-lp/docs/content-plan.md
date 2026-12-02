@@ -851,3 +851,12 @@
 3. 食品・お菓子のネットショップのAI検索対策（アレルゲン・賞味期限・配送温度帯）【EC】
 4. 「〇〇の代わり」「乗り換え」ページのAI検索対策（移行の手順・データの持ち出し・契約の切り替え時期）【全業種】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-02 11時 | food-sweets-online-shop-ai-search | 食品・お菓子のネットショップのAI検索対策：アレルゲン・期限・温度帯・ギフト対応をAIに正しく読ませる手順（EC・業種別。online-shop-ai-search〔店全体の OnlineStore・返品・配送〕・cosmetics-supplements-shop-ai-search〔効能の表示〕・restaurant-ai-search／agency-restaurant-menu-update-service〔飲食店のメニューとアレルゲン〕・subscription-products-ai-search・ec-product-variants-specs-ai-search とは分け、買う前に聞かれる質問6行と答えに使う事実、2026-04-01 のアレルゲン表示の変更〔特定原材料9品目にカシューナッツ、経過措置 2028-03-31 まで、推奨20品目にピスタチオ〕、商品ページに書く事実9項目、言い換え表、Product の JSON-LD〔Product にアレルゲン・栄養の専用項目がない→ additionalProperty〕、WooCommerce の属性・カテゴリと Nurevo の llms.txt／OfferCatalog〔カテゴリ名がそのまま出る〕、季節商品の締切と終了の書き方、確かめ方、チェックリスト10、FAQ 7問に絞る。上位記事14本〔uravation 食品メーカー・D2C（2026-08-02、09-05更新）・uravation パン・菓子店（10-09）・uravation 海産物通販（10-11）・Web担 八代目儀兵衛（04-20、スポンサー記事）・commercepick 100609（08-21）・仁頼 EC AIO（11-27更新）・0120 aio-140（10-20更新）／Prose（2026-03-18）・FoodNavigator agentic commerce（04-17）・Visionary Marketing Shopify food（日付なし）・Shopify AEO for ecommerce（11-24）・Yotpo（10-08更新）・Alhena（09-06更新）・FoodNavigator GEO（05-18）〕の抜け〔JSON-LDのコード例なし・WordPress手順なし・uravation 食品メーカーは8品目のまま・温度帯と期限の書き方の具体例なし・季節商品の終了の書き方なし・確かめ方が定性的〕を埋めた。出典：消費者庁 意見募集 044618（施行 令和8年4月1日、経過措置2年）・諮問 044743（2026-01-13）・群馬県 200266（2026-04-02更新、9品目・20品目、令和10年3月31日まで）・山梨県（2026-10-16更新、ピスタチオ）・消費者庁 事務連絡（2026-04-01、仙台市掲載）・消費者庁 ネット販売のガイドブック公表 029081（2022-06-15）・FDA Food Allergies（2026-03-11、9品目、FASTER Act 2021-04-23、ごま 2023-01-01）・schema-dts 2.1.0（nutrition・suitableForDiet は MenuItem と Recipe のみ）・Google AI features。ja/en のみ） | EC・業種別 | content/daily-20261202-11 |
+メモ：2026-12-02 11時の回は、消費者庁のネット販売ガイドブックの PDF・消費期限と賞味期限の定義のページ（消費者庁・農水省）・USDA FSIS の通販の食品と期限表示のページ・Google の merchant listing のページが取得の許可待ちまたはエラーで読めず、ガイドブックの中身・期限の定義・米国の期限表示の扱い・shippingDetails の要件は書いていない。カシューナッツの改正の公布日は確認できず、施行日と経過措置の終わりだけを書いた。今日は8時に業種別（お寺・神社）が出ており、制作会社向けは今日まだ出ていないため、14・17・20時のどれかで制作会社向けを1本入れること。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に food-sweets-online-shop-ai-search を追加、ja/en のみ。次は images-video-ai-search ほか、ja/en のみの記事の公開順）
+次の候補：
+1. 制作会社向け：美容室・サロンのクライアントのメニューと料金の月次更新（hair-salon-ai-search と分け、スタイリスト別料金・指名料・予約サイトとの料金のずれの運用に絞る）【制作会社向け・今日中に1本】
+2. 「〇〇の代わり」「乗り換え」ページのAI検索対策（移行の手順・データの持ち出し・契約の切り替え時期）【全業種】
+3. 税理士・会計事務所のAI検索対策（報酬の表示・対応業務・顧問の範囲。未マージPR #63 の士業記事と重ならない形で）【業種別】
+4. 酒類のネットショップのAI検索対策（通信販売酒類小売業免許の表示・年齢確認・配送。今回の食品の記事と分ける）【EC】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
