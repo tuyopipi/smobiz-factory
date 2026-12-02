@@ -869,3 +869,12 @@
 3. 酒類のネットショップのAI検索対策（通信販売酒類小売業免許の表示・年齢確認・配送）【EC】
 4. 制作会社向け：美容室・サロンのクライアントのメニューと料金の月次更新（agency-restaurant-menu-update-service と型が近いので、スタイリスト別料金・予約サイトとの料金のずれに絞れる場合のみ）【制作会社向け】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-02 17時 | switching-pages-ai-search | 乗り換えページのAI検索対策：「今の会社から変えるには？」にAIが答えられるページの書き方（全業種。comparison-pages-ai-search〔違いの表と比較広告の3要件、ここからはリンクのみ〕・b2b-saas-ai-search・pricing-page-ai-search・faq-page-ai-search・agency-aeo-client-handover〔制作会社の解約時の引き継ぎ〕とは分け、移る人の手順に絞る：質問の型5行〔手順と期間・持っていけるもの・時期・費用・止まるもの〕、書く7つの事実の表、業種別6行〔税理士・塾・美容室・カート/SaaS・Web保守・契約型サービス〕、架空のWeb保守会社の乗り換えページのHTML例〔日英〕、他社名の扱い、乗り換え特典と景品表示法〔総付景品 1,000円未満200円・以上10分の2、Q&A Q38 値引き〕、データの持ち出し〔GDPR 第20条、EU Data Act：2027-01-12 から乗り換え費用なし・移行最長30日・取り出し30日以上〕、構造化データ〔特別な型不要〕、WordPress 7手順〔[nurevo_faq source="post"]、webmcp_canary_llms_txt_lines で「乗り換えの案内」、終わった特典を llms.txt から外す〕、チェックリスト10、確かめ方、FAQ 7問。上位記事11本〔MADX（2026-09-02/10-07）・Parse（06-01、11-20更新）・GEORankers（08-20、10-08更新）・Outline（09-20）・Stackmatix（09-04）・MaxAEO（07-20、11-14更新）・Pravin Kumar（09-18）／GEORank（10-14）・AI Strategic Insight（08-02）・WeDesignLandingPages（2025-05-25）・Uravation BtoB SaaS（2026-07-18、09-05更新）〕の抜け〔手順・日数・費用を並べたページ例なし・特典の法令なし・データの持ち出しの決まりなし・WordPress手順なし・SaaS以外の例なし・出典のない成約率〕を埋めた。出典：消費者庁 景品規制の概要・景品規制Q&A（Q38・Q36）、Bundesnetzagentur Data Act fact sheet 4、legislation.gov.uk GDPR Art.20（as adopted）、Google AI features（2025-12-10更新）。ja/en のみ） | 全業種 | content/daily-20261202-17 |
+メモ：2026-12-02 17時の回は、日本の個人情報保護法の開示請求（電磁的記録での提供）やデータポータビリティの扱いは個人情報保護委員会のページを読めておらず書いていない。viewership.ai はサービスページが返り、funnel-ai.jp は別ホストへの転送で読めなかった。Stackmatix の成約率の数字は出典がなく使っていない。今日は業種別2本（お寺・神社、食品EC）・制作会社向け1本（14時）が出ているため、全業種向けのテーマにした。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に switching-pages-ai-search を追加、ja/en のみ。次は images-video-ai-search ほか、ja/en のみの記事の公開順）
+次の候補：
+1. 税理士・会計事務所のAI検索対策（報酬の表示・対応業務・顧問の範囲。未マージPR #63 の士業記事と重ならない形で）【業種別】
+2. 酒類のネットショップのAI検索対策（通信販売酒類小売業免許の表示・年齢確認・配送）【EC】
+3. 制作会社向け：クライアントの乗り換えページ・比較ページの月次の点検（終わった特典・古い料金の洗い出し。今回の記事と comparison-pages-ai-search を運用する側に絞る）【制作会社向け】
+4. キャンペーン・期間限定ページのAI検索対策（終わった特典が答えに残る問題、終了日の書き方、llms.txt から外す運用）【全業種】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
