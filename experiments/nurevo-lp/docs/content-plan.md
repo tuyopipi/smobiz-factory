@@ -878,3 +878,12 @@
 3. 制作会社向け：クライアントの乗り換えページ・比較ページの月次の点検（終わった特典・古い料金の洗い出し。今回の記事と comparison-pages-ai-search を運用する側に絞る）【制作会社向け】
 4. キャンペーン・期間限定ページのAI検索対策（終わった特典が答えに残る問題、終了日の書き方、llms.txt から外す運用）【全業種】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-02 20時 | liquor-online-shop-ai-search | 酒のネットショップのAI検索対策：免許の範囲、20歳未満の表示、銘柄・温度帯・配送をAIに正しく読ませる手順（EC・業種別。food-sweets-online-shop-ai-search〔アレルゲン・食品の期限〕・online-shop-ai-search・cosmetics-supplements-shop-ai-search・ec-product-variants-specs-ai-search とは分け、酒だけの事実に絞る：質問の型6行、通信販売酒類小売業免許と一般酒類小売業免許〔2都道府県以上／1都道府県内〕、通販で売れる範囲〔国産は品目ごとの課税移出数量3,000kl未満の製造者、輸入は制限なし、配達・20歳未満でないことの確認〕と「売れない銘柄を並べない」「県内のみと書く」、20歳未満の飲酒防止の表示〔広告・カタログ、注文画面の年齢欄の近く、納品書は「禁止されている」のみ、インターネットは価格表示と同じ大きさ〕、「未成年者」ではなく「20歳未満の者」〔成年年齢18歳、2022-04-01〕、酒類販売管理者の氏名と研修の受講事績、商品ページの9項目、言い換え表、Product／Offer の hasAdultConsideration＝AlcoholConsideration〔ABV の専用項目なし→ additionalProperty〕、LiquorStore、WooCommerce の woocommerce_structured_data_product のコード例、Nurevo〔ECサイト（通販）＝OnlineStore、店舗・地域ビジネス＋業種 LiquorStore〕、チェックリスト10、FAQ 7問。上位記事9本〔uravation 酒蔵・地酒・クラフトビール（2026-10-10）・ネッ担 LLMO 一覧（酒の記事なし）／AccelPay（2026-03-23）・Texta wine（2025-03）・sommelier.bot（04-06）・Envive（日付なし）・eLLMo wine retail（日付なし）・Mention Rank wine & spirits（04-09）・Shopify AEO for ecommerce（11-24）〕の抜け〔免許の範囲と表示の具体なし・年齢確認の画面の決まりなし・JSON-LD の例なし・WordPress手順なし・出典のない数字〕を埋めた。出典：国税庁 表示基準の告示（平成元年告示第9号）・通信販売酒類小売業免許申請の手引（令和8年9月改訂）・販売業免許Q&A Q8・20歳未満の飲酒防止のチラシ、schema-dts 2.1.0、Google AI features。ja/en のみ） | EC・業種別 | content/daily-20261202-20 |
+メモ：2026-12-02 20時の回は、OpenAI（ChatGPT の加盟店）と Google Merchant Center の酒類の方針のページが取得の許可待ちで読めず、書いていない。米国・EU の酒の通販・年齢確認の決まりは読んでおらず、英語版では「日本の決まりを例にし、他国は各国の規制当局に確かめる」とした。手引の表示例（p.63）は読めておらず、管理者の表示の始まった時期も書いていない。今日は業種別3本（お寺・神社、食品EC、酒EC）・制作会社向け1本（14時）・全業種1本（17時）。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に liquor-online-shop-ai-search を追加、ja/en のみ。次は images-video-ai-search ほか、ja/en のみの記事の公開順）
+次の候補：
+1. 税理士・会計事務所のAI検索対策（報酬の表示・対応業務・顧問の範囲。未マージPR #63 の士業記事と重ならない形で）【業種別】
+2. 制作会社向け：クライアントの乗り換えページ・比較ページ・キャンペーンページの月次の点検（終わった特典・古い料金の洗い出し）【制作会社向け】
+3. キャンペーン・期間限定ページのAI検索対策（終わった特典が答えに残る問題、終了日の書き方、llms.txt から外す運用）【全業種】
+4. 酒蔵・ワイナリーの見学・直売所のAI検索対策（見学の予約・試飲の条件・運転する人への案内。今回の通販の記事と分ける）【業種別】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
