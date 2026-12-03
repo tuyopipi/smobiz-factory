@@ -1,0 +1,264 @@
+{
+  "title": "Strani akcij in razprodaj v iskanju z UI: datumi, konec | Nurevo",
+  "description": "Kako preprečiti, da bi UI navajala lansko razprodajo ali končano ponudbo: datumi akcije, kaj storiti po koncu, cenovna pravila, strukturirani podatki in WordPress.",
+  "h1": "Strani akcij in razprodaj v iskanju z UI: kako končane ponudbe umakniti iz odgovorov UI",
+  "lead": "Ko nekdo vpraša pomočnika UI „ali je zdaj kakšna razprodaja?“ ali „ali popust za prvo naročilo še velja?“, ta odgovori na podlagi strani, ki jih najde. Če naleti na lansko akcijo ali ponudbo, ki se je že končala, lahko odgovori s starimi pogoji. Dobra stran akcije v prvih dveh ali treh stavkih pove, kdaj se ponudba začne in konča (datum, ura in časovni pas), komu je namenjena, kaj ponuja in koliko stane; ko se konča, stran to navede z datumom ali pa jo umaknete iz tega, na kar usmerjate UI. Na Japonskem so regulatorji trditve „samo za omejen čas“ obravnavali kot zavajajoče, ko so enaki pogoji veljali tudi po roku, zato določite obdobje, ki ga res lahko spoštujete.",
+  "intro": [
+    "Napisano 3. decembra 2026 (JST). Japonska pravila, primere njihovega uveljavljanja in specifikacije strukturiranih podatkov smo preverili na uradnih straneh in v poročilih, povezanih v besedilu. Ta vodnik ni pravni nasvet; posamezne trditve preverite pri strokovnjaku in v pravilih vsake države, kjer prodajate.",
+    "Odgovori UI se razlikujejo glede na dan in na to, kako je vprašanje postavljeno. Tukaj opisani koraki pomagajo UI, da na vprašanja o vaših ponudbah odgovori s pravilnimi dejstvi z vašega spletnega mesta; ne zagotavljajo, da vas bo UI omenila ali da boste višje uvrščeni."
+  ],
+  "sections": [
+    {
+      "heading": "Zakaj končane akcije ostajajo v odgovorih UI",
+      "paragraphs": [
+        "Iskanje z UI pri vsakem vprašanju preišče splet in odgovori iz besedila najdenih strani. Strani akcij nastajajo vsako leto s podobnimi imeni in po koncu ponudbe pogosto ostanejo na spletu. Če stran ne navaja, da se je akcija končala, je sistem UI ne more ločiti od veljavne ponudbe.",
+        "To se v praksi res dogaja. V raziskavi BrightEdge, o kateri je poročal [MediaPost](https://www.mediapost.com/publications/article/418744/10-of-chatgpt-cited-holiday-pages-carry-outdated.html), je bila približno vsaka deseta praznična stran, ki jo je ChatGPT med junijem in avgustom 2026 navajal za šest ameriških trgovcev, iz preteklega leta (raziskava je zajela 25 najpogosteje navedenih URL-jev vsakega trgovca). Na isto težavo lahko naletijo tudi majhne trgovine in lokalna podjetja."
+      ],
+      "table": {
+        "head": [
+          "Vrsta vprašanja",
+          "Primer",
+          "Dejstva, ki jih odgovor potrebuje"
+        ],
+        "rows": [
+          [
+            "Ali poteka?",
+            "„Ali ima (ime trgovine) zdaj razprodajo?“",
+            "Datum in ura začetka in konca ter trenutno stanje"
+          ],
+          [
+            "Do kdaj?",
+            "„Kdaj se konča novoletna razprodaja?“",
+            "Datum in ura konca ter časovni pas"
+          ],
+          [
+            "Za koga in kaj",
+            "„Ali velja tudi za naročnine?“ „Ali potrebujem kodo?“",
+            "Kaj je vključeno in kaj izključeno, pogoji, omejitve"
+          ],
+          [
+            "Koliko",
+            "„Koliko stane med razprodajo?“",
+            "Redna cena in akcijska cena (po potrebi z davkom)"
+          ],
+          [
+            "Kaj sledi",
+            "„Kdaj bo naslednja razprodaja?“ „Kdaj je bila lani?“",
+            "Naslednji termini, če so določeni; sicer „še ni določeno“"
+          ]
+        ],
+        "caption": "Primeri ponazarjajo ta vodnik; niso meritev, kako pogosto ljudje postavljajo ta vprašanja."
+      }
+    },
+    {
+      "heading": "Kaj najboljši vodniki izpustijo",
+      "paragraphs": [
+        "3. decembra 2026 smo prebrali dvanajst najbolje uvrščenih japonskih in angleških člankov za poizvedbe, kot so „limited-time offer AI search“, „expired promotions AI Overviews“ in „キャンペーンページ AI検索“. V angleščini [Locafy](https://locafy.com/blog/structuring-your-website-content-for-ai-getting-summer-events-temporary-offers-cited-by-all-ai-search-engines) opisuje, kako strukturirati začasne ponudbe in kaj storiti po njihovem koncu, [Alhena](https://alhena.ai/blog/quote-lag-ai-price-freshness/) pojasnjuje, kako izmeriti zamik, preden sprememba cene doseže odgovore UI, [Conductor](https://www.conductor.com/academy/holiday-aeo-geo-strategy/), [Salesforce](https://www.salesforce.com/blog/how-ai-search-is-changing-holiday-seo/), [CMSWire](https://www.cmswire.com/ecommerce/ai-search-is-now-a-deal-finding-tool-is-your-promotions-data-ready/) in [Digital Applied](https://www.digitalapplied.com/blog/chatgpt-google-black-friday-deal-sources) pa obravnavajo praznično nakupovanje v iskanju z UI. V japonščini [Uravation](https://uravation.com/llmo/ryokin-page-ai-search-design/) obravnava ažurnost strani s cenami, drugi članek [Uravation](https://uravation.com/llmo/ai-search-content-refresh/) razvršča zastarele strani na posodobiti, združiti, zapreti ali ohraniti, [Jinrai](https://jinrai.co.jp/blog/2026/05/20/ec-aio-optimization-ai-search-strategy/) obravnava iskanje z UI za spletne trgovine, [SUNGROVE](https://www.sungrove.co.jp/seo_302/) pa pojasnjuje preusmeritve 302 za akcije.",
+        "Večina jih svetuje, naj imajo ponudbe datume, vendar nobeden ne pokaže konkretne strani z uro konca in časovnim pasom, ne poda postopka po korakih za dan, ko se ponudba konča, in ne obravnava japonskih pravil o trditvah „samo za omejen čas“ in dvojnih cenah. Nobeden nima korakov za WordPress, nekateri pa navajajo številke brez vira ali metode (na primer stopnjo navajanja, ki jo navaja Locafy). Ta vodnik zapolni te vrzeli s primerom strani, tabelo o tem, kaj storiti po koncu ponudbe, primarnimi viri o pravilih in njihovem uveljavljanju, strukturiranimi podatki, koraki za WordPress in načinom preverjanja odgovorov UI."
+      ]
+    },
+    {
+      "heading": "Šest dejstev, ki jih potrebuje vsaka stran akcije",
+      "paragraphs": [
+        "Pomočniki UI odgovarjajo s stavki, kot je „Od 26. decembra do 5. januarja so izbrani izdelki 20 % cenejši; koda ni potrebna.“ Idealno je, da je tak stavek že na vrhu vaše strani. S šestimi spodnjimi dejstvi lahko vaša lastna stran odgovori na skoraj vsako vprašanje o ponudbi."
+      ],
+      "table": {
+        "head": [
+          "Dejstvo",
+          "Kaj napisati",
+          "Pogosta napaka"
+        ],
+        "rows": [
+          [
+            "1. Datumi",
+            "Datum in ura začetka in konca, časovni pas in leto",
+            "Samo „za omejen čas“ ali „samo danes“; brez leta"
+          ],
+          [
+            "2. Za koga in kaj",
+            "Vključeni izdelki, storitve ali stranke (samo nove stranke, samo člani) in kaj je izključeno",
+            "„Veljajo nekatere izjeme“ brez seznama"
+          ],
+          [
+            "3. Ponudba",
+            "Odstotek ali znesek popusta, kakšno je darilo, akcijska cena",
+            "Samo „do X % popusta“, zato nihče ne ve, kaj koliko stane"
+          ],
+          [
+            "4. Pogoji in omejitve",
+            "Ali je potrebna koda, najnižji znesek nakupa, omejitve na osebo ali naročilo, količine za prve kupce",
+            "Pogoji samo na sliki pasice"
+          ],
+          [
+            "5. Redna cena",
+            "Od kdaj se primerjalna cena dejansko zaračunava",
+            "Primerjava z neutemeljeno „redno“ ali „ceniško“ ceno"
+          ],
+          [
+            "6. Stanje in datum",
+            "Se še ni začela, poteka ali se je končala ter datum zadnjega preverjanja",
+            "„Poteka zdaj!“ je prikazano tudi po koncu"
+          ]
+        ]
+      },
+      "after": [
+        "Ura in časovni pas preprečita, da bi se datumi zamaknili za stranke v tujini ali za sisteme UI, ki tečejo na strežnikih v drugih časovnih pasovih. Samo „do 5. januarja“ ne pove, ali to pomeni polnoč na začetku 5. dne ali 23:59 na njegovem koncu."
+      ]
+    },
+    {
+      "heading": "Primer strani akcije (HTML)",
+      "paragraphs": [
+        "Pogoje zapišite v HTML strani, ne na sliko pasice ali v PDF. Pajki UI morda ne berejo besedila na slikah, gradniki za odštevanje, ki jih JavaScript zapolni kasneje, pa so lahko prazni, ko se prenese samo HTML. Spodaj je izmišljena pražarna kave; cene in datumi so ponazoritveni."
+      ],
+      "code": "<h2>Year-end sale (December 26, 2026 – January 5, 2027)</h2>\n<p>In short: from 00:00 on Saturday, December 26 to 23:59 on Tuesday, January 5\n(Eastern Time), selected coffee beans are 20% off the regular price.\nNo code needed; up to 5 bags of each product per order.</p>\n<table>\n  <caption>As of December 3, 2026 (Example Coffee Co.)</caption>\n  <tbody>\n    <tr><th>Dates</th><td>December 26, 2026 00:00 – January 5, 2027 23:59 (Eastern Time)</td></tr>\n    <tr><th>Products</th><td>All 12 coffee beans (200 g). Gift sets and subscriptions excluded</td></tr>\n    <tr><th>Discount</th><td>20% off the regular price of USD 16.00 = USD 12.80</td></tr>\n    <tr><th>Conditions</th><td>No code needed. Up to 5 bags of each product per order</td></tr>\n    <tr><th>Regular price</th><td>Sold at this price since October 1, 2026</td></tr>\n  </tbody>\n</table>\n<p>Status: not started yet (starts December 26)</p>",
+      "after": [
+        "Tu so pomembne štiri stvari: datumi so v naslovu; pred tabelo sta dva stavka z odgovorom; vrstica „Stanje“ se posodablja pred ponudbo, med njo in po njej; stran pa navaja, od kdaj se zaračunava redna cena. V urejevalniku blokov WordPress bloka Tabela in Odstavek ustvarita točno tak HTML."
+      ]
+    },
+    {
+      "heading": "„Za omejen čas“ in dvojne cene: japonska pravila kot primer",
+      "paragraphs": [
+        "Po japonskem zakonu proti neupravičenim premijam in zavajajočim navedbam se lahko trditev „samo za omejen čas“, po kateri enaki ali boljši pogoji veljajo tudi po roku, obravnava kot zavajajoča navedba o ceni ali pogojih (5. člen, točka ii). 27. marca 2025 je bila izdana odredba proti prodajalcu računalnikov, katerega spletno mesto je oglaševalo „časovno omejeno“ akcijo ob koncu poslovnega leta z nagradami v vrednosti do 10.000 JPY, po roku pa je podeljeval enake ali večje nagrade ([Japonska komisija za pošteno trgovino in Agencija za potrošniške zadeve, v japonščini](https://www.jftc.go.jp/houdou/pressrelease/2025/mar/250327_kinki_keihyo.html)). 11. junija 2026 se je druga odredba nanašala na akcijo „zvišanja cen“ pri odkupu pametnih telefonov z navedenim obdobjem, po katerem so bile odkupne cene enake ali boljše ([Web Tantousha Forum, v japonščini](https://webtan.impress.co.jp/n/2026/06/12/52799)).",
+        "To je pomembno tudi za iskanje z UI. Ko akcija ne spoštuje lastnega roka, si „končano“ na strani in dejanski pogoji trgovine nasprotujejo, in karkoli UI ponovi, bo napačno. Če ponudbo podaljšate, na strani navedite podaljšanje in nov datum konca. Ponavljajoča se podaljšanja lahko prvotno trditev „za omejen čas“ spremenijo v težavo, zato izberite obdobje, ki ga lahko spoštujete.",
+        "Tudi primerjava akcijske cene z „redno ceno“ ima pravila. Japonska Agencija za potrošniške zadeve navaja, da primerjava s ceno, po kateri se je isti izdelek prodajal „v znatnem obdobju v zadnjem času“, ni tvegana; primerjava s katero koli drugo ceno je tvegana, razen če natančno navedete, kdaj in kako dolgo je ta cena veljala. Primerjava s prihodnjo ceno („cena po razprodaji“) je brez zadostne podlage prav tako tvegana ([Agencija za potrošniške zadeve: dvojne cene, v japonščini](https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/double_price))."
+      ],
+      "list": [
+        "„Zadnje obdobje“ je osem tednov pred začetkom razprodaje (ali celotno obdobje prodaje, če je krajše od osmih tednov) ([priročnik Agencije za potrošniške zadeve, revizija marca 2026, v japonščini](https://www.caa.go.jp/policies/policy/representation/fair_labeling/assets/representation_cms201_260723_01.pdf)).",
+        "Če je cena veljala več kot polovico tega obdobja, se praviloma šteje za ceno, po kateri se je prodajalo v znatnem obdobju v zadnjem času.",
+        "Ne šteje se, če je skupno veljala manj kot dva tedna ali če sta med zadnjim dnem po tej ceni in začetkom razprodaje minila dva tedna ali več."
+      ],
+      "after": [
+        "Omejitve za darila in premije (na primer spodbude za zamenjavo ponudnika) obravnavamo v vodniku [strani za zamenjavo ponudnika v iskanju z UI](/guide/switching-pages-ai-search/). Druge države imajo lastna pravila o referenčnih cenah in trditvah o razprodajah, zato jih preverite tam, kjer prodajate."
+      ]
+    },
+    {
+      "heading": "Po koncu ponudbe: ohraniti, prepisati ali odstraniti",
+      "paragraphs": [
+        "Prav nedejavnost po koncu ponudbe ohranja zastarele odgovore UI. Odločite se glede na to, ali se akcija ponavlja vsako leto ali poteka enkrat."
+      ],
+      "table": {
+        "head": [
+          "Položaj",
+          "Priporočeni postopek",
+          "Zakaj"
+        ],
+        "rows": [
+          [
+            "Ponavlja se vsako leto (novoletna razprodaja, paketi presenečenja)",
+            "Ohranite en URL brez letnice (na primer /sale/year-end/); ko se konča, ga prepišite v „Novoletna razprodaja 2026 se je končala 5. januarja. Naslednji termin še ni določen“",
+            "Ne nabira se kup letnih strani, zato UI redkeje zamenja lansko stran z letošnjo"
+          ],
+          [
+            "Poteka enkrat (obletnica)",
+            "Napišite „končano“ z datumom, stran nekaj časa ohranite, nato jo umaknite iz objave ali izključite iz llms.txt",
+            "Stran še vedno odgovori na vprašanje „ali se je končalo?“, vendar se ne promovira več"
+          ],
+          [
+            "Pogoji so se med akcijo spremenili (razprodano, podaljšano)",
+            "Na vrh strani napišite čas spremembe in nove pogoje",
+            "UI preneha ponavljati stare pogoje"
+          ],
+          [
+            "Stalni popust (popust za prvo naročilo)",
+            "Navedite ga na strani s cenami, ne na strani akcije, brez datuma konca in z opisom, kako boste objavili spremembe",
+            "Ni trditve „za omejen čas“, ki bi jo bilo treba spoštovati"
+          ]
+        ]
+      },
+      "after": [
+        "Isti dan popravite tudi druga mesta, ki omenjajo ponudbo: pasice na domači strani, novice, pogosta vprašanja, objave v Google Business Profile in pripete objave na družbenih omrežjih. UI lahko odgovori iz starega stavka, ki je ostal na enem od teh mest, in ne s strani akcije."
+      ]
+    },
+    {
+      "heading": "Strukturirani podatki: za datume razprodaje obstajajo polja",
+      "paragraphs": [
+        "Google navaja, da pojavljanje v AI Overviews in AI Mode ne zahteva novih datotek ali posebnih strukturiranih podatkov schema.org ([Google: funkcije UI in vaše spletno mesto](https://developers.google.com/search/docs/appearance/ai-features), posodobljeno 10. decembra 2025). Pri akcijah sta najpomembnejša besedilo in tabele na strani; strukturirani podatki ju podpirajo.",
+        "Strani izdelkov v spletnih trgovinah pa imajo polja za datume razprodaje. V Googlovih strukturiranih podatkih za ponudbe trgovcev gre začetek razprodaje v validFrom, konec pa v validThrough ali priceValidUntil (ne v oba), prvotna cena pa se navede v ločeni specifikaciji cene s priceType StrikethroughPrice ([Google: strukturirani podatki za ponudbe trgovcev (Product, Offer)](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing); [Search Engine Land](https://searchengineland.com/google-merchant-listings-support-sale-duration-and-product-category-481730)). Primerne so samo strani, na katerih lahko kupec izdelek kupi. Merchant Center za akcijske cene prav tako priporoča časovni razpon (sale_price_effective_date); brez njega se akcijska cena uporabi takoj ([Pomoč za Merchant Center: akcijska cena](https://support.google.com/merchants/answer/6324471))."
+      ],
+      "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"Coffee beans Blend A 200 g\",\n  \"sku\": \"BEAN-A-200\",\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"url\": \"https://example.com/products/bean-a/\",\n    \"price\": 12.80,\n    \"priceCurrency\": \"USD\",\n    \"validFrom\": \"2026-12-26T00:00:00-05:00\",\n    \"priceValidUntil\": \"2027-01-05T23:59:59-05:00\",\n    \"availability\": \"https://schema.org/InStock\",\n    \"priceSpecification\": {\n      \"@type\": \"UnitPriceSpecification\",\n      \"priceType\": \"https://schema.org/StrikethroughPrice\",\n      \"price\": 16.00,\n      \"priceCurrency\": \"USD\"\n    }\n  }\n}\n</script>",
+      "after": [
+        "Datume zapišite z zamikom časovnega pasu. Prečrtana cena (tukaj 16,00 USD) naj bo cena, ki ste jo pred razprodajo res zaračunavali. Če uporabljate rešitev za spletno trgovino, kot je WooCommerce, ta sama ustvari strukturirane podatke izdelka, zato datume razprodaje nastavite v trgovini, namesto da bi oznake dodajali ročno."
+      ]
+    },
+    {
+      "heading": "Koraki v WordPressu za stran akcije",
+      "list": [
+        "Namestite in aktivirajte Nurevo AEO (brezplačno) z [WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/). Yoast SEO, Rank Math, All in One SEO, SEO SIMPLE PACK in VK All in One Expansion Unit (0.9.1 in novejši) delujejo naprej, brez podvojenih strukturiranih podatkov. Product in Offer iz WooCommerce ostaneta WooCommerceu. Ves izhod Nurevo AEO se ustvari na strežniku, zato ga vidijo tudi pajki, ki ne izvajajo JavaScripta.",
+        "Ponavljajočo se akcijo zgradite kot stran z URL-jem brez letnice (na primer /sale/year-end/). Datume z letnico navedite v naslovu.",
+        "Na vrh napišite dva ali tri stavke z odgovorom, nato blok Tabela s terminom, obsegom ponudbe, popustom, pogoji in redno ceno. V napis tabele vpišite datum stanja in dodajte vrstico „Stanje“.",
+        "Za izdelke WooCommerce nastavite datum začetka in konca pod „Načrtuj“ pri akcijski ceni na zaslonu za urejanje izdelka. Uporabite enake datume kot v besedilu strani.",
+        "V plošči Nurevo AEO v stranski vrstici vnesite vprašanja samo za to stran („do kdaj?“, „ali potrebujem kodo?“, „ali velja za naročnine?“) in vstavite blok Nurevo FAQ, nastavljen na „Lastna vprašanja te strani“ (ali kratko kodo [nurevo_faq source=\"post\"]).",
+        "Če želite akcijo izpostaviti v /llms.txt, spodnja koda doda vrstico „Trenutne in prihajajoče ponudbe“ samo do ure konca. Nurevo AEO ponovno sestavi /llms.txt ob shranjevanju prispevkov ali nastavitev, zato po uri konca stran enkrat shranite, da se ponovno sestavi.",
+        "Ko se akcija konča, vrstico stanja na strani spremenite v „končano“ in shranite. Pri enkratni akciji jo čez nekaj časa umaknite iz objave ali v nastavitvah strani izberite „izključi iz llms.txt“."
+      ],
+      "code": "// Add to your theme's functions.php or a code snippets plugin\n// Leave the campaign out of llms.txt once its end time has passed\nadd_filter('webmcp_canary_llms_txt_lines', function (array $lines) {\n    $ends = new DateTimeImmutable('2027-01-05 23:59:59', new DateTimeZone('America/New_York'));\n    if (new DateTimeImmutable('now', new DateTimeZone('America/New_York')) > $ends) {\n        return $lines;\n    }\n    $lines[] = '## Current and upcoming offers';\n    $lines[] = '';\n    $lines[] = '- [Year-end sale (2026-12-26 to 2027-01-05, Eastern Time)](https://example.com/sale/)';\n    return $lines;\n});",
+      "after": [
+        "Enaka preverjanja veljajo za spletna mesta, ki niso na WordPressu. Vnesite URL v [brezplačno preverjanje](/check) (brez registracije) in si oglejte svoje strukturirane podatke, llms.txt in dostop pajkov UI. O stalnih cenah govori vodnik [strani s cenami v iskanju z UI](/guide/pricing-page-ai-search/), o prazničnem zaprtju pa vodnik [delovni čas in prazniki v iskanju z UI](/guide/business-hours-holidays-ai-search/)."
+      ]
+    },
+    {
+      "heading": "Kontrolni seznam pred začetkom in na dan konca",
+      "list": [
+        "Prvi dva ali trije stavki navajajo termin, komu je ponudba namenjena in kaj ponuja.",
+        "Začetek in konec imata leto, datum, uro in časovni pas.",
+        "Izjeme, zahteva po kodi, omejitve in količine za prve kupce so v besedilu strani, ne le na sliki.",
+        "Primerjalna „redna cena“ se je zaračunavala več kot polovico od osmih tednov pred razprodajo (na Japonskem) ali pa navedete, kdaj in kako dolgo je veljala.",
+        "Obdobje je takšno, ki ga lahko spoštujete, in veste, kako bi ob podaljšanju objavili nov datum konca.",
+        "Strukturirani podatki izdelka in datumi razprodaje v trgovini se ujemajo z besedilom strani.",
+        "Stran ima lastna pogosta vprašanja.",
+        "Določena sta oseba in čas za posodobitev vrstice stanja, pasice na domači strani, novic in objav v Google Business Profile na dan konca.",
+        "Po uri konca se stran ponovno shrani, da se llms.txt ponovno sestavi.",
+        "Za čas po koncu je načrtovano preverjanje odgovorov UI z vprašanji z datumi."
+      ]
+    },
+    {
+      "heading": "Preverite odgovore, ki jih daje UI",
+      "paragraphs": [
+        "Pomočnike UI vprašajte na dan začetka ponudbe in dan po njenem koncu. Sprašujte z imenom vašega podjetja („Ali ima (vaša trgovina) zdaj razprodajo? Do kdaj?“) in brez njega („Katere trgovine s kavo v zrnu v (območje) imajo novoletno razprodajo?“). Če odgovor dan po koncu še vedno pravi, da ponudba poteka, poiščite stran, navedeno kot vir (vašo staro stran, novico, drugo spletno mesto), in jo popravite.",
+        "Odgovori UI se od poizvedbe do poizvedbe spreminjajo, zato ista vprašanja ponavljajte skozi čas. Paketa Free in Standard Nurevo AEO enkrat na mesec Perplexity postavita tri vprašanja, sestavljena iz vaše dejavnosti in območja (nikoli iz vašega imena), in zabeležita, ali se pojavi vaše ime ali spletno mesto. Paket Pro (od 99 USD na mesec) doda merjenje vidnosti v UI v različici beta s primerjavo s konkurenco in trendi (trenutno merjeno na Perplexity). Oba pregledujeta vzorce odgovorov, ne vseh odgovorov. Celotno metodo opisuje vodnik [merjenje vidnosti v UI](/guide/measure-ai-visibility/)."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Ali naj stran akcije po koncu izbrišem?",
+      "a": "Pri akciji, ki se ponavlja vsako leto, ohranite en URL brez letnice in ga prepišite tako, da navaja, da se je letošnja ponudba končala na določen datum. Pri enkratni akciji navedite, da se je končala, stran nekaj časa ohranite, nato jo umaknite iz objave ali izključite iz llms.txt. Pustiti jo nespremenjeno je najslabša možnost."
+    },
+    {
+      "q": "Ali lahko podaljšam ponudbo „za omejen čas“?",
+      "a": "Če na strani navedete podaljšanje in nov datum konca, lahko UI posreduje pravilne pogoje. Na Japonskem pa so bile izdane odredbe, ko so enaki ali boljši pogoji veljali tudi po navedenem obdobju, zato se izogibajte ponavljajočim se podaljšanjem in izberite obdobje, ki ga lahko spoštujete. Če ste v dvomih, se posvetujte s strokovnjakom."
+    },
+    {
+      "q": "Ali je mogoče katero koli ceno prikazati kot „redno ceno“?",
+      "a": "Ne. Po smernicah japonske Agencije za potrošniške zadeve je cena, ki se je zaračunavala več kot polovico od osmih tednov pred razprodajo, praviloma v redu, cena, ki se je skupno zaračunavala manj kot dva tedna ali nazadnje dva tedna ali več pred razprodajo, pa se ne šteje. Sicer navedite, kdaj in kako dolgo je veljala. Druge države imajo lastna pravila."
+    },
+    {
+      "q": "Ali obstajajo strukturirani podatki za akcije?",
+      "a": "Za UI ni potreben noben poseben tip. Na straneh izdelkov Googlove oznake za ponudbe trgovcev omogočajo, da začetek razprodaje navedete v validFrom, konec pa v validThrough ali priceValidUntil. Če uporabljate rešitev za spletno trgovino, datume razprodaje nastavite v njej."
+    },
+    {
+      "q": "Ali je dovolj, da pogoje navedem na sliki pasice?",
+      "a": "Ne. Pajki UI morda ne berejo besedila na slikah. Termin, komu je ponudba namenjena, pogoje in omejitve navedite v besedilu HTML strani ali v tabeli."
+    },
+    {
+      "q": "Ali je Nurevo AEO brezplačen?",
+      "a": "Da. Strukturirani podatki za dejavnost, naslov, delovni čas, storitve in pogosta vprašanja, llms.txt, nastavitve posameznih strani (izključitev iz llms.txt, lastna pogosta vprašanja strani), nastavitve pajkov UI, ocena AEO in mesečno brezplačno preverjanje UI so v brezplačnem paketu. Plačljivi paketi dodajo vedno posodobljen nabor pravil (Standard, 20 USD na mesec) in merjenje vidnosti v UI v različici beta (Pro, od 99 USD na mesec). [Nurevo AEO na WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/)"
+    },
+    {
+      "q": "Ali stran akcije zagotavlja, da nas bo UI omenila?",
+      "a": "Ne. Odgovori UI se razlikujejo in nobeno orodje ali metoda ne more zagotoviti pojavljanja ali uvrstitve. Lahko pa na svojem spletnem mestu pravilno navedete datume in pogoje, jih po koncu ponudbe posodobite in redno preverjate, ali se odgovori UI z njimi ujemajo."
+    }
+  ],
+  "relatedHeading": "Sorodni vodniki",
+  "cta": {
+    "heading": "Najprej preverite, kako UI bere vaše spletno mesto",
+    "body": "Brezplačno preverjanje (brez registracije) pokaže vaše strukturirane podatke, llms.txt in dostop pajkov UI. V WordPressu Nurevo AEO brezplačno nastavi pogosta vprašanja strani akcije in llms.txt.",
+    "label": "Brezplačno preverite berljivost za UI",
+    "href": "/check",
+    "secondary": {
+      "label": "Prenesite Nurevo AEO z WordPress.org",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT je blagovna znamka družbe OpenAI, Perplexity družbe Perplexity AI, Google in Merchant Center pa družbe Google LLC. WordPress je blagovna znamka WordPress Foundation, WooCommerce pa družbe Automattic. Yoast SEO, Rank Math, All in One SEO, SEO SIMPLE PACK, VK All in One Expansion Unit, BrightEdge, MediaPost, Locafy, Conductor, Salesforce, CMSWire, Digital Applied, Alhena, AirOps, Uravation, Jinrai in SUNGROVE so blagovne znamke svojih lastnikov. Nurevo ni povezan s temi podjetji in ga ta podjetja ne podpirajo. Ta vodnik ni pravni nasvet."
+}

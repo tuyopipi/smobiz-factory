@@ -1,0 +1,300 @@
+{
+  "title": "Bilder und Videos in der KI-Suche: Alt-Text und Transkripte | Nurevo",
+  "description": "KI-Suche stützt sich auf den Text rund um Bilder und Videos: Alt-Text, Bildunterschriften, Tabellen, Videozusammenfassungen, Transkripte, YouTube-Kapitel, VideoObject.",
+  "h1": "Bilder und Videos in der KI-Suche: So liest die KI Alt-Text, Bildunterschriften und Video-Transkripte",
+  "lead": "Wenn ChatGPT, Perplexity oder die KI-Funktionen von Google nutzen sollen, was Ihre Fotos und Videos zeigen, gilt als Grundregel: Sagen Sie es zusätzlich als Text auf der Seite. Google erklärt, Bilder über Alt-Text, die umgebende Seite und Computer Vision gemeinsam zu verstehen; andere KI-Anbieter veröffentlichen dagegen nicht, wie weit sie die Bilder einer Seite auslesen. Veröffentlichen Sie Preislisten oder Speisekarten nicht nur als Bild, geben Sie aussagekräftigen Fotos einen Alt-Text, der beschreibt, was zu sehen ist, und stellen Sie neben jedes wichtige Video eine Zusammenfassung und ein Transkript. In der Studie von OtterlyAI wurden YouTube-Videos am häufigsten von Perplexity und den KI-Funktionen von Google zitiert.",
+  "intro": [
+    "Verfasst am 26. November 2026 (JST). Der Leitfaden richtet sich an Betreiber von Websites mit vielen Fotos und Videos sowie an die Agenturen, die solche Websites bauen. Er enthält Schritte für WordPress und eine Prüfung per Kommandozeile.",
+    "KI-Anbieter ändern ihre Systeme ohne Vorankündigung, und KI-Antworten schwanken je nach Tag und Formulierung. Diese Schritte bereiten Ihre Bilder und Videos darauf vor, gelesen zu werden; sie garantieren nicht, dass Sie in KI-Antworten erscheinen."
+  ],
+  "sections": [
+    {
+      "heading": "Was die bestplatzierten Artikel abdecken und was ihnen fehlt",
+      "paragraphs": [
+        "Am 26. November 2026 haben wir vier japanische und sieben englische Artikel gelesen, die für Suchanfragen wie \"Bilder und Videos für die KI-Suche optimieren\" und \"YouTube-Zitate in KI\" ranken: auf Japanisch [Uravation zu Bildern](https://uravation.com/llmo/gazo-alt-ai-search-design/) (aktualisiert am 5. Sep. 2026), [Uravation zu Videos](https://uravation.com/llmo/video-content-ai-search/) (aktualisiert am 5. Sep.), [Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/) (aktualisiert am 10. Juli) und [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/) (26. Nov.); auf Englisch [Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852), [Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide), [Wistia](https://wistia.com/blog/optimize-videos-for-llms) (23. Jan.), [iPullRank](https://ipullrank.com/ai-search-manual/youtube) (aktualisiert am 18. Nov.), [AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide) (15. Juni) und [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/) (23. Sep.), dazu die [Originalstudie](https://otterly.ai/blog/youtube-ai-citation-study-2026/) von OtterlyAI.",
+        "Im Großen und Ganzen sind sie sich einig, dass KI den Text rund um Bilder und Videos liest, statt sie zu \"sehen\", und dass Transkripte wichtig sind. Einiges kommt zu kurz oder fehlt ganz:"
+      ],
+      "table": {
+        "head": [
+          "Was fehlt",
+          "Was dieser Leitfaden ergänzt"
+        ],
+        "rows": [
+          [
+            "Manche Angaben wie \"x-mal häufiger zitiert\" kommen ohne Methode daher",
+            "Nur Zahlen mit veröffentlichter Methode (Googles Dokumentation, die OtterlyAI-Studie mit über 100 Mio. Zitaten) und ein klares \"nicht bekannt\", wo nichts veröffentlicht ist"
+          ],
+          [
+            "YouTube sowie Bilder und Videos auf der eigenen Website werden vermischt",
+            "Getrennte Schritte für Bilder auf Ihrer Website, Videos auf Ihrer Website und YouTube"
+          ],
+          [
+            "Keine Hinweise zu den Bildern, die kleine Unternehmen tatsächlich nutzen (Preislisten, Speisekarten, Karten, Projektfotos)",
+            "Eine Tabelle, was bei jeder Bildart in den Alt-Text und was in den Fließtext gehört"
+          ],
+          [
+            "Keine WordPress-Details",
+            "Schritte für Mediathek, Bild-Block, Einbetten-Block und Beitragsbild sowie Code zum Hinzufügen von VideoObject"
+          ],
+          [
+            "Keine Möglichkeit, das Ergebnis zu prüfen",
+            "Befehle, die fehlenden Alt-Text und Fakten finden, die nur in Bildern stehen"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Die Antwort: Was KI aus Bildern und Videos entnimmt (soweit bekannt)",
+      "table": {
+        "head": [
+          "Was bekannt ist",
+          "Quelle",
+          "Was Sie auf Ihrer Website tun"
+        ],
+        "rows": [
+          [
+            "Google versteht Bilder über Alt-Text, Computer Vision und den Seiteninhalt gemeinsam und bezeichnet Alt-Text als die wichtigsten Bild-Metadaten",
+            "[Google: Best Practices für die Bildersuche (SEO)](https://developers.google.com/search/docs/appearance/google-images) (aktualisiert am 2. März 2026)",
+            "Aussagekräftigen Bildern einen Alt-Text geben, der beschreibt, was zu sehen ist"
+          ],
+          [
+            "Google findet Bilder über das src-Attribut von <img>; CSS-Hintergrundbilder indexiert es nicht",
+            "Dieselbe Seite",
+            "Wichtige Fotos nicht als CSS-Hintergrund einbinden"
+          ],
+          [
+            "Die wichtigsten Crawler von ChatGPT, Claude und Perplexity führen kein JavaScript aus. Text, der per CSS ::before/::after erzeugt wird, las keiner der sechs getesteten Assistenten",
+            "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (Dez. 2024), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (März 2026)",
+            "Fakten nicht in nachladenden Galerien oder Dekoration verstecken"
+          ],
+          [
+            "Ob ChatGPT oder Perplexity bei der Suche den Text in Bildern auf einer Seite lesen, beschreibt ihre Dokumentation nicht",
+            "(in keiner Anbieterdokumentation gefunden)",
+            "Davon ausgehen, dass Text in Bildern nicht gelesen wird; Preise, Zeiten und Bedingungen im Fließtext wiederholen"
+          ],
+          [
+            "Google findet Videos, die mit <video>, <embed>, <iframe> oder <object> eingebunden sind, und empfiehlt eine Wiedergabeseite, deren Hauptzweck ein einzelnes Video ist",
+            "[Google: Best Practices für Video-SEO](https://developers.google.com/search/docs/appearance/video)",
+            "Wichtigen Videos eine eigene Seite geben"
+          ],
+          [
+            "Die meisten YouTube-Zitate stammten von Perplexity (38,7 %), Google AI Overviews (36,6 %) und AI Mode (19,6 %); auf ChatGPT entfielen 4,4 %",
+            "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/) (2. März 2026; sechs KI-Tools, 30 Tage, über 100 Mio. Zitate)",
+            "Auch auf YouTube die Kernaussagen in die Beschreibung schreiben"
+          ]
+        ]
+      },
+      "after": [
+        "Kurz gesagt: Das Einzige, was jedes KI-Tool zuverlässig erhält, ist der Text im initialen HTML Ihrer Seite. Betrachten Sie Bilder und Videos als Ergänzung zu diesem Text."
+      ]
+    },
+    {
+      "heading": "Bilder auf Ihrer Website: Was in den Alt-Text gehört und was in den Fließtext",
+      "paragraphs": [
+        "Nicht jedes Bild braucht einen langen Alt-Text. Lassen Sie ihn bei dekorativen Bildern leer (alt=\"\") und geben Sie aussagekräftigen Bildern eine kurze Beschreibung dessen, was sie zeigen. Fakten, mit denen die KI antworten soll, etwa Preise und Öffnungszeiten, gehören in den Fließtext, nicht in den Alt-Text."
+      ],
+      "table": {
+        "head": [
+          "Bildart",
+          "Alt-Text (Beispiel)",
+          "Zusätzlich im Fließtext"
+        ],
+        "rows": [
+          [
+            "Preisliste oder Speisekarte als Bild",
+            "\"Preisliste Haarschnitt und Färben (inkl. Steuern)\": was die Tabelle ist",
+            "Den gesamten Tabelleninhalt. In WordPress einen Tabellen-Block verwenden"
+          ],
+          [
+            "Produkt- oder Gerichtfotos",
+            "\"Saisonaler Gemüseteller zum Mittag mit Suppe\"",
+            "Name, Preis, Portionsgröße, Allergene"
+          ],
+          [
+            "Projekt- oder Referenzfotos",
+            "\"30 Jahre altes Haus, Badezimmer nach Austausch gegen eine Fertigbadzelle\"",
+            "Was gemacht wurde, wie lange es dauerte, ungefähre Kosten, Gebiet"
+          ],
+          [
+            "Karte oder Anfahrtsgrafik",
+            "\"Fußweg vom Ostausgang des Bahnhofs zum Geschäft\"",
+            "Adresse, Weg vom Bahnhof, Anzahl und Lage der Parkplätze"
+          ],
+          [
+            "Diagramme und Schaubilder",
+            "\"Diagramm: Anfragen 2025 und 2026 im Vergleich\"",
+            "Die Zahlen des Diagramms als Text oder Tabelle, mit Quelle und Zeitraum"
+          ],
+          [
+            "Fotos von Mitarbeitenden oder Inhabern",
+            "\"Dr. Jane Smith, Leiterin der Praxis\"",
+            "Name, Qualifikationen, Werdegang ([Personenprofilseiten](/guide/person-profile-page-ai-search))"
+          ],
+          [
+            "Logo",
+            "Name des Unternehmens oder Geschäfts",
+            "(ausreichend, wenn der Name im Fließtext und in den strukturierten Daten steht)"
+          ],
+          [
+            "Dekorative, Hintergrund- oder Trennbilder",
+            "Leer lassen (alt=\"\")",
+            "Nichts"
+          ]
+        ]
+      },
+      "after": [
+        "Alt-Text ist auch das, was Nutzer von Screenreadern hören. Schreiben Sie einen Satz, der jemandem, der das Foto nicht sehen kann, erklärt, was darauf zu sehen ist, und keine Liste von Keywords. Auch Google führt mit Keywords überfüllten Alt-Text als Negativbeispiel an ([Google: Bilder-SEO](https://developers.google.com/search/docs/appearance/google-images))."
+      ]
+    },
+    {
+      "heading": "Was Sie bei Bildern sonst noch aufräumen sollten",
+      "list": [
+        "Bildunterschriften: Ein Satz unter einem Foto wird als Teil der Seite gelesen. Nennen Sie bei einem Projektfoto Fakten wie \"5 Tage vor Ort, etwa $6,000 inkl. Steuern\".",
+        "Dateinamen: Verwenden Sie Namen, die sagen, was das Bild zeigt, etwa bathroom-unit-after.jpg statt IMG_0023.jpg (auch Google empfiehlt aussagekräftige Dateinamen).",
+        "Erklärenden Text in die Nähe des Bildes stellen: Google gibt an, auch Bildunterschriften und den Text rund um ein Bild zu nutzen.",
+        "Das Hauptbild der Seite: Laut Google wählt es ein repräsentatives Bild aus og:image oder den strukturierten Daten. Legen Sie ein Foto fest, das den Inhalt zeigt, kein Logo und keine textlastige Grafik.",
+        "Formate: Google unterstützt BMP, GIF, JPEG, PNG, WebP, SVG und AVIF. Wenn Sie srcset oder picture verwenden, behalten Sie ein normales src als Fallback."
+      ]
+    },
+    {
+      "heading": "Videos auf Ihrer Website: Zusammenfassung und Transkript auf die Seite",
+      "paragraphs": [
+        "Wenn Sie ein YouTube-Video einbetten, landen dessen Untertitel und Beschreibung nicht im HTML Ihrer Seite. Die Einbettung ist ein iframe, und der Inhalt liegt auf der Seite von YouTube. Wenn die Fakten eines Videos auf Ihrer eigenen Seite gelesen werden sollen, schreiben Sie sie unter das Video."
+      ],
+      "list": [
+        "Geben Sie wichtigen Videos (was beim ersten Besuch passiert, wie eine Behandlung oder ein Auftrag abläuft, wie ein Produkt verwendet wird) eine eigene Seite. Google nennt eine Seite, deren Hauptzweck das Zeigen eines einzelnen Videos ist, eine Wiedergabeseite und empfiehlt, solche Seiten zu erstellen; ein Blogbeitrag, der ein eingebettetes Video bespricht, ist keine Wiedergabeseite ([Google: Video-SEO](https://developers.google.com/search/docs/appearance/video)).",
+        "Schreiben Sie unter das Video eine Zusammenfassung von drei bis fünf Zeilen: die Preise, Zeitangaben, Zielgruppe und Hinweise, die im Video vorkommen.",
+        "Fügen Sie darunter ein Transkript ein. Sie können mit den automatischen Untertiteln von YouTube beginnen, korrigieren Sie aber immer falsch erkannte Namen, Produktnamen und Zahlen. Ist es lang, können Sie es in einen Details-Block legen; der Text darin steht trotzdem im HTML ([KI-Crawler und JavaScript](/guide/ai-crawlers-javascript-rendering)).",
+        "Wenn das Video Preise oder Telefonnummern im Bild zeigt, prüfen Sie, ob diese Angaben auch im Fließtext stehen. Gehen Sie davon aus, dass eingeblendeter Text nicht gelesen wird.",
+        "Fügen Sie strukturierte Daten vom Typ VideoObject hinzu. Google verlangt name, thumbnailUrl und uploadDate und empfiehlt unter anderem description, duration und embedUrl ([Google: Strukturierte Daten für Videos](https://developers.google.com/search/docs/appearance/structured-data/video)). Auch bei einem Player eines Drittanbieters wie YouTube empfiehlt Google strukturierte Daten.",
+        "Um auf wichtige Momente zu verweisen, verwenden Sie strukturierte Daten vom Typ Clip oder Zeitstempel in der YouTube-Beschreibung. Google unterstützt Clip in allen Sprachen der Google Suche, und Zeitstempel in YouTube-Beschreibungen funktionieren in allen Sprachen."
+      ]
+    },
+    {
+      "heading": "Videos auf YouTube: Beschreibungen und Kapitel",
+      "paragraphs": [
+        "OtterlyAI hat mehr als 100 Millionen Zitate ausgewertet, die über 30 Tage in ChatGPT, AI Overviews, AI Mode, Perplexity, Copilot und Gemini gesammelt wurden, und Muster zusammengefasst, wie YouTube-Videos zitiert werden ([OtterlyAI: The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/), 2. März 2026)."
+      ],
+      "table": {
+        "head": [
+          "Ergebnis",
+          "Wert"
+        ],
+        "rows": [
+          [
+            "Anteil regulärer Videos und Shorts an den zitierten YouTube-Inhalten",
+            "94 % bzw. 5,7 %"
+          ],
+          [
+            "Länge der zitierten Videos",
+            "10–20 Min. 32,1 %, 5–10 Min. 26,1 %, über 20 Min. 17,6 %"
+          ],
+          [
+            "Korrelation von Aufrufen und Abonnenten mit der Zitierhäufigkeit",
+            "jeweils r = -0,03 (praktisch keine)"
+          ],
+          [
+            "Korrelation der Beschreibungslänge mit der Zitierhäufigkeit",
+            "r = 0,31 (schwach bis mittel)"
+          ],
+          [
+            "Zitierte Videos mit weniger als 1.000 Aufrufen",
+            "40,83 %"
+          ],
+          [
+            "Wo Zitate mit Zeitstempel erschienen",
+            "Nur bei Google (AI Overviews 73 %, AI Mode 27 %)"
+          ]
+        ]
+      },
+      "after": [
+        "Die Autoren weisen darauf hin, dass Korrelation keine Kausalität ist und dass die Ergebnisse eher wiederholtes Zitieren als die erste Auswahl beschreiben, weil nur bereits zitierte Videos untersucht wurden. Trotzdem ergeben sich zwei Arbeitshypothesen: Auch wenig angesehene Videos kleiner Unternehmen können zitiert werden, und der Beschreibungstext kann ein nützliches Signal sein.",
+        "Schreiben Sie in die Beschreibung die Frage, die das Video beantwortet, und die Kernpunkte der Antwort, Fakten wie Ihren Namen, Ihr Einzugsgebiet und Ihre Preise sowie die URL der passenden Seite auf Ihrer Website. Halten Sie sich bei Kapiteln an die Regeln von YouTube: Der erste Zeitstempel ist 00:00, es braucht mindestens drei in aufsteigender Reihenfolge, und jedes Kapitel ist mindestens 10 Sekunden lang ([YouTube-Hilfe: Videokapitel](https://support.google.com/youtube/answer/9884579?hl=en)). Übernehmen Sie automatische Untertitel nicht unverändert; korrigieren Sie Namen und Zahlen."
+      ]
+    },
+    {
+      "heading": "Schritte in WordPress",
+      "list": [
+        "Alt-Text: Öffnen Sie das Bild in der Mediathek und füllen Sie \"Alternativer Text\" aus. Dasselbe Feld finden Sie in den Seitenleisten-Einstellungen des Bild-Blocks. Bei dekorativen Bildern bleibt es leer.",
+        "Bildunterschriften: Schreiben Sie über \"Bildunterschrift hinzufügen\" im Bild-Block einen Satz mit einem Fakt unter das Bild.",
+        "Preislisten und Speisekarten: Wenn Sie eine Tabelle als Bild veröffentlichen, schreiben Sie denselben Inhalt zusätzlich in einen Tabellen-Block. Das Bild können Sie behalten.",
+        "Video: Binden Sie YouTube mit dem Einbetten-Block (YouTube) ein und fügen Sie darunter die Zusammenfassung in einem Absatz-Block und das Transkript in einem Details-Block oder in Absätzen hinzu.",
+        "Beitragsbild: Legen Sie für Beiträge und Seiten ein Beitragsbild fest, das den Inhalt zeigt. Das kostenlose Plugin [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) übernimmt das Beitragsbild als image in die strukturierten Daten der Seite (WebPage oder BlogPosting) und bei WooCommerce-Produkten das Hauptproduktbild.",
+        "VideoObject: Nurevo AEO gibt VideoObject nicht von sich aus aus. Um es auf einer Videoseite hinzuzufügen, verwenden Sie wie unten gezeigt den Entwickler-Filter webmcp_canary_schema_graph. Er arbeitet mit Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK und VK All in One Expansion Unit zusammen, ohne strukturierte Daten zu duplizieren. Wenn bereits ein Video- oder SEO-Plugin VideoObject ausgibt, fügen Sie kein zweites hinzu."
+      ],
+      "code": "<?php\n// Fügt der Seite (ID 123), die das Video enthält, ein VideoObject hinzu.\n// In die functions.php eines Child-Themes oder in ein kleines Plugin einfügen.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => 'Ihr erster Besuch: von der Beratung bis zum Ergebnis (6 Min.)',\n        'description'  => 'So funktionieren Buchung, Ablauf und Bezahlung, und das ist im Preis enthalten.',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+      "after": [
+        "Passen Sie Titel, Beschreibung, Thumbnail-URL, Upload-Datum und Dauer (PT6M30S bedeutet 6 Minuten 30 Sekunden) an das echte Video an. Prüfen Sie danach, ob VideoObject im Seitenquelltext erscheint, und testen Sie die Seite mit dem Test für Rich-Suchergebnisse von Google."
+      ]
+    },
+    {
+      "heading": "So prüfen Sie es",
+      "paragraphs": [
+        "Bilder und Text einer Seite lassen sich im Terminal prüfen. Probieren Sie es an bildlastigen Seiten wie Preislisten und Speisekarten aus."
+      ],
+      "code": "# 1) Bilder der Seite ohne alt oder mit leerem alt zählen\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) Verwendete Alt-Texte auflisten (nach \"image1\", \"IMG_0023\" und Ähnlichem suchen)\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) Stehen die Preise und Zeiten aus den Bildern auch im Fließtext?\nfor WORD in 'Haarschnitt $45' 'Letzte Buchung 19 Uhr' '3 Parkplätze'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) Hat die Videoseite eine Zusammenfassung, ein Transkript und VideoObject?\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+      "after": [
+        "Haben viele Bilder kein alt, ergänzen Sie den Alt-Text in der Mediathek. Ein leeres alt ist bei dekorativen Bildern in Ordnung. Fakten, die Schritt 3 als MISSING meldet, stehen vermutlich nur in Bildern oder Videos; ergänzen Sie sie im Fließtext.",
+        "Ohne Kommandozeile: Öffnen Sie die Seite, wählen Sie per Rechtsklick \"Seitenquelltext anzeigen\" und suchen Sie mit Strg+F (auf dem Mac Befehl+F) nach Ihren Preisen oder Öffnungszeiten. Text, der nur in einem Bild steht, wird dort nicht gefunden.",
+        "Stellen Sie KI-Tools nach der Korrektur dieselben Fragen und beobachten Sie Veränderungen. Urteilen Sie nicht nach einer einzigen Antwort; wiederholen Sie dieselben Fragen an verschiedenen Tagen ([KI-Sichtbarkeit messen](/guide/measure-ai-visibility)). Nurevo Pro misst, ob Sie in KI-Antworten erscheinen (derzeit für Perplexity, in der Beta)."
+      ]
+    },
+    {
+      "heading": "Checkliste",
+      "list": [
+        "Alles aus Bildern von Preislisten, Speisekarten und Öffnungszeiten steht auch als Text (Tabelle) im Fließtext",
+        "Aussagekräftige Bilder haben einen kurzen Alt-Text, der beschreibt, was sie zeigen",
+        "Dekorative Bilder haben ein leeres alt",
+        "Der Alt-Text ist keine Liste von Keywords",
+        "Projekt- und Referenzfotos haben Bildunterschriften mit Fakten",
+        "Wichtige Fotos stehen nicht nur in CSS-Hintergründen oder nachladenden Galerien",
+        "Wichtige Videos haben eine eigene Seite mit Zusammenfassung und Transkript im Fließtext",
+        "Preise und Telefonnummern, die in Videos eingeblendet werden, stehen auch im Fließtext",
+        "Videoseiten enthalten VideoObject (name, thumbnailUrl, uploadDate)",
+        "YouTube-Beschreibungen enthalten die Kernpunkte und die URL Ihrer Seite, und die Kapitel folgen den Regeln"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Lesen ChatGPT und Perplexity den Text in Bildern auf einer Seite?",
+      "a": "Ihre Dokumentation sagt dazu nichts, es ist also nicht bekannt. ChatGPT kann ein Bild lesen, das Sie ihm schicken, aber ob es bei der Suche Bilder auf Seiten liest, ist eine andere Frage. Gehen Sie davon aus, dass es das nicht tut, und schreiben Sie Preise, Öffnungszeiten und andere Fakten in den Fließtext."
+    },
+    {
+      "q": "Braucht jedes Bild einen Alt-Text?",
+      "a": "Geben Sie ihn aussagekräftigen Bildern und lassen Sie ihn bei dekorativen leer. Wer jedes Bild beschriftet, stört Screenreader-Nutzer und macht die wichtigen Beschreibungen schwerer auffindbar."
+    },
+    {
+      "q": "Wie lang sollte ein Alt-Text sein?",
+      "a": "Eine feste Länge gibt es nicht. Er sollte lang genug sein, um jemandem, der das Foto nicht sehen kann, in einer kurzen Wendung zu sagen, was es zeigt. Detaillierte Fakten wie Preise gehören in den Fließtext, nicht in den Alt-Text."
+    },
+    {
+      "q": "Wenn meine Videos auf YouTube sind, brauche ich sie dann auch auf meiner Website?",
+      "a": "YouTube-Videos können zitiert werden, aber als Quelle wird dann die Seite von YouTube angezeigt. Wenn Ihre eigene Seite die Quelle sein soll, erstellen Sie auf Ihrer Website eine Videoseite mit Zusammenfassung und Transkript."
+    },
+    {
+      "q": "Können Videos mit wenigen Aufrufen zitiert werden?",
+      "a": "In der Studie von OtterlyAI hatten 40,83 % der zitierten Videos weniger als 1.000 Aufrufe. Im Text klarzumachen, welche Frage ein Video beantwortet, scheint wichtiger zu sein als die Aufrufzahl, auch wenn nichts ein Zitat garantiert."
+    },
+    {
+      "q": "Sollte ich keine Shorts mehr machen?",
+      "a": "In der Studie von OtterlyAI entfielen 94 % der Zitate auf Videos regulärer Länge, doch das macht Shorts nicht sinnlos. Wenn KI-Zitate das Ziel sind, setzen Sie auf mehrminütige Videos, die eine Frage beantworten, und nutzen Sie Shorts für andere Zwecke."
+    },
+    {
+      "q": "Bringt VideoObject mein Video in KI-Antworten?",
+      "a": "Das lässt sich nicht garantieren. VideoObject hilft Google, ein Video zu verstehen; wie andere KI-Tools es nutzen, ist nicht veröffentlicht. Eine Zusammenfassung und ein Transkript im Fließtext erreichen jedes KI-Tool zuverlässiger."
+    }
+  ],
+  "relatedHeading": "Weitere Leitfäden",
+  "cta": {
+    "heading": "Bild- und videolastige Seiten für KI lesbar machen",
+    "body": "Die kostenlose Prüfung funktioniert ohne Anmeldung: Geben Sie eine URL ein und sehen Sie den Stand der strukturierten Daten, der llms.txt und des Zugriffs von KI-Crawlern. In WordPress gibt das kostenlose Plugin strukturierte Daten einschließlich Ihrer Beitragsbilder aus.",
+    "label": "KI-Lesbarkeit kostenlos prüfen",
+    "href": "/check",
+    "secondary": {
+      "label": "Kostenloses Plugin testen",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT ist eine Marke von OpenAI, Claude von Anthropic, Perplexity von Perplexity AI, Google, Gemini und YouTube von Google LLC, Microsoft Copilot von Microsoft. WordPress ist eine Marke der WordPress Foundation und WooCommerce von Automattic. Andere Produkt- und Studiennamen sind Marken ihrer jeweiligen Inhaber. Nurevo ist mit diesen Unternehmen nicht verbunden und wird von ihnen nicht unterstützt."
+}

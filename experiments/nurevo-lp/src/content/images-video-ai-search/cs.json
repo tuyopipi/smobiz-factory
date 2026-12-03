@@ -1,0 +1,300 @@
+{
+  "title": "Obrázky a video ve vyhledávání AI: alt text a přepisy | Nurevo",
+  "description": "Vyhledávání AI vychází z textu kolem obrázků a videí. Alt text, popisky, tabulky v textu, shrnutí a přepisy videí, popisy a kapitoly na YouTube, VideoObject.",
+  "h1": "Obrázky a video ve vyhledávání AI: jak zajistit, aby AI četla alternativní texty, popisky a přepisy videí",
+  "lead": "Pokud chcete, aby ChatGPT, Perplexity nebo funkce AI od Googlu využívaly to, co ukazují vaše fotografie a videa, základní pravidlo zní: napište to i textem na stránce. Google uvádí, že obrázkům rozumí díky kombinaci alternativního textu, okolní stránky a počítačového vidění, ale ostatní AI firmy nezveřejňují, do jaké míry čtou obrázky na stránkách. Nezveřejňujte ceníky ani menu jen jako obrázky, dejte významným fotografiím alternativní text, který říká, co zobrazují, a ke každému důležitému videu umístěte shrnutí a přepis. Ve studii OtterlyAI byla videa z YouTube nejčastěji citována službou Perplexity a funkcemi AI od Googlu.",
+  "intro": [
+    "Napsáno 26. listopadu 2026 (JST). Určeno lidem, kteří provozují weby s množstvím fotografií a videí, a agenturám, které je vytvářejí. Obsahuje postup pro WordPress a kontrolu z příkazové řádky.",
+    "AI firmy mění své systémy bez ohlášení a odpovědi AI se liší podle dne i formulace dotazu. Tyto kroky připraví vaše obrázky a videa k přečtení; nezaručují, že se objevíte v odpovědích AI."
+  ],
+  "sections": [
+    {
+      "heading": "Co pokrývají nejlepší články a co jim chybí",
+      "paragraphs": [
+        "26. listopadu 2026 jsme přečetli čtyři japonské a sedm anglických článků, které se umisťují na dotazy jako „optimalizace obrázků a videí pro vyhledávání AI“ a „citace YouTube v AI“: v japonštině [Uravation o obrázcích](https://uravation.com/llmo/gazo-alt-ai-search-design/) (aktualizováno 5. 9. 2026), [Uravation o videu](https://uravation.com/llmo/video-content-ai-search/) (aktualizováno 5. 9.), [Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/) (aktualizováno 10. 7.) a [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/) (26. 11.); v angličtině [Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852), [Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide), [Wistia](https://wistia.com/blog/optimize-videos-for-llms) (23. 1.), [iPullRank](https://ipullrank.com/ai-search-manual/youtube) (aktualizováno 18. 11.), [AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide) (15. 6.) a [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/) (23. 9.), a navíc [původní studii](https://otterly.ai/blog/youtube-ai-citation-study-2026/) OtterlyAI.",
+        "Shodují se v zásadě na tom, že AI čte text kolem obrázků a videí, místo aby je „viděla“, a že přepisy jsou důležité. Několik věcí je ale zpracováno povrchně nebo chybí:"
+      ],
+      "table": {
+        "head": [
+          "Co chybí",
+          "Co přidává tento průvodce"
+        ],
+        "rows": [
+          [
+            "Některá čísla typu „x krát vyšší šance na citaci“ jsou uváděna bez metodiky",
+            "Pouze údaje se zveřejněnou metodikou (dokumentace Googlu, studie OtterlyAI s více než 100 mil. citací) a jasné „není známo“ tam, kde nic zveřejněno není"
+          ],
+          [
+            "YouTube a obrázky a videa na vlastním webu se míchají dohromady",
+            "Samostatné kroky pro obrázky na vašem webu, video na vašem webu a YouTube"
+          ],
+          [
+            "Chybí rady pro obrázky, které malé firmy skutečně používají (ceníky, menu, mapy, fotografie zakázek)",
+            "Tabulka, co patří do alternativního textu a co do textu stránky pro každý druh obrázku"
+          ],
+          [
+            "Chybí podrobnosti pro WordPress",
+            "Kroky pro Knihovnu médií, blok Obrázek, blok Vložení a náhledový obrázek a také kód pro přidání VideoObject"
+          ],
+          [
+            "Chybí způsob, jak výsledek ověřit",
+            "Příkazy, které najdou chybějící alternativní texty a fakta existující jen uvnitř obrázků"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Odpověď: co AI získá z obrázků a videí (pokud je známo)",
+      "table": {
+        "head": [
+          "Co je známo",
+          "Zdroj",
+          "Co udělat na svém webu"
+        ],
+        "rows": [
+          [
+            "Google rozumí obrázkům díky kombinaci alternativního textu, počítačového vidění a obsahu stránky a alternativní text označuje za nejdůležitější metadata obrázku",
+            "[Google: Doporučené postupy SEO pro obrázky](https://developers.google.com/search/docs/appearance/google-images) (aktualizováno 2. 3. 2026)",
+            "Dejte významným obrázkům alternativní text, který říká, co zobrazují"
+          ],
+          [
+            "Google nachází obrázky v atributu src prvku <img>; obrázky na pozadí v CSS neindexuje",
+            "Tatáž stránka",
+            "Neumisťujte důležité fotografie do pozadí v CSS"
+          ],
+          [
+            "Hlavní crawlery ChatGPT, Claude a Perplexity nespouštějí JavaScript. Text vykreslený pomocí CSS ::before/::after nepřečetl žádný ze šesti testovaných asistentů",
+            "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (prosinec 2024), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (březen 2026)",
+            "Neukládejte fakta do pozdě načítaných galerií ani do dekorací"
+          ],
+          [
+            "Zda ChatGPT nebo Perplexity při vyhledávání čtou text uvnitř obrázků na stránkách, jejich dokumentace nepopisuje",
+            "(nenalezeno v žádné dokumentaci dodavatelů)",
+            "Předpokládejte, že text v obrázcích se nečte; zopakujte ceny, časy a podmínky v textu"
+          ],
+          [
+            "Google nachází video vložené pomocí <video>, <embed>, <iframe> nebo <object> a doporučuje stránku sledování, jejímž hlavním účelem je jedno video",
+            "[Google: Doporučené postupy SEO pro videa](https://developers.google.com/search/docs/appearance/video)",
+            "Dejte důležitým videím vlastní stránku"
+          ],
+          [
+            "Většina citací YouTube pocházela z Perplexity (38,7 %), Google AI Overviews (36,6 %) a AI Mode (19,6 %); na ChatGPT připadlo 4,4 %",
+            "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/) (2. 3. 2026; šest AI nástrojů, 30 dní, více než 100 mil. citací)",
+            "I na YouTube napište hlavní body do popisu"
+          ]
+        ]
+      },
+      "after": [
+        "Stručně: jediné, co každý AI nástroj spolehlivě získá, je text v počátečním HTML vaší stránky. Berte obrázky a video jako podporu tohoto textu."
+      ]
+    },
+    {
+      "heading": "Obrázky na vašem webu: co patří do alternativního textu a co do textu stránky",
+      "paragraphs": [
+        "Ne každý obrázek potřebuje dlouhý alternativní text. Dekorativní obrázky nechte prázdné (alt=\"\") a významným dejte krátký popis toho, co zobrazují. Fakta, kterými má AI odpovídat, například ceny a otevírací doba, patří do textu stránky, nikoli do alternativního textu."
+      ],
+      "table": {
+        "head": [
+          "Druh obrázku",
+          "Alternativní text (příklad)",
+          "Napište také do textu"
+        ],
+        "rows": [
+          [
+            "Ceník nebo menu jako obrázek",
+            "„Ceník stříhání a barvení (vč. daně)“: co tabulka je",
+            "Vše, co je v tabulce. Ve WordPressu použijte blok Tabulka"
+          ],
+          [
+            "Fotografie produktů nebo jídel",
+            "„Sezónní zeleninový obědový talíř s polévkou“",
+            "Název, cena, porce, alergeny"
+          ],
+          [
+            "Fotografie zakázek nebo portfolia",
+            "„30 let starý dům, koupelna po výměně za modulovou jednotku“",
+            "Co se dělalo, jak dlouho to trvalo, přibližná cena, lokalita"
+          ],
+          [
+            "Mapa nebo plánek cesty",
+            "„Pěší trasa z východního výstupu stanice do obchodu“",
+            "Adresa, cesta od stanice, počet a umístění parkovacích míst"
+          ],
+          [
+            "Grafy a diagramy",
+            "„Graf porovnávající poptávky v letech 2025 a 2026“",
+            "Čísla z grafu v textu nebo tabulce, se zdrojem a obdobím"
+          ],
+          [
+            "Fotografie zaměstnanců nebo majitele",
+            "„MUDr. Jane Smith, ředitelka kliniky“",
+            "Jméno, kvalifikace, praxe ([profilové stránky osob](/guide/person-profile-page-ai-search))"
+          ],
+          [
+            "Logo",
+            "Název firmy nebo obchodu",
+            "(stačí, pokud je název v textu a ve strukturovaných datech)"
+          ],
+          [
+            "Dekorativní obrázky, pozadí nebo oddělovače",
+            "Nechte prázdné (alt=\"\")",
+            "Nic"
+          ]
+        ]
+      },
+      "after": [
+        "Alternativní text slyší i uživatelé čteček obrazovky. Napište větu, která člověku, jenž fotografii nevidí, řekne, co zobrazuje, ne seznam klíčových slov. Google také uvádí alternativní text přecpaný klíčovými slovy jako špatný příklad ([Google: SEO pro obrázky](https://developers.google.com/search/docs/appearance/google-images))."
+      ]
+    },
+    {
+      "heading": "Další věci, které je u obrázků potřeba upravit",
+      "list": [
+        "Popisky: věta pod fotografií se čte jako součást stránky. U fotografie zakázky uveďte fakta, například „5 dní práce na místě, přibližně 6 000 USD vč. daně“.",
+        "Názvy souborů: používejte názvy, které říkají, co obrázek je, například bathroom-unit-after.jpg místo IMG_0023.jpg (Google popisné názvy souborů také doporučuje).",
+        "Umístěte vysvětlující text blízko obrázku: Google uvádí, že využívá i popisky a text kolem obrázku.",
+        "Hlavní obrázek stránky: Google uvádí, že reprezentativní obrázek vybírá z og:image nebo ze strukturovaných dat. Nastavte fotografii, která ukazuje obsah, ne logo nebo grafiku plnou textu.",
+        "Formáty: Google podporuje BMP, GIF, JPEG, PNG, WebP, SVG a AVIF. Pokud používáte srcset nebo picture, ponechte běžný atribut src jako záložní řešení."
+      ]
+    },
+    {
+      "heading": "Video na vašem webu: umístěte na stránku shrnutí a přepis",
+      "paragraphs": [
+        "Vložením videa z YouTube se jeho titulky ani popis nedostanou do HTML vaší stránky. Vložené video je iframe a obsah se nachází na stránce YouTube. Pokud chcete, aby se fakta z videa četla na vaší stránce, napište je pod video."
+      ],
+      "list": [
+        "Dejte důležitým videím (co čekat při první návštěvě, jak probíhá ošetření nebo zakázka, jak používat produkt) vlastní stránku. Google označuje stránku, jejímž hlavním účelem je zobrazit jedno video, jako stránku sledování a doporučuje je vytvářet; blogový příspěvek, který se vloženým videem zabývá, stránkou sledování není ([Google: SEO pro videa](https://developers.google.com/search/docs/appearance/video)).",
+        "Pod video napište shrnutí o třech až pěti řádcích: ceny, časy, pro koho je určeno a případná upozornění, která video zmiňuje.",
+        "Pod něj přidejte přepis. Můžete začít z automatických titulků YouTube, ale vždy opravte špatně rozpoznaná jména, názvy produktů a čísla. Pokud je dlouhý, můžete jej vložit do bloku Podrobnosti; text v něm je stále v HTML ([AI crawlery a JavaScript](/guide/ai-crawlers-javascript-rendering)).",
+        "Pokud video na obrazovce ukazuje ceny nebo telefonní čísla, zkontrolujte, že jsou tato čísla i v textu. Předpokládejte, že text na obrazovce se nečte.",
+        "Přidejte strukturovaná data VideoObject. Google vyžaduje name, thumbnailUrl a uploadDate a doporučuje description, duration, embedUrl a další ([Google: Strukturovaná data pro videa](https://developers.google.com/search/docs/appearance/structured-data/video)). Strukturovaná data doporučuje i tehdy, když používáte přehrávač třetí strany, například YouTube.",
+        "Chcete-li odkázat na klíčové momenty, použijte strukturovaná data Clip nebo časové značky v popisu na YouTube. Google podporuje Clip ve všech jazycích Vyhledávání a časové značky v popisu YouTube fungují ve všech jazycích."
+      ]
+    },
+    {
+      "heading": "Videa na YouTube: popisy a kapitoly",
+      "paragraphs": [
+        "OtterlyAI analyzovalo více než 100 milionů citací shromážděných za 30 dní v ChatGPT, AI Overviews, AI Mode, Perplexity, Copilot a Gemini a shrnulo vzorce, jak jsou videa z YouTube citována ([OtterlyAI: The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/), 2. března 2026)."
+      ],
+      "table": {
+        "head": [
+          "Zjištění",
+          "Hodnota"
+        ],
+        "rows": [
+          [
+            "Podíl běžných videí a Shorts mezi citovanými položkami z YouTube",
+            "94 % oproti 5,7 %"
+          ],
+          [
+            "Délka citovaných videí",
+            "10–20 min 32,1 %, 5–10 min 26,1 %, přes 20 min 17,6 %"
+          ],
+          [
+            "Korelace zhlédnutí a odběratelů s četností citací",
+            "r = -0,03 v obou případech (téměř žádná)"
+          ],
+          [
+            "Korelace délky popisu s četností citací",
+            "r = 0,31 (slabá až střední)"
+          ],
+          [
+            "Citovaná videa s méně než 1 000 zhlédnutími",
+            "40,83 %"
+          ],
+          [
+            "Kde se objevovaly citace s časovými značkami",
+            "Pouze Google (AI Overviews 73 %, AI Mode 27 %)"
+          ]
+        ]
+      },
+      "after": [
+        "Autoři upozorňují, že korelace neznamená příčinnou souvislost, a protože zkoumali jen již citovaná videa, výsledky popisují spíše opakované citování než první výběr. I tak z nich plynou dva pracovní předpoklady: videa malých firem s nízkým počtem zhlédnutí mohou být citována a text popisu může být užitečným signálem.",
+        "Do popisu napište, na jakou otázku video odpovídá, a hlavní body odpovědi, fakta jako váš název, oblast působnosti a ceny a URL odpovídající stránky na vašem webu. U kapitol dodržujte pravidla YouTube: první časová značka je 00:00, alespoň tři ve vzestupném pořadí a každá kapitola trvá alespoň 10 sekund ([Nápověda YouTube: Kapitoly videa](https://support.google.com/youtube/answer/9884579?hl=en)). Automatické titulky nenechávejte tak, jak jsou; opravte jména a čísla."
+      ]
+    },
+    {
+      "heading": "Postup ve WordPressu",
+      "list": [
+        "Alternativní text: otevřete obrázek v Knihovně médií a vyplňte pole „Alternativní text“. Totéž pole najdete v nastavení bloku Obrázek v postranním panelu. Dekorativní obrázky nechte prázdné.",
+        "Popisky: pomocí volby „Přidat popisek“ v bloku Obrázek napište pod obrázek jednu větu s faktem.",
+        "Ceníky a menu: pokud zveřejňujete tabulku jako obrázek, napište stejný obsah i do bloku Tabulka. Obrázek si můžete ponechat.",
+        "Video: vložte YouTube pomocí bloku Vložení (YouTube), pak přidejte shrnutí do bloku Odstavec a přepis do bloku Podrobnosti nebo do odstavců pod ním.",
+        "Náhledový obrázek: u příspěvků a stránek nastavte náhledový obrázek, který ukazuje obsah. Bezplatný plugin [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) přidává náhledový obrázek jako image do strukturovaných dat dané stránky (WebPage nebo BlogPosting) a u produktů WooCommerce hlavní obrázek produktu.",
+        "VideoObject: Nurevo AEO sám VideoObject negeneruje. Chcete-li jej přidat na stránku s videem, použijte vývojářský filtr webmcp_canary_schema_graph podle ukázky níže. Funguje společně s Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK a VK All in One Expansion Unit bez duplikování strukturovaných dat. Pokud již VideoObject generuje videoplugin nebo SEO plugin, nepřidávejte druhý."
+      ],
+      "code": "<?php\n// Přidá VideoObject na stránku (ID 123), která obsahuje video.\n// Vložte do functions.php podřízené šablony nebo do malého pluginu.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => 'Vaše první návštěva: od konzultace po dokončení (6 min)',\n        'description'  => 'Jak funguje rezervace, časový průběh a platba a co zahrnuje cena.',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+      "after": [
+        "Změňte název, popis, URL miniatury, datum nahrání a délku (PT6M30S znamená 6 minut 30 sekund) podle skutečného videa. Poté ověřte, že se VideoObject objevuje ve zdrojovém kódu stránky, a zkontrolujte jej v Testu výsledků s rozšířenými údaji od Googlu."
+      ]
+    },
+    {
+      "heading": "Jak to zkontrolovat",
+      "paragraphs": [
+        "Obrázky a text stránky můžete zkontrolovat z terminálu. Vyzkoušejte to na stránkách s mnoha obrázky, jako jsou ceníky a menu."
+      ],
+      "code": "# 1) Spočítá obrázky na stránce bez alt nebo s prázdným alt\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) Vypíše používané alternativní texty (hledejte \"image1\", \"IMG_0023\" apod.)\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) Jsou ceny a časy z obrázků také v textu stránky?\nfor WORD in 'Haircut $45' 'Last booking 7pm' '3 parking spaces'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) Obsahuje stránka s videem shrnutí, přepis a VideoObject?\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+      "after": [
+        "Pokud mnoho obrázků nemá alt, doplňte alternativní text v Knihovně médií. U dekorativních obrázků je prázdný alt v pořádku. Fakta, která krok 3 hlásí jako MISSING, pravděpodobně existují jen uvnitř obrázků nebo videa, proto je doplňte do textu.",
+        "Bez příkazové řádky: otevřete stránku, klikněte pravým tlačítkem na „Zobrazit zdrojový kód stránky“ a vyhledejte své ceny nebo otevírací dobu pomocí Ctrl+F (Command+F na Macu). Text, který existuje jen uvnitř obrázku, se tam nenajde.",
+        "Po opravách klaďte AI nástrojům stejné otázky a sledujte změny. Nesuďte podle jedné odpovědi; opakujte stejné otázky v různých dnech ([jak měřit viditelnost v AI](/guide/measure-ai-visibility)). Nurevo Pro měří, zda se objevujete v odpovědích AI (aktuálně v Perplexity, ve verzi beta)."
+      ]
+    },
+    {
+      "heading": "Kontrolní seznam",
+      "list": [
+        "Vše z obrázků s ceníkem, menu a otevírací dobou je i v textu stránky (jako tabulka)",
+        "Významné obrázky mají krátký alternativní text, který říká, co zobrazují",
+        "Dekorativní obrázky mají prázdný alt",
+        "Alternativní text není seznam klíčových slov",
+        "Fotografie zakázek a portfolia mají popisky s fakty",
+        "Důležité fotografie nejsou jen v pozadí CSS nebo v pozdě načítaných galeriích",
+        "Důležitá videa mají vlastní stránku se shrnutím a přepisem v textu",
+        "Ceny a telefonní čísla zobrazená ve videích jsou i v textu",
+        "Stránky s videem obsahují VideoObject (name, thumbnailUrl, uploadDate)",
+        "Popisy na YouTube obsahují hlavní body a URL vaší stránky a kapitoly odpovídají pravidlům"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Čtou ChatGPT a Perplexity text uvnitř obrázků na stránce?",
+      "a": "Jejich dokumentace to neuvádí, takže to není známo. ChatGPT umí přečíst obrázek, který mu pošlete, ale zda při vyhledávání čte obrázky na stránkách, je jiná otázka. Předpokládejte, že ne, a ceny, otevírací dobu a další fakta uveďte v textu."
+    },
+    {
+      "q": "Měl by mít každý obrázek alternativní text?",
+      "a": "Dejte ho významným obrázkům a dekorativní nechte prázdné. Vyplňování každého obrázku překáží uživatelům čteček obrazovky a ztěžuje nalezení důležitých popisů."
+    },
+    {
+      "q": "Jak dlouhý by měl být alternativní text?",
+      "a": "Pevně daná délka neexistuje. Měl by být dost dlouhý na to, aby jednou frází řekl člověku, který fotografii nevidí, co zobrazuje. Podrobná fakta, jako jsou ceny, uveďte v textu, ne v alternativním textu."
+    },
+    {
+      "q": "Pokud mám videa na YouTube, potřebuji je i na svém webu?",
+      "a": "Videa z YouTube mohou být citována, ale jako zdroj se pak zobrazí stránka YouTube. Pokud chcete, aby zdrojem byla vaše stránka, vytvořte na svém webu stránku s videem, shrnutím a přepisem."
+    },
+    {
+      "q": "Mohou být citována videa s malým počtem zhlédnutí?",
+      "a": "Ve studii OtterlyAI mělo 40,83 % citovaných videí méně než 1 000 zhlédnutí. Jasně v textu uvést, na jakou otázku video odpovídá, se zdá důležitější než počet zhlédnutí, i když citaci nic nezaručuje."
+    },
+    {
+      "q": "Mám přestat tvořit Shorts?",
+      "a": "Ve studii OtterlyAI připadlo 94 % citací na videa běžné délky, to ale neznamená, že Shorts nemají smysl. Pokud jsou cílem citace v AI, dejte přednost několikaminutovým videím, která odpovídají na otázku, a Shorts využijte k jiným účelům."
+    },
+    {
+      "q": "Dostane VideoObject moje video do odpovědí AI?",
+      "a": "To nelze zaručit. VideoObject pomáhá Googlu video pochopit; jak jej využívají jiné AI nástroje, zveřejněno není. Shrnutí a přepis v textu se ke každému AI nástroji dostanou spolehlivěji."
+    }
+  ],
+  "relatedHeading": "Související průvodci",
+  "cta": {
+    "heading": "Zpřístupněte stránky plné obrázků a videí pro AI",
+    "body": "Bezplatná kontrola nevyžaduje registraci: zadejte URL a uvidíte stav strukturovaných dat, llms.txt a přístupu AI crawlerů. Ve WordPressu generuje bezplatný plugin strukturovaná data včetně vašich náhledových obrázků.",
+    "label": "Zkontrolovat čitelnost pro AI zdarma",
+    "href": "/check",
+    "secondary": {
+      "label": "Vyzkoušet bezplatný plugin",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT je ochranná známka společnosti OpenAI; Claude společnosti Anthropic; Perplexity společnosti Perplexity AI; Google, Gemini a YouTube společnosti Google LLC; Microsoft Copilot společnosti Microsoft. WordPress je ochranná známka WordPress Foundation a WooCommerce společnosti Automattic. Ostatní názvy produktů a studií jsou ochrannými známkami příslušných vlastníků. Nurevo není s těmito společnostmi spojeno ani jimi podporováno."
+}

@@ -1,0 +1,300 @@
+{
+  "title": "AI 搜索中的图片与视频：替代文本与字幕文稿 | Nurevo",
+  "description": "AI 搜索依赖图片和视频周围的文字。本文讲解替代文本、图片说明、正文表格、视频摘要与文稿、YouTube 简介与章节以及 VideoObject。",
+  "h1": "AI 搜索中的图片与视频：如何让 AI 读到替代文本、图片说明和视频文稿",
+  "lead": "如果希望 ChatGPT、Perplexity 或 Google 的 AI 功能用上你的照片和视频所展示的内容，基本原则是：在页面上也用文字写出来。Google 表示它会结合替代文本、页面上下文和计算机视觉来理解图片，但其他 AI 公司并未公开它们对页面图片能读到什么程度。不要只以图片形式发布价目表或菜单；为有意义的照片写上说明其内容的替代文本；在每个重要视频旁边放上摘要和文字稿。在 OtterlyAI 的研究中，YouTube 视频被 Perplexity 和 Google 的 AI 功能引用得最多。",
+  "intro": [
+    "撰写于 2026 年 11 月 26 日（日本时间）。本文面向以照片和视频为主的网站运营者，以及为其建站的代理公司，包含 WordPress 操作步骤和命令行检查方法。",
+    "AI 公司会在不事先通知的情况下更改其系统，AI 的回答也会因日期和提问措辞而不同。这些步骤是为了让你的图片和视频更易被读取，并不保证你一定会出现在 AI 的回答中。"
+  ],
+  "sections": [
+    {
+      "heading": "排名靠前的文章讲了什么，又遗漏了什么",
+      "paragraphs": [
+        "2026 年 11 月 26 日，我们阅读了在“针对 AI 搜索优化图片和视频”“YouTube AI 引用”等查询中排名靠前的 4 篇日文文章和 7 篇英文文章。日文：[Uravation（图片篇）](https://uravation.com/llmo/gazo-alt-ai-search-design/)（2026 年 9 月 5 日更新）、[Uravation（视频篇）](https://uravation.com/llmo/video-content-ai-search/)（9 月 5 日更新）、[Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/)（7 月 10 日更新）和 [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/)（11 月 26 日）；英文：[Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852)、[Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide)、[Wistia](https://wistia.com/blog/optimize-videos-for-llms)（1 月 23 日）、[iPullRank](https://ipullrank.com/ai-search-manual/youtube)（11 月 18 日更新）、[AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide)（6 月 15 日）和 [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/)（9 月 23 日），以及 OtterlyAI 的[原始研究](https://otterly.ai/blog/youtube-ai-citation-study-2026/)。",
+        "这些文章大体一致认为：AI 读取的是图片和视频周围的文字，而不是“看懂”它们本身，并且文字稿很重要。但有几点讲得不够或完全没有涉及："
+      ],
+      "table": {
+        "head": [
+          "缺少的内容",
+          "本指南补充的内容"
+        ],
+        "rows": [
+          [
+            "一些“被引用的可能性高出 x 倍”的数据没有说明方法",
+            "只采用公开了方法的数据（Google 的文档、OtterlyAI 对 1 亿多条引用的研究），没有公开信息的地方直接写“未知”"
+          ],
+          [
+            "把 YouTube 与自有网站上的图片和视频混为一谈",
+            "分别给出自有网站图片、自有网站视频和 YouTube 的步骤"
+          ],
+          [
+            "没有针对小企业网站实际使用的图片（价目表、菜单、地图、施工案例照片）的指导",
+            "一张表格，列出每类图片的替代文本写什么、正文写什么"
+          ],
+          [
+            "没有 WordPress 的具体做法",
+            "媒体库、图片区块、嵌入区块和特色图片的操作步骤，以及添加 VideoObject 的代码"
+          ],
+          [
+            "没有检查结果的方法",
+            "用命令找出缺失的替代文本，以及只存在于图片中的信息"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "结论：AI 能从图片和视频中获得什么（就目前所知）",
+      "table": {
+        "head": [
+          "已知情况",
+          "来源",
+          "在你的网站上该做什么"
+        ],
+        "rows": [
+          [
+            "Google 结合替代文本、计算机视觉和页面内容来理解图片，并称替代文本是最重要的图片元数据",
+            "[Google：图片 SEO 最佳做法](https://developers.google.com/search/docs/appearance/google-images)（2026 年 3 月 2 日更新）",
+            "为有意义的图片写上说明其内容的替代文本"
+          ],
+          [
+            "Google 通过 <img> 的 src 查找图片，不会将 CSS 背景图片编入索引",
+            "同上",
+            "不要把重要照片放在 CSS 背景中"
+          ],
+          [
+            "ChatGPT、Claude 和 Perplexity 的主要爬虫不执行 JavaScript。用 CSS ::before/::after 绘制的文字，在受测的 6 个助手中没有一个读到",
+            "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)（2024 年 12 月）、[Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)（2026 年 3 月）",
+            "不要把关键信息只放在延迟加载的图库或装饰元素中"
+          ],
+          [
+            "ChatGPT 或 Perplexity 在搜索时是否读取页面图片中的文字，其文档中没有说明",
+            "（任何厂商的文档中均未找到）",
+            "假定图片中的文字不会被读取；在正文中重复写出价格、时间和条件"
+          ],
+          [
+            "Google 会发现通过 <video>、<embed>、<iframe> 或 <object> 放置的视频，并建议设置以单个视频为主要内容的观看页面",
+            "[Google：视频 SEO 最佳做法](https://developers.google.com/search/docs/appearance/video)",
+            "为重要视频单独设置一个页面"
+          ],
+          [
+            "大部分 YouTube 引用来自 Perplexity（38.7%）、Google AI Overviews（36.6%）和 AI Mode（19.6%）；ChatGPT 占 4.4%",
+            "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/)（2026 年 3 月 2 日；6 款 AI 工具、30 天、1 亿多条引用）",
+            "在 YouTube 上也要把要点写进视频简介"
+          ]
+        ]
+      },
+      "after": [
+        "简而言之，所有 AI 工具都能可靠获取的，只有页面初始 HTML 中的文字。请把图片和视频当作这些文字的辅助。"
+      ]
+    },
+    {
+      "heading": "自有网站上的图片：替代文本写什么，正文写什么",
+      "paragraphs": [
+        "并不是每张图片都需要很长的替代文本。装饰性图片留空（alt=\"\"），有意义的图片用简短的话说明它展示了什么。希望 AI 用来回答的信息，例如价格和营业时间，应写在正文中，而不是替代文本里。"
+      ],
+      "table": {
+        "head": [
+          "图片类型",
+          "替代文本（示例）",
+          "还要在正文中写"
+        ],
+        "rows": [
+          [
+            "以图片形式发布的价目表或菜单",
+            "“剪发与染发价目表（含税）”：说明这是什么表",
+            "表中的全部内容。在 WordPress 中使用表格区块"
+          ],
+          [
+            "商品或菜品照片",
+            "“时令蔬菜午餐拼盘配汤”",
+            "名称、价格、分量、过敏原"
+          ],
+          [
+            "施工案例或作品照片",
+            "“房龄 30 年的住宅，更换为整体浴室后的卫浴间”",
+            "施工内容、所需时间、大致费用、所在区域"
+          ],
+          [
+            "地图或路线图",
+            "“从车站东口步行到店铺的路线”",
+            "地址、从车站出发的路线、停车位数量和位置"
+          ],
+          [
+            "图表与示意图",
+            "“2025 年与 2026 年咨询量对比图”",
+            "以文字或表格写出图表中的数值，并注明来源和时间段"
+          ],
+          [
+            "员工或负责人照片",
+            "“诊所院长 Jane Smith 医生”",
+            "姓名、资质、经历（[人物介绍页](/guide/person-profile-page-ai-search)）"
+          ],
+          [
+            "标志（Logo）",
+            "公司或店铺名称",
+            "（只要正文和结构化数据中有名称即可）"
+          ],
+          [
+            "装饰、背景或分隔线图片",
+            "留空（alt=\"\"）",
+            "无"
+          ]
+        ]
+      },
+      "after": [
+        "替代文本也是屏幕阅读器用户听到的内容。请写一句能让看不到照片的人明白它展示了什么的话，而不是罗列关键词。Google 也把堆砌关键词的替代文本列为反面示例（[Google：图片 SEO](https://developers.google.com/search/docs/appearance/google-images)）。"
+      ]
+    },
+    {
+      "heading": "图片方面还需要整理的地方",
+      "list": [
+        "图片说明：照片下方的一句话会被当作页面的一部分读取。施工案例照片可以写上“施工 5 天，含税约 $6,000”这样的信息。",
+        "文件名：使用能说明图片内容的名称，例如用 bathroom-unit-after.jpg 而不是 IMG_0023.jpg（Google 也建议使用描述性文件名）。",
+        "把说明文字放在图片附近：Google 表示它也会利用图片说明和图片周围的文字。",
+        "页面主图：Google 表示它会从 og:image 或结构化数据中选取代表性图片。请设置能体现内容的照片，而不是 Logo 或文字很多的图片。",
+        "格式：Google 支持 BMP、GIF、JPEG、PNG、WebP、SVG 和 AVIF。使用 srcset 或 picture 时，请保留普通的 src 作为后备。"
+      ]
+    },
+    {
+      "heading": "自有网站上的视频：在页面上放摘要和文字稿",
+      "paragraphs": [
+        "嵌入 YouTube 视频并不会把视频的字幕或简介放进你页面的 HTML 中。嵌入内容是一个 iframe，内容本身在 YouTube 的页面上。如果希望视频中的信息在你自己的页面上被读到，请把它们写在视频下方。"
+      ],
+      "list": [
+        "为重要视频（初次到访的流程、治疗或施工的进行方式、产品使用方法）单独设置页面。Google 把以展示单个视频为主要目的的页面称为观看页面，并建议创建这类页面；讨论嵌入视频的博客文章不算观看页面（[Google：视频 SEO](https://developers.google.com/search/docs/appearance/video)）。",
+        "在视频下方写 3 到 5 行摘要：视频中提到的价格、所需时间、适合对象和注意事项。",
+        "在摘要下方添加文字稿。可以先用 YouTube 的自动字幕，但一定要修正听错的人名、产品名和数字。如果篇幅较长，可以放进“详情”区块；其中的文字仍然存在于 HTML 中（[AI 爬虫与 JavaScript](/guide/ai-crawlers-javascript-rendering)）。",
+        "如果视频画面中显示了价格或电话号码，请确认这些数字在正文中也有。假定画面上的文字不会被读取。",
+        "添加 VideoObject 结构化数据。Google 要求 name、thumbnailUrl 和 uploadDate，并建议 description、duration、embedUrl 等（[Google：视频结构化数据](https://developers.google.com/search/docs/appearance/structured-data/video)）。即使使用 YouTube 等第三方播放器，Google 仍然建议添加结构化数据。",
+        "要标示关键片段，可以使用 Clip 结构化数据，或在 YouTube 简介中写时间戳。Google 在所有搜索语言中都支持 Clip，YouTube 简介中的时间戳也适用于所有语言。"
+      ]
+    },
+    {
+      "heading": "YouTube 上的视频：简介与章节",
+      "paragraphs": [
+        "OtterlyAI 分析了在 30 天内从 ChatGPT、AI Overviews、AI Mode、Perplexity、Copilot 和 Gemini 收集到的 1 亿多条引用，总结了 YouTube 视频被引用的规律（[OtterlyAI：The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/)，2026 年 3 月 2 日）。"
+      ],
+      "table": {
+        "head": [
+          "发现",
+          "数据"
+        ],
+        "rows": [
+          [
+            "被引用的 YouTube 内容中普通视频与 Shorts 的占比",
+            "94% 对 5.7%"
+          ],
+          [
+            "被引用视频的时长",
+            "10-20 分钟 32.1%，5-10 分钟 26.1%，超过 20 分钟 17.6%"
+          ],
+          [
+            "观看次数和订阅人数与被引用频率的相关性",
+            "两者均为 r = -0.03（几乎无相关）"
+          ],
+          [
+            "简介长度与被引用频率的相关性",
+            "r = 0.31（弱到中等）"
+          ],
+          [
+            "观看次数不足 1,000 的被引用视频",
+            "40.83%"
+          ],
+          [
+            "带时间戳的引用出现在哪里",
+            "仅限 Google（AI Overviews 73%，AI Mode 27%）"
+          ]
+        ]
+      },
+      "after": [
+        "作者指出，相关不等于因果；而且由于只研究了已被引用的视频，结果更多反映的是重复引用，而非首次被选中。即便如此，仍可得出两条可行的假设：小企业观看次数少的视频也可能被引用；简介文字可能是一个有用的信号。",
+        "在简介中写明视频回答的问题和答案要点、你的名称、所在地区和价格等信息，以及你网站上对应页面的 URL。章节请遵守 YouTube 的规则：第一个时间戳为 00:00，至少 3 个且按升序排列，每个章节至少 10 秒（[YouTube 帮助：视频章节](https://support.google.com/youtube/answer/9884579?hl=en)）。不要直接使用自动字幕，要修正其中的名称和数字。"
+      ]
+    },
+    {
+      "heading": "WordPress 操作步骤",
+      "list": [
+        "替代文本：在媒体库中打开图片，填写“替代文本”。图片区块的侧边栏设置中也有同样的字段。装饰性图片留空。",
+        "图片说明：用图片区块的“添加说明文字”，在图片下方写一句包含事实信息的话。",
+        "价目表和菜单：如果以图片形式发布表格，请同时用表格区块写出相同内容。图片可以保留。",
+        "视频：用嵌入区块（YouTube）放置视频，然后在下方用段落区块写摘要，用“详情”区块或段落写文字稿。",
+        "特色图片：为文章和页面设置能体现内容的特色图片。免费插件 [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) 会把特色图片作为 image 添加到该页面的结构化数据（WebPage 或 BlogPosting）中；对于 WooCommerce 商品，则添加商品主图。",
+        "VideoObject：Nurevo AEO 本身不会输出 VideoObject。要为视频页面添加，请使用开发者过滤器 webmcp_canary_schema_graph，如下所示。它可与 Yoast SEO、Rank Math、AIOSEO、SEO SIMPLE PACK 和 VK All in One Expansion Unit 共存，不会产生重复的结构化数据。如果视频插件或 SEO 插件已经输出了 VideoObject，请不要再添加第二个。"
+      ],
+      "code": "<?php\n// 为放有视频的页面（ID 123）添加 VideoObject。\n// 写在子主题的 functions.php 或一个小插件中。\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => '初次到访：从咨询到完成（6 分钟）',\n        'description'  => '预约、所需时间和付款方式，以及价格包含的内容。',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+      "after": [
+        "请把标题、简介、缩略图 URL、上传日期和时长（PT6M30S 表示 6 分 30 秒）改为与实际视频一致。然后确认页面源代码中出现了 VideoObject，并用 Google 的富媒体搜索结果测试进行检查。"
+      ]
+    },
+    {
+      "heading": "检查方法",
+      "paragraphs": [
+        "你可以在终端中检查页面的图片和文字。请在价目表、菜单等图片较多的页面上试一试。"
+      ],
+      "code": "# 1) 统计页面中没有 alt 或 alt 为空的图片\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) 列出正在使用的替代文本（留意“image1”“IMG_0023”之类）\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) 图片中的价格和时间是否也写在正文中？\nfor WORD in '剪发 $45' '最晚预约 19:00' '停车位 3 个'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) 视频页面是否有摘要、文字稿和 VideoObject？\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+      "after": [
+        "如果很多图片没有 alt，请在媒体库中添加替代文本。装饰性图片的 alt 为空没有问题。第 3 步报告为 MISSING 的信息，很可能只存在于图片或视频中，请把它们写进正文。",
+        "不用命令行的话，可以打开页面，右键选择“查看网页源代码”，用 Ctrl+F（Mac 上为 Command+F）搜索你的价格或营业时间。只存在于图片中的文字在那里是搜不到的。",
+        "修改后，向 AI 工具提出同样的问题，观察变化。不要凭一次回答下结论，要在不同日期重复提问（[如何衡量 AI 可见度](/guide/measure-ai-visibility)）。Nurevo Pro 可以衡量你是否出现在 AI 回答中（目前支持 Perplexity，测试版）。"
+      ]
+    },
+    {
+      "heading": "检查清单",
+      "list": [
+        "价目表、菜单和营业时间图片中的全部内容，也以文字（表格）形式写在正文中",
+        "有意义的图片配有说明其内容的简短替代文本",
+        "装饰性图片的 alt 为空",
+        "替代文本不是关键词的罗列",
+        "施工案例和作品照片配有包含事实信息的图片说明",
+        "重要照片没有只放在 CSS 背景或延迟加载的图库中",
+        "重要视频有单独的页面，正文中有摘要和文字稿",
+        "视频画面中显示的价格和电话号码也写在正文中",
+        "视频页面带有 VideoObject（name、thumbnailUrl、uploadDate）",
+        "YouTube 简介中写有要点和你的页面 URL，章节符合规则"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "ChatGPT 和 Perplexity 会读取页面图片中的文字吗？",
+      "a": "它们的文档中没有说明，所以不得而知。ChatGPT 能读取你发送给它的图片，但它在搜索时是否读取页面上的图片是另一回事。请假定不会读取，把价格、营业时间等信息写在正文中。"
+    },
+    {
+      "q": "每张图片都要写替代文本吗？",
+      "a": "有意义的图片要写，装饰性图片留空。每张图片都填写，反而会妨碍屏幕阅读器用户，也会让重要的说明更难找到。"
+    },
+    {
+      "q": "替代文本应该写多长？",
+      "a": "没有固定长度。只要能用一个短语让看不到照片的人明白它展示了什么即可。价格等详细信息请写在正文中，不要写在替代文本里。"
+    },
+    {
+      "q": "视频已经放在 YouTube 上了，还需要放到自己的网站上吗？",
+      "a": "YouTube 视频也可能被引用，但此时显示的来源是 YouTube 的页面。如果希望来源是你自己的页面，请在网站上创建带有摘要和文字稿的视频页面。"
+    },
+    {
+      "q": "观看次数少的视频也能被引用吗？",
+      "a": "在 OtterlyAI 的研究中，40.83% 的被引用视频观看次数不足 1,000。用文字讲清视频回答的是什么问题，似乎比观看次数更重要，不过没有任何方法能保证被引用。"
+    },
+    {
+      "q": "应该停止制作 Shorts 吗？",
+      "a": "在 OtterlyAI 的研究中，94% 的引用指向普通时长的视频，但这并不意味着 Shorts 没有意义。如果目标是 AI 引用，请优先制作几分钟长、回答某个问题的视频，Shorts 则用于其他目的。"
+    },
+    {
+      "q": "加了 VideoObject，视频就会出现在 AI 回答中吗？",
+      "a": "这一点无法保证。VideoObject 有助于 Google 理解视频；其他 AI 工具如何使用它并未公开。正文中的摘要和文字稿能更可靠地被所有 AI 工具读到。"
+    }
+  ],
+  "relatedHeading": "相关指南",
+  "cta": {
+    "heading": "让图片和视频较多的页面也能被 AI 读懂",
+    "body": "免费检测无需注册：输入 URL，即可查看结构化数据、llms.txt 和 AI 爬虫访问的状况。在 WordPress 上，免费插件会输出包含特色图片的结构化数据。",
+    "label": "免费检测 AI 可读性",
+    "href": "/check",
+    "secondary": {
+      "label": "试用免费插件",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT 是 OpenAI 的商标；Claude 是 Anthropic 的商标；Perplexity 是 Perplexity AI 的商标；Google、Gemini 和 YouTube 是 Google LLC 的商标；Microsoft Copilot 是 Microsoft 的商标。WordPress 是 WordPress Foundation 的商标，WooCommerce 是 Automattic 的商标。其他产品和研究名称是其各自所有者的商标。Nurevo 与上述公司无关联，也未获得其认可。"
+}

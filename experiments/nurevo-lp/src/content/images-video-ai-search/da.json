@@ -1,0 +1,300 @@
+{
+  "title": "Billeder og video i AI-søgning: alt-tekst og transskription | Nurevo",
+  "description": "AI-søgning bygger på teksten omkring billeder og video: alt-tekst, billedtekster, tabeller i brødteksten, videoresuméer, transskriptioner, YouTube-kapitler, VideoObject.",
+  "h1": "Billeder og video i AI-søgning: sådan får du AI til at læse alt-tekst, billedtekster og videotransskriptioner",
+  "lead": "Hvis du vil have ChatGPT, Perplexity eller Googles AI-funktioner til at bruge det, dine fotos og videoer viser, er grundreglen, at du også siger det i tekst på siden. Google oplyser, at det forstår billeder gennem alt-tekst, den omgivende side og computer vision tilsammen, men andre AI-virksomheder offentliggør ikke, hvor meget de læser af billederne på en side. Udgiv ikke prislister eller menukort kun som billeder, giv meningsfulde fotos en alt-tekst, der siger, hvad de viser, og sæt et resumé og en transskription ved hver vigtig video. I OtterlyAI's undersøgelse blev YouTube-videoer oftest citeret af Perplexity og Googles AI-funktioner.",
+  "intro": [
+    "Skrevet 26. november 2026 (JST). Guiden er til dig, der driver et websted med mange fotos og videoer, og til de bureauer, der bygger dem. Den indeholder trin til WordPress og et tjek fra kommandolinjen.",
+    "AI-virksomheder ændrer deres systemer uden varsel, og AI-svar varierer fra dag til dag og efter formulering. Disse trin gør dine billeder og videoer klar til at blive læst; de garanterer ikke, at du kommer med i AI-svar."
+  ],
+  "sections": [
+    {
+      "heading": "Hvad de førende artikler dækker, og hvad de overser",
+      "paragraphs": [
+        "Den 26. november 2026 læste vi fire japanske og syv engelske artikler, der rangerer på søgninger som »optimer billeder og video til AI-søgning« og »YouTube AI-citeringer«: på japansk [Uravation om billeder](https://uravation.com/llmo/gazo-alt-ai-search-design/) (opdateret 5. sep. 2026), [Uravation om video](https://uravation.com/llmo/video-content-ai-search/) (opdateret 5. sep.), [Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/) (opdateret 10. jul.) og [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/) (26. nov.); på engelsk [Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852), [Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide), [Wistia](https://wistia.com/blog/optimize-videos-for-llms) (23. jan.), [iPullRank](https://ipullrank.com/ai-search-manual/youtube) (opdateret 18. nov.), [AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide) (15. jun.) og [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/) (23. sep.), samt OtterlyAI's [oprindelige undersøgelse](https://otterly.ai/blog/youtube-ai-citation-study-2026/).",
+        "De er stort set enige om, at AI læser teksten omkring billeder og video i stedet for at »se« dem, og at transskriptioner betyder noget. Flere ting er tynde eller mangler helt:"
+      ],
+      "table": {
+        "head": [
+          "Hvad der mangler",
+          "Hvad denne guide tilføjer"
+        ],
+        "rows": [
+          [
+            "Nogle tal af typen »x gange større sandsynlighed for at blive citeret« kommer uden nogen metode",
+            "Kun tal med en offentliggjort metode (Googles dokumentation, OtterlyAI's undersøgelse af over 100 mio. citeringer) og et klart »ukendt«, hvor intet er offentliggjort"
+          ],
+          [
+            "YouTube og billeder og video på eget websted blandes sammen",
+            "Separate trin for billeder på dit websted, video på dit websted og YouTube"
+          ],
+          [
+            "Ingen vejledning om de billeder, små virksomheders websteder faktisk bruger (prislister, menukort, kort, projektfotos)",
+            "En tabel over, hvad der skal i alt-teksten, og hvad der skal i brødteksten, for hver type billede"
+          ],
+          [
+            "Intet konkret om WordPress",
+            "Trin for mediebiblioteket, billedblokken, indlejringsblokken og det fremhævede billede samt kode til at tilføje VideoObject"
+          ],
+          [
+            "Ingen måde at kontrollere resultatet på",
+            "Kommandoer, der finder manglende alt-tekst og fakta, der kun findes inde i billeder"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Svaret: hvad AI får ud af billeder og video (så vidt det vides)",
+      "table": {
+        "head": [
+          "Hvad der vides",
+          "Kilde",
+          "Hvad du skal gøre på dit websted"
+        ],
+        "rows": [
+          [
+            "Google forstår billeder gennem alt-tekst, computer vision og sidens indhold tilsammen og kalder alt-tekst den vigtigste billedmetadata",
+            "[Google: Bedste praksis for billed-SEO](https://developers.google.com/search/docs/appearance/google-images) (opdateret 2. mar. 2026)",
+            "Giv meningsfulde billeder en alt-tekst, der siger, hvad de viser"
+          ],
+          [
+            "Google finder billeder i src på <img>; det indekserer ikke CSS-baggrundsbilleder",
+            "Samme side",
+            "Læg ikke vigtige fotos i CSS-baggrunde"
+          ],
+          [
+            "De vigtigste crawlere fra ChatGPT, Claude og Perplexity kører ikke JavaScript. Tekst tegnet med CSS ::before/::after blev ikke læst af nogen af seks testede assistenter",
+            "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (dec. 2024), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (mar. 2026)",
+            "Gem ikke fakta i sent indlæste gallerier eller dekoration"
+          ],
+          [
+            "Om ChatGPT eller Perplexity læser teksten inde i billeder på en side, når de søger, er ikke beskrevet i deres dokumentation",
+            "(ikke fundet i nogen leverandørs dokumentation)",
+            "Gå ud fra, at tekst i billeder ikke bliver læst; gentag priser, tider og betingelser i brødteksten"
+          ],
+          [
+            "Google finder video, der er indsat med <video>, <embed>, <iframe> eller <object>, og anbefaler en visningsside, hvis hovedformål er én video",
+            "[Google: Bedste praksis for video-SEO](https://developers.google.com/search/docs/appearance/video)",
+            "Giv vigtige videoer deres egen side"
+          ],
+          [
+            "De fleste YouTube-citeringer kom fra Perplexity (38,7 %), Google AI Overviews (36,6 %) og AI Mode (19,6 %); ChatGPT stod for 4,4 %",
+            "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/) (2. mar. 2026; seks AI-værktøjer, 30 dage, over 100 mio. citeringer)",
+            "Skriv også de vigtigste punkter i beskrivelsen på YouTube"
+          ]
+        ]
+      },
+      "after": [
+        "Kort sagt: Det eneste, som alle AI-værktøjer pålideligt får fat i, er teksten i sidens oprindelige HTML. Betragt billeder og video som støtte til den tekst."
+      ]
+    },
+    {
+      "heading": "Billeder på dit websted: hvad der skal i alt-teksten, og hvad der skal i brødteksten",
+      "paragraphs": [
+        "Ikke alle billeder har brug for en lang alt-tekst. Lad dekorative billeder være tomme (alt=\"\"), og giv meningsfulde billeder en kort beskrivelse af, hvad de viser. Fakta, som du vil have AI til at svare med, fx priser og åbningstider, hører hjemme i brødteksten frem for i alt-teksten."
+      ],
+      "table": {
+        "head": [
+          "Type billede",
+          "Alt-tekst (eksempel)",
+          "Skriv også i brødteksten"
+        ],
+        "rows": [
+          [
+            "Prisliste eller menukort som billede",
+            "»Prisliste for klipning og farve (inkl. moms)«: hvad tabellen er",
+            "Alt, hvad der står i tabellen. I WordPress bruger du en tabelblok"
+          ],
+          [
+            "Produkt- eller retfotos",
+            "»Frokosttallerken med sæsonens grøntsager og suppe«",
+            "Navn, pris, portionsstørrelse, allergener"
+          ],
+          [
+            "Projekt- eller porteføljefotos",
+            "»30 år gammelt hus, badeværelse efter udskiftning med et badeværelsesmodul«",
+            "Hvad der blev lavet, hvor lang tid det tog, omtrentlig pris, område"
+          ],
+          [
+            "Kort eller vejvisningsgrafik",
+            "»Gåvej fra stationens østlige udgang til butikken«",
+            "Adresse, vejvisning fra stationen, antal og placering af parkeringspladser"
+          ],
+          [
+            "Diagrammer og figurer",
+            "»Diagram, der sammenligner henvendelser i 2025 og 2026«",
+            "Diagrammets tal som tekst eller tabel med kilde og periode"
+          ],
+          [
+            "Fotos af medarbejdere eller ejer",
+            "»Dr. Jane Smith, klinikchef«",
+            "Navn, kvalifikationer, baggrund ([personprofilsider](/guide/person-profile-page-ai-search))"
+          ],
+          [
+            "Logo",
+            "Virksomhedens eller butikkens navn",
+            "(nok, hvis navnet står i brødteksten og de strukturerede data)"
+          ],
+          [
+            "Dekorative billeder, baggrunds- eller skillebilleder",
+            "Lad den være tom (alt=\"\")",
+            "Intet"
+          ]
+        ]
+      },
+      "after": [
+        "Alt-tekst er også det, skærmlæserbrugere hører. Skriv en sætning, der fortæller en, der ikke kan se fotoet, hvad det viser, ikke en liste med søgeord. Google nævner også alt-tekst fyldt med søgeord som et dårligt eksempel ([Google: Billed-SEO](https://developers.google.com/search/docs/appearance/google-images))."
+      ]
+    },
+    {
+      "heading": "Andet, der skal ryddes op i for billeder",
+      "list": [
+        "Billedtekster: en sætning under et foto læses som en del af siden. Ved et projektfoto kan du tage fakta med som »5 dage på stedet, ca. 6.000 USD inkl. moms«.",
+        "Filnavne: brug navne, der siger, hvad billedet er, fx bathroom-unit-after.jpg frem for IMG_0023.jpg (Google anbefaler også beskrivende filnavne).",
+        "Sæt forklarende tekst tæt på billedet: Google oplyser, at det også bruger billedtekster og teksten omkring et billede.",
+        "Sidens hovedbillede: Google oplyser, at det vælger et repræsentativt billede ud fra og:image eller strukturerede data. Vælg et foto, der viser indholdet, ikke et logo eller en teksttung grafik.",
+        "Formater: Google understøtter BMP, GIF, JPEG, PNG, WebP, SVG og AVIF. Når du bruger srcset eller picture, så behold en almindelig src som reserve."
+      ]
+    },
+    {
+      "heading": "Video på dit websted: læg et resumé og en transskription på siden",
+      "paragraphs": [
+        "Når du indlejrer en YouTube-video, kommer dens undertekster eller beskrivelse ikke med i din sides HTML. Indlejringen er en iframe, og indholdet ligger på YouTubes side. Hvis du vil have fakta fra en video læst på din egen side, så skriv dem under videoen."
+      ],
+      "list": [
+        "Giv vigtige videoer (hvad du kan forvente ved første besøg, hvordan en behandling eller opgave foregår, hvordan et produkt bruges) deres egen side. Google kalder en side, hvis hovedformål er at vise én video, en visningsside og anbefaler at oprette den slags; et blogindlæg, der diskuterer en indlejret video, er ikke en visningsside ([Google: Video-SEO](https://developers.google.com/search/docs/appearance/video)).",
+        "Skriv et resumé på tre til fem linjer under videoen: de priser, tider, målgrupper og forbehold, som videoen nævner.",
+        "Tilføj en transskription under det. Du kan tage udgangspunkt i YouTubes automatiske undertekster, men ret altid fejlhørte navne, produktnavne og tal. Er den lang, kan du lægge den i en detaljeblok; teksten i den står stadig i HTML'en ([AI-crawlere og JavaScript](/guide/ai-crawlers-javascript-rendering)).",
+        "Hvis videoen viser priser eller telefonnumre på skærmen, så tjek, at de tal også står i brødteksten. Gå ud fra, at tekst på skærmen ikke bliver læst.",
+        "Tilføj VideoObject som strukturerede data. Google kræver name, thumbnailUrl og uploadDate og anbefaler description, duration, embedUrl m.fl. ([Google: Strukturerede data for video](https://developers.google.com/search/docs/appearance/structured-data/video)). Google anbefaler stadig strukturerede data, når du bruger en tredjepartsafspiller som YouTube.",
+        "For at pege på nøgleøjeblikke kan du bruge Clip som strukturerede data eller tidsstempler i YouTube-beskrivelsen. Google understøtter Clip på alle søgesprog, og tidsstempler i YouTube-beskrivelser virker på alle sprog."
+      ]
+    },
+    {
+      "heading": "Videoer på YouTube: beskrivelser og kapitler",
+      "paragraphs": [
+        "OtterlyAI analyserede over 100 millioner citeringer indsamlet over 30 dage på tværs af ChatGPT, AI Overviews, AI Mode, Perplexity, Copilot og Gemini og opsummerede mønstre i, hvordan YouTube-videoer citeres ([OtterlyAI: The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/), 2. marts 2026)."
+      ],
+      "table": {
+        "head": [
+          "Resultat",
+          "Tal"
+        ],
+        "rows": [
+          [
+            "Andel af citerede YouTube-elementer, der var almindelige videoer kontra Shorts",
+            "94 % mod 5,7 %"
+          ],
+          [
+            "Længde på citerede videoer",
+            "10–20 min 32,1 %, 5–10 min 26,1 %, over 20 min 17,6 %"
+          ],
+          [
+            "Korrelation mellem visninger og abonnenter og citeringshyppighed",
+            "r = -0,03 for begge (næsten ingen)"
+          ],
+          [
+            "Korrelation mellem beskrivelsens længde og citeringshyppighed",
+            "r = 0,31 (svag til moderat)"
+          ],
+          [
+            "Citerede videoer med færre end 1.000 visninger",
+            "40,83 %"
+          ],
+          [
+            "Hvor citeringer med tidsstempel optrådte",
+            "Kun hos Google (AI Overviews 73 %, AI Mode 27 %)"
+          ]
+        ]
+      },
+      "after": [
+        "Forfatterne påpeger, at korrelation ikke er kausalitet, og at resultaterne, fordi de kun undersøgte videoer, der allerede var citeret, siger mere om gentagne citeringer end om det første valg. Alligevel kan man udlede to arbejdshypoteser: små virksomheders videoer med få visninger kan blive citeret, og beskrivelsesteksten kan være et nyttigt signal.",
+        "Skriv i beskrivelsen, hvilket spørgsmål videoen besvarer, og de vigtigste punkter i svaret, fakta som dit navn, område og priser samt URL'en til den tilsvarende side på dit websted. Følg YouTubes regler for kapitler: det første tidsstempel er 00:00, der skal være mindst tre i stigende rækkefølge, og hvert kapitel skal vare mindst 10 sekunder ([YouTube Hjælp: Videokapitler](https://support.google.com/youtube/answer/9884579?hl=en)). Lad ikke automatiske undertekster stå, som de er; ret navne og tal."
+      ]
+    },
+    {
+      "heading": "Trin i WordPress",
+      "list": [
+        "Alt-tekst: åbn billedet i mediebiblioteket, og udfyld »Alternativ tekst«. Det samme felt findes i billedblokkens indstillinger i sidepanelet. Lad dekorative billeder være tomme.",
+        "Billedtekster: skriv et faktum på én sætning under billedet med billedblokkens »Tilføj billedtekst«.",
+        "Prislister og menukort: hvis du udgiver en tabel som billede, så skriv også det samme indhold i en tabelblok. Du kan godt beholde billedet.",
+        "Video: indsæt YouTube med indlejringsblokken (YouTube), og tilføj derefter resuméet i en afsnitsblok og transskriptionen i en detaljeblok eller i afsnit nedenunder.",
+        "Fremhævet billede: angiv et fremhævet billede, der viser indholdet, på indlæg og sider. Det gratis plugin [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) tilføjer det fremhævede billede som image i sidens strukturerede data (WebPage eller BlogPosting) og hovedproduktbilledet for WooCommerce-produkter.",
+        "VideoObject: Nurevo AEO udsender ikke VideoObject af sig selv. For at tilføje et til en videoside kan du bruge udviklerfilteret webmcp_canary_schema_graph som vist nedenfor. Det fungerer sammen med Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK og VK All in One Expansion Unit uden at duplikere strukturerede data. Hvis et video- eller SEO-plugin allerede udsender VideoObject, så tilføj ikke et ekstra."
+      ],
+      "code": "<?php\n// Tilføj et VideoObject til siden (ID 123), der indeholder videoen.\n// Læg dette i et child-temas functions.php eller i et lille plugin.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => 'Dit første besøg: fra konsultation til færdigt resultat (6 min)',\n        'description'  => 'Sådan fungerer booking, tidsforløb og betaling, og hvad prisen omfatter.',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+      "after": [
+        "Ret titel, beskrivelse, thumbnail-URL, uploaddato og varighed (PT6M30S betyder 6 minutter og 30 sekunder), så de passer til den rigtige video. Bekræft derefter, at VideoObject optræder i sidens kildekode, og tjek det i Googles test af rige resultater (Rich Results Test)."
+      ]
+    },
+    {
+      "heading": "Sådan tjekker du",
+      "paragraphs": [
+        "Du kan tjekke en sides billeder og tekst fra en terminal. Prøv det på billedtunge sider som prislister og menukort."
+      ],
+      "code": "# 1) Tæl billeder på siden uden alt eller med tom alt\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) Vis de alt-tekster, der bruges (kig efter \"image1\", \"IMG_0023\" og lignende)\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) Står priser og tider fra billederne også i brødteksten?\nfor WORD in 'Haircut $45' 'Last booking 7pm' '3 parking spaces'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) Har videosiden et resumé, en transskription og VideoObject?\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+      "after": [
+        "Hvis mange billeder mangler alt, så tilføj alt-tekst i mediebiblioteket. En tom alt er fin til dekorative billeder. Fakta, som trin 3 melder som MISSING, findes sandsynligvis kun inde i billeder eller video, så tilføj dem til brødteksten.",
+        "Uden kommandolinjen kan du åbne siden, højreklikke og vælge »Vis sidens kilde« og søge efter dine priser eller åbningstider med Ctrl+F (Command+F på Mac). Tekst, der kun findes inde i et billede, bliver ikke fundet dér.",
+        "Når du har rettet, så stil AI-værktøjerne de samme spørgsmål, og hold øje med ændringer. Døm ikke ud fra ét svar; gentag de samme spørgsmål på forskellige dage ([sådan måler du AI-synlighed](/guide/measure-ai-visibility)). Nurevo Pro måler, om du optræder i AI-svar (i øjeblikket på Perplexity, i beta)."
+      ]
+    },
+    {
+      "heading": "Tjekliste",
+      "list": [
+        "Alt i billeder af prislister, menukort og åbningstider står også i brødteksten som tekst (en tabel)",
+        "Meningsfulde billeder har en kort alt-tekst, der siger, hvad de viser",
+        "Dekorative billeder har en tom alt",
+        "Alt-teksten er ikke en liste med søgeord",
+        "Projekt- og porteføljefotos har billedtekster med fakta",
+        "Vigtige fotos ligger ikke kun i CSS-baggrunde eller sent indlæste gallerier",
+        "Vigtige videoer har deres egen side med resumé og transskription i brødteksten",
+        "Priser og telefonnumre, der vises på skærmen i videoer, står også i brødteksten",
+        "Videosider har VideoObject (name, thumbnailUrl, uploadDate)",
+        "YouTube-beskrivelser indeholder de vigtigste punkter og din sides URL, og kapitlerne følger reglerne"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Læser ChatGPT og Perplexity tekst inde i billederne på en side?",
+      "a": "Det står ikke i deres dokumentation, så det vides ikke. ChatGPT kan læse et billede, du sender til den, men om den læser billeder på sider, når den søger, er et andet spørgsmål. Gå ud fra, at den ikke gør, og skriv priser, åbningstider og andre fakta i brødteksten."
+    },
+    {
+      "q": "Skal alle billeder have alt-tekst?",
+      "a": "Giv det til meningsfulde billeder, og lad dekorative være tomme. Hvis du udfylder alle billeder, generer det skærmlæserbrugere og gør de vigtige beskrivelser sværere at finde."
+    },
+    {
+      "q": "Hvor lang skal alt-teksten være?",
+      "a": "Der er ingen fast længde. Gør den lang nok til i en kort formulering at fortælle en, der ikke kan se fotoet, hvad det viser. Skriv detaljerede fakta som priser i brødteksten, ikke i alt-teksten."
+    },
+    {
+      "q": "Hvis mine videoer ligger på YouTube, skal de så også være på mit websted?",
+      "a": "YouTube-videoer kan blive citeret, men så er den viste kilde YouTubes side. Hvis du vil have din egen side som kilde, så opret en videoside på dit websted med resumé og transskription."
+    },
+    {
+      "q": "Kan videoer med få visninger blive citeret?",
+      "a": "I OtterlyAI's undersøgelse havde 40,83 % af de citerede videoer færre end 1.000 visninger. Det ser ud til at betyde mere end visninger at gøre det klart i tekst, hvilket spørgsmål en video besvarer, men intet garanterer en citering."
+    },
+    {
+      "q": "Skal jeg holde op med at lave Shorts?",
+      "a": "I OtterlyAI's undersøgelse gik 94 % af citeringerne til videoer i almindelig længde, men det gør ikke Shorts meningsløse. Hvis AI-citeringer er målet, så prioritér videoer på flere minutter, der besvarer et spørgsmål, og brug Shorts til andre formål."
+    },
+    {
+      "q": "Får VideoObject min video med i AI-svar?",
+      "a": "Det kan ikke garanteres. VideoObject hjælper Google med at forstå en video; hvordan andre AI-værktøjer bruger det, er ikke offentliggjort. Et resumé og en transskription i brødteksten når mere pålideligt ud til alle AI-værktøjer."
+    }
+  ],
+  "relatedHeading": "Relaterede guides",
+  "cta": {
+    "heading": "Gør billed- og videotunge sider læsbare for AI",
+    "body": "Det gratis tjek kræver ingen tilmelding: indtast en URL, og se status for strukturerede data, llms.txt og adgang for AI-crawlere. I WordPress udsender det gratis plugin strukturerede data, der omfatter dine fremhævede billeder.",
+    "label": "Tjek AI-læsbarhed gratis",
+    "href": "/check",
+    "secondary": {
+      "label": "Prøv det gratis plugin",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT er et varemærke tilhørende OpenAI; Claude tilhørende Anthropic; Perplexity tilhørende Perplexity AI; Google, Gemini og YouTube tilhørende Google LLC; Microsoft Copilot tilhørende Microsoft. WordPress er et varemærke tilhørende WordPress Foundation og WooCommerce tilhørende Automattic. Andre produkt- og undersøgelsesnavne er varemærker tilhørende deres respektive ejere. Nurevo er ikke tilknyttet eller godkendt af disse virksomheder."
+}

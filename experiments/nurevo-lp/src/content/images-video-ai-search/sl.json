@@ -1,0 +1,300 @@
+{
+  "title": "Slike in video v iskanju z UI: besedilo alt in prepisi | Nurevo",
+  "description": "Iskanje z UI se opira na besedilo okoli slik in videoposnetkov. Besedilo alt, napisi, tabele v besedilu, povzetki in prepisi videov, opisi in poglavja YouTube.",
+  "h1": "Slike in video v iskanju z UI: kako doseči, da UI prebere nadomestna besedila, napise in prepise videoposnetkov",
+  "lead": "Če želite, da ChatGPT, Perplexity ali Googlove funkcije UI uporabijo to, kar prikazujejo vaše fotografije in videoposnetki, je osnovno pravilo: to zapišite tudi z besedilom na strani. Google navaja, da slike razume s kombinacijo nadomestnega besedila, okoliške strani in računalniškega vida, druga podjetja UI pa ne objavljajo, v kolikšni meri berejo slike na straneh. Cenikov in jedilnikov ne objavljajte le kot slike, pomembnim fotografijam dodajte nadomestno besedilo, ki pove, kaj prikazujejo, in ob vsak pomemben videoposnetek postavite povzetek in prepis. V raziskavi OtterlyAI sta videoposnetke z YouTuba najpogosteje navajala Perplexity in Googlove funkcije UI.",
+  "intro": [
+    "Napisano 26. novembra 2026 (JST). Namenjeno je tistim, ki upravljajo spletna mesta z veliko fotografijami in videoposnetki, ter agencijam, ki jih izdelujejo. Vključuje korake za WordPress in preverjanje iz ukazne vrstice.",
+    "Podjetja UI spreminjajo svoje sisteme brez napovedi, odgovori UI pa se razlikujejo glede na dan in ubeseditev vprašanja. Ti koraki pripravijo vaše slike in videoposnetke na branje; ne zagotavljajo, da se boste pojavili v odgovorih UI."
+  ],
+  "sections": [
+    {
+      "heading": "Kaj obravnavajo vodilni članki in kaj jim manjka",
+      "paragraphs": [
+        "26. novembra 2026 smo prebrali štiri japonske in sedem angleških člankov, ki se uvrščajo za poizvedbe, kot sta »optimizacija slik in videov za iskanje z UI« in »navedbe YouTube v UI«: v japonščini [Uravation o slikah](https://uravation.com/llmo/gazo-alt-ai-search-design/) (posodobljeno 5. 9. 2026), [Uravation o videu](https://uravation.com/llmo/video-content-ai-search/) (posodobljeno 5. 9.), [Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/) (posodobljeno 10. 7.) in [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/) (26. 11.); v angleščini [Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852), [Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide), [Wistia](https://wistia.com/blog/optimize-videos-for-llms) (23. 1.), [iPullRank](https://ipullrank.com/ai-search-manual/youtube) (posodobljeno 18. 11.), [AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide) (15. 6.) in [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/) (23. 9.), poleg tega pa še [izvirno raziskavo](https://otterly.ai/blog/youtube-ai-citation-study-2026/) OtterlyAI.",
+        "Na splošno se strinjajo, da UI bere besedilo okoli slik in videoposnetkov, namesto da bi jih »videla«, in da so prepisi pomembni. Nekaj stvari pa je obdelanih pomanjkljivo ali manjka:"
+      ],
+      "table": {
+        "head": [
+          "Kaj manjka",
+          "Kaj dodaja ta vodnik"
+        ],
+        "rows": [
+          [
+            "Nekatere številke tipa »x-krat večja verjetnost navedbe« so navedene brez metodologije",
+            "Samo podatki z objavljeno metodologijo (Googlova dokumentacija, raziskava OtterlyAI z več kot 100 mio. navedb) in jasno »ni znano« tam, kjer ni nič objavljeno"
+          ],
+          [
+            "YouTube ter slike in video na lastnem spletnem mestu so pomešani",
+            "Ločeni koraki za slike na vašem spletnem mestu, video na vašem spletnem mestu in YouTube"
+          ],
+          [
+            "Ni napotkov za slike, ki jih mala podjetja dejansko uporabljajo (ceniki, jedilniki, zemljevidi, fotografije izvedenih del)",
+            "Tabela, kaj sodi v nadomestno besedilo in kaj v besedilo strani za vsako vrsto slike"
+          ],
+          [
+            "Ni podrobnosti za WordPress",
+            "Koraki za Knjižnico predstavnosti, blok Slika, blok Vdelava in izpostavljeno sliko ter koda za dodajanje VideoObject"
+          ],
+          [
+            "Ni načina za preverjanje rezultata",
+            "Ukazi, ki najdejo manjkajoča nadomestna besedila in dejstva, ki obstajajo samo v slikah"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Odgovor: kaj UI dobi iz slik in videa (kolikor je znano)",
+      "table": {
+        "head": [
+          "Kaj je znano",
+          "Vir",
+          "Kaj narediti na svojem spletnem mestu"
+        ],
+        "rows": [
+          [
+            "Google razume slike s kombinacijo nadomestnega besedila, računalniškega vida in vsebine strani, nadomestno besedilo pa označuje za najpomembnejše metapodatke slike",
+            "[Google: najboljše prakse SEO za slike](https://developers.google.com/search/docs/appearance/google-images) (posodobljeno 2. 3. 2026)",
+            "Pomembnim slikam dodajte nadomestno besedilo, ki pove, kaj prikazujejo"
+          ],
+          [
+            "Google najde slike v atributu src elementa <img>; slik ozadja v CSS ne indeksira",
+            "Ista stran",
+            "Pomembnih fotografij ne postavljajte v ozadja CSS"
+          ],
+          [
+            "Glavni pajki ChatGPT, Claude in Perplexity ne izvajajo JavaScripta. Besedila, izrisanega s CSS ::before/::after, ni prebral nobeden od šestih preizkušenih pomočnikov",
+            "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (december 2024), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (marec 2026)",
+            "Dejstev ne hranite v pozno naloženih galerijah ali okrasnih elementih"
+          ],
+          [
+            "Ali ChatGPT ali Perplexity pri iskanju bereta besedilo v slikah na straneh, njuna dokumentacija ne opisuje",
+            "(ni najdeno v nobeni dokumentaciji ponudnikov)",
+            "Predpostavite, da besedilo v slikah ni prebrano; cene, ure in pogoje ponovite v besedilu"
+          ],
+          [
+            "Google najde video, vstavljen z <video>, <embed>, <iframe> ali <object>, in priporoča stran za ogled, katere glavni namen je en videoposnetek",
+            "[Google: najboljše prakse SEO za videoposnetke](https://developers.google.com/search/docs/appearance/video)",
+            "Pomembnim videoposnetkom namenite lastno stran"
+          ],
+          [
+            "Večina navedb YouTube je prišla iz Perplexity (38,7 %), Google AI Overviews (36,6 %) in AI Mode (19,6 %); na ChatGPT je odpadlo 4,4 %",
+            "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/) (2. 3. 2026; šest orodij UI, 30 dni, več kot 100 mio. navedb)",
+            "Tudi na YouTubu ključne točke zapišite v opis"
+          ]
+        ]
+      },
+      "after": [
+        "Na kratko: edino, kar vsako orodje UI zanesljivo dobi, je besedilo v začetnem HTML vaše strani. Slike in video obravnavajte kot podporo temu besedilu."
+      ]
+    },
+    {
+      "heading": "Slike na vašem spletnem mestu: kaj sodi v nadomestno besedilo in kaj v besedilo strani",
+      "paragraphs": [
+        "Ni vsaka slika potrebna dolgega nadomestnega besedila. Okrasne slike pustite prazne (alt=\"\"), pomembnim pa dodajte kratek opis tega, kar prikazujejo. Dejstva, s katerimi naj UI odgovarja, na primer cene in delovni čas, sodijo v besedilo strani, ne v nadomestno besedilo."
+      ],
+      "table": {
+        "head": [
+          "Vrsta slike",
+          "Nadomestno besedilo (primer)",
+          "Zapišite tudi v besedilo"
+        ],
+        "rows": [
+          [
+            "Cenik ali jedilnik kot slika",
+            "»Cenik striženja in barvanja (z DDV)«: kaj je tabela",
+            "Vse, kar je v tabeli. V WordPressu uporabite blok Tabela"
+          ],
+          [
+            "Fotografije izdelkov ali jedi",
+            "»Sezonski zelenjavni kosilni krožnik z juho«",
+            "Ime, cena, porcija, alergeni"
+          ],
+          [
+            "Fotografije izvedenih del ali portfelja",
+            "»30 let stara hiša, kopalnica po zamenjavi z montažno enoto«",
+            "Kaj je bilo narejeno, koliko časa je trajalo, okvirni strošek, območje"
+          ],
+          [
+            "Zemljevid ali grafika z navodili za pot",
+            "»Peš pot od vzhodnega izhoda postaje do trgovine«",
+            "Naslov, pot od postaje, število in lokacija parkirnih mest"
+          ],
+          [
+            "Grafikoni in diagrami",
+            "»Grafikon, ki primerja povpraševanja v letih 2025 in 2026«",
+            "Številke iz grafikona v besedilu ali tabeli, z virom in obdobjem"
+          ],
+          [
+            "Fotografije zaposlenih ali lastnika",
+            "»Dr. Jane Smith, direktorica klinike«",
+            "Ime, kvalifikacije, izkušnje ([profilne strani oseb](/guide/person-profile-page-ai-search))"
+          ],
+          [
+            "Logotip",
+            "Ime podjetja ali trgovine",
+            "(dovolj je, če je ime v besedilu in strukturiranih podatkih)"
+          ],
+          [
+            "Okrasne slike, ozadja ali ločilniki",
+            "Pustite prazno (alt=\"\")",
+            "Nič"
+          ]
+        ]
+      },
+      "after": [
+        "Nadomestno besedilo slišijo tudi uporabniki bralnikov zaslona. Napišite stavek, ki osebi, ki fotografije ne vidi, pove, kaj prikazuje, ne seznama ključnih besed. Tudi Google navaja nadomestno besedilo, natrpano s ključnimi besedami, kot slab primer ([Google: SEO za slike](https://developers.google.com/search/docs/appearance/google-images))."
+      ]
+    },
+    {
+      "heading": "Druge stvari, ki jih je treba urediti pri slikah",
+      "list": [
+        "Napisi: stavek pod fotografijo se prebere kot del strani. Pri fotografiji izvedenega dela navedite dejstva, na primer »5 dni dela na objektu, približno 6.000 USD z DDV«.",
+        "Imena datotek: uporabljajte imena, ki povedo, kaj slika je, na primer bathroom-unit-after.jpg namesto IMG_0023.jpg (tudi Google priporoča opisna imena datotek).",
+        "Pojasnjevalno besedilo postavite blizu slike: Google navaja, da uporablja tudi napise in besedilo okoli slike.",
+        "Glavna slika strani: Google navaja, da reprezentativno sliko izbere iz og:image ali strukturiranih podatkov. Nastavite fotografijo, ki prikazuje vsebino, ne logotipa ali grafike, polne besedila.",
+        "Formati: Google podpira BMP, GIF, JPEG, PNG, WebP, SVG in AVIF. Ko uporabljate srcset ali picture, ohranite običajen atribut src kot nadomestno možnost."
+      ]
+    },
+    {
+      "heading": "Video na vašem spletnem mestu: na stran postavite povzetek in prepis",
+      "paragraphs": [
+        "Z vdelavo videoposnetka z YouTuba njegovi podnapisi in opis ne pridejo v HTML vaše strani. Vdelava je iframe, vsebina pa je na strani YouTuba. Če želite, da se dejstva iz videoposnetka berejo na vaši strani, jih zapišite pod videoposnetek."
+      ],
+      "list": [
+        "Pomembnim videoposnetkom (kaj pričakovati ob prvem obisku, kako poteka storitev ali delo, kako uporabljati izdelek) namenite lastno stran. Google stran, katere glavni namen je prikaz enega videoposnetka, imenuje stran za ogled in priporoča, da jih ustvarite; objava v blogu, ki obravnava vdelan videoposnetek, ni stran za ogled ([Google: SEO za videoposnetke](https://developers.google.com/search/docs/appearance/video)).",
+        "Pod videoposnetek napišite povzetek v treh do petih vrsticah: cene, časi, komu je namenjeno in morebitna opozorila, ki jih video omenja.",
+        "Pod tem dodajte prepis. Začnete lahko s samodejnimi podnapisi YouTuba, vendar vedno popravite napačno prepoznana imena, imena izdelkov in številke. Če je dolg, ga lahko postavite v blok Podrobnosti; besedilo v njem je še vedno v HTML ([pajki UI in JavaScript](/guide/ai-crawlers-javascript-rendering)).",
+        "Če video na zaslonu prikazuje cene ali telefonske številke, preverite, ali so te številke tudi v besedilu. Predpostavite, da besedilo na zaslonu ni prebrano.",
+        "Dodajte strukturirane podatke VideoObject. Google zahteva name, thumbnailUrl in uploadDate ter priporoča description, duration, embedUrl in druge ([Google: strukturirani podatki za videoposnetke](https://developers.google.com/search/docs/appearance/structured-data/video)). Strukturirane podatke priporoča tudi, ko uporabljate predvajalnik tretje osebe, kot je YouTube.",
+        "Za ključne trenutke uporabite strukturirane podatke Clip ali časovne žige v opisu na YouTubu. Google podpira Clip v vseh jezikih Iskanja, časovni žigi v opisu YouTuba pa delujejo v vseh jezikih."
+      ]
+    },
+    {
+      "heading": "Videoposnetki na YouTubu: opisi in poglavja",
+      "paragraphs": [
+        "OtterlyAI je analiziral več kot 100 milijonov navedb, zbranih v 30 dneh v ChatGPT, AI Overviews, AI Mode, Perplexity, Copilot in Gemini, in povzel vzorce navajanja videoposnetkov z YouTuba ([OtterlyAI: The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/), 2. marec 2026)."
+      ],
+      "table": {
+        "head": [
+          "Ugotovitev",
+          "Vrednost"
+        ],
+        "rows": [
+          [
+            "Delež običajnih videoposnetkov in Shorts med navedenimi vsebinami z YouTuba",
+            "94 % proti 5,7 %"
+          ],
+          [
+            "Dolžina navedenih videoposnetkov",
+            "10–20 min 32,1 %, 5–10 min 26,1 %, več kot 20 min 17,6 %"
+          ],
+          [
+            "Korelacija ogledov in naročnikov s pogostostjo navedb",
+            "r = -0,03 pri obeh (skoraj nobena)"
+          ],
+          [
+            "Korelacija dolžine opisa s pogostostjo navedb",
+            "r = 0,31 (šibka do zmerna)"
+          ],
+          [
+            "Navedeni videoposnetki z manj kot 1.000 ogledi",
+            "40,83 %"
+          ],
+          [
+            "Kje so se pojavljale navedbe s časovnimi žigi",
+            "Samo Google (AI Overviews 73 %, AI Mode 27 %)"
+          ]
+        ]
+      },
+      "after": [
+        "Avtorji opozarjajo, da korelacija ni vzročnost, in ker so preučili le že navedene videoposnetke, rezultati bolj opisujejo ponovno navajanje kot prvo izbiro. Kljub temu iz njih izhajata dve delovni predpostavki: videoposnetki malih podjetij z malo ogledi so lahko navedeni, besedilo opisa pa je lahko koristen signal.",
+        "V opis zapišite, na katero vprašanje video odgovarja, in ključne točke odgovora, dejstva, kot so vaše ime, območje in cene, ter URL ustrezne strani na vašem spletnem mestu. Pri poglavjih upoštevajte pravila YouTuba: prvi časovni žig je 00:00, vsaj trije v naraščajočem vrstnem redu in vsako poglavje traja vsaj 10 sekund ([Pomoč za YouTube: poglavja videoposnetkov](https://support.google.com/youtube/answer/9884579?hl=en)). Samodejnih podnapisov ne puščajte takšnih, kot so; popravite imena in številke."
+      ]
+    },
+    {
+      "heading": "Koraki v WordPressu",
+      "list": [
+        "Nadomestno besedilo: odprite sliko v Knjižnici predstavnosti in izpolnite polje »Nadomestno besedilo«. Isto polje je tudi v nastavitvah bloka Slika v stranski vrstici. Okrasne slike pustite prazne.",
+        "Napisi: z možnostjo »Dodaj napis« v bloku Slika pod sliko zapišite dejstvo v enem stavku.",
+        "Ceniki in jedilniki: če tabelo objavite kot sliko, isto vsebino zapišite tudi v blok Tabela. Sliko lahko obdržite.",
+        "Video: YouTube vstavite z blokom Vdelava (YouTube), nato dodajte povzetek v blok Odstavek in prepis v blok Podrobnosti ali v odstavke pod njim.",
+        "Izpostavljena slika: prispevkom in stranem nastavite izpostavljeno sliko, ki prikazuje vsebino. Brezplačni vtičnik [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) doda izpostavljeno sliko kot image v strukturirane podatke te strani (WebPage ali BlogPosting), pri izdelkih WooCommerce pa glavno sliko izdelka.",
+        "VideoObject: Nurevo AEO sam ne ustvari VideoObject. Če ga želite dodati na stran z videom, uporabite razvijalski filter webmcp_canary_schema_graph, kot je prikazano spodaj. Deluje skupaj z Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK in VK All in One Expansion Unit brez podvajanja strukturiranih podatkov. Če video ali SEO vtičnik že ustvari VideoObject, ne dodajajte drugega."
+      ],
+      "code": "<?php\n// Doda VideoObject na stran (ID 123), na kateri je video.\n// Vstavite v functions.php podrejene teme ali v majhen vtičnik.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => 'Vaš prvi obisk: od posveta do zaključka (6 min)',\n        'description'  => 'Kako potekajo rezervacija, časovnica in plačilo ter kaj vključuje cena.',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+      "after": [
+        "Naslov, opis, URL sličice, datum nalaganja in trajanje (PT6M30S pomeni 6 minut 30 sekund) prilagodite dejanskemu videoposnetku. Nato preverite, ali se VideoObject pojavi v izvorni kodi strani, in ga preverite z Googlovim preizkusom obogatenih rezultatov."
+      ]
+    },
+    {
+      "heading": "Kako preveriti",
+      "paragraphs": [
+        "Slike in besedilo strani lahko preverite iz terminala. Preizkusite na straneh z veliko slikami, kot so ceniki in jedilniki."
+      ],
+      "code": "# 1) Prešteje slike na strani brez alt ali s praznim alt\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) Izpiše uporabljena nadomestna besedila (iščite \"image1\", \"IMG_0023\" ipd.)\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) Ali so cene in časi iz slik tudi v besedilu strani?\nfor WORD in 'Haircut $45' 'Last booking 7pm' '3 parking spaces'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) Ali stran z videom vsebuje povzetek, prepis in VideoObject?\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+      "after": [
+        "Če veliko slik nima atributa alt, dodajte nadomestno besedilo v Knjižnici predstavnosti. Pri okrasnih slikah je prazen alt v redu. Dejstva, ki jih korak 3 javi kot MISSING, verjetno obstajajo samo v slikah ali videu, zato jih dodajte v besedilo.",
+        "Brez ukazne vrstice: odprite stran, z desnim klikom izberite »Ogled izvorne kode strani« in s Ctrl+F (Command+F na Macu) poiščite svoje cene ali delovni čas. Besedila, ki obstaja samo v sliki, tam ne boste našli.",
+        "Po popravkih orodjem UI postavljajte enaka vprašanja in spremljajte spremembe. Ne sodite po enem odgovoru; enaka vprašanja ponavljajte na različne dni ([kako meriti vidnost v UI](/guide/measure-ai-visibility)). Nurevo Pro meri, ali se pojavljate v odgovorih UI (trenutno v Perplexity, v različici beta)."
+      ]
+    },
+    {
+      "heading": "Kontrolni seznam",
+      "list": [
+        "Vse s slik cenika, jedilnika in delovnega časa je tudi v besedilu (kot tabela)",
+        "Pomembne slike imajo kratko nadomestno besedilo, ki pove, kaj prikazujejo",
+        "Okrasne slike imajo prazen alt",
+        "Nadomestno besedilo ni seznam ključnih besed",
+        "Fotografije izvedenih del in portfelja imajo napise z dejstvi",
+        "Pomembne fotografije niso samo v ozadjih CSS ali pozno naloženih galerijah",
+        "Pomembni videoposnetki imajo lastno stran s povzetkom in prepisom v besedilu",
+        "Cene in telefonske številke, prikazane v videoposnetkih, so tudi v besedilu",
+        "Strani z videom vsebujejo VideoObject (name, thumbnailUrl, uploadDate)",
+        "Opisi na YouTubu vsebujejo ključne točke in URL vaše strani, poglavja pa upoštevajo pravila"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Ali ChatGPT in Perplexity bereta besedilo v slikah na strani?",
+      "a": "Njuna dokumentacija tega ne navaja, zato ni znano. ChatGPT zna prebrati sliko, ki mu jo pošljete, a ali pri iskanju bere slike na straneh, je drugo vprašanje. Predpostavite, da ne, in cene, delovni čas ter druga dejstva zapišite v besedilo."
+    },
+    {
+      "q": "Ali bi morala imeti vsaka slika nadomestno besedilo?",
+      "a": "Dodajte ga pomembnim slikam, okrasne pa pustite prazne. Izpolnjevanje vseh slik ovira uporabnike bralnikov zaslona in otežuje iskanje pomembnih opisov."
+    },
+    {
+      "q": "Kako dolgo naj bo nadomestno besedilo?",
+      "a": "Določene dolžine ni. Dovolj dolgo naj bo, da osebi, ki fotografije ne vidi, v eni besedni zvezi pove, kaj prikazuje. Podrobna dejstva, kot so cene, zapišite v besedilo, ne v nadomestno besedilo."
+    },
+    {
+      "q": "Če so moji videoposnetki na YouTubu, ali jih potrebujem tudi na svojem spletnem mestu?",
+      "a": "Videoposnetki z YouTuba so lahko navedeni, vendar je takrat kot vir prikazana stran YouTuba. Če želite, da je vir vaša stran, na svojem spletnem mestu ustvarite stran z videom, povzetkom in prepisom."
+    },
+    {
+      "q": "Ali so lahko navedeni videoposnetki z malo ogledi?",
+      "a": "V raziskavi OtterlyAI je imelo 40,83 % navedenih videoposnetkov manj kot 1.000 ogledov. Da v besedilu jasno navedete, na katero vprašanje video odgovarja, se zdi pomembnejše od števila ogledov, čeprav navedbe nič ne zagotavlja."
+    },
+    {
+      "q": "Ali naj neham ustvarjati Shorts?",
+      "a": "V raziskavi OtterlyAI je 94 % navedb odpadlo na videoposnetke običajne dolžine, vendar to ne pomeni, da so Shorts nesmiselni. Če so cilj navedbe v UI, dajte prednost nekajminutnim videoposnetkom, ki odgovarjajo na vprašanje, Shorts pa uporabite za druge namene."
+    },
+    {
+      "q": "Ali bo VideoObject moj video pripeljal v odgovore UI?",
+      "a": "Tega ni mogoče zagotoviti. VideoObject pomaga Googlu razumeti videoposnetek; kako ga uporabljajo druga orodja UI, ni objavljeno. Povzetek in prepis v besedilu zanesljiveje dosežeta vsako orodje UI."
+    }
+  ],
+  "relatedHeading": "Sorodni vodniki",
+  "cta": {
+    "heading": "Naj bodo strani z veliko slikami in videi berljive za UI",
+    "body": "Brezplačno preverjanje ne zahteva registracije: vnesite URL in si oglejte stanje strukturiranih podatkov, llms.txt in dostopa pajkov UI. V WordPressu brezplačni vtičnik ustvari strukturirane podatke, ki vključujejo vaše izpostavljene slike.",
+    "label": "Brezplačno preverite berljivost za UI",
+    "href": "/check",
+    "secondary": {
+      "label": "Preizkusite brezplačni vtičnik",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT je blagovna znamka družbe OpenAI; Claude družbe Anthropic; Perplexity družbe Perplexity AI; Google, Gemini in YouTube družbe Google LLC; Microsoft Copilot družbe Microsoft. WordPress je blagovna znamka fundacije WordPress Foundation, WooCommerce pa družbe Automattic. Druga imena izdelkov in raziskav so blagovne znamke njihovih lastnikov. Nurevo ni povezan s temi podjetji niti ga ta podjetja ne podpirajo."
+}
