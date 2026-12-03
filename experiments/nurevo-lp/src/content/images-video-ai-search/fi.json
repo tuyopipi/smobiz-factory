@@ -1,0 +1,300 @@
+{
+  "title": "Kuvat ja video tekoälyhaussa: alt-tekstit ja litteroinnit | Nurevo",
+  "description": "Tekoälyhaku nojaa kuvien ja videoiden ympärillä olevaan tekstiin: alt-tekstit, kuvatekstit, taulukot, videoiden tiivistelmät ja litteroinnit, YouTube-luvut, VideoObject.",
+  "h1": "Kuvat ja video tekoälyhaussa: näin saat tekoälyn lukemaan alt-tekstit, kuvatekstit ja videoiden litteroinnit",
+  "lead": "Jos haluat ChatGPT:n, Perplexityn tai Googlen tekoälyominaisuuksien hyödyntävän sitä, mitä kuvasi ja videosi näyttävät, perussääntö on kertoa se myös tekstinä sivulla. Google kertoo ymmärtävänsä kuvia alt-tekstin, ympäröivän sivun ja konenäön avulla yhdessä, mutta muut tekoälyyritykset eivät julkaise, kuinka pitkälle ne lukevat sivun kuvia. Älä julkaise hinnastoja tai ruokalistoja pelkkinä kuvina, anna merkityksellisille kuville alt-teksti, joka kertoo mitä niissä näkyy, ja lisää jokaisen tärkeän videon yhteyteen tiivistelmä ja litterointi. OtterlyAI:n tutkimuksessa YouTube-videoita lainasivat useimmin Perplexity ja Googlen tekoälyominaisuudet.",
+  "intro": [
+    "Kirjoitettu 26. marraskuuta 2026 (JST). Opas on tarkoitettu kuva- ja videopainotteisten sivustojen ylläpitäjille sekä niitä rakentaville toimistoille. Mukana on WordPress-ohjeet ja komentorivillä tehtävä tarkistus.",
+    "Tekoälyyritykset muuttavat järjestelmiään ilman ennakkoilmoitusta, ja tekoälyn vastaukset vaihtelevat päivän ja sanamuodon mukaan. Nämä vaiheet valmistelevat kuvasi ja videosi luettaviksi; ne eivät takaa, että näyt tekoälyn vastauksissa."
+  ],
+  "sections": [
+    {
+      "heading": "Mitä kärkiartikkelit käsittelevät ja mitä niistä puuttuu",
+      "paragraphs": [
+        "Luimme 26. marraskuuta 2026 neljä japaninkielistä ja seitsemän englanninkielistä artikkelia, jotka sijoittuvat hyvin hakuihin kuten ”kuvien ja videoiden optimointi tekoälyhakuun” ja ”YouTube-lainaukset tekoälyssä”: japaniksi [Uravation kuvista](https://uravation.com/llmo/gazo-alt-ai-search-design/) (päivitetty 5.9.2026), [Uravation videosta](https://uravation.com/llmo/video-content-ai-search/) (päivitetty 5.9.), [Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/) (päivitetty 10.7.) ja [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/) (26.11.); englanniksi [Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852), [Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide), [Wistia](https://wistia.com/blog/optimize-videos-for-llms) (23.1.), [iPullRank](https://ipullrank.com/ai-search-manual/youtube) (päivitetty 18.11.), [AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide) (15.6.) ja [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/) (23.9.) sekä OtterlyAI:n [alkuperäisen tutkimuksen](https://otterly.ai/blog/youtube-ai-citation-study-2026/).",
+        "Ne ovat pääosin yhtä mieltä siitä, että tekoäly lukee kuvien ja videoiden ympärillä olevaa tekstiä sen sijaan, että se ”näkisi” ne, ja että litteroinneilla on merkitystä. Useat asiat jäävät ohuiksi tai puuttuvat kokonaan:"
+      ],
+      "table": {
+        "head": [
+          "Mitä puuttuu",
+          "Mitä tämä opas tuo lisää"
+        ],
+        "rows": [
+          [
+            "Osa ”x kertaa todennäköisemmin lainattu” -tyyppisistä luvuista esitetään ilman menetelmää",
+            "Vain luvut, joiden menetelmä on julkaistu (Googlen dokumentaatio, OtterlyAI:n yli 100 miljoonan lainauksen tutkimus), ja selkeä ”ei tiedossa”, kun mitään ei ole julkaistu"
+          ],
+          [
+            "YouTube sekä oman sivuston kuvat ja videot sekoitetaan keskenään",
+            "Erilliset vaiheet sivustosi kuville, sivustosi videoille ja YouTubelle"
+          ],
+          [
+            "Ei ohjeita kuviin, joita pienyritysten sivustoilla todella käytetään (hinnastot, ruokalistat, kartat, työkohdekuvat)",
+            "Taulukko siitä, mitä kuhunkin kuvatyyppiin kuuluu kirjoittaa alt-tekstiin ja mitä leipätekstiin"
+          ],
+          [
+            "Ei WordPress-kohtaisia ohjeita",
+            "Vaiheet mediakirjastoon, Kuva-lohkoon, Upotus-lohkoon ja artikkelikuvaan sekä koodi VideoObjectin lisäämiseen"
+          ],
+          [
+            "Ei keinoa tarkistaa tulosta",
+            "Komennot, jotka löytävät puuttuvat alt-tekstit ja tiedot, jotka ovat vain kuvien sisällä"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Vastaus: mitä tekoäly saa irti kuvista ja videoista (sikäli kuin tiedetään)",
+      "table": {
+        "head": [
+          "Mitä tiedetään",
+          "Lähde",
+          "Mitä teet sivustollasi"
+        ],
+        "rows": [
+          [
+            "Google ymmärtää kuvia alt-tekstin, konenäön ja sivun sisällön avulla yhdessä ja kutsuu alt-tekstiä tärkeimmäksi kuvan metatiedoksi",
+            "[Google: Kuvien hakukoneoptimoinnin parhaat käytännöt](https://developers.google.com/search/docs/appearance/google-images) (päivitetty 2.3.2026)",
+            "Anna merkityksellisille kuville alt-teksti, joka kertoo, mitä niissä näkyy"
+          ],
+          [
+            "Google löytää kuvat <img>-elementin src-määritteestä; CSS-taustakuvia se ei indeksoi",
+            "Sama sivu",
+            "Älä laita tärkeitä valokuvia CSS-taustoiksi"
+          ],
+          [
+            "ChatGPT:n, Clauden ja Perplexityn pääasialliset indeksointirobotit eivät suorita JavaScriptiä. CSS:n ::before/::after-valitsimilla piirrettyä tekstiä ei lukenut yksikään kuudesta testatusta avustajasta",
+            "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (joulukuu 2024), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (maaliskuu 2026)",
+            "Älä pidä tietoja myöhään latautuvissa gallerioissa tai koristeissa"
+          ],
+          [
+            "Sitä, lukevatko ChatGPT tai Perplexity sivun kuvien sisällä olevaa tekstiä hakiessaan, ei kerrota niiden dokumentaatiossa",
+            "(ei löydy minkään palveluntarjoajan dokumentaatiosta)",
+            "Oleta, ettei kuvissa olevaa tekstiä lueta; toista hinnat, ajat ja ehdot leipätekstissä"
+          ],
+          [
+            "Google löytää <video>-, <embed>-, <iframe>- tai <object>-elementillä sijoitetun videon ja suosittelee katselusivua, jonka päätarkoitus on yksi video",
+            "[Google: Videoiden hakukoneoptimoinnin parhaat käytännöt](https://developers.google.com/search/docs/appearance/video)",
+            "Anna tärkeille videoille oma sivu"
+          ],
+          [
+            "Suurin osa YouTube-lainauksista tuli Perplexitystä (38,7 %), Google AI Overviewsista (36,6 %) ja AI Modesta (19,6 %); ChatGPT:n osuus oli 4,4 %",
+            "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/) (2.3.2026; kuusi tekoälytyökalua, 30 päivää, yli 100 miljoonaa lainausta)",
+            "Kirjoita pääkohdat kuvaukseen myös YouTubessa"
+          ]
+        ]
+      },
+      "after": [
+        "Lyhyesti: ainoa asia, jonka jokainen tekoälytyökalu saa luotettavasti, on sivun alkuperäisen HTML:n teksti. Käsittele kuvia ja videoita tuon tekstin tukena."
+      ]
+    },
+    {
+      "heading": "Sivustosi kuvat: mitä alt-tekstiin ja mitä leipätekstiin",
+      "paragraphs": [
+        "Kaikki kuvat eivät tarvitse pitkää alt-tekstiä. Jätä koristekuvien alt tyhjäksi (alt=\"\") ja anna merkityksellisille kuville lyhyt kuvaus siitä, mitä niissä näkyy. Tiedot, joilla haluat tekoälyn vastaavan, kuten hinnat ja aukioloajat, kuuluvat leipätekstiin eivätkä alt-tekstiin."
+      ],
+      "table": {
+        "head": [
+          "Kuvatyyppi",
+          "Alt-teksti (esimerkki)",
+          "Kirjoita myös leipätekstiin"
+        ],
+        "rows": [
+          [
+            "Hinnasto tai ruokalista kuvana",
+            "”Hiustenleikkauksen ja värjäyksen hinnasto (sis. alv)”: mikä taulukko on",
+            "Kaikki taulukon sisältö. WordPressissä käytä Taulukko-lohkoa"
+          ],
+          [
+            "Tuote- tai ruokakuvat",
+            "”Kauden kasvislounas ja keitto”",
+            "Nimi, hinta, annoskoko, allergeenit"
+          ],
+          [
+            "Työkohde- tai portfoliokuvat",
+            "”30 vuotta vanha talo, kylpyhuone moduulikylpyhuoneeksi uusimisen jälkeen”",
+            "Mitä tehtiin, kauanko se kesti, arvioitu hinta, alue"
+          ],
+          [
+            "Kartta tai reittiohjegrafiikka",
+            "”Kävelyreitti aseman itäiseltä uloskäynniltä liikkeeseen”",
+            "Osoite, reittiohjeet asemalta, pysäköintipaikkojen määrä ja sijainti"
+          ],
+          [
+            "Kaaviot ja kuviot",
+            "”Kaavio, jossa verrataan yhteydenottoja vuosina 2025 ja 2026”",
+            "Kaavion luvut tekstinä tai taulukkona lähteineen ja ajanjaksoineen"
+          ],
+          [
+            "Henkilökunnan tai omistajan kuvat",
+            "”Tri Jane Smith, klinikan johtaja”",
+            "Nimi, pätevyydet, tausta ([henkilöprofiilisivut](/guide/person-profile-page-ai-search))"
+          ],
+          [
+            "Logo",
+            "Yrityksen tai liikkeen nimi",
+            "(riittää, jos nimi on leipätekstissä ja rakenteisessa datassa)"
+          ],
+          [
+            "Koriste-, tausta- tai erotinkuvat",
+            "Jätä tyhjäksi (alt=\"\")",
+            "Ei mitään"
+          ]
+        ]
+      },
+      "after": [
+        "Alt-teksti on myös se, minkä ruudunlukijan käyttäjät kuulevat. Kirjoita lause, joka kertoo kuvaa näkemättömälle, mitä kuvassa on, äläkä luetteloa avainsanoista. Google mainitsee myös avainsanoilla täytetyn alt-tekstin huonona esimerkkinä ([Google: Kuvien hakukoneoptimointi](https://developers.google.com/search/docs/appearance/google-images))."
+      ]
+    },
+    {
+      "heading": "Muuta siistittävää kuvissa",
+      "list": [
+        "Kuvatekstit: valokuvan alla oleva lause luetaan osana sivua. Työkohdekuvaan kannattaa lisätä tietoja kuten ”5 päivää työmaalla, noin 6 000 USD sis. alv”.",
+        "Tiedostonimet: käytä nimiä, jotka kertovat, mikä kuva on, esimerkiksi bathroom-unit-after.jpg eikä IMG_0023.jpg (myös Google suosittelee kuvaavia tiedostonimiä).",
+        "Sijoita selittävä teksti kuvan lähelle: Google kertoo käyttävänsä myös kuvatekstejä ja kuvan ympärillä olevaa tekstiä.",
+        "Sivun pääkuva: Google kertoo valitsevansa edustavan kuvan og:image-tiedosta tai rakenteisesta datasta. Valitse kuva, joka näyttää sisällön, eikä logoa tai tekstipainotteista grafiikkaa.",
+        "Tiedostomuodot: Google tukee muotoja BMP, GIF, JPEG, PNG, WebP, SVG ja AVIF. Kun käytät srcset- tai picture-elementtiä, säilytä tavallinen src varavaihtoehtona."
+      ]
+    },
+    {
+      "heading": "Sivustosi videot: lisää sivulle tiivistelmä ja litterointi",
+      "paragraphs": [
+        "YouTube-videon upottaminen ei tuo sen tekstityksiä tai kuvausta sivusi HTML:ään. Upotus on iframe, ja sisältö on YouTuben sivulla. Jos haluat, että videon tiedot luetaan omalla sivullasi, kirjoita ne videon alle."
+      ],
+      "list": [
+        "Anna tärkeille videoille (mitä ensimmäisellä käynnillä tapahtuu, miten hoito tai työ etenee, miten tuotetta käytetään) oma sivu. Google kutsuu sivua, jonka päätarkoitus on näyttää yksi video, katselusivuksi ja suosittelee niiden luomista; blogikirjoitus, joka käsittelee upotettua videota, ei ole katselusivu ([Google: Videoiden hakukoneoptimointi](https://developers.google.com/search/docs/appearance/video)).",
+        "Kirjoita videon alle kolmen–viiden rivin tiivistelmä: videossa mainitut hinnat, ajat, kenelle se on tarkoitettu ja mahdolliset varaukset.",
+        "Lisää sen alle litterointi. Voit aloittaa YouTuben automaattisista tekstityksistä, mutta korjaa aina väärin kuullut nimet, tuotenimet ja luvut. Jos se on pitkä, voit laittaa sen Lisätiedot-lohkoon; sen sisällä oleva teksti on silti HTML:ssä ([Tekoälyn indeksointirobotit ja JavaScript](/guide/ai-crawlers-javascript-rendering)).",
+        "Jos videossa näkyy ruudulla hintoja tai puhelinnumeroita, tarkista, että ne ovat myös leipätekstissä. Oleta, ettei ruudulla näkyvää tekstiä lueta.",
+        "Lisää VideoObject-rakenteinen data. Google vaatii ominaisuudet name, thumbnailUrl ja uploadDate ja suosittelee muun muassa ominaisuuksia description, duration ja embedUrl ([Google: Videoiden rakenteinen data](https://developers.google.com/search/docs/appearance/structured-data/video)). Google suosittelee rakenteista dataa myös silloin, kun käytät kolmannen osapuolen soitinta, kuten YouTubea.",
+        "Tärkeisiin kohtiin voit ohjata Clip-rakenteisella datalla tai YouTube-kuvauksen aikaleimoilla. Google tukee Clipiä kaikilla hakukielillä, ja YouTube-kuvauksen aikaleimat toimivat kaikilla kielillä."
+      ]
+    },
+    {
+      "heading": "YouTube-videot: kuvaukset ja luvut",
+      "paragraphs": [
+        "OtterlyAI analysoi yli 100 miljoonaa lainausta, jotka kerättiin 30 päivän aikana ChatGPT:stä, AI Overviewsista, AI Modesta, Perplexitystä, Copilotista ja Geministä, ja kokosi yhteen, millaisin mallein YouTube-videoita lainataan ([OtterlyAI: The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/), 2. maaliskuuta 2026)."
+      ],
+      "table": {
+        "head": [
+          "Havainto",
+          "Luku"
+        ],
+        "rows": [
+          [
+            "Tavallisten videoiden ja Shortsien osuus lainatuista YouTube-kohteista",
+            "94 % vs. 5,7 %"
+          ],
+          [
+            "Lainattujen videoiden pituus",
+            "10–20 min 32,1 %, 5–10 min 26,1 %, yli 20 min 17,6 %"
+          ],
+          [
+            "Katselukertojen ja tilaajien korrelaatio lainausten määrään",
+            "r = -0,03 molemmille (lähes olematon)"
+          ],
+          [
+            "Kuvauksen pituuden korrelaatio lainausten määrään",
+            "r = 0,31 (heikko tai kohtalainen)"
+          ],
+          [
+            "Lainatut videot, joilla alle 1 000 katselukertaa",
+            "40,83 %"
+          ],
+          [
+            "Missä aikaleimalliset lainaukset esiintyivät",
+            "Vain Googlella (AI Overviews 73 %, AI Mode 27 %)"
+          ]
+        ]
+      },
+      "after": [
+        "Tekijät huomauttavat, että korrelaatio ei ole syy-yhteys, ja koska he tutkivat vain jo lainattuja videoita, tulokset kuvaavat enemmän toistuvaa lainaamista kuin ensimmäistä valintaa. Silti niistä voi johtaa kaksi työolettamaa: pienyritysten vähän katsotut videot voivat tulla lainatuiksi, ja kuvausteksti voi olla hyödyllinen signaali.",
+        "Kirjoita kuvaukseen kysymys, johon video vastaa, ja vastauksen pääkohdat, tiedot kuten nimesi, alueesi ja hintasi sekä sivustosi vastaavan sivun URL. Noudata luvuissa YouTuben sääntöjä: ensimmäinen aikaleima on 00:00, aikaleimoja on vähintään kolme nousevassa järjestyksessä, ja jokainen luku on vähintään 10 sekuntia pitkä ([YouTube-ohje: Videon luvut](https://support.google.com/youtube/answer/9884579?hl=en)). Älä jätä automaattisia tekstityksiä sellaisinaan; korjaa nimet ja luvut."
+      ]
+    },
+    {
+      "heading": "WordPress-ohjeet",
+      "list": [
+        "Alt-teksti: avaa kuva mediakirjastossa ja täytä kenttä ”Vaihtoehtoinen teksti”. Sama kenttä löytyy Kuva-lohkon asetuksista sivupalkissa. Jätä koristekuvien kenttä tyhjäksi.",
+        "Kuvatekstit: kirjoita kuvan alle yhden lauseen tieto Kuva-lohkon toiminnolla ”Lisää kuvateksti”.",
+        "Hinnastot ja ruokalistat: jos julkaiset taulukon kuvana, kirjoita sama sisältö myös Taulukko-lohkoon. Kuvan voi säilyttää.",
+        "Video: lisää YouTube Upotus-lohkolla (YouTube) ja kirjoita sitten tiivistelmä Kappale-lohkoon ja litterointi Lisätiedot-lohkoon tai kappaleiksi sen alle.",
+        "Artikkelikuva: aseta artikkeleille ja sivuille sisältöä esittävä artikkelikuva. Ilmainen [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) -lisäosa lisää artikkelikuvan ominaisuudeksi image sivun rakenteiseen dataan (WebPage tai BlogPosting) ja WooCommerce-tuotteille tuotteen pääkuvan.",
+        "VideoObject: Nurevo AEO ei tulosta VideoObjectia itsestään. Jos haluat lisätä sen videosivulle, käytä kehittäjäsuodatinta webmcp_canary_schema_graph alla olevan esimerkin mukaisesti. Se toimii yhdessä Yoast SEO:n, Rank Mathin, AIOSEO:n, SEO SIMPLE PACKin ja VK All in One Expansion Unitin kanssa monistamatta rakenteista dataa. Jos video- tai SEO-lisäosa tulostaa jo VideoObjectin, älä lisää toista."
+      ],
+      "code": "<?php\n// Lisää VideoObject sivulle (ID 123), jolla video on.\n// Laita tämä lapsiteeman functions.php-tiedostoon tai pieneen lisäosaan.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => 'Ensimmäinen käyntisi: konsultaatiosta valmiiseen (6 min)',\n        'description'  => 'Miten ajanvaraus, aikataulu ja maksaminen toimivat ja mitä hintaan sisältyy.',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+      "after": [
+        "Muuta otsikko, kuvaus, pikkukuvan URL, latauspäivä ja kesto (PT6M30S tarkoittaa 6 minuuttia 30 sekuntia) vastaamaan todellista videota. Varmista sitten, että VideoObject näkyy sivun lähdekoodissa, ja tarkista se Googlen ehdotettujen tulosten testillä (Rich Results Test)."
+      ]
+    },
+    {
+      "heading": "Näin tarkistat",
+      "paragraphs": [
+        "Voit tarkistaa sivun kuvat ja tekstin päätteessä. Kokeile kuvapainotteisilla sivuilla, kuten hinnastoissa ja ruokalistoissa."
+      ],
+      "code": "# 1) Laske sivun kuvat, joilta puuttuu alt tai joiden alt on tyhjä\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) Listaa käytössä olevat alt-tekstit (etsi esim. \"image1\", \"IMG_0023\" ja vastaavia)\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) Ovatko kuvissa olevat hinnat ja ajat myös leipätekstissä?\nfor WORD in 'Haircut $45' 'Last booking 7pm' '3 parking spaces'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) Onko videosivulla tiivistelmä, litterointi ja VideoObject?\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+      "after": [
+        "Jos monelta kuvalta puuttuu alt, lisää alt-tekstit mediakirjastossa. Tyhjä alt on koristekuvissa kunnossa. Tiedot, jotka vaihe 3 ilmoittaa tilalla MISSING, ovat todennäköisesti vain kuvien tai videon sisällä, joten lisää ne leipätekstiin.",
+        "Ilman komentoriviä voit avata sivun, valita hiiren oikealla painikkeella ”Näytä sivun lähdekoodi” ja etsiä hintojasi tai aukioloaikojasi näppäimillä Ctrl+F (Macissa Command+F). Pelkästään kuvan sisällä olevaa tekstiä ei sieltä löydy.",
+        "Korjausten jälkeen esitä tekoälytyökaluille samat kysymykset ja seuraa muutoksia. Älä tee johtopäätöksiä yhdestä vastauksesta; toista samat kysymykset eri päivinä ([näin mittaat näkyvyyttä tekoälyssä](/guide/measure-ai-visibility)). Nurevo Pro mittaa, näytkö tekoälyn vastauksissa (tällä hetkellä Perplexityssä, beta-vaiheessa)."
+      ]
+    },
+    {
+      "heading": "Tarkistuslista",
+      "list": [
+        "Kaikki hinnasto-, ruokalista- ja aukiolokuvien sisältö on myös leipätekstissä tekstinä (taulukkona)",
+        "Merkityksellisillä kuvilla on lyhyt alt-teksti, joka kertoo, mitä niissä näkyy",
+        "Koristekuvien alt on tyhjä",
+        "Alt-teksti ei ole avainsanaluettelo",
+        "Työkohde- ja portfoliokuvissa on kuvatekstit, joissa on tietoja",
+        "Tärkeät kuvat eivät ole pelkästään CSS-taustoina tai myöhään latautuvissa gallerioissa",
+        "Tärkeillä videoilla on oma sivu, jonka leipätekstissä on tiivistelmä ja litterointi",
+        "Videoiden ruudulla näkyvät hinnat ja puhelinnumerot ovat myös leipätekstissä",
+        "Videosivuilla on VideoObject (name, thumbnailUrl, uploadDate)",
+        "YouTube-kuvauksissa on pääkohdat ja sivusi URL, ja luvut noudattavat sääntöjä"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Lukevatko ChatGPT ja Perplexity sivun kuvien sisällä olevaa tekstiä?",
+      "a": "Niiden dokumentaatio ei kerro sitä, joten asiaa ei tiedetä. ChatGPT osaa lukea kuvan, jonka lähetät sille, mutta se, lukeeko se sivujen kuvia hakiessaan, on eri kysymys. Oleta, ettei se lue, ja kirjoita hinnat, aukioloajat ja muut tiedot leipätekstiin."
+    },
+    {
+      "q": "Pitääkö jokaisella kuvalla olla alt-teksti?",
+      "a": "Anna se merkityksellisille kuville ja jätä koristekuvien alt tyhjäksi. Jos täytät jokaisen kuvan, se haittaa ruudunlukijan käyttäjiä ja hukuttaa tärkeät kuvaukset."
+    },
+    {
+      "q": "Kuinka pitkä alt-tekstin pitäisi olla?",
+      "a": "Kiinteää pituutta ei ole. Tee siitä niin pitkä, että se kertoo kuvaa näkemättömälle lyhyellä ilmauksella, mitä kuvassa on. Kirjoita yksityiskohtaiset tiedot, kuten hinnat, leipätekstiin eikä alt-tekstiin."
+    },
+    {
+      "q": "Jos videoni ovat YouTubessa, tarvitsenko niitä sivustolleni?",
+      "a": "YouTube-videoita voidaan lainata, mutta silloin lähteenä näytetään YouTuben sivu. Jos haluat oman sivusi lähteeksi, luo sivustollesi videosivu, jossa on tiivistelmä ja litterointi."
+    },
+    {
+      "q": "Voidaanko vähän katsottuja videoita lainata?",
+      "a": "OtterlyAI:n tutkimuksessa 40,83 %:lla lainatuista videoista oli alle 1 000 katselukertaa. Se, että tekstissä tehdään selväksi, mihin kysymykseen video vastaa, näyttää merkitsevän enemmän kuin katselukerrat, mutta mikään ei takaa lainausta."
+    },
+    {
+      "q": "Pitäisikö minun lopettaa Shortsien tekeminen?",
+      "a": "OtterlyAI:n tutkimuksessa 94 % lainauksista meni tavallisen pituisille videoille, mutta se ei tee Shortseista hyödyttömiä. Jos tavoitteena ovat tekoälyn lainaukset, priorisoi useamman minuutin videoita, jotka vastaavat kysymykseen, ja käytä Shortseja muihin tarkoituksiin."
+    },
+    {
+      "q": "Saako VideoObject videoni tekoälyn vastauksiin?",
+      "a": "Sitä ei voi taata. VideoObject auttaa Googlea ymmärtämään videon; sitä, miten muut tekoälytyökalut sitä käyttävät, ei ole julkaistu. Leipätekstissä oleva tiivistelmä ja litterointi tavoittavat kaikki tekoälytyökalut luotettavammin."
+    }
+  ],
+  "relatedHeading": "Aiheeseen liittyvät oppaat",
+  "cta": {
+    "heading": "Tee kuva- ja videopainotteisista sivuista tekoälyn luettavia",
+    "body": "Ilmainen tarkistus ei vaadi rekisteröitymistä: syötä URL ja näe rakenteisen datan, llms.txt-tiedoston ja tekoälyn indeksointirobottien pääsyn tila. WordPressissä ilmainen lisäosa tulostaa rakenteista dataa, joka sisältää artikkelikuvasi.",
+    "label": "Tarkista tekoälyluettavuus ilmaiseksi",
+    "href": "/check",
+    "secondary": {
+      "label": "Kokeile ilmaista lisäosaa",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT on OpenAI:n tavaramerkki; Claude Anthropicin; Perplexity Perplexity AI:n; Google, Gemini ja YouTube Google LLC:n; Microsoft Copilot Microsoftin. WordPress on WordPress Foundationin tavaramerkki ja WooCommerce Automatticin. Muut tuote- ja tutkimusnimet ovat omistajiensa tavaramerkkejä. Nurevo ei ole sidoksissa näihin yrityksiin eivätkä ne ole hyväksyneet sitä."
+}

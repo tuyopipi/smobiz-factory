@@ -1,0 +1,300 @@
+{
+  "title": "Hình ảnh và video trong tìm kiếm AI: alt text và bản ghi | Nurevo",
+  "description": "Tìm kiếm AI dựa vào văn bản quanh hình ảnh và video. Alt text, chú thích, bảng trong nội dung, tóm tắt và bản ghi video, mô tả và chương YouTube, VideoObject.",
+  "h1": "Hình ảnh và video trong tìm kiếm AI: cách để AI đọc được alt text, chú thích và bản ghi video",
+  "lead": "Nếu bạn muốn ChatGPT, Perplexity hay các tính năng AI của Google sử dụng những gì ảnh và video của bạn thể hiện, nguyên tắc cơ bản là hãy viết điều đó thành văn bản trên trang. Google cho biết họ hiểu hình ảnh thông qua alt text, nội dung trang xung quanh và thị giác máy tính (computer vision) cùng lúc, nhưng các công ty AI khác không công bố họ đọc hình ảnh trên trang đến mức nào. Đừng đăng bảng giá hay thực đơn chỉ dưới dạng ảnh, hãy cho ảnh có ý nghĩa một alt text mô tả nội dung ảnh, và đặt tóm tắt cùng bản ghi (transcript) cạnh mỗi video quan trọng. Trong nghiên cứu của OtterlyAI, video YouTube được Perplexity và các tính năng AI của Google trích dẫn nhiều nhất.",
+  "intro": [
+    "Bài viết ngày 26 tháng 11 năm 2026 (giờ JST). Hướng dẫn dành cho người vận hành trang web có nhiều ảnh và video, cùng các agency xây dựng những trang đó. Bao gồm các bước trên WordPress và cách kiểm tra bằng dòng lệnh.",
+    "Các công ty AI thay đổi hệ thống mà không báo trước, và câu trả lời của AI thay đổi theo ngày và theo cách đặt câu hỏi. Các bước này giúp hình ảnh và video của bạn sẵn sàng để được đọc; chúng không đảm bảo bạn sẽ xuất hiện trong câu trả lời của AI."
+  ],
+  "sections": [
+    {
+      "heading": "Các bài viết hàng đầu đề cập gì và bỏ sót gì",
+      "paragraphs": [
+        "Ngày 26 tháng 11 năm 2026, chúng tôi đã đọc bốn bài tiếng Nhật và bảy bài tiếng Anh xếp hạng cho các truy vấn như \"tối ưu hình ảnh và video cho tìm kiếm AI\" và \"trích dẫn YouTube trong AI\": bằng tiếng Nhật, [Uravation về hình ảnh](https://uravation.com/llmo/gazo-alt-ai-search-design/) (cập nhật 5/9/2026), [Uravation về video](https://uravation.com/llmo/video-content-ai-search/) (cập nhật 5/9), [Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/) (cập nhật 10/7) và [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/) (26/11); bằng tiếng Anh, [Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852), [Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide), [Wistia](https://wistia.com/blog/optimize-videos-for-llms) (23/1), [iPullRank](https://ipullrank.com/ai-search-manual/youtube) (cập nhật 18/11), [AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide) (15/6) và [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/) (23/9), cùng với [nghiên cứu gốc](https://otterly.ai/blog/youtube-ai-citation-study-2026/) của OtterlyAI.",
+        "Nhìn chung, các bài đều đồng ý rằng AI đọc văn bản xung quanh hình ảnh và video chứ không \"nhìn\" chúng, và rằng bản ghi rất quan trọng. Có một số điểm còn sơ sài hoặc bị bỏ sót:"
+      ],
+      "table": {
+        "head": [
+          "Điều còn thiếu",
+          "Hướng dẫn này bổ sung"
+        ],
+        "rows": [
+          [
+            "Một số con số kiểu \"khả năng được trích dẫn cao gấp x lần\" không kèm phương pháp",
+            "Chỉ dùng số liệu có phương pháp được công bố (tài liệu của Google, nghiên cứu của OtterlyAI trên hơn 100 triệu lượt trích dẫn), và nói thẳng \"chưa rõ\" khi không có gì được công bố"
+          ],
+          [
+            "YouTube và hình ảnh, video trên trang web của bạn bị trộn lẫn",
+            "Các bước riêng cho hình ảnh trên trang của bạn, video trên trang của bạn và YouTube"
+          ],
+          [
+            "Không có hướng dẫn cho những loại ảnh mà trang web doanh nghiệp nhỏ thực sự dùng (bảng giá, thực đơn, bản đồ, ảnh công trình)",
+            "Bảng cho biết với mỗi loại ảnh, nội dung nào đưa vào alt text và nội dung nào viết trong phần thân trang"
+          ],
+          [
+            "Không có chi tiết cụ thể cho WordPress",
+            "Các bước cho Media Library, khối Image, khối Embed và ảnh đại diện (featured image), cùng đoạn mã để thêm VideoObject"
+          ],
+          [
+            "Không có cách kiểm tra kết quả",
+            "Các lệnh tìm ảnh thiếu alt text và những thông tin chỉ nằm trong ảnh"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Câu trả lời: AI lấy được gì từ hình ảnh và video (trong phạm vi đã biết)",
+      "table": {
+        "head": [
+          "Điều đã biết",
+          "Nguồn",
+          "Việc cần làm trên trang của bạn"
+        ],
+        "rows": [
+          [
+            "Google hiểu hình ảnh thông qua alt text, thị giác máy tính và nội dung trang cùng lúc, và gọi alt text là siêu dữ liệu hình ảnh quan trọng nhất",
+            "[Google: Các phương pháp hay nhất về SEO cho hình ảnh](https://developers.google.com/search/docs/appearance/google-images) (cập nhật 2/3/2026)",
+            "Cho ảnh có ý nghĩa một alt text mô tả nội dung ảnh"
+          ],
+          [
+            "Google tìm ảnh qua thuộc tính src của <img>; Google không lập chỉ mục ảnh nền CSS",
+            "Cùng trang trên",
+            "Đừng đặt ảnh quan trọng làm nền CSS"
+          ],
+          [
+            "Các crawler chính của ChatGPT, Claude và Perplexity không chạy JavaScript. Văn bản hiển thị bằng CSS ::before/::after không được trợ lý nào trong sáu trợ lý được thử nghiệm đọc",
+            "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (12/2024), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (3/2026)",
+            "Đừng để thông tin quan trọng nằm trong thư viện ảnh tải chậm hoặc phần trang trí"
+          ],
+          [
+            "Việc ChatGPT hay Perplexity có đọc chữ trong ảnh trên trang khi tìm kiếm hay không chưa được mô tả trong tài liệu của họ",
+            "(không tìm thấy trong tài liệu của bất kỳ nhà cung cấp nào)",
+            "Giả định chữ trong ảnh không được đọc; viết lại giá, giờ và điều kiện trong phần thân trang"
+          ],
+          [
+            "Google tìm video được đặt bằng <video>, <embed>, <iframe> hoặc <object>, và khuyến nghị có trang xem (watch page) với mục đích chính là một video",
+            "[Google: Các phương pháp hay nhất về SEO cho video](https://developers.google.com/search/docs/appearance/video)",
+            "Cho video quan trọng một trang riêng"
+          ],
+          [
+            "Phần lớn lượt trích dẫn YouTube đến từ Perplexity (38,7%), Google AI Overviews (36,6%) và AI Mode (19,6%); ChatGPT chiếm 4,4%",
+            "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/) (2/3/2026; sáu công cụ AI, 30 ngày, hơn 100 triệu lượt trích dẫn)",
+            "Trên YouTube cũng vậy, hãy viết các ý chính trong phần mô tả"
+          ]
+        ]
+      },
+      "after": [
+        "Tóm lại, thứ duy nhất mà mọi công cụ AI chắc chắn nhận được là văn bản trong HTML ban đầu của trang. Hãy coi hình ảnh và video là phần hỗ trợ cho văn bản đó."
+      ]
+    },
+    {
+      "heading": "Hình ảnh trên trang của bạn: gì đưa vào alt text, gì viết trong phần thân",
+      "paragraphs": [
+        "Không phải ảnh nào cũng cần alt text dài. Để trống ảnh trang trí (alt=\"\") và cho ảnh có ý nghĩa một mô tả ngắn về nội dung ảnh. Những thông tin bạn muốn AI dùng để trả lời, như giá và giờ mở cửa, nên nằm trong văn bản thân trang chứ không phải trong alt text."
+      ],
+      "table": {
+        "head": [
+          "Loại ảnh",
+          "Alt text (ví dụ)",
+          "Đồng thời viết trong phần thân"
+        ],
+        "rows": [
+          [
+            "Bảng giá hoặc thực đơn dạng ảnh",
+            "\"Bảng giá cắt và nhuộm tóc (đã gồm thuế)\": nói đây là bảng gì",
+            "Toàn bộ nội dung bảng. Trên WordPress, dùng khối Table"
+          ],
+          [
+            "Ảnh sản phẩm hoặc món ăn",
+            "\"Đĩa cơm trưa rau theo mùa kèm súp\"",
+            "Tên, giá, khẩu phần, chất gây dị ứng"
+          ],
+          [
+            "Ảnh công trình hoặc portfolio",
+            "\"Nhà 30 năm tuổi, phòng tắm sau khi thay bằng phòng tắm lắp ghép\"",
+            "Đã làm gì, mất bao lâu, chi phí ước tính, khu vực"
+          ],
+          [
+            "Bản đồ hoặc hình chỉ đường",
+            "\"Lộ trình đi bộ từ cửa đông nhà ga đến cửa hàng\"",
+            "Địa chỉ, cách đi từ nhà ga, số lượng và vị trí chỗ đỗ xe"
+          ],
+          [
+            "Biểu đồ và sơ đồ",
+            "\"Biểu đồ so sánh lượt yêu cầu tư vấn năm 2025 và 2026\"",
+            "Số liệu của biểu đồ dưới dạng văn bản hoặc bảng, kèm nguồn và khoảng thời gian"
+          ],
+          [
+            "Ảnh nhân viên hoặc chủ",
+            "\"Bác sĩ Jane Smith, giám đốc phòng khám\"",
+            "Tên, bằng cấp, lý lịch ([trang hồ sơ cá nhân](/guide/person-profile-page-ai-search))"
+          ],
+          [
+            "Logo",
+            "Tên công ty hoặc cửa hàng",
+            "(đủ nếu tên đã có trong phần thân và dữ liệu có cấu trúc)"
+          ],
+          [
+            "Ảnh trang trí, ảnh nền hoặc ảnh phân cách",
+            "Để trống (alt=\"\")",
+            "Không cần gì"
+          ]
+        ]
+      },
+      "after": [
+        "Alt text cũng là thứ người dùng trình đọc màn hình nghe thấy. Hãy viết một câu cho người không nhìn thấy ảnh biết ảnh thể hiện gì, chứ không phải một danh sách từ khóa. Google cũng nêu alt text nhồi nhét từ khóa là ví dụ xấu ([Google: SEO cho hình ảnh](https://developers.google.com/search/docs/appearance/google-images))."
+      ]
+    },
+    {
+      "heading": "Những điều khác cần chỉnh sửa cho hình ảnh",
+      "list": [
+        "Chú thích: câu dưới ảnh được đọc như một phần của trang. Với ảnh công trình, hãy ghi thông tin như \"thi công 5 ngày, khoảng $6,000 đã gồm thuế\".",
+        "Tên tệp: dùng tên nói rõ ảnh là gì, như bathroom-unit-after.jpg thay vì IMG_0023.jpg (Google cũng khuyến nghị tên tệp mang tính mô tả).",
+        "Đặt văn bản giải thích gần ảnh: Google cho biết họ cũng dùng chú thích và văn bản xung quanh ảnh.",
+        "Ảnh chính của trang: Google cho biết họ chọn ảnh đại diện từ og:image hoặc dữ liệu có cấu trúc. Hãy đặt một bức ảnh thể hiện nội dung, không phải logo hay hình đồ họa nhiều chữ.",
+        "Định dạng: Google hỗ trợ BMP, GIF, JPEG, PNG, WebP, SVG và AVIF. Khi dùng srcset hoặc picture, hãy giữ một src thông thường làm phương án dự phòng."
+      ]
+    },
+    {
+      "heading": "Video trên trang của bạn: đặt tóm tắt và bản ghi trên trang",
+      "paragraphs": [
+        "Nhúng video YouTube không đưa phụ đề hay mô tả của video vào HTML trang của bạn. Phần nhúng là một iframe, và nội dung nằm trên trang của YouTube. Nếu bạn muốn thông tin trong video được đọc trên chính trang của mình, hãy viết chúng bên dưới video."
+      ],
+      "list": [
+        "Cho video quan trọng (những gì cần biết khi đến lần đầu, quy trình một liệu trình hay một công việc, cách dùng sản phẩm) một trang riêng. Google gọi trang có mục đích chính là hiển thị một video là watch page và khuyến nghị tạo loại trang này; một bài blog bàn về video được nhúng thì không phải watch page ([Google: SEO cho video](https://developers.google.com/search/docs/appearance/video)).",
+        "Viết tóm tắt ba đến năm dòng bên dưới video: giá, thời gian, đối tượng phù hợp và mọi lưu ý được nhắc đến trong video.",
+        "Thêm bản ghi bên dưới. Bạn có thể bắt đầu từ phụ đề tự động của YouTube, nhưng luôn sửa tên người, tên sản phẩm và con số bị nghe nhầm. Nếu dài, bạn có thể đặt vào khối Details; văn bản bên trong vẫn có trong HTML ([crawler AI và JavaScript](/guide/ai-crawlers-javascript-rendering)).",
+        "Nếu video hiển thị giá hoặc số điện thoại trên màn hình, hãy kiểm tra những con số đó cũng có trong phần thân trang. Giả định chữ trên màn hình không được đọc.",
+        "Thêm dữ liệu có cấu trúc VideoObject. Google bắt buộc name, thumbnailUrl và uploadDate, và khuyến nghị description, duration, embedUrl cùng các thuộc tính khác ([Google: Dữ liệu có cấu trúc cho video](https://developers.google.com/search/docs/appearance/structured-data/video)). Google vẫn khuyến nghị dữ liệu có cấu trúc khi bạn dùng trình phát của bên thứ ba như YouTube.",
+        "Để chỉ ra các khoảnh khắc quan trọng, dùng dữ liệu có cấu trúc Clip hoặc mốc thời gian trong mô tả YouTube. Google hỗ trợ Clip ở mọi ngôn ngữ của Google Tìm kiếm, và mốc thời gian trong mô tả YouTube hoạt động với mọi ngôn ngữ."
+      ]
+    },
+    {
+      "heading": "Video trên YouTube: mô tả và chương",
+      "paragraphs": [
+        "OtterlyAI đã phân tích hơn 100 triệu lượt trích dẫn thu thập trong 30 ngày trên ChatGPT, AI Overviews, AI Mode, Perplexity, Copilot và Gemini, và tổng hợp các xu hướng về cách video YouTube được trích dẫn ([OtterlyAI: The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/), 2 tháng 3 năm 2026)."
+      ],
+      "table": {
+        "head": [
+          "Phát hiện",
+          "Số liệu"
+        ],
+        "rows": [
+          [
+            "Tỷ lệ mục YouTube được trích dẫn là video thường so với Shorts",
+            "94% so với 5,7%"
+          ],
+          [
+            "Độ dài của video được trích dẫn",
+            "10-20 phút 32,1%, 5-10 phút 26,1%, trên 20 phút 17,6%"
+          ],
+          [
+            "Tương quan giữa lượt xem, lượt đăng ký và tần suất được trích dẫn",
+            "r = -0,03 cho cả hai (gần như không có)"
+          ],
+          [
+            "Tương quan giữa độ dài mô tả và tần suất được trích dẫn",
+            "r = 0,31 (yếu đến trung bình)"
+          ],
+          [
+            "Video được trích dẫn có dưới 1.000 lượt xem",
+            "40,83%"
+          ],
+          [
+            "Nơi xuất hiện trích dẫn kèm mốc thời gian",
+            "Chỉ Google (AI Overviews 73%, AI Mode 27%)"
+          ]
+        ]
+      },
+      "after": [
+        "Các tác giả lưu ý rằng tương quan không phải là nhân quả, và vì họ chỉ nghiên cứu những video đã được trích dẫn, kết quả phản ánh việc được trích dẫn lặp lại nhiều hơn là lần được chọn đầu tiên. Dù vậy, có thể rút ra hai giả định để làm việc: video ít lượt xem của doanh nghiệp nhỏ vẫn có thể được trích dẫn, và văn bản mô tả có thể là một tín hiệu hữu ích.",
+        "Trong phần mô tả, hãy viết câu hỏi mà video trả lời và các ý chính của câu trả lời, các thông tin như tên, khu vực và giá của bạn, cùng URL của trang tương ứng trên website. Với chương, hãy làm theo quy định của YouTube: mốc thời gian đầu tiên là 00:00, ít nhất ba mốc theo thứ tự tăng dần, và mỗi chương dài tối thiểu 10 giây ([Trợ giúp YouTube: Chương video](https://support.google.com/youtube/answer/9884579?hl=en)). Đừng để nguyên phụ đề tự động; hãy sửa tên và con số."
+      ]
+    },
+    {
+      "heading": "Các bước trên WordPress",
+      "list": [
+        "Alt text: mở ảnh trong Media Library và điền \"Alternative Text\" (Văn bản thay thế). Trường này cũng xuất hiện trong phần cài đặt thanh bên của khối Image. Để trống với ảnh trang trí.",
+        "Chú thích: viết một câu thông tin bên dưới ảnh bằng \"Add caption\" (Thêm chú thích) của khối Image.",
+        "Bảng giá và thực đơn: nếu bạn đăng bảng dưới dạng ảnh, hãy viết cùng nội dung đó trong khối Table. Bạn vẫn có thể giữ ảnh.",
+        "Video: đặt YouTube bằng khối Embed (YouTube), rồi thêm tóm tắt trong khối Paragraph và bản ghi trong khối Details hoặc các đoạn văn bên dưới.",
+        "Ảnh đại diện: đặt ảnh đại diện thể hiện nội dung cho bài viết và trang. Plugin miễn phí [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) thêm ảnh đại diện làm image trong dữ liệu có cấu trúc của trang đó (WebPage hoặc BlogPosting), và ảnh sản phẩm chính cho sản phẩm WooCommerce.",
+        "VideoObject: Nurevo AEO không tự xuất VideoObject. Để thêm vào trang video, hãy dùng filter dành cho lập trình viên webmcp_canary_schema_graph như bên dưới. Nó hoạt động song song với Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK và VK All in One Expansion Unit mà không tạo dữ liệu có cấu trúc trùng lặp. Nếu một plugin video hoặc SEO đã xuất VideoObject, đừng thêm cái thứ hai."
+      ],
+      "code": "<?php\n// Thêm VideoObject vào trang (ID 123) chứa video.\n// Đặt đoạn này trong functions.php của child theme hoặc một plugin nhỏ.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => 'Lần đầu bạn đến: từ tư vấn đến hoàn tất (6 phút)',\n        'description'  => 'Cách đặt lịch, thời gian và thanh toán diễn ra, và giá đã bao gồm những gì.',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+      "after": [
+        "Thay đổi tiêu đề, mô tả, URL ảnh thu nhỏ, ngày tải lên và thời lượng (PT6M30S nghĩa là 6 phút 30 giây) cho khớp với video thực tế. Sau đó xác nhận VideoObject xuất hiện trong mã nguồn trang và kiểm tra bằng Rich Results Test của Google."
+      ]
+    },
+    {
+      "heading": "Cách kiểm tra",
+      "paragraphs": [
+        "Bạn có thể kiểm tra ảnh và văn bản của một trang từ terminal. Hãy thử trên các trang nhiều ảnh như bảng giá và thực đơn."
+      ],
+      "code": "# 1) Đếm ảnh trên trang không có alt hoặc alt rỗng\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) Liệt kê alt text đang dùng (tìm \"image1\", \"IMG_0023\" và những thứ tương tự)\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) Giá và giờ nằm trong ảnh có xuất hiện trong văn bản thân trang không?\nfor WORD in 'Haircut $45' 'Last booking 7pm' '3 parking spaces'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) Trang video có tóm tắt, bản ghi và VideoObject không?\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+      "after": [
+        "Nếu nhiều ảnh không có alt, hãy thêm alt text trong Media Library. Alt rỗng là ổn với ảnh trang trí. Những thông tin mà bước 3 báo MISSING có lẽ chỉ nằm trong ảnh hoặc video, vì vậy hãy thêm chúng vào phần thân trang.",
+        "Nếu không dùng dòng lệnh, hãy mở trang, nhấp chuột phải chọn \"View page source\" (Xem nguồn trang) và tìm giá hoặc giờ mở cửa bằng Ctrl+F (Command+F trên Mac). Văn bản chỉ nằm trong ảnh sẽ không được tìm thấy ở đó.",
+        "Sau khi sửa, hãy hỏi các công cụ AI cùng những câu hỏi và theo dõi thay đổi. Đừng đánh giá chỉ từ một câu trả lời; hãy lặp lại cùng câu hỏi vào các ngày khác nhau ([cách đo mức độ hiển thị trên AI](/guide/measure-ai-visibility)). Nurevo Pro đo lường việc bạn có xuất hiện trong câu trả lời của AI hay không (hiện trên Perplexity, đang ở bản beta)."
+      ]
+    },
+    {
+      "heading": "Danh sách kiểm tra",
+      "list": [
+        "Mọi nội dung trong ảnh bảng giá, thực đơn và giờ mở cửa cũng có trong phần thân dưới dạng văn bản (bảng)",
+        "Ảnh có ý nghĩa có alt text ngắn mô tả nội dung ảnh",
+        "Ảnh trang trí có alt rỗng",
+        "Alt text không phải là danh sách từ khóa",
+        "Ảnh công trình và portfolio có chú thích chứa thông tin cụ thể",
+        "Ảnh quan trọng không chỉ nằm trong nền CSS hoặc thư viện ảnh tải chậm",
+        "Video quan trọng có trang riêng, với tóm tắt và bản ghi trong phần thân",
+        "Giá và số điện thoại hiển thị trên màn hình trong video cũng có trong phần thân",
+        "Trang video có VideoObject (name, thumbnailUrl, uploadDate)",
+        "Mô tả YouTube có các ý chính và URL trang của bạn, và chương tuân theo quy định"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "ChatGPT và Perplexity có đọc chữ trong ảnh trên trang không?",
+      "a": "Tài liệu của họ không nói rõ, nên điều này chưa được biết. ChatGPT có thể đọc ảnh bạn gửi cho nó, nhưng việc nó có đọc ảnh trên trang khi tìm kiếm hay không là một câu hỏi khác. Hãy giả định là không, và đưa giá, giờ mở cửa cùng các thông tin khác vào phần thân trang."
+    },
+    {
+      "q": "Có nên đặt alt text cho mọi ảnh không?",
+      "a": "Hãy đặt cho ảnh có ý nghĩa và để trống ảnh trang trí. Điền alt cho mọi ảnh sẽ gây phiền cho người dùng trình đọc màn hình và khiến các mô tả quan trọng khó tìm hơn."
+    },
+    {
+      "q": "Alt text nên dài bao nhiêu?",
+      "a": "Không có độ dài cố định. Hãy viết đủ để cho người không nhìn thấy ảnh biết ảnh thể hiện gì trong một cụm từ. Đặt các thông tin chi tiết như giá trong phần thân trang, không phải trong alt text."
+    },
+    {
+      "q": "Nếu video của tôi đã có trên YouTube, tôi có cần đưa chúng lên trang web của mình không?",
+      "a": "Video YouTube có thể được trích dẫn, nhưng khi đó nguồn hiển thị là trang YouTube. Nếu bạn muốn chính trang của mình là nguồn, hãy tạo trang video trên website với tóm tắt và bản ghi."
+    },
+    {
+      "q": "Video ít lượt xem có được trích dẫn không?",
+      "a": "Trong nghiên cứu của OtterlyAI, 40,83% video được trích dẫn có dưới 1.000 lượt xem. Việc nói rõ bằng văn bản video trả lời câu hỏi nào dường như quan trọng hơn lượt xem, dù không có gì đảm bảo sẽ được trích dẫn."
+    },
+    {
+      "q": "Tôi có nên ngừng làm Shorts không?",
+      "a": "Trong nghiên cứu của OtterlyAI, 94% lượt trích dẫn dành cho video độ dài thông thường, nhưng điều đó không có nghĩa Shorts là vô ích. Nếu mục tiêu là được AI trích dẫn, hãy ưu tiên video dài vài phút trả lời một câu hỏi, và dùng Shorts cho các mục đích khác."
+    },
+    {
+      "q": "VideoObject có giúp video của tôi xuất hiện trong câu trả lời của AI không?",
+      "a": "Điều đó không thể đảm bảo. VideoObject giúp Google hiểu video; cách các công cụ AI khác sử dụng nó không được công bố. Tóm tắt và bản ghi trong phần thân trang đến được với mọi công cụ AI một cách đáng tin cậy hơn."
+    }
+  ],
+  "relatedHeading": "Hướng dẫn liên quan",
+  "cta": {
+    "heading": "Giúp AI đọc được các trang nhiều hình ảnh và video",
+    "body": "Kiểm tra miễn phí, không cần đăng ký: nhập URL để xem tình trạng dữ liệu có cấu trúc, llms.txt và quyền truy cập của crawler AI. Trên WordPress, plugin miễn phí xuất dữ liệu có cấu trúc bao gồm cả ảnh đại diện của bạn.",
+    "label": "Kiểm tra khả năng AI đọc được miễn phí",
+    "href": "/check",
+    "secondary": {
+      "label": "Dùng thử plugin miễn phí",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT là nhãn hiệu của OpenAI; Claude của Anthropic; Perplexity của Perplexity AI; Google, Gemini và YouTube của Google LLC; Microsoft Copilot của Microsoft. WordPress là nhãn hiệu của WordPress Foundation và WooCommerce của Automattic. Các tên sản phẩm và nghiên cứu khác là nhãn hiệu của chủ sở hữu tương ứng. Nurevo không liên kết với hay được các công ty này xác nhận."
+}

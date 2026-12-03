@@ -1,0 +1,300 @@
+{
+  "title": "Pildid ja video AI-otsingus: alt-tekst ja transkriptsioon | Nurevo",
+  "description": "AI-otsing tugineb piltide ja videote ümber olevale tekstile: alt-tekst, pildiallkirjad, tabelid sisutekstis, video kokkuvõtted ja transkriptsioonid, YouTube'i peatükid.",
+  "h1": "Pildid ja video AI-otsingus: kuidas panna AI lugema alt-teksti, pildiallkirju ja videote transkriptsioone",
+  "lead": "Kui soovite, et ChatGPT, Perplexity või Google'i AI-funktsioonid kasutaksid seda, mida teie fotod ja videod näitavad, on põhireegel öelda see ka tekstina lehel. Google ütleb, et mõistab pilte alt-teksti, ümbritseva lehe ja masinnägemise abil koos, kuid teised AI-ettevõtted ei avalda, kui palju nad lehel olevaid pilte loevad. Ärge avaldage hinnakirju ega menüüsid ainult piltidena, andke tähenduslikele fotodele alt-tekst, mis ütleb, mida neil näha on, ning lisage iga olulise video juurde kokkuvõte ja transkriptsioon. OtterlyAI uuringus tsiteerisid YouTube'i videoid kõige sagedamini Perplexity ja Google'i AI-funktsioonid.",
+  "intro": [
+    "Kirjutatud 26. novembril 2026 (JST). Juhend on mõeldud neile, kes haldavad rohkete fotode ja videotega veebisaite, ning agentuuridele, kes neid ehitavad. Sees on WordPressi juhised ja käsureal tehtav kontroll.",
+    "AI-ettevõtted muudavad oma süsteeme ette teatamata ning AI vastused erinevad päeviti ja sõnastuse järgi. Need sammud valmistavad teie pildid ja videod lugemiseks ette; need ei taga, et ilmute AI vastustes."
+  ],
+  "sections": [
+    {
+      "heading": "Mida tippartiklid käsitlevad ja mis neist puudu jääb",
+      "paragraphs": [
+        "26. novembril 2026 lugesime nelja jaapani- ja seitset ingliskeelset artiklit, mis on kõrgel päringutele nagu „piltide ja videote optimeerimine AI-otsingu jaoks“ ja „YouTube'i AI-tsitaadid“: jaapani keeles [Uravation piltidest](https://uravation.com/llmo/gazo-alt-ai-search-design/) (uuendatud 5.09.2026), [Uravation videost](https://uravation.com/llmo/video-content-ai-search/) (uuendatud 5.09), [Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/) (uuendatud 10.07) ja [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/) (26.11); inglise keeles [Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852), [Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide), [Wistia](https://wistia.com/blog/optimize-videos-for-llms) (23.01), [iPullRank](https://ipullrank.com/ai-search-manual/youtube) (uuendatud 18.11), [AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide) (15.06) ja [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/) (23.09), lisaks OtterlyAI [algne uuring](https://otterly.ai/blog/youtube-ai-citation-study-2026/).",
+        "Need on üldjoontes ühel meelel, et AI loeb piltide ja videote ümber olevat teksti, mitte ei „näe“ neid, ning et transkriptsioonid on olulised. Mitu asja on õhukesed või puuduvad sootuks:"
+      ],
+      "table": {
+        "head": [
+          "Mis puudub",
+          "Mida see juhend lisab"
+        ],
+        "rows": [
+          [
+            "Osa „x korda suurema tõenäosusega tsiteeritud“ tüüpi arve on esitatud ilma meetodita",
+            "Ainult avaldatud meetodiga arvud (Google'i dokumentatsioon, OtterlyAI uuring üle 100 miljoni tsitaadiga) ja selge „pole teada“, kui midagi pole avaldatud"
+          ],
+          [
+            "YouTube ning oma saidi pildid ja videod aetakse segamini",
+            "Eraldi sammud teie saidi piltide, teie saidi videote ja YouTube'i jaoks"
+          ],
+          [
+            "Puuduvad juhised piltide kohta, mida väikeettevõtete saidid tegelikult kasutavad (hinnakirjad, menüüd, kaardid, tööde fotod)",
+            "Tabel selle kohta, mis kuulub iga pilditüübi puhul alt-teksti ja mis sisuteksti"
+          ],
+          [
+            "Puuduvad WordPressi üksikasjad",
+            "Sammud meediateegi, Pildi-ploki, Manustamise ploki ja tõstetud pildi jaoks ning kood VideoObjecti lisamiseks"
+          ],
+          [
+            "Puudub viis tulemust kontrollida",
+            "Käsud, mis leiavad puuduva alt-teksti ja faktid, mis on ainult piltide sees"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Vastus: mida AI piltidest ja videost kätte saab (niipalju kui teada)",
+      "table": {
+        "head": [
+          "Mis on teada",
+          "Allikas",
+          "Mida oma saidil teha"
+        ],
+        "rows": [
+          [
+            "Google mõistab pilte alt-teksti, masinnägemise ja lehe sisu abil koos ning nimetab alt-teksti kõige olulisemaks pildi metaandmeks",
+            "[Google: Piltide SEO parimad tavad](https://developers.google.com/search/docs/appearance/google-images) (uuendatud 2.03.2026)",
+            "Andke tähenduslikele piltidele alt-tekst, mis ütleb, mida neil näha on"
+          ],
+          [
+            "Google leiab pildid <img> elemendi src-atribuudist; CSS-i taustapilte ta ei indekseeri",
+            "Sama leht",
+            "Ärge pange olulisi fotosid CSS-i taustaks"
+          ],
+          [
+            "ChatGPT, Claude'i ja Perplexity peamised roomajad ei käivita JavaScripti. CSS-i ::before/::after abil joonistatud teksti ei lugenud ükski kuuest testitud assistendist",
+            "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (detsember 2024), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (märts 2026)",
+            "Ärge hoidke fakte hilja laadivates galeriides ega kaunistustes"
+          ],
+          [
+            "Seda, kas ChatGPT või Perplexity loevad otsingu ajal lehe piltide sees olevat teksti, nende dokumentatsioon ei kirjelda",
+            "(ei leidu ühegi teenusepakkuja dokumentatsioonis)",
+            "Eeldage, et piltides olevat teksti ei loeta; korrake hindu, aegu ja tingimusi sisutekstis"
+          ],
+          [
+            "Google leiab video, mis on paigutatud elemendiga <video>, <embed>, <iframe> või <object>, ning soovitab vaatamislehte, mille peamine eesmärk on üks video",
+            "[Google: Video SEO parimad tavad](https://developers.google.com/search/docs/appearance/video)",
+            "Andke olulistele videotele oma leht"
+          ],
+          [
+            "Enamik YouTube'i tsitaate tuli Perplexityst (38,7%), Google AI Overviewsist (36,6%) ja AI Mode'ist (19,6%); ChatGPT osa oli 4,4%",
+            "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/) (2.03.2026; kuus AI-tööriista, 30 päeva, üle 100 miljoni tsitaadi)",
+            "Kirjutage põhipunktid kirjeldusse ka YouTube'is"
+          ]
+        ]
+      },
+      "after": [
+        "Lühidalt: ainus asi, mille iga AI-tööriist usaldusväärselt kätte saab, on tekst teie lehe algses HTML-is. Käsitlege pilte ja videoid selle teksti toena."
+      ]
+    },
+    {
+      "heading": "Pildid teie saidil: mis kuulub alt-teksti ja mis sisuteksti",
+      "paragraphs": [
+        "Iga pilt ei vaja pikka alt-teksti. Jätke dekoratiivsed pildid tühjaks (alt=\"\") ja andke tähenduslikele piltidele lühike kirjeldus sellest, mida neil näha on. Faktid, millega soovite, et AI vastaks, näiteks hinnad ja lahtiolekuajad, kuuluvad sisuteksti, mitte alt-teksti."
+      ],
+      "table": {
+        "head": [
+          "Pildi tüüp",
+          "Alt-tekst (näide)",
+          "Kirjutage ka sisuteksti"
+        ],
+        "rows": [
+          [
+            "Hinnakiri või menüü pildina",
+            "„Juukselõikuse ja värvimise hinnakiri (koos käibemaksuga)“: mis tabel see on",
+            "Kogu tabeli sisu. WordPressis kasutage Tabeli-plokki"
+          ],
+          [
+            "Toote- või toidufotod",
+            "„Hooajaliste köögiviljadega lõunataldrik ja supp“",
+            "Nimi, hind, portsjoni suurus, allergeenid"
+          ],
+          [
+            "Tööde või portfoolio fotod",
+            "„30 aastat vana maja, vannituba pärast moodulvannitoaga asendamist“",
+            "Mida tehti, kui kaua see aega võttis, ligikaudne maksumus, piirkond"
+          ],
+          [
+            "Kaart või teejuhise graafika",
+            "„Jalgsitee jaama idapoolsest väljapääsust poeni“",
+            "Aadress, teejuhised jaamast, parkimiskohtade arv ja asukoht"
+          ],
+          [
+            "Diagrammid ja joonised",
+            "„Diagramm, mis võrdleb päringuid 2025. ja 2026. aastal“",
+            "Diagrammi arvud tekstina või tabelina koos allika ja perioodiga"
+          ],
+          [
+            "Töötajate või omaniku fotod",
+            "„Dr Jane Smith, kliiniku juhataja“",
+            "Nimi, kvalifikatsioon, taust ([isikuprofiili lehed](/guide/person-profile-page-ai-search))"
+          ],
+          [
+            "Logo",
+            "Ettevõtte või poe nimi",
+            "(piisab, kui nimi on sisutekstis ja struktureeritud andmetes)"
+          ],
+          [
+            "Dekoratiivsed, tausta- või eralduspildid",
+            "Jätke tühjaks (alt=\"\")",
+            "Mitte midagi"
+          ]
+        ]
+      },
+      "after": [
+        "Alt-tekst on ka see, mida ekraanilugeja kasutajad kuulevad. Kirjutage lause, mis ütleb fotot mitte nägevale inimesele, mida sellel näha on, mitte märksõnade loetelu. Google toob ka märksõnadega üle külvatud alt-teksti halva näitena ([Google: Piltide SEO](https://developers.google.com/search/docs/appearance/google-images))."
+      ]
+    },
+    {
+      "heading": "Muud piltidega seotud korrastamist vajavad asjad",
+      "list": [
+        "Pildiallkirjad: foto all olevat lauset loetakse lehe osana. Tööde foto puhul lisage fakte, näiteks „5 päeva objektil, umbes 6000 USD koos käibemaksuga“.",
+        "Failinimed: kasutage nimesid, mis ütlevad, mis pilt see on, näiteks bathroom-unit-after.jpg, mitte IMG_0023.jpg (ka Google soovitab kirjeldavaid failinimesid).",
+        "Paigutage selgitav tekst pildi lähedale: Google ütleb, et kasutab ka pildiallkirju ja pildi ümber olevat teksti.",
+        "Lehe peapilt: Google ütleb, et valib esindava pildi og:image'i või struktureeritud andmete põhjal. Valige foto, mis näitab sisu, mitte logo ega tekstirohke graafika.",
+        "Vormingud: Google toetab vorminguid BMP, GIF, JPEG, PNG, WebP, SVG ja AVIF. Kui kasutate srcset'i või picture'it, jätke varuks tavaline src."
+      ]
+    },
+    {
+      "heading": "Video teie saidil: pange lehele kokkuvõte ja transkriptsioon",
+      "paragraphs": [
+        "YouTube'i video manustamine ei too selle subtiitreid ega kirjeldust teie lehe HTML-i. Manus on iframe ja sisu asub YouTube'i lehel. Kui soovite, et video faktid oleksid teie enda lehel loetavad, kirjutage need video alla."
+      ],
+      "list": [
+        "Andke olulistele videotele (mida esimesel külastusel oodata, kuidas protseduur või töö käib, kuidas toodet kasutada) oma leht. Google nimetab lehte, mille peamine eesmärk on näidata üht videot, vaatamisleheks ja soovitab selliseid luua; blogipostitus, mis arutleb manustatud video üle, ei ole vaatamisleht ([Google: Video SEO](https://developers.google.com/search/docs/appearance/video)).",
+        "Kirjutage video alla kolme- kuni viierealine kokkuvõte: videos mainitud hinnad, ajad, kellele see on mõeldud ja võimalikud hoiatused.",
+        "Lisage selle alla transkriptsioon. Võite alustada YouTube'i automaatsetest subtiitritest, kuid parandage alati valesti kuuldud nimed, tootenimed ja arvud. Kui see on pikk, võite panna selle Üksikasjade plokki; selle sees olev tekst on ikkagi HTML-is ([AI-roomajad ja JavaScript](/guide/ai-crawlers-javascript-rendering)).",
+        "Kui video näitab ekraanil hindu või telefoninumbreid, kontrollige, et need numbrid oleksid ka sisutekstis. Eeldage, et ekraanil olevat teksti ei loeta.",
+        "Lisage VideoObjecti struktureeritud andmed. Google nõuab omadusi name, thumbnailUrl ja uploadDate ning soovitab muu hulgas omadusi description, duration ja embedUrl ([Google: Video struktureeritud andmed](https://developers.google.com/search/docs/appearance/structured-data/video)). Google soovitab struktureeritud andmeid ka siis, kui kasutate kolmanda osapoole mängijat, näiteks YouTube'i.",
+        "Võtmehetkedele viitamiseks kasutage Clipi struktureeritud andmeid või ajatempleid YouTube'i kirjelduses. Google toetab Clipi kõigis otsingukeeltes ja YouTube'i kirjelduse ajatemplid töötavad kõigis keeltes."
+      ]
+    },
+    {
+      "heading": "Videod YouTube'is: kirjeldused ja peatükid",
+      "paragraphs": [
+        "OtterlyAI analüüsis üle 100 miljoni tsitaadi, mis koguti 30 päeva jooksul ChatGPT-st, AI Overviewsist, AI Mode'ist, Perplexityst, Copilotist ja Geminist, ning võttis kokku mustrid selle kohta, kuidas YouTube'i videoid tsiteeritakse ([OtterlyAI: The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/), 2. märts 2026)."
+      ],
+      "table": {
+        "head": [
+          "Tulemus",
+          "Arv"
+        ],
+        "rows": [
+          [
+            "Tavavideote ja Shortside osakaal tsiteeritud YouTube'i üksustest",
+            "94% vs 5,7%"
+          ],
+          [
+            "Tsiteeritud videote pikkus",
+            "10–20 min 32,1%, 5–10 min 26,1%, üle 20 min 17,6%"
+          ],
+          [
+            "Vaatamiste ja tellijate korrelatsioon tsiteerimissagedusega",
+            "r = -0,03 mõlemal (peaaegu puudub)"
+          ],
+          [
+            "Kirjelduse pikkuse korrelatsioon tsiteerimissagedusega",
+            "r = 0,31 (nõrk kuni mõõdukas)"
+          ],
+          [
+            "Tsiteeritud videod, millel oli alla 1000 vaatamise",
+            "40,83%"
+          ],
+          [
+            "Kus ajatempliga tsitaadid esinesid",
+            "Ainult Google'is (AI Overviews 73%, AI Mode 27%)"
+          ]
+        ]
+      },
+      "after": [
+        "Autorid märgivad, et korrelatsioon ei ole põhjuslikkus ning et kuna nad uurisid ainult juba tsiteeritud videoid, kirjeldavad tulemused pigem korduvat tsiteerimist kui esmast valikut. Siiski tuleneb neist kaks tööeeldust: väikeettevõtete vähe vaadatud videoid võidakse tsiteerida ning kirjeldustekst võib olla kasulik signaal.",
+        "Kirjutage kirjeldusse küsimus, millele video vastab, ja vastuse põhipunktid, faktid nagu teie nimi, piirkond ja hinnad ning teie saidi vastava lehe URL. Peatükkide puhul järgige YouTube'i reegleid: esimene ajatempel on 00:00, neid on vähemalt kolm kasvavas järjekorras ja iga peatükk on vähemalt 10 sekundit pikk ([YouTube'i abi: Videopeatükid](https://support.google.com/youtube/answer/9884579?hl=en)). Ärge jätke automaatseid subtiitreid nii, nagu need on; parandage nimed ja arvud."
+      ]
+    },
+    {
+      "heading": "WordPressi sammud",
+      "list": [
+        "Alt-tekst: avage pilt meediateegis ja täitke väli „Alternatiivtekst“. Sama väli on Pildi-ploki seadetes külgribal. Jätke dekoratiivsed pildid tühjaks.",
+        "Pildiallkirjad: kirjutage Pildi-ploki valikuga „Lisa pildiallkiri“ pildi alla üks faktilause.",
+        "Hinnakirjad ja menüüd: kui avaldate tabeli pildina, kirjutage sama sisu ka Tabeli-plokki. Pildi võite alles jätta.",
+        "Video: paigutage YouTube Manustamise plokiga (YouTube), seejärel lisage kokkuvõte Lõigu-plokki ja transkriptsioon Üksikasjade plokki või lõikudena selle alla.",
+        "Tõstetud pilt: määrake postitustele ja lehtedele tõstetud pilt, mis näitab sisu. Tasuta pistikprogramm [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) lisab tõstetud pildi omadusena image selle lehe struktureeritud andmetesse (WebPage või BlogPosting) ning WooCommerce'i toodetele toote peapildi.",
+        "VideoObject: Nurevo AEO ei väljasta VideoObjecti iseseisvalt. Videolehele selle lisamiseks kasutage arendajafiltrit webmcp_canary_schema_graph nagu allpool. See töötab koos Yoast SEO, Rank Mathi, AIOSEO, SEO SIMPLE PACKi ja VK All in One Expansion Unitiga ilma struktureeritud andmeid dubleerimata. Kui mõni video- või SEO-pistikprogramm juba väljastab VideoObjecti, ärge lisage teist."
+      ],
+      "code": "<?php\n// Lisa VideoObject lehele (ID 123), millel video asub.\n// Pange see alamteema functions.php faili või väikesesse pistikprogrammi.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => 'Teie esimene külastus: konsultatsioonist valmis tulemuseni (6 min)',\n        'description'  => 'Kuidas toimivad broneerimine, ajakava ja maksmine ning mida hind sisaldab.',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+      "after": [
+        "Muutke pealkiri, kirjeldus, pisipildi URL, üleslaadimise kuupäev ja kestus (PT6M30S tähendab 6 minutit 30 sekundit) vastavaks tegelikule videole. Seejärel veenduge, et VideoObject on lehe lähtekoodis, ja kontrollige seda Google'i rikkalike tulemuste testis (Rich Results Test)."
+      ]
+    },
+    {
+      "heading": "Kuidas kontrollida",
+      "paragraphs": [
+        "Lehe pilte ja teksti saab kontrollida terminalist. Proovige seda piltiderohketel lehtedel, nagu hinnakirjad ja menüüd."
+      ],
+      "code": "# 1) Loe kokku lehe pildid, millel puudub alt või on tühi alt\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) Kasutusel olevate alt-tekstide loend (otsi \"image1\", \"IMG_0023\" ja muud sarnast)\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) Kas piltides olevad hinnad ja ajad on ka sisutekstis?\nfor WORD in 'Haircut $45' 'Last booking 7pm' '3 parking spaces'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) Kas videolehel on kokkuvõte, transkriptsioon ja VideoObject?\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+      "after": [
+        "Kui paljudel piltidel puudub alt, lisage alt-tekst meediateegis. Tühi alt sobib dekoratiivsetele piltidele. Faktid, mille 3. samm märgib kui MISSING, on tõenäoliselt ainult piltide või video sees, seega lisage need sisuteksti.",
+        "Ilma käsureata saate avada lehe, teha paremklõpsu, valida „Kuva lehe lähtekood“ ja otsida oma hindu või lahtiolekuaegu klahvidega Ctrl+F (Macis Command+F). Teksti, mis on ainult pildi sees, sealt ei leita.",
+        "Pärast parandamist esitage AI-tööriistadele samad küsimused ja jälgige muutusi. Ärge tehke järeldusi ühe vastuse põhjal; korrake samu küsimusi eri päevadel ([kuidas mõõta AI-nähtavust](/guide/measure-ai-visibility)). Nurevo Pro mõõdab, kas ilmute AI vastustes (praegu Perplexitys, beetaversioonis)."
+      ]
+    },
+    {
+      "heading": "Kontrollnimekiri",
+      "list": [
+        "Kõik hinnakirja-, menüü- ja lahtiolekuaegade piltide sisu on ka sisutekstis tekstina (tabelina)",
+        "Tähenduslikel piltidel on lühike alt-tekst, mis ütleb, mida neil näha on",
+        "Dekoratiivsetel piltidel on tühi alt",
+        "Alt-tekst ei ole märksõnade loetelu",
+        "Tööde ja portfoolio fotodel on faktidega pildiallkirjad",
+        "Olulised fotod ei ole ainult CSS-i taustades ega hilja laadivates galeriides",
+        "Olulistel videotel on oma leht, mille sisutekstis on kokkuvõte ja transkriptsioon",
+        "Videotes ekraanil näidatud hinnad ja telefoninumbrid on ka sisutekstis",
+        "Videolehtedel on VideoObject (name, thumbnailUrl, uploadDate)",
+        "YouTube'i kirjeldustes on põhipunktid ja teie lehe URL ning peatükid järgivad reegleid"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Kas ChatGPT ja Perplexity loevad lehe piltide sees olevat teksti?",
+      "a": "Nende dokumentatsioon seda ei ütle, seega pole see teada. ChatGPT oskab lugeda pilti, mille talle saadate, kuid see, kas ta loeb otsides lehtedel olevaid pilte, on eraldi küsimus. Eeldage, et ei loe, ja kirjutage hinnad, lahtiolekuajad ja muud faktid sisuteksti."
+    },
+    {
+      "q": "Kas igal pildil peaks olema alt-tekst?",
+      "a": "Andke see tähenduslikele piltidele ja jätke dekoratiivsed tühjaks. Iga pildi täitmine segab ekraanilugeja kasutajaid ja teeb olulised kirjeldused raskemini leitavaks."
+    },
+    {
+      "q": "Kui pikk peaks alt-tekst olema?",
+      "a": "Kindlat pikkust pole. Tehke see piisavalt pikk, et öelda fotot mitte nägevale inimesele ühe fraasiga, mida sellel näha on. Kirjutage üksikasjalikud faktid, näiteks hinnad, sisuteksti, mitte alt-teksti."
+    },
+    {
+      "q": "Kui mu videod on YouTube'is, kas mul on neid vaja ka oma saidil?",
+      "a": "YouTube'i videoid võidakse tsiteerida, kuid siis näidatakse allikana YouTube'i lehte. Kui soovite, et allikaks oleks teie enda leht, looge oma saidile videoleht koos kokkuvõtte ja transkriptsiooniga."
+    },
+    {
+      "q": "Kas vähe vaadatud videoid võidakse tsiteerida?",
+      "a": "OtterlyAI uuringus oli 40,83% tsiteeritud videotest alla 1000 vaatamise. Tekstis selgeks tegemine, millisele küsimusele video vastab, näib olevat olulisem kui vaatamised, kuigi miski ei taga tsiteerimist."
+    },
+    {
+      "q": "Kas peaksin Shortside tegemise lõpetama?",
+      "a": "OtterlyAI uuringus läks 94% tsitaatidest tavapikkusega videotele, kuid see ei muuda Shortse mõttetuks. Kui eesmärk on AI-tsitaadid, eelistage mõneminutilisi videoid, mis vastavad küsimusele, ja kasutage Shortse muudel eesmärkidel."
+    },
+    {
+      "q": "Kas VideoObject viib mu video AI vastustesse?",
+      "a": "Seda ei saa tagada. VideoObject aitab Google'il videot mõista; kuidas teised AI-tööriistad seda kasutavad, pole avaldatud. Kokkuvõte ja transkriptsioon sisutekstis jõuavad iga AI-tööriistani usaldusväärsemalt."
+    }
+  ],
+  "relatedHeading": "Seotud juhendid",
+  "cta": {
+    "heading": "Muutke piltide- ja videorohked lehed AI jaoks loetavaks",
+    "body": "Tasuta kontroll ei nõua registreerumist: sisestage URL ja vaadake struktureeritud andmete, llms.txt ja AI-roomajate juurdepääsu olukorda. WordPressis väljastab tasuta pistikprogramm struktureeritud andmed, mis sisaldavad teie tõstetud pilte.",
+    "label": "Kontrolli AI-loetavust tasuta",
+    "href": "/check",
+    "secondary": {
+      "label": "Proovi tasuta pistikprogrammi",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT on OpenAI kaubamärk; Claude on Anthropicu, Perplexity on Perplexity AI, Google, Gemini ja YouTube on Google LLC ning Microsoft Copilot on Microsofti kaubamärk. WordPress on WordPress Foundationi ja WooCommerce on Automatticu kaubamärk. Teised toote- ja uuringunimed on nende vastavate omanike kaubamärgid. Nurevo ei ole nende ettevõtetega seotud ega nende poolt heaks kiidetud."
+}

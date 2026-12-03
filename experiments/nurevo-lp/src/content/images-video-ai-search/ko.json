@@ -1,0 +1,300 @@
+{
+  "title": "AI 검색 속 이미지와 동영상: 대체 텍스트와 스크립트 | Nurevo",
+  "description": "AI 검색은 이미지와 동영상 주변의 텍스트에 의존합니다. 대체 텍스트, 캡션, 본문 표, 동영상 요약과 스크립트, YouTube 설명과 챕터, VideoObject를 다룹니다.",
+  "h1": "AI 검색 속 이미지와 동영상: 대체 텍스트, 캡션, 동영상 스크립트를 AI가 읽게 하는 방법",
+  "lead": "ChatGPT, Perplexity, Google의 AI 기능이 사진과 동영상에 담긴 내용을 활용하길 원한다면, 기본 원칙은 페이지에 텍스트로도 적어 두는 것입니다. Google은 대체 텍스트, 주변 페이지, 컴퓨터 비전을 함께 사용해 이미지를 이해한다고 밝히지만, 다른 AI 회사들은 페이지의 이미지를 어디까지 읽는지 공개하지 않습니다. 가격표나 메뉴를 이미지로만 올리지 말고, 의미 있는 사진에는 무엇을 보여 주는지 설명하는 대체 텍스트를 달고, 중요한 동영상마다 옆에 요약과 스크립트를 두세요. OtterlyAI의 연구에서 YouTube 동영상을 가장 많이 인용한 것은 Perplexity와 Google의 AI 기능이었습니다.",
+  "intro": [
+    "2026년 11월 26일(일본 시간) 작성. 사진과 동영상이 많은 사이트를 운영하는 분과 그런 사이트를 제작하는 에이전시를 위한 글입니다. WordPress 설정 방법과 명령줄 점검 방법을 포함합니다.",
+    "AI 회사는 예고 없이 시스템을 바꾸며, AI 답변은 날짜와 질문 표현에 따라 달라집니다. 여기 나온 단계는 이미지와 동영상이 읽히도록 준비하는 것이며, AI 답변에 노출된다는 보장은 아닙니다."
+  ],
+  "sections": [
+    {
+      "heading": "상위 글들이 다루는 것과 놓치는 것",
+      "paragraphs": [
+        "2026년 11월 26일, \"AI 검색을 위한 이미지·동영상 최적화\", \"YouTube AI 인용\" 같은 검색어에서 상위에 오른 일본어 글 4개와 영어 글 7개를 읽었습니다. 일본어: [Uravation 이미지 편](https://uravation.com/llmo/gazo-alt-ai-search-design/)(2026년 9월 5일 업데이트), [Uravation 동영상 편](https://uravation.com/llmo/video-content-ai-search/)(9월 5일 업데이트), [Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/)(7월 10일 업데이트), [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/)(11월 26일). 영어: [Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852), [Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide), [Wistia](https://wistia.com/blog/optimize-videos-for-llms)(1월 23일), [iPullRank](https://ipullrank.com/ai-search-manual/youtube)(11월 18일 업데이트), [AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide)(6월 15일), [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/)(9월 23일). 여기에 OtterlyAI의 [원본 연구](https://otterly.ai/blog/youtube-ai-citation-study-2026/)도 함께 살펴봤습니다.",
+        "이 글들은 대체로 AI가 이미지와 동영상을 '보는' 것이 아니라 그 주변의 텍스트를 읽으며, 스크립트가 중요하다는 데 의견이 일치합니다. 하지만 부족하거나 빠진 부분이 몇 가지 있습니다."
+      ],
+      "table": {
+        "head": [
+          "빠진 것",
+          "이 가이드가 더하는 것"
+        ],
+        "rows": [
+          [
+            "\"인용될 가능성이 x배 높다\"는 일부 수치에 방법론이 없음",
+            "방법이 공개된 수치(Google 문서, 1억 건 이상의 인용을 분석한 OtterlyAI 연구)만 사용하고, 공개된 정보가 없는 곳은 \"알려지지 않음\"으로 명시"
+          ],
+          [
+            "YouTube와 자사 사이트의 이미지·동영상을 섞어서 다룸",
+            "자사 사이트 이미지, 자사 사이트 동영상, YouTube별로 단계를 나눔"
+          ],
+          [
+            "소규모 사업자 사이트가 실제로 쓰는 이미지(가격표, 메뉴, 지도, 시공 사례 사진)에 대한 안내가 없음",
+            "이미지 종류별로 대체 텍스트에 쓸 것과 본문에 쓸 것을 정리한 표"
+          ],
+          [
+            "WordPress 관련 구체적인 방법이 없음",
+            "미디어 라이브러리, 이미지 블록, 임베드 블록, 대표 이미지 설정 방법과 VideoObject 추가 코드"
+          ],
+          [
+            "결과를 확인하는 방법이 없음",
+            "누락된 대체 텍스트와 이미지 안에만 있는 정보를 찾는 명령어"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "결론: AI가 이미지와 동영상에서 얻는 것(알려진 범위에서)",
+      "table": {
+        "head": [
+          "알려진 사실",
+          "출처",
+          "사이트에서 할 일"
+        ],
+        "rows": [
+          [
+            "Google은 대체 텍스트, 컴퓨터 비전, 페이지 콘텐츠를 함께 사용해 이미지를 이해하며, 대체 텍스트를 가장 중요한 이미지 메타데이터라고 설명함",
+            "[Google: 이미지 SEO 권장사항](https://developers.google.com/search/docs/appearance/google-images)(2026년 3월 2일 업데이트)",
+            "의미 있는 이미지에 무엇을 보여 주는지 설명하는 대체 텍스트 달기"
+          ],
+          [
+            "Google은 <img>의 src에서 이미지를 찾으며, CSS 배경 이미지는 색인하지 않음",
+            "같은 페이지",
+            "중요한 사진을 CSS 배경에 넣지 않기"
+          ],
+          [
+            "ChatGPT, Claude, Perplexity의 주요 크롤러는 JavaScript를 실행하지 않음. CSS ::before/::after로 그린 텍스트는 테스트한 6개 어시스턴트 중 어느 것도 읽지 못함",
+            "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)(2024년 12월), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website)(2026년 3월)",
+            "핵심 정보를 늦게 로드되는 갤러리나 장식 요소 안에만 두지 않기"
+          ],
+          [
+            "ChatGPT나 Perplexity가 검색할 때 페이지 이미지 속 텍스트를 읽는지는 문서에 설명되어 있지 않음",
+            "(어느 업체 문서에서도 찾을 수 없음)",
+            "이미지 속 텍스트는 읽히지 않는다고 가정하고, 가격·시간·조건을 본문에 다시 적기"
+          ],
+          [
+            "Google은 <video>, <embed>, <iframe>, <object>로 넣은 동영상을 찾으며, 동영상 하나가 주된 콘텐츠인 시청 페이지를 권장함",
+            "[Google: 동영상 SEO 권장사항](https://developers.google.com/search/docs/appearance/video)",
+            "중요한 동영상에는 전용 페이지 만들기"
+          ],
+          [
+            "YouTube 인용 대부분은 Perplexity(38.7%), Google AI Overviews(36.6%), AI Mode(19.6%)에서 나왔고, ChatGPT는 4.4%",
+            "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/)(2026년 3월 2일, AI 도구 6개, 30일, 인용 1억 건 이상)",
+            "YouTube에서도 설명란에 핵심 내용 적기"
+          ]
+        ]
+      },
+      "after": [
+        "요컨대 모든 AI 도구가 확실히 가져가는 것은 페이지의 초기 HTML에 있는 텍스트뿐입니다. 이미지와 동영상은 그 텍스트를 보조하는 것으로 생각하세요."
+      ]
+    },
+    {
+      "heading": "자사 사이트의 이미지: 대체 텍스트에 쓸 것과 본문에 쓸 것",
+      "paragraphs": [
+        "모든 이미지에 긴 대체 텍스트가 필요한 것은 아닙니다. 장식용 이미지는 비워 두고(alt=\"\"), 의미 있는 이미지에는 무엇을 보여 주는지 짧게 설명하세요. 가격이나 영업시간처럼 AI가 답변에 쓰길 바라는 정보는 대체 텍스트가 아니라 본문에 적어야 합니다."
+      ],
+      "table": {
+        "head": [
+          "이미지 종류",
+          "대체 텍스트(예시)",
+          "본문에도 적을 것"
+        ],
+        "rows": [
+          [
+            "이미지로 된 가격표나 메뉴",
+            "\"커트·염색 가격표(부가세 포함)\": 어떤 표인지",
+            "표의 모든 내용. WordPress에서는 표 블록 사용"
+          ],
+          [
+            "상품 또는 요리 사진",
+            "\"제철 채소 런치 플레이트와 수프\"",
+            "이름, 가격, 양, 알레르기 유발 성분"
+          ],
+          [
+            "시공 사례 또는 포트폴리오 사진",
+            "\"지은 지 30년 된 주택, 조립식 욕실로 교체한 뒤의 욕실\"",
+            "작업 내용, 소요 기간, 대략적인 비용, 지역"
+          ],
+          [
+            "지도 또는 찾아오는 길 그림",
+            "\"역 동쪽 출구에서 매장까지 걷는 경로\"",
+            "주소, 역에서 오는 길, 주차 공간 수와 위치"
+          ],
+          [
+            "차트와 도표",
+            "\"2025년과 2026년 문의 건수 비교 차트\"",
+            "차트의 수치를 텍스트나 표로, 출처와 기간 포함"
+          ],
+          [
+            "직원 또는 대표 사진",
+            "\"Jane Smith 원장\"",
+            "이름, 자격, 경력([인물 프로필 페이지](/guide/person-profile-page-ai-search))"
+          ],
+          [
+            "로고",
+            "회사명 또는 매장명",
+            "(본문과 구조화 데이터에 이름이 있으면 충분)"
+          ],
+          [
+            "장식, 배경, 구분선 이미지",
+            "비워 두기(alt=\"\")",
+            "없음"
+          ]
+        ]
+      },
+      "after": [
+        "대체 텍스트는 스크린 리더 사용자가 듣는 내용이기도 합니다. 키워드 나열이 아니라, 사진을 볼 수 없는 사람에게 무엇이 담겼는지 알려 주는 문장으로 쓰세요. Google도 키워드를 채워 넣은 대체 텍스트를 나쁜 예로 들고 있습니다([Google: 이미지 SEO](https://developers.google.com/search/docs/appearance/google-images))."
+      ]
+    },
+    {
+      "heading": "이미지와 관련해 정리할 그 밖의 사항",
+      "list": [
+        "캡션: 사진 아래의 한 문장은 페이지의 일부로 읽힙니다. 시공 사례 사진이라면 \"공사 기간 5일, 부가세 포함 약 $6,000\" 같은 사실을 넣으세요.",
+        "파일 이름: IMG_0023.jpg 대신 bathroom-unit-after.jpg처럼 이미지 내용을 알 수 있는 이름을 쓰세요(Google도 설명적인 파일 이름을 권장합니다).",
+        "설명 텍스트를 이미지 가까이에 두기: Google은 캡션과 이미지 주변 텍스트도 활용한다고 밝힙니다.",
+        "페이지의 대표 이미지: Google은 og:image나 구조화 데이터에서 대표 이미지를 고른다고 설명합니다. 로고나 글자가 많은 이미지가 아니라 내용을 보여 주는 사진을 지정하세요.",
+        "형식: Google은 BMP, GIF, JPEG, PNG, WebP, SVG, AVIF를 지원합니다. srcset이나 picture를 쓸 때는 일반 src를 대체용으로 남겨 두세요."
+      ]
+    },
+    {
+      "heading": "자사 사이트의 동영상: 페이지에 요약과 스크립트 넣기",
+      "paragraphs": [
+        "YouTube 동영상을 임베드해도 그 자막이나 설명이 내 페이지의 HTML에 들어가지는 않습니다. 임베드는 iframe이며, 콘텐츠는 YouTube 페이지에 있습니다. 동영상 속 정보를 내 페이지에서 읽히게 하려면 동영상 아래에 적어 두세요."
+      ],
+      "list": [
+        "중요한 동영상(첫 방문 흐름, 시술이나 작업 진행 방식, 제품 사용법)에는 전용 페이지를 만드세요. Google은 동영상 하나를 보여 주는 것이 주목적인 페이지를 시청 페이지라 부르며 만들 것을 권장합니다. 임베드한 동영상을 다루는 블로그 글은 시청 페이지가 아닙니다([Google: 동영상 SEO](https://developers.google.com/search/docs/appearance/video)).",
+        "동영상 아래에 3~5줄 요약을 쓰세요. 동영상에서 언급하는 가격, 소요 시간, 대상, 주의사항을 담습니다.",
+        "그 아래에 스크립트를 추가하세요. YouTube 자동 자막에서 시작해도 되지만, 잘못 들린 이름, 제품명, 숫자는 반드시 고치세요. 길다면 세부 정보(Details) 블록에 넣어도 됩니다. 그 안의 텍스트도 HTML에 들어 있습니다([AI 크롤러와 JavaScript](/guide/ai-crawlers-javascript-rendering)).",
+        "동영상 화면에 가격이나 전화번호가 나온다면 그 숫자가 본문에도 있는지 확인하세요. 화면 속 텍스트는 읽히지 않는다고 가정하세요.",
+        "VideoObject 구조화 데이터를 추가하세요. Google은 name, thumbnailUrl, uploadDate를 필수로 하고 description, duration, embedUrl 등을 권장합니다([Google: 동영상 구조화 데이터](https://developers.google.com/search/docs/appearance/structured-data/video)). YouTube 같은 외부 플레이어를 쓰는 경우에도 구조화 데이터를 권장합니다.",
+        "핵심 장면을 가리키려면 Clip 구조화 데이터나 YouTube 설명란의 타임스탬프를 쓰세요. Google은 모든 검색 언어에서 Clip을 지원하며, YouTube 설명란 타임스탬프도 모든 언어에서 작동합니다."
+      ]
+    },
+    {
+      "heading": "YouTube의 동영상: 설명란과 챕터",
+      "paragraphs": [
+        "OtterlyAI는 ChatGPT, AI Overviews, AI Mode, Perplexity, Copilot, Gemini에서 30일 동안 수집한 1억 건 이상의 인용을 분석해 YouTube 동영상이 인용되는 패턴을 정리했습니다([OtterlyAI: The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/), 2026년 3월 2일)."
+      ],
+      "table": {
+        "head": [
+          "발견",
+          "수치"
+        ],
+        "rows": [
+          [
+            "인용된 YouTube 항목 중 일반 동영상과 Shorts의 비율",
+            "94% 대 5.7%"
+          ],
+          [
+            "인용된 동영상의 길이",
+            "10-20분 32.1%, 5-10분 26.1%, 20분 초과 17.6%"
+          ],
+          [
+            "조회수·구독자 수와 인용 빈도의 상관관계",
+            "둘 다 r = -0.03(거의 없음)"
+          ],
+          [
+            "설명란 길이와 인용 빈도의 상관관계",
+            "r = 0.31(약함~보통)"
+          ],
+          [
+            "조회수 1,000회 미만인 인용 동영상",
+            "40.83%"
+          ],
+          [
+            "타임스탬프가 붙은 인용이 나타난 곳",
+            "Google만(AI Overviews 73%, AI Mode 27%)"
+          ]
+        ]
+      },
+      "after": [
+        "저자들은 상관관계가 인과관계는 아니며, 이미 인용된 동영상만 연구했기 때문에 결과는 처음 선택되는 과정보다 반복 인용을 더 잘 설명한다고 밝힙니다. 그래도 두 가지 실무적 가정은 세울 수 있습니다. 소규모 사업자의 조회수 낮은 동영상도 인용될 수 있고, 설명란 텍스트가 유용한 신호가 될 수 있다는 것입니다.",
+        "설명란에는 동영상이 답하는 질문과 답의 핵심, 상호·지역·가격 같은 사실, 그리고 사이트에서 대응하는 페이지의 URL을 적으세요. 챕터는 YouTube 규칙을 따르세요. 첫 타임스탬프는 00:00, 오름차순으로 최소 3개, 각 챕터는 최소 10초입니다([YouTube 고객센터: 동영상 챕터](https://support.google.com/youtube/answer/9884579?hl=en)). 자동 자막을 그대로 두지 말고 이름과 숫자를 고치세요."
+      ]
+    },
+    {
+      "heading": "WordPress 설정 방법",
+      "list": [
+        "대체 텍스트: 미디어 라이브러리에서 이미지를 열고 \"대체 텍스트\"를 입력하세요. 같은 항목이 이미지 블록의 사이드바 설정에도 있습니다. 장식용 이미지는 비워 두세요.",
+        "캡션: 이미지 블록의 \"캡션 추가\"로 이미지 아래에 사실을 담은 한 문장을 쓰세요.",
+        "가격표와 메뉴: 표를 이미지로 올린다면 같은 내용을 표 블록으로도 작성하세요. 이미지는 그대로 두어도 됩니다.",
+        "동영상: 임베드 블록(YouTube)으로 동영상을 넣고, 그 아래에 문단 블록으로 요약을, 세부 정보 블록이나 문단으로 스크립트를 추가하세요.",
+        "대표 이미지: 글과 페이지에 내용을 보여 주는 대표 이미지를 설정하세요. 무료 플러그인 [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/)는 대표 이미지를 해당 페이지 구조화 데이터(WebPage 또는 BlogPosting)의 image로 추가하고, WooCommerce 상품에는 상품 대표 이미지를 추가합니다.",
+        "VideoObject: Nurevo AEO는 VideoObject를 자체적으로 출력하지 않습니다. 동영상 페이지에 추가하려면 아래처럼 개발자용 필터 webmcp_canary_schema_graph를 사용하세요. Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK, VK All in One Expansion Unit과 함께 써도 구조화 데이터가 중복되지 않습니다. 동영상 플러그인이나 SEO 플러그인이 이미 VideoObject를 출력하고 있다면 하나 더 추가하지 마세요."
+      ],
+      "code": "<?php\n// 동영상이 있는 페이지(ID 123)에 VideoObject를 추가합니다.\n// 자식 테마의 functions.php나 작은 플러그인에 넣으세요.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => '첫 방문 안내: 상담부터 마무리까지(6분)',\n        'description'  => '예약, 소요 시간, 결제 방법과 가격에 포함된 내용.',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+      "after": [
+        "제목, 설명, 썸네일 URL, 업로드 날짜, 길이(PT6M30S는 6분 30초)를 실제 동영상에 맞게 바꾸세요. 그다음 페이지 소스에 VideoObject가 나타나는지 확인하고 Google 리치 결과 테스트로 점검하세요."
+      ]
+    },
+    {
+      "heading": "점검 방법",
+      "paragraphs": [
+        "터미널에서 페이지의 이미지와 텍스트를 점검할 수 있습니다. 가격표나 메뉴처럼 이미지가 많은 페이지에서 해 보세요."
+      ],
+      "code": "# 1) 페이지에서 alt가 없거나 비어 있는 이미지 수 세기\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) 사용 중인 대체 텍스트 목록 보기(\"image1\", \"IMG_0023\" 같은 것을 찾으세요)\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) 이미지 속 가격과 시간이 본문 텍스트에도 있는가?\nfor WORD in '커트 $45' '마지막 예약 오후 7시' '주차 3대'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) 동영상 페이지에 요약, 스크립트, VideoObject가 있는가?\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+      "after": [
+        "alt가 없는 이미지가 많다면 미디어 라이브러리에서 대체 텍스트를 추가하세요. 장식용 이미지는 alt가 비어 있어도 괜찮습니다. 3단계에서 MISSING으로 표시된 정보는 이미지나 동영상 안에만 있을 가능성이 높으니 본문에 추가하세요.",
+        "명령줄을 쓰지 않는다면 페이지를 열고 마우스 오른쪽 버튼으로 \"페이지 소스 보기\"를 선택한 뒤 Ctrl+F(Mac은 Command+F)로 가격이나 영업시간을 검색하세요. 이미지 안에만 있는 텍스트는 거기서 찾을 수 없습니다.",
+        "수정한 뒤에는 AI 도구에 같은 질문을 하고 변화를 지켜보세요. 한 번의 답변으로 판단하지 말고 날을 바꿔 같은 질문을 반복하세요([AI 노출도 측정 방법](/guide/measure-ai-visibility)). Nurevo Pro는 AI 답변에 노출되는지 측정합니다(현재 Perplexity 대상, 베타)."
+      ]
+    },
+    {
+      "heading": "체크리스트",
+      "list": [
+        "가격표, 메뉴, 영업시간 이미지의 모든 내용이 본문에도 텍스트(표)로 있다",
+        "의미 있는 이미지에 무엇을 보여 주는지 설명하는 짧은 대체 텍스트가 있다",
+        "장식용 이미지의 alt는 비어 있다",
+        "대체 텍스트가 키워드 나열이 아니다",
+        "시공 사례와 포트폴리오 사진에 사실을 담은 캡션이 있다",
+        "중요한 사진이 CSS 배경이나 늦게 로드되는 갤러리에만 있지 않다",
+        "중요한 동영상에 전용 페이지가 있고, 본문에 요약과 스크립트가 있다",
+        "동영상 화면에 나오는 가격과 전화번호가 본문에도 있다",
+        "동영상 페이지에 VideoObject(name, thumbnailUrl, uploadDate)가 있다",
+        "YouTube 설명란에 핵심 내용과 페이지 URL이 있고, 챕터가 규칙을 따른다"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "ChatGPT와 Perplexity는 페이지 이미지 속 텍스트를 읽나요?",
+      "a": "문서에 설명이 없어 알 수 없습니다. ChatGPT는 사용자가 보낸 이미지를 읽을 수 있지만, 검색할 때 페이지의 이미지를 읽는지는 별개의 문제입니다. 읽지 않는다고 가정하고 가격, 영업시간 등의 정보를 본문에 적으세요."
+    },
+    {
+      "q": "모든 이미지에 대체 텍스트를 달아야 하나요?",
+      "a": "의미 있는 이미지에는 달고 장식용 이미지는 비워 두세요. 모든 이미지에 채우면 스크린 리더 사용자에게 방해가 되고 중요한 설명을 찾기 어려워집니다."
+    },
+    {
+      "q": "대체 텍스트는 얼마나 길게 써야 하나요?",
+      "a": "정해진 길이는 없습니다. 사진을 볼 수 없는 사람에게 무엇이 담겼는지 한 구절로 전할 수 있으면 됩니다. 가격 같은 자세한 정보는 대체 텍스트가 아니라 본문에 적으세요."
+    },
+    {
+      "q": "동영상이 YouTube에 있으면 사이트에도 올려야 하나요?",
+      "a": "YouTube 동영상도 인용될 수 있지만, 그때 표시되는 출처는 YouTube 페이지입니다. 내 페이지가 출처가 되길 원한다면 사이트에 요약과 스크립트가 있는 동영상 페이지를 만드세요."
+    },
+    {
+      "q": "조회수가 적은 동영상도 인용될 수 있나요?",
+      "a": "OtterlyAI 연구에서 인용된 동영상의 40.83%가 조회수 1,000회 미만이었습니다. 동영상이 어떤 질문에 답하는지 텍스트로 분명히 하는 것이 조회수보다 중요해 보이지만, 인용을 보장하는 방법은 없습니다."
+    },
+    {
+      "q": "Shorts 제작을 그만둬야 하나요?",
+      "a": "OtterlyAI 연구에서 인용의 94%가 일반 길이 동영상이었지만, 그렇다고 Shorts가 의미 없는 것은 아닙니다. AI 인용이 목표라면 질문에 답하는 몇 분 길이의 동영상을 우선하고, Shorts는 다른 목적에 활용하세요."
+    },
+    {
+      "q": "VideoObject를 넣으면 동영상이 AI 답변에 나오나요?",
+      "a": "보장할 수 없습니다. VideoObject는 Google이 동영상을 이해하는 데 도움이 되지만, 다른 AI 도구가 이를 어떻게 쓰는지는 공개되어 있지 않습니다. 본문의 요약과 스크립트가 모든 AI 도구에 더 확실하게 전달됩니다."
+    }
+  ],
+  "relatedHeading": "관련 가이드",
+  "cta": {
+    "heading": "이미지와 동영상이 많은 페이지도 AI가 읽을 수 있게",
+    "body": "무료 점검은 가입이 필요 없습니다. URL을 입력하면 구조화 데이터, llms.txt, AI 크롤러 접근 상태를 확인할 수 있습니다. WordPress에서는 무료 플러그인이 대표 이미지를 포함한 구조화 데이터를 출력합니다.",
+    "label": "AI 가독성 무료 점검",
+    "href": "/check",
+    "secondary": {
+      "label": "무료 플러그인 사용해 보기",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT는 OpenAI의, Claude는 Anthropic의, Perplexity는 Perplexity AI의, Google, Gemini, YouTube는 Google LLC의, Microsoft Copilot은 Microsoft의 상표입니다. WordPress는 WordPress Foundation의, WooCommerce는 Automattic의 상표입니다. 그 밖의 제품명과 연구명은 각 소유자의 상표입니다. Nurevo는 이들 회사와 제휴 관계가 없으며 보증을 받지 않았습니다."
+}

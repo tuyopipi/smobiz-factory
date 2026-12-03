@@ -1,0 +1,300 @@
+{
+  "title": "Obrazy i wideo w wyszukiwaniu AI: tekst alt i transkrypcje | Nurevo",
+  "description": "Wyszukiwanie AI opiera się na tekście wokół obrazów i filmów. Tekst alt, podpisy, tabele w treści, streszczenia i transkrypcje wideo, opisy YouTube, VideoObject.",
+  "h1": "Obrazy i wideo w wyszukiwaniu AI: jak sprawić, by AI czytała teksty alternatywne, podpisy i transkrypcje filmów",
+  "lead": "Jeśli chcesz, aby ChatGPT, Perplexity lub funkcje AI Google wykorzystywały to, co pokazują Twoje zdjęcia i filmy, podstawowa zasada brzmi: napisz to również tekstem na stronie. Google podaje, że rozumie obrazy dzięki połączeniu tekstu alternatywnego, otaczającej treści strony i rozpoznawania obrazu (computer vision), ale inne firmy AI nie publikują, w jakim stopniu czytają obrazy na stronach. Nie publikuj cenników ani menu wyłącznie jako obrazów, nadaj istotnym zdjęciom tekst alternatywny opisujący, co przedstawiają, i umieść streszczenie oraz transkrypcję obok każdego ważnego filmu. W badaniu OtterlyAI filmy z YouTube były najczęściej cytowane przez Perplexity i funkcje AI Google.",
+  "intro": [
+    "Tekst napisany 26 listopada 2026 r. (JST). Jest przeznaczony dla osób prowadzących strony bogate w zdjęcia i wideo oraz dla agencji, które je tworzą. Zawiera kroki dla WordPressa i sprawdzenie z wiersza poleceń.",
+    "Firmy AI zmieniają swoje systemy bez zapowiedzi, a odpowiedzi AI różnią się w zależności od dnia i sformułowania pytania. Opisane kroki przygotowują Twoje obrazy i filmy do odczytania; nie gwarantują, że pojawisz się w odpowiedziach AI."
+  ],
+  "sections": [
+    {
+      "heading": "Co omawiają czołowe artykuły, a czego w nich brakuje",
+      "paragraphs": [
+        "26 listopada 2026 r. przeczytaliśmy cztery japońskie i siedem angielskich artykułów, które zajmują wysokie pozycje dla zapytań takich jak „optymalizacja obrazów i filmów pod wyszukiwanie AI” czy „cytowania YouTube w AI”: po japońsku [Uravation o obrazach](https://uravation.com/llmo/gazo-alt-ai-search-design/) (aktualizacja 5 września 2026), [Uravation o wideo](https://uravation.com/llmo/video-content-ai-search/) (aktualizacja 5 września), [Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/) (aktualizacja 10 lipca) i [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/) (26 listopada); po angielsku [Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852), [Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide), [Wistia](https://wistia.com/blog/optimize-videos-for-llms) (23 stycznia), [iPullRank](https://ipullrank.com/ai-search-manual/youtube) (aktualizacja 18 listopada), [AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide) (15 czerwca) i [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/) (23 września), a także [oryginalne badanie](https://otterly.ai/blog/youtube-ai-citation-study-2026/) OtterlyAI.",
+        "Zasadniczo zgadzają się, że AI czyta tekst wokół obrazów i filmów, a nie „widzi” ich, oraz że transkrypcje mają znaczenie. Kilka kwestii jest jednak omówionych pobieżnie lub pominiętych:"
+      ],
+      "table": {
+        "head": [
+          "Czego brakuje",
+          "Co dodaje ten przewodnik"
+        ],
+        "rows": [
+          [
+            "Niektóre liczby typu „x razy większa szansa na cytowanie” podawane są bez metodologii",
+            "Wyłącznie dane z opublikowaną metodologią (dokumentacja Google, badanie OtterlyAI obejmujące ponad 100 mln cytowań) oraz jasne „nie wiadomo” tam, gdzie nic nie opublikowano"
+          ],
+          [
+            "YouTube oraz obrazy i wideo na własnej stronie są omawiane razem",
+            "Osobne kroki dla obrazów na Twojej stronie, wideo na Twojej stronie i YouTube"
+          ],
+          [
+            "Brak wskazówek dla obrazów, których małe firmy faktycznie używają (cenniki, menu, mapy, zdjęcia realizacji)",
+            "Tabela pokazująca, co wpisać w tekst alternatywny, a co w treść strony dla każdego rodzaju obrazu"
+          ],
+          [
+            "Brak szczegółów dla WordPressa",
+            "Kroki dla Biblioteki mediów, bloku Obrazek, bloku Osadzanie i obrazka wyróżniającego, a także kod dodający VideoObject"
+          ],
+          [
+            "Brak sposobu na sprawdzenie efektu",
+            "Polecenia wykrywające brakujące teksty alternatywne i fakty, które istnieją tylko wewnątrz obrazów"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Odpowiedź: co AI wyciąga z obrazów i wideo (na ile wiadomo)",
+      "table": {
+        "head": [
+          "Co wiadomo",
+          "Źródło",
+          "Co zrobić na swojej stronie"
+        ],
+        "rows": [
+          [
+            "Google rozumie obrazy dzięki połączeniu tekstu alternatywnego, rozpoznawania obrazu i treści strony, a tekst alternatywny nazywa najważniejszymi metadanymi obrazu",
+            "[Google: sprawdzone metody SEO dotyczące obrazów](https://developers.google.com/search/docs/appearance/google-images) (aktualizacja 2 marca 2026)",
+            "Nadaj istotnym obrazom tekst alternatywny opisujący, co przedstawiają"
+          ],
+          [
+            "Google znajduje obrazy w atrybucie src elementu <img>; nie indeksuje obrazów tła ustawionych w CSS",
+            "Ta sama strona",
+            "Nie umieszczaj ważnych zdjęć w tłach CSS"
+          ],
+          [
+            "Główne crawlery ChatGPT, Claude i Perplexity nie wykonują JavaScriptu. Tekstu generowanego przez CSS ::before/::after nie odczytał żaden z sześciu testowanych asystentów",
+            "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (grudzień 2024), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (marzec 2026)",
+            "Nie trzymaj faktów w późno ładowanych galeriach ani w elementach dekoracyjnych"
+          ],
+          [
+            "Dokumentacja ChatGPT i Perplexity nie opisuje, czy podczas wyszukiwania czytają one tekst wewnątrz obrazów na stronach",
+            "(nie znaleziono w żadnej dokumentacji dostawców)",
+            "Zakładaj, że tekst na obrazach nie jest czytany; powtórz ceny, godziny i warunki w treści"
+          ],
+          [
+            "Google znajduje wideo umieszczone za pomocą <video>, <embed>, <iframe> lub <object> i zaleca stronę odtwarzania, której głównym celem jest jeden film",
+            "[Google: sprawdzone metody SEO dotyczące filmów](https://developers.google.com/search/docs/appearance/video)",
+            "Daj ważnym filmom osobne strony"
+          ],
+          [
+            "Najwięcej cytowań YouTube pochodziło z Perplexity (38,7%), Google AI Overviews (36,6%) i AI Mode (19,6%); na ChatGPT przypadło 4,4%",
+            "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/) (2 marca 2026; sześć narzędzi AI, 30 dni, ponad 100 mln cytowań)",
+            "Także na YouTube wypisz najważniejsze informacje w opisie"
+          ]
+        ]
+      },
+      "after": [
+        "Krótko mówiąc: jedyne, co każde narzędzie AI niezawodnie otrzymuje, to tekst w początkowym HTML Twojej strony. Traktuj obrazy i wideo jako uzupełnienie tego tekstu."
+      ]
+    },
+    {
+      "heading": "Obrazy na Twojej stronie: co wpisać w tekst alternatywny, a co w treść",
+      "paragraphs": [
+        "Nie każdy obraz potrzebuje długiego tekstu alternatywnego. Obrazy dekoracyjne zostaw puste (alt=\"\"), a istotnym nadaj krótki opis tego, co przedstawiają. Fakty, którymi AI ma odpowiadać, takie jak ceny i godziny otwarcia, należą do treści strony, a nie do tekstu alternatywnego."
+      ],
+      "table": {
+        "head": [
+          "Rodzaj obrazu",
+          "Tekst alternatywny (przykład)",
+          "Napisz także w treści"
+        ],
+        "rows": [
+          [
+            "Cennik lub menu w formie obrazu",
+            "„Cennik strzyżenia i koloryzacji (z podatkiem)”: czym jest tabela",
+            "Całą zawartość tabeli. W WordPressie użyj bloku Tabela"
+          ],
+          [
+            "Zdjęcia produktów lub dań",
+            "„Sezonowy talerz lunchowy z warzywami i zupą”",
+            "Nazwa, cena, porcja, alergeny"
+          ],
+          [
+            "Zdjęcia realizacji lub portfolio",
+            "„30-letni dom, łazienka po wymianie na gotowy moduł”",
+            "Co zostało zrobione, ile trwało, orientacyjny koszt, obszar"
+          ],
+          [
+            "Mapa lub grafika z dojazdem",
+            "„Trasa piesza od wschodniego wyjścia ze stacji do sklepu”",
+            "Adres, dojazd od stacji, liczba i lokalizacja miejsc parkingowych"
+          ],
+          [
+            "Wykresy i diagramy",
+            "„Wykres porównujący liczbę zapytań w 2025 i 2026 roku”",
+            "Liczby z wykresu w tekście lub tabeli, ze źródłem i okresem"
+          ],
+          [
+            "Zdjęcia pracowników lub właściciela",
+            "„Dr Jane Smith, dyrektor kliniki”",
+            "Imię i nazwisko, kwalifikacje, doświadczenie ([strony profilowe osób](/guide/person-profile-page-ai-search))"
+          ],
+          [
+            "Logo",
+            "Nazwa firmy lub sklepu",
+            "(wystarczy, jeśli nazwa jest w treści i w danych strukturalnych)"
+          ],
+          [
+            "Obrazy dekoracyjne, tła lub separatory",
+            "Zostaw puste (alt=\"\")",
+            "Nic"
+          ]
+        ]
+      },
+      "after": [
+        "Tekst alternatywny słyszą też użytkownicy czytników ekranu. Napisz zdanie, które osobie niewidzącej zdjęcia powie, co ono przedstawia, a nie listę słów kluczowych. Google również podaje tekst alternatywny przeładowany słowami kluczowymi jako zły przykład ([Google: SEO dotyczące obrazów](https://developers.google.com/search/docs/appearance/google-images))."
+      ]
+    },
+    {
+      "heading": "Inne rzeczy do uporządkowania przy obrazach",
+      "list": [
+        "Podpisy: zdanie pod zdjęciem jest czytane jako część strony. Przy zdjęciu realizacji podaj fakty, np. „5 dni pracy na miejscu, około 6000 USD z podatkiem”.",
+        "Nazwy plików: używaj nazw mówiących, czym jest obraz, np. bathroom-unit-after.jpg zamiast IMG_0023.jpg (Google również zaleca opisowe nazwy plików).",
+        "Umieszczaj tekst objaśniający blisko obrazu: Google podaje, że wykorzystuje także podpisy i tekst wokół obrazu.",
+        "Główny obraz strony: Google podaje, że wybiera reprezentatywny obraz na podstawie og:image lub danych strukturalnych. Ustaw zdjęcie pokazujące treść, a nie logo czy grafikę pełną tekstu.",
+        "Formaty: Google obsługuje BMP, GIF, JPEG, PNG, WebP, SVG i AVIF. Gdy używasz srcset lub picture, zachowaj zwykły atrybut src jako rozwiązanie awaryjne."
+      ]
+    },
+    {
+      "heading": "Wideo na Twojej stronie: umieść streszczenie i transkrypcję na stronie",
+      "paragraphs": [
+        "Osadzenie filmu z YouTube nie przenosi jego napisów ani opisu do HTML Twojej strony. Osadzenie to iframe, a treść znajduje się na stronie YouTube. Jeśli chcesz, aby fakty z filmu były czytane na Twojej stronie, wypisz je pod filmem."
+      ],
+      "list": [
+        "Daj ważnym filmom (czego spodziewać się podczas pierwszej wizyty, jak przebiega zabieg lub usługa, jak używać produktu) osobne strony. Google nazywa stronę, której głównym celem jest wyświetlenie jednego filmu, stroną odtwarzania i zaleca ich tworzenie; wpis na blogu omawiający osadzony film nie jest stroną odtwarzania ([Google: SEO dotyczące filmów](https://developers.google.com/search/docs/appearance/video)).",
+        "Napisz pod filmem streszczenie w trzech do pięciu wierszach: ceny, terminy, dla kogo jest dana usługa i wszelkie zastrzeżenia wspomniane w filmie.",
+        "Pod spodem dodaj transkrypcję. Możesz zacząć od automatycznych napisów YouTube, ale zawsze popraw źle rozpoznane nazwiska, nazwy produktów i liczby. Jeśli jest długa, możesz umieścić ją w bloku Szczegóły; tekst w nim nadal znajduje się w HTML ([crawlery AI i JavaScript](/guide/ai-crawlers-javascript-rendering)).",
+        "Jeśli film pokazuje na ekranie ceny lub numery telefonów, sprawdź, czy te liczby są także w treści. Zakładaj, że tekst wyświetlany na ekranie nie jest czytany.",
+        "Dodaj dane strukturalne VideoObject. Google wymaga name, thumbnailUrl i uploadDate oraz zaleca m.in. description, duration i embedUrl ([Google: dane strukturalne filmów](https://developers.google.com/search/docs/appearance/structured-data/video)). Nadal zaleca dane strukturalne również wtedy, gdy korzystasz z zewnętrznego odtwarzacza, takiego jak YouTube.",
+        "Aby wskazać kluczowe momenty, użyj danych strukturalnych Clip lub znaczników czasu w opisie na YouTube. Google obsługuje Clip we wszystkich językach wyszukiwarki, a znaczniki czasu w opisie YouTube działają we wszystkich językach."
+      ]
+    },
+    {
+      "heading": "Filmy na YouTube: opisy i rozdziały",
+      "paragraphs": [
+        "OtterlyAI przeanalizowało ponad 100 milionów cytowań zebranych w ciągu 30 dni w ChatGPT, AI Overviews, AI Mode, Perplexity, Copilot i Gemini, i podsumowało wzorce cytowania filmów z YouTube ([OtterlyAI: The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/), 2 marca 2026)."
+      ],
+      "table": {
+        "head": [
+          "Ustalenie",
+          "Wartość"
+        ],
+        "rows": [
+          [
+            "Udział zwykłych filmów i Shorts wśród cytowanych materiałów z YouTube",
+            "94% wobec 5,7%"
+          ],
+          [
+            "Długość cytowanych filmów",
+            "10–20 min 32,1%, 5–10 min 26,1%, ponad 20 min 17,6%"
+          ],
+          [
+            "Korelacja liczby wyświetleń i subskrybentów z częstotliwością cytowań",
+            "r = -0,03 w obu przypadkach (prawie żadna)"
+          ],
+          [
+            "Korelacja długości opisu z częstotliwością cytowań",
+            "r = 0,31 (słaba do umiarkowanej)"
+          ],
+          [
+            "Cytowane filmy z mniej niż 1000 wyświetleń",
+            "40,83%"
+          ],
+          [
+            "Gdzie pojawiały się cytowania ze znacznikami czasu",
+            "Tylko w Google (AI Overviews 73%, AI Mode 27%)"
+          ]
+        ]
+      },
+      "after": [
+        "Autorzy zaznaczają, że korelacja to nie przyczynowość, a ponieważ badali tylko filmy już cytowane, wyniki opisują raczej ponowne cytowanie niż pierwszy wybór. Mimo to wynikają z nich dwa robocze założenia: filmy małych firm z niewielką liczbą wyświetleń mogą być cytowane, a tekst opisu może być użytecznym sygnałem.",
+        "W opisie napisz, na jakie pytanie odpowiada film, i najważniejsze punkty odpowiedzi, fakty takie jak nazwa firmy, obszar działania i ceny, a także adres URL odpowiedniej strony w Twojej witrynie. Przy rozdziałach przestrzegaj zasad YouTube: pierwszy znacznik czasu to 00:00, co najmniej trzy w kolejności rosnącej, a każdy rozdział trwa co najmniej 10 sekund ([Pomoc YouTube: rozdziały filmu](https://support.google.com/youtube/answer/9884579?hl=en)). Nie zostawiaj automatycznych napisów bez zmian; popraw nazwy i liczby."
+      ]
+    },
+    {
+      "heading": "Kroki w WordPressie",
+      "list": [
+        "Tekst alternatywny: otwórz obraz w Bibliotece mediów i wypełnij pole „Tekst alternatywny”. To samo pole znajduje się w ustawieniach bloku Obrazek na pasku bocznym. Obrazy dekoracyjne zostaw puste.",
+        "Podpisy: za pomocą opcji „Dodaj podpis” w bloku Obrazek napisz pod obrazem jednozdaniowy fakt.",
+        "Cenniki i menu: jeśli publikujesz tabelę jako obraz, wpisz tę samą treść również w bloku Tabela. Obraz możesz zachować.",
+        "Wideo: umieść film z YouTube za pomocą bloku Osadzanie (YouTube), a następnie dodaj streszczenie w bloku Akapit i transkrypcję w bloku Szczegóły lub w akapitach poniżej.",
+        "Obrazek wyróżniający: ustaw we wpisach i na stronach obrazek wyróżniający, który pokazuje treść. Darmowa wtyczka [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) dodaje obrazek wyróżniający jako image w danych strukturalnych danej strony (WebPage lub BlogPosting), a w przypadku produktów WooCommerce główny obraz produktu.",
+        "VideoObject: Nurevo AEO sama nie generuje VideoObject. Aby dodać go do strony z filmem, użyj filtra dla deweloperów webmcp_canary_schema_graph, jak poniżej. Działa on razem z Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK i VK All in One Expansion Unit bez duplikowania danych strukturalnych. Jeśli wtyczka wideo lub SEO już generuje VideoObject, nie dodawaj drugiego."
+      ],
+      "code": "<?php\n// Dodaj VideoObject do strony (ID 123), na której jest film.\n// Umieść to w functions.php motywu potomnego lub w małej wtyczce.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => 'Twoja pierwsza wizyta: od konsultacji do efektu końcowego (6 min)',\n        'description'  => 'Jak działa rezerwacja, ile to trwa, jak zapłacić i co obejmuje cena.',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+      "after": [
+        "Zmień tytuł, opis, adres URL miniatury, datę przesłania i czas trwania (PT6M30S oznacza 6 minut 30 sekund) tak, aby odpowiadały prawdziwemu filmowi. Następnie sprawdź, czy VideoObject pojawia się w źródle strony, i zweryfikuj go w Teście wyników z elementami rozszerzonymi Google."
+      ]
+    },
+    {
+      "heading": "Jak sprawdzić",
+      "paragraphs": [
+        "Obrazy i tekst strony możesz sprawdzić z terminala. Wypróbuj to na stronach z dużą liczbą obrazów, takich jak cenniki i menu."
+      ],
+      "code": "# 1) Policz obrazy na stronie bez atrybutu alt lub z pustym alt\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) Wypisz używane teksty alternatywne (szukaj \"image1\", \"IMG_0023\" itp.)\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) Czy ceny i godziny z obrazów są także w treści strony?\nfor WORD in 'Haircut $45' 'Last booking 7pm' '3 parking spaces'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) Czy strona z filmem zawiera streszczenie, transkrypcję i VideoObject?\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+      "after": [
+        "Jeśli wiele obrazów nie ma atrybutu alt, dodaj teksty alternatywne w Bibliotece mediów. Pusty alt jest w porządku przy obrazach dekoracyjnych. Fakty, które krok 3 zgłasza jako MISSING, prawdopodobnie istnieją tylko wewnątrz obrazów lub filmów, więc dodaj je do treści.",
+        "Bez wiersza poleceń: otwórz stronę, kliknij prawym przyciskiem „Wyświetl źródło strony” i wyszukaj swoje ceny lub godziny skrótem Ctrl+F (Command+F na Macu). Tekst, który istnieje tylko wewnątrz obrazu, nie zostanie tam znaleziony.",
+        "Po wprowadzeniu poprawek zadawaj narzędziom AI te same pytania i obserwuj zmiany. Nie oceniaj na podstawie jednej odpowiedzi; powtarzaj te same pytania w różne dni ([jak mierzyć widoczność w AI](/guide/measure-ai-visibility)). Nurevo Pro mierzy, czy pojawiasz się w odpowiedziach AI (obecnie w Perplexity, w wersji beta)."
+      ]
+    },
+    {
+      "heading": "Lista kontrolna",
+      "list": [
+        "Cała zawartość obrazów z cennikiem, menu i godzinami otwarcia jest także w treści jako tekst (tabela)",
+        "Istotne obrazy mają krótki tekst alternatywny opisujący, co przedstawiają",
+        "Obrazy dekoracyjne mają pusty alt",
+        "Tekst alternatywny nie jest listą słów kluczowych",
+        "Zdjęcia realizacji i portfolio mają podpisy z faktami",
+        "Ważne zdjęcia nie znajdują się wyłącznie w tłach CSS ani w późno ładowanych galeriach",
+        "Ważne filmy mają osobne strony ze streszczeniem i transkrypcją w treści",
+        "Ceny i numery telefonów pokazywane na ekranie w filmach są także w treści",
+        "Strony z filmami zawierają VideoObject (name, thumbnailUrl, uploadDate)",
+        "Opisy na YouTube zawierają najważniejsze punkty i adres URL Twojej strony, a rozdziały są zgodne z zasadami"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Czy ChatGPT i Perplexity czytają tekst wewnątrz obrazów na stronie?",
+      "a": "Ich dokumentacja tego nie mówi, więc nie wiadomo. ChatGPT potrafi odczytać obraz, który mu wyślesz, ale to, czy podczas wyszukiwania czyta obrazy na stronach, to osobna kwestia. Zakładaj, że nie, i umieszczaj ceny, godziny i inne fakty w treści."
+    },
+    {
+      "q": "Czy każdy obraz powinien mieć tekst alternatywny?",
+      "a": "Nadaj go istotnym obrazom, a dekoracyjne zostaw puste. Wypełnianie każdego obrazu przeszkadza użytkownikom czytników ekranu i utrudnia znalezienie ważnych opisów."
+    },
+    {
+      "q": "Jak długi powinien być tekst alternatywny?",
+      "a": "Nie ma ustalonej długości. Powinien wystarczyć, by jednym sformułowaniem powiedzieć osobie niewidzącej zdjęcia, co ono przedstawia. Szczegółowe fakty, takie jak ceny, umieszczaj w treści, a nie w tekście alternatywnym."
+    },
+    {
+      "q": "Jeśli moje filmy są na YouTube, czy potrzebuję ich na swojej stronie?",
+      "a": "Filmy z YouTube mogą być cytowane, ale wtedy jako źródło wyświetlana jest strona YouTube. Jeśli chcesz, aby źródłem była Twoja strona, utwórz w swojej witrynie stronę z filmem, streszczeniem i transkrypcją."
+    },
+    {
+      "q": "Czy filmy z małą liczbą wyświetleń mogą być cytowane?",
+      "a": "W badaniu OtterlyAI 40,83% cytowanych filmów miało mniej niż 1000 wyświetleń. Jasne określenie w tekście, na jakie pytanie odpowiada film, wydaje się ważniejsze niż liczba wyświetleń, choć nic nie gwarantuje cytowania."
+    },
+    {
+      "q": "Czy powinienem przestać tworzyć Shorts?",
+      "a": "W badaniu OtterlyAI 94% cytowań dotyczyło filmów o standardowej długości, ale to nie znaczy, że Shorts są bezcelowe. Jeśli celem są cytowania w AI, postaw na kilkuminutowe filmy odpowiadające na pytanie, a Shorts wykorzystuj do innych celów."
+    },
+    {
+      "q": "Czy VideoObject sprawi, że mój film pojawi się w odpowiedziach AI?",
+      "a": "Tego nie da się zagwarantować. VideoObject pomaga Google zrozumieć film; jak wykorzystują go inne narzędzia AI, nie zostało opublikowane. Streszczenie i transkrypcja w treści docierają do każdego narzędzia AI bardziej niezawodnie."
+    }
+  ],
+  "relatedHeading": "Powiązane przewodniki",
+  "cta": {
+    "heading": "Spraw, by strony pełne obrazów i wideo były czytelne dla AI",
+    "body": "Darmowe sprawdzenie nie wymaga rejestracji: wpisz adres URL, aby zobaczyć stan danych strukturalnych, llms.txt i dostępu crawlerów AI. W WordPressie darmowa wtyczka generuje dane strukturalne obejmujące Twoje obrazki wyróżniające.",
+    "label": "Sprawdź czytelność dla AI za darmo",
+    "href": "/check",
+    "secondary": {
+      "label": "Wypróbuj darmową wtyczkę",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT jest znakiem towarowym OpenAI; Claude – Anthropic; Perplexity – Perplexity AI; Google, Gemini i YouTube – Google LLC; Microsoft Copilot – Microsoft. WordPress jest znakiem towarowym WordPress Foundation, a WooCommerce – Automattic. Inne nazwy produktów i badań są znakami towarowymi ich właścicieli. Nurevo nie jest powiązane z tymi firmami ani przez nie wspierane."
+}
