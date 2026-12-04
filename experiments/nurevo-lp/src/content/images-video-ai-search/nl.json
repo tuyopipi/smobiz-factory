@@ -1,0 +1,300 @@
+{
+ "title": "Afbeeldingen en video in AI-zoeken: alt-tekst en transcripten | Nurevo",
+ "description": "AI-zoekmachines lezen de tekst rond afbeeldingen en video's: alt-tekst, bijschriften, tabellen, samenvattingen en transcripten, YouTube-hoofdstukken en VideoObject.",
+ "h1": "Afbeeldingen en video in AI-zoekopdrachten: zo laat u AI uw alt-tekst, bijschriften en videotranscripten lezen",
+ "lead": "Wilt u dat ChatGPT, Perplexity of de AI-functies van Google gebruiken wat uw foto's en video's laten zien, dan is de basisregel: zeg het ook in tekst op de pagina. Google zegt afbeeldingen te begrijpen via alt-tekst, de omringende pagina en computervisie samen, maar andere AI-bedrijven maken niet bekend in hoeverre ze de afbeeldingen op een pagina lezen. Publiceer prijslijsten of menukaarten niet alleen als afbeelding, geef betekenisvolle foto's een alt-tekst die zegt wat erop staat en zet bij elke belangrijke video een samenvatting en een transcript. In het onderzoek van OtterlyAI werden YouTube-video's het vaakst geciteerd door Perplexity en de AI-functies van Google.",
+ "intro": [
+  "Geschreven op 26 november 2026 (JST). Deze gids is bedoeld voor wie een site met veel foto's en video beheert, en voor de bureaus die zulke sites bouwen. Hij bevat stappen voor WordPress en een controle via de opdrachtregel.",
+  "AI-bedrijven wijzigen hun systemen zonder aankondiging, en AI-antwoorden verschillen per dag en per formulering. Deze stappen maken uw afbeeldingen en video's klaar om gelezen te worden; ze garanderen niet dat u in AI-antwoorden verschijnt."
+ ],
+ "sections": [
+  {
+   "heading": "Wat de best scorende artikelen behandelen, en wat ze missen",
+   "paragraphs": [
+    "Op 26 november 2026 lazen we vier Japanse en zeven Engelse artikelen die scoren op zoekopdrachten als 'afbeeldingen en video's optimaliseren voor AI-zoeken' en 'YouTube-citaties in AI': in het Japans [Uravation over afbeeldingen](https://uravation.com/llmo/gazo-alt-ai-search-design/) (bijgewerkt 5 sep. 2026), [Uravation over video](https://uravation.com/llmo/video-content-ai-search/) (bijgewerkt 5 sep.), [Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/) (bijgewerkt 10 juli) en [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/) (26 nov.); in het Engels [Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852), [Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide), [Wistia](https://wistia.com/blog/optimize-videos-for-llms) (23 jan.), [iPullRank](https://ipullrank.com/ai-search-manual/youtube) (bijgewerkt 18 nov.), [AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide) (15 juni) en [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/) (23 sep.), plus het [oorspronkelijke onderzoek](https://otterly.ai/blog/youtube-ai-citation-study-2026/) van OtterlyAI.",
+    "Ze zijn het er grotendeels over eens dat AI de tekst rond afbeeldingen en video's leest in plaats van ze te 'zien', en dat transcripten ertoe doen. Een aantal zaken blijft mager of ontbreekt:"
+   ],
+   "table": {
+    "head": [
+     "Wat ontbreekt",
+     "Wat deze gids toevoegt"
+    ],
+    "rows": [
+     [
+      "Sommige cijfers als 'x keer vaker geciteerd' vermelden geen methode",
+      "Alleen cijfers met een gepubliceerde methode (de documentatie van Google, het onderzoek van OtterlyAI naar meer dan 100 miljoen citaties) en gewoon 'onbekend' waar niets gepubliceerd is"
+     ],
+     [
+      "YouTube en afbeeldingen en video op de eigen site worden door elkaar gehaald",
+      "Aparte stappen voor afbeeldingen op uw site, video op uw site en YouTube"
+     ],
+     [
+      "Geen advies over de afbeeldingen die kleine bedrijven echt gebruiken (prijslijsten, menukaarten, kaarten, projectfoto's)",
+      "Een tabel met per soort afbeelding wat in de alt-tekst hoort en wat in de lopende tekst"
+     ],
+     [
+      "Geen WordPress-specifieke uitleg",
+      "Stappen voor de mediabibliotheek, het Afbeelding-blok, het Insluiten-blok en de uitgelichte afbeelding, plus code om VideoObject toe te voegen"
+     ],
+     [
+      "Geen manier om het resultaat te controleren",
+      "Commando's die ontbrekende alt-tekst opsporen en feiten die alleen in afbeeldingen staan"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Het antwoord: wat AI uit afbeeldingen en video haalt (voor zover bekend)",
+   "table": {
+    "head": [
+     "Wat bekend is",
+     "Bron",
+     "Wat u op uw site doet"
+    ],
+    "rows": [
+     [
+      "Google begrijpt afbeeldingen via alt-tekst, computervisie en de pagina-inhoud samen, en noemt alt-tekst de belangrijkste metadata van een afbeelding",
+      "[Google: best practices voor SEO van afbeeldingen](https://developers.google.com/search/docs/appearance/google-images) (bijgewerkt 2 maart 2026)",
+      "Geef betekenisvolle afbeeldingen een alt-tekst die zegt wat erop staat"
+     ],
+     [
+      "Google vindt afbeeldingen in de src van <img>; CSS-achtergrondafbeeldingen indexeert het niet",
+      "Dezelfde pagina",
+      "Zet belangrijke foto's niet in CSS-achtergronden"
+     ],
+     [
+      "De belangrijkste crawlers van ChatGPT, Claude en Perplexity voeren geen JavaScript uit. Tekst die met CSS ::before/::after wordt getoond, werd door geen van de zes geteste assistenten gelezen",
+      "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (dec. 2024), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (maart 2026)",
+      "Bewaar feiten niet in later ladende galerijen of decoratie"
+     ],
+     [
+      "Of ChatGPT of Perplexity bij het zoeken de tekst in afbeeldingen op pagina's lezen, staat niet in hun documentatie",
+      "(in geen enkele documentatie van de aanbieders gevonden)",
+      "Ga ervan uit dat tekst in afbeeldingen niet wordt gelezen; herhaal prijzen, tijden en voorwaarden in de lopende tekst"
+     ],
+     [
+      "Google vindt video die met <video>, <embed>, <iframe> of <object> is geplaatst, en raadt een kijkpagina aan waarvan het hoofddoel één video is",
+      "[Google: best practices voor video-SEO](https://developers.google.com/search/docs/appearance/video)",
+      "Geef belangrijke video's een eigen pagina"
+     ],
+     [
+      "De meeste YouTube-citaties kwamen van Perplexity (38,7%), Google AI Overviews (36,6%) en AI-modus (19,6%); ChatGPT was goed voor 4,4%",
+      "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/) (2 maart 2026; zes AI-tools, 30 dagen, meer dan 100 miljoen citaties)",
+      "Zet ook op YouTube de kernpunten in de beschrijving"
+     ]
+    ]
+   },
+   "after": [
+    "Kortom: het enige wat elke AI-tool betrouwbaar binnenkrijgt, is de tekst in de oorspronkelijke HTML van uw pagina. Zie afbeeldingen en video als ondersteuning van die tekst."
+   ]
+  },
+  {
+   "heading": "Afbeeldingen op uw site: wat in de alt-tekst hoort en wat in de lopende tekst",
+   "paragraphs": [
+    "Niet elke afbeelding heeft een lange alt-tekst nodig. Laat die leeg bij decoratieve afbeeldingen (alt=\"\") en geef betekenisvolle afbeeldingen een korte beschrijving van wat ze tonen. Feiten waarmee AI moet antwoorden, zoals prijzen en openingstijden, horen in de lopende tekst en niet in de alt-tekst."
+   ],
+   "table": {
+    "head": [
+     "Soort afbeelding",
+     "Alt-tekst (voorbeeld)",
+     "Ook in de lopende tekst zetten"
+    ],
+    "rows": [
+     [
+      "Prijslijst of menukaart als afbeelding",
+      "'Prijslijst knippen en kleuren (incl. btw)': wat de tabel is",
+      "Alles uit de tabel. Gebruik in WordPress een Tabel-blok"
+     ],
+     [
+      "Foto's van producten of gerechten",
+      "'Lunchbord met seizoensgroenten en soep'",
+      "Naam, prijs, portiegrootte, allergenen"
+     ],
+     [
+      "Project- of portfoliofoto's",
+      "'Huis van 30 jaar oud, badkamer na vervanging door een prefab badkamerunit'",
+      "Wat er is gedaan, hoe lang het duurde, globale kosten, regio"
+     ],
+     [
+      "Kaart of routebeschrijving als afbeelding",
+      "'Looproute van de oostuitgang van het station naar de winkel'",
+      "Adres, route vanaf het station, aantal en locatie van de parkeerplaatsen"
+     ],
+     [
+      "Grafieken en diagrammen",
+      "'Grafiek die de aanvragen in 2025 en 2026 vergelijkt'",
+      "De cijfers uit de grafiek in tekst of een tabel, met bron en periode"
+     ],
+     [
+      "Foto's van medewerkers of eigenaar",
+      "'Dr. Jane Smith, directeur van de kliniek'",
+      "Naam, kwalificaties, achtergrond ([profielpagina's van personen](/guide/person-profile-page-ai-search))"
+     ],
+     [
+      "Logo",
+      "Naam van het bedrijf of de winkel",
+      "(voldoende als de naam in de lopende tekst en de gestructureerde gegevens staat)"
+     ],
+     [
+      "Decoratieve afbeeldingen, achtergronden of scheidingslijnen",
+      "Leeg laten (alt=\"\")",
+      "Niets"
+     ]
+    ]
+   },
+   "after": [
+    "Alt-tekst is ook wat gebruikers van een schermlezer horen. Schrijf een zin die iemand die de foto niet kan zien vertelt wat erop staat, geen lijst met zoekwoorden. Ook Google noemt alt-tekst vol zoekwoorden als slecht voorbeeld ([Google: SEO voor afbeeldingen](https://developers.google.com/search/docs/appearance/google-images))."
+   ]
+  },
+  {
+   "heading": "Wat u verder bij afbeeldingen op orde brengt",
+   "list": [
+    "Bijschriften: een zin onder een foto wordt gelezen als deel van de pagina. Vermeld bij een projectfoto feiten als '5 dagen op locatie, ongeveer $6.000 incl. btw'.",
+    "Bestandsnamen: gebruik namen die zeggen wat de afbeelding is, zoals bathroom-unit-after.jpg in plaats van IMG_0023.jpg (ook Google raadt beschrijvende bestandsnamen aan).",
+    "Zet uitleg dicht bij de afbeelding: Google zegt dat het ook bijschriften en de tekst rond een afbeelding gebruikt.",
+    "De hoofdafbeelding van de pagina: Google zegt een representatieve afbeelding te kiezen uit og:image of de gestructureerde gegevens. Stel een foto in die de inhoud toont, geen logo of een afbeelding vol tekst.",
+    "Formaten: Google ondersteunt BMP, GIF, JPEG, PNG, WebP, SVG en AVIF. Gebruikt u srcset of picture, houd dan een gewone src aan als terugvaloptie."
+   ]
+  },
+  {
+   "heading": "Video op uw site: zet een samenvatting en transcript op de pagina",
+   "paragraphs": [
+    "Als u een YouTube-video insluit, komen de ondertiteling en beschrijving niet in de HTML van uw pagina. De insluiting is een iframe en de inhoud staat op de pagina van YouTube. Wilt u dat de feiten uit een video op uw eigen pagina worden gelezen, schrijf ze dan onder de video."
+   ],
+   "list": [
+    "Geef belangrijke video's (wat u kunt verwachten bij een eerste bezoek, hoe een behandeling of klus verloopt, hoe een product werkt) een eigen pagina. Google noemt een pagina waarvan het hoofddoel het tonen van één video is een kijkpagina en raadt aan die te maken; een blogartikel dat een ingesloten video bespreekt, is geen kijkpagina ([Google: video-SEO](https://developers.google.com/search/docs/appearance/video)).",
+    "Schrijf onder de video een samenvatting van drie tot vijf regels: de prijzen, tijden, voor wie het bedoeld is en eventuele waarschuwingen die in de video worden genoemd.",
+    "Zet daaronder een transcript. U kunt beginnen met de automatische ondertiteling van YouTube, maar corrigeer altijd verkeerd verstane namen, productnamen en getallen. Is het lang, dan kunt u het in een Details-blok zetten; de tekst daarin staat nog steeds in de HTML ([AI-crawlers en JavaScript](/guide/ai-crawlers-javascript-rendering)).",
+    "Toont de video prijzen of telefoonnummers in beeld, controleer dan of die getallen ook in de lopende tekst staan. Ga ervan uit dat tekst in beeld niet wordt gelezen.",
+    "Voeg gestructureerde gegevens van het type VideoObject toe. Google vereist name, thumbnailUrl en uploadDate, en raadt onder meer description, duration en embedUrl aan ([Google: gestructureerde gegevens voor video](https://developers.google.com/search/docs/appearance/structured-data/video)). Ook bij een speler van derden zoals YouTube raadt Google gestructureerde gegevens aan.",
+    "Wilt u naar belangrijke momenten verwijzen, gebruik dan gestructureerde gegevens van het type Clip of tijdstempels in de YouTube-beschrijving. Google ondersteunt Clip in alle talen van Zoeken, en tijdstempels in YouTube-beschrijvingen werken in alle talen."
+   ]
+  },
+  {
+   "heading": "Video's op YouTube: beschrijvingen en hoofdstukken",
+   "paragraphs": [
+    "OtterlyAI analyseerde meer dan 100 miljoen citaties die in 30 dagen zijn verzameld in ChatGPT, AI Overviews, AI-modus, Perplexity, Copilot en Gemini, en vatte patronen samen in hoe YouTube-video's worden geciteerd ([OtterlyAI: The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/), 2 maart 2026)."
+   ],
+   "table": {
+    "head": [
+     "Bevinding",
+     "Cijfer"
+    ],
+    "rows": [
+     [
+      "Aandeel gewone video's tegenover Shorts in de geciteerde YouTube-items",
+      "94% tegenover 5,7%"
+     ],
+     [
+      "Lengte van geciteerde video's",
+      "10-20 min 32,1%, 5-10 min 26,1%, langer dan 20 min 17,6%"
+     ],
+     [
+      "Correlatie van weergaven en abonnees met citatiefrequentie",
+      "r = -0,03 voor beide (vrijwel geen)"
+     ],
+     [
+      "Correlatie van beschrijvingslengte met citatiefrequentie",
+      "r = 0,31 (zwak tot matig)"
+     ],
+     [
+      "Geciteerde video's met minder dan 1.000 weergaven",
+      "40,83%"
+     ],
+     [
+      "Waar citaties met tijdstempel verschenen",
+      "Alleen bij Google (AI Overviews 73%, AI-modus 27%)"
+     ]
+    ]
+   },
+   "after": [
+    "De auteurs merken op dat correlatie geen oorzakelijk verband is, en dat de resultaten eerder herhaald citeren beschrijven dan de eerste selectie, omdat ze alleen al geciteerde video's onderzochten. Toch volgen er twee werkhypotheses uit: video's van kleine bedrijven met weinig weergaven kunnen worden geciteerd, en de beschrijvingstekst kan een nuttig signaal zijn.",
+    "Schrijf in de beschrijving de vraag die de video beantwoordt en de kernpunten van het antwoord, feiten zoals uw naam, werkgebied en prijzen, en de URL van de bijbehorende pagina op uw site. Volg voor hoofdstukken de regels van YouTube: de eerste tijdstempel is 00:00, er zijn er minstens drie in oplopende volgorde en elk hoofdstuk duurt minstens 10 seconden ([YouTube Help: videohoofdstukken](https://support.google.com/youtube/answer/9884579?hl=en)). Laat automatische ondertiteling niet ongewijzigd staan; corrigeer namen en getallen."
+   ]
+  },
+  {
+   "heading": "Stappen in WordPress",
+   "list": [
+    "Alt-tekst: open de afbeelding in de mediabibliotheek en vul 'Alternatieve tekst' in. Hetzelfde veld staat in de zijbalkinstellingen van het Afbeelding-blok. Laat het leeg bij decoratieve afbeeldingen.",
+    "Bijschriften: schrijf met 'Bijschrift toevoegen' in het Afbeelding-blok een zin met een feit onder de afbeelding.",
+    "Prijslijsten en menukaarten: publiceert u een tabel als afbeelding, zet dezelfde inhoud dan ook in een Tabel-blok. De afbeelding kunt u laten staan.",
+    "Video: plaats YouTube met het Insluiten-blok (YouTube) en zet daaronder de samenvatting in een Paragraaf-blok en het transcript in een Details-blok of in paragrafen.",
+    "Uitgelichte afbeelding: stel bij berichten en pagina's een uitgelichte afbeelding in die de inhoud toont. De gratis plugin [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) voegt de uitgelichte afbeelding als image toe aan de gestructureerde gegevens van die pagina (WebPage of BlogPosting), en bij WooCommerce-producten de hoofdafbeelding van het product.",
+    "VideoObject: Nurevo AEO geeft zelf geen VideoObject uit. Wilt u dat toevoegen aan een videopagina, gebruik dan het ontwikkelaarsfilter webmcp_canary_schema_graph zoals hieronder. Het werkt samen met Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK en VK All in One Expansion Unit zonder gestructureerde gegevens te dupliceren. Geeft een video- of SEO-plugin al VideoObject uit, voeg dan geen tweede toe."
+   ],
+   "code": "<?php\n// Add a VideoObject to the page (ID 123) that carries the video.\n// Put this in a child theme's functions.php or a small plugin.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => 'Your first visit: from consultation to finish (6 min)',\n        'description'  => 'How booking, timing and payment work, and what the price includes.',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+   "after": [
+    "Pas de titel, beschrijving, thumbnail-URL, uploaddatum en duur (PT6M30S betekent 6 minuten en 30 seconden) aan de echte video aan. Controleer daarna of VideoObject in de paginabron staat en test het met de Test voor uitgebreide resultaten van Google."
+   ]
+  },
+  {
+   "heading": "Zo controleert u het",
+   "paragraphs": [
+    "U kunt de afbeeldingen en tekst van een pagina vanuit een terminal controleren. Probeer het op pagina's met veel afbeeldingen, zoals prijslijsten en menukaarten."
+   ],
+   "code": "# 1) Count images on the page with no alt or an empty alt\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) List the alt text in use (look for \"image1\", \"IMG_0023\" and the like)\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) Are the prices and times that sit in images also in the body text?\nfor WORD in 'Haircut $45' 'Last booking 7pm' '3 parking spaces'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) Does the video page carry a summary, a transcript and VideoObject?\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+   "after": [
+    "Hebben veel afbeeldingen geen alt, voeg dan alt-tekst toe in de mediabibliotheek. Een lege alt is prima bij decoratieve afbeeldingen. Feiten die stap 3 als MISSING meldt, staan waarschijnlijk alleen in afbeeldingen of video; zet ze in de lopende tekst.",
+    "Zonder opdrachtregel opent u de pagina, kiest u met de rechtermuisknop 'Paginabron weergeven' en zoekt u met Ctrl+F (Command+F op een Mac) naar uw prijzen of openingstijden. Tekst die alleen in een afbeelding staat, vindt u daar niet.",
+    "Stel na de aanpassingen AI-tools dezelfde vragen en let op veranderingen. Oordeel niet op basis van één antwoord; herhaal dezelfde vragen op verschillende dagen ([hoe u AI-zichtbaarheid meet](/guide/measure-ai-visibility)). Nurevo Pro meet of u in AI-antwoorden verschijnt (momenteel op Perplexity, in bèta)."
+   ]
+  },
+  {
+   "heading": "Checklist",
+   "list": [
+    "Alles wat in afbeeldingen van prijslijsten, menukaarten en openingstijden staat, staat ook als tekst (een tabel) in de lopende tekst",
+    "Betekenisvolle afbeeldingen hebben een korte alt-tekst die zegt wat erop staat",
+    "Decoratieve afbeeldingen hebben een lege alt",
+    "De alt-tekst is geen lijst met zoekwoorden",
+    "Project- en portfoliofoto's hebben bijschriften met feiten",
+    "Belangrijke foto's staan niet alleen in CSS-achtergronden of later ladende galerijen",
+    "Belangrijke video's hebben een eigen pagina, met een samenvatting en transcript in de lopende tekst",
+    "Prijzen en telefoonnummers die in video's in beeld komen, staan ook in de lopende tekst",
+    "Videopagina's bevatten VideoObject (name, thumbnailUrl, uploadDate)",
+    "YouTube-beschrijvingen bevatten de kernpunten en de URL van uw pagina, en de hoofdstukken volgen de regels"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Lezen ChatGPT en Perplexity tekst in de afbeeldingen op een pagina?",
+   "a": "Hun documentatie zegt het niet, dus het is onbekend. ChatGPT kan een afbeelding lezen die u stuurt, maar of het bij het zoeken afbeeldingen op pagina's leest, is een andere vraag. Ga ervan uit dat het dat niet doet en zet prijzen, openingstijden en andere feiten in de lopende tekst."
+  },
+  {
+   "q": "Moet elke afbeelding alt-tekst hebben?",
+   "a": "Geef het aan betekenisvolle afbeeldingen en laat het bij decoratieve leeg. Elke afbeelding invullen zit gebruikers van schermlezers in de weg en maakt de belangrijke beschrijvingen moeilijker te vinden."
+  },
+  {
+   "q": "Hoe lang moet alt-tekst zijn?",
+   "a": "Er is geen vaste lengte. Maak hem lang genoeg om iemand die de foto niet kan zien in een paar woorden te vertellen wat erop staat. Zet gedetailleerde feiten zoals prijzen in de lopende tekst, niet in de alt-tekst."
+  },
+  {
+   "q": "Als mijn video's op YouTube staan, heb ik ze dan ook op mijn site nodig?",
+   "a": "YouTube-video's kunnen worden geciteerd, maar de getoonde bron is dan de pagina van YouTube. Wilt u dat uw eigen pagina de bron is, maak dan op uw site een videopagina met een samenvatting en transcript."
+  },
+  {
+   "q": "Kunnen video's met weinig weergaven worden geciteerd?",
+   "a": "In het onderzoek van OtterlyAI had 40,83% van de geciteerde video's minder dan 1.000 weergaven. In tekst duidelijk maken welke vraag een video beantwoordt, lijkt belangrijker dan het aantal weergaven, al garandeert niets een citatie."
+  },
+  {
+   "q": "Moet ik stoppen met Shorts?",
+   "a": "In het onderzoek van OtterlyAI ging 94% van de citaties naar video's van gewone lengte, maar dat maakt Shorts niet zinloos. Zijn AI-citaties het doel, geef dan voorrang aan video's van enkele minuten die een vraag beantwoorden, en gebruik Shorts voor andere doelen."
+  },
+  {
+   "q": "Brengt VideoObject mijn video in AI-antwoorden?",
+   "a": "Dat valt niet te garanderen. VideoObject helpt Google een video te begrijpen; hoe andere AI-tools het gebruiken, is niet gepubliceerd. Een samenvatting en transcript in de lopende tekst bereiken elke AI-tool betrouwbaarder."
+  }
+ ],
+ "relatedHeading": "Gerelateerde gidsen",
+ "cta": {
+  "heading": "Maak pagina's met veel afbeeldingen en video leesbaar voor AI",
+  "body": "De gratis check vraagt geen registratie: voer een URL in en zie de stand van de gestructureerde gegevens, llms.txt en de toegang voor AI-crawlers. Op WordPress geeft de gratis plugin gestructureerde gegevens uit inclusief uw uitgelichte afbeeldingen.",
+  "label": "Controleer gratis de AI-leesbaarheid",
+  "href": "/check",
+  "secondary": {
+   "label": "Probeer de gratis plugin",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT is een handelsmerk van OpenAI; Claude van Anthropic; Perplexity van Perplexity AI; Google, Gemini en YouTube van Google LLC; Microsoft Copilot van Microsoft. WordPress is een handelsmerk van de WordPress Foundation en WooCommerce van Automattic. Andere product- en onderzoeksnamen zijn handelsmerken van hun respectieve eigenaren. Nurevo is niet gelieerd aan en wordt niet ondersteund door deze bedrijven."
+}

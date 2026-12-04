@@ -1,0 +1,300 @@
+{
+ "title": "Imagens e vídeos na busca por IA: texto alt e transcrições | Nurevo",
+ "description": "A busca por IA lê o texto em volta de imagens e vídeos: texto alt, legendas, tabelas no corpo, resumos e transcrições, descrições e capítulos no YouTube, VideoObject.",
+ "h1": "Imagens e vídeos na busca por IA: como fazer a IA ler o texto alternativo, as legendas e as transcrições dos vídeos",
+ "lead": "Se você quer que o ChatGPT, o Perplexity ou os recursos de IA do Google aproveitem o que suas fotos e vídeos mostram, a regra básica é dizer isso também em texto na página. O Google afirma que entende as imagens combinando o texto alternativo, o conteúdo da página e a visão computacional, mas as outras empresas de IA não divulgam até que ponto leem as imagens de uma página. Não publique tabelas de preços ou cardápios só como imagem, dê às fotos relevantes um texto alternativo que diga o que elas mostram e coloque um resumo e uma transcrição ao lado de cada vídeo importante. No estudo da OtterlyAI, os vídeos do YouTube foram citados com mais frequência pelo Perplexity e pelos recursos de IA do Google.",
+ "intro": [
+  "Texto escrito em 26/11/2026 (horário do Japão). É voltado para quem mantém sites com muitas fotos e vídeos e para as agências que os criam. Inclui passos para o WordPress e uma verificação pela linha de comando.",
+  "As empresas de IA mudam seus sistemas sem aviso, e as respostas da IA variam conforme o dia e a forma da pergunta. Estes passos preparam suas imagens e vídeos para serem lidos; não garantem que você apareça nas respostas da IA."
+ ],
+ "sections": [
+  {
+   "heading": "O que os principais artigos cobrem e o que deixam de fora",
+   "paragraphs": [
+    "Em 26/11/2026 lemos quatro artigos em japonês e sete em inglês bem posicionados para buscas como “otimizar imagens e vídeos para a busca por IA” e “citações do YouTube na IA”: em japonês, [Uravation sobre imagens](https://uravation.com/llmo/gazo-alt-ai-search-design/) (atualizado em 05/09/2026), [Uravation sobre vídeo](https://uravation.com/llmo/video-content-ai-search/) (atualizado em 05/09), [Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/) (atualizado em 10/07) e [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/) (26/11); em inglês, [Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852), [Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide), [Wistia](https://wistia.com/blog/optimize-videos-for-llms) (23/01), [iPullRank](https://ipullrank.com/ai-search-manual/youtube) (atualizado em 18/11), [AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide) (15/06) e [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/) (23/09), além do [estudo original](https://otterly.ai/blog/youtube-ai-citation-study-2026/) da OtterlyAI.",
+    "Em linhas gerais, eles concordam que a IA lê o texto em volta das imagens e dos vídeos, em vez de “enxergá-los”, e que as transcrições são importantes. Vários pontos são tratados de forma superficial ou ficam de fora:"
+   ],
+   "table": {
+    "head": [
+     "O que falta",
+     "O que este guia acrescenta"
+    ],
+    "rows": [
+     [
+      "Alguns números do tipo “x vezes mais chances de ser citado” não informam o método",
+      "Apenas números com método publicado (a documentação do Google, o estudo da OtterlyAI com mais de 100 milhões de citações) e um simples “não se sabe” quando nada foi publicado"
+     ],
+     [
+      "YouTube e imagens e vídeos do próprio site aparecem misturados",
+      "Passos separados para imagens no seu site, vídeos no seu site e YouTube"
+     ],
+     [
+      "Nenhuma orientação para as imagens que os sites de pequenas empresas realmente usam (tabelas de preços, cardápios, mapas, fotos de obras)",
+      "Uma tabela com o que vai no texto alternativo e o que vai no corpo para cada tipo de imagem"
+     ],
+     [
+      "Nada específico sobre WordPress",
+      "Passos para a Biblioteca de mídia, o bloco Imagem, o bloco Incorporar e a imagem destacada, além de código para adicionar VideoObject"
+     ],
+     [
+      "Nenhuma forma de verificar o resultado",
+      "Comandos que encontram texto alternativo ausente e informações que existem apenas dentro de imagens"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "A resposta: o que a IA extrai de imagens e vídeos (pelo que se sabe)",
+   "table": {
+    "head": [
+     "O que se sabe",
+     "Fonte",
+     "O que fazer no seu site"
+    ],
+    "rows": [
+     [
+      "O Google entende as imagens combinando texto alternativo, visão computacional e conteúdo da página, e considera o texto alternativo o metadado de imagem mais importante",
+      "[Google: práticas recomendadas de SEO para imagens](https://developers.google.com/search/docs/appearance/google-images) (atualizado em 02/03/2026)",
+      "Dê às imagens relevantes um texto alternativo que diga o que elas mostram"
+     ],
+     [
+      "O Google encontra imagens no src de <img>; ele não indexa imagens de fundo definidas em CSS",
+      "Mesma página",
+      "Não coloque fotos importantes como fundo em CSS"
+     ],
+     [
+      "Os principais crawlers do ChatGPT, do Claude e do Perplexity não executam JavaScript. O texto gerado com CSS ::before/::after não foi lido por nenhum dos seis assistentes testados",
+      "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (dez. 2024), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (mar. 2026)",
+      "Não deixe informações só dentro de galerias de carregamento tardio ou de elementos decorativos"
+     ],
+     [
+      "A documentação do ChatGPT e do Perplexity não diz se eles leem o texto dentro das imagens das páginas ao fazer buscas",
+      "(não consta em nenhuma documentação dos fornecedores)",
+      "Parta do princípio de que o texto em imagens não é lido; repita preços, horários e condições no corpo"
+     ],
+     [
+      "O Google encontra vídeos inseridos com <video>, <embed>, <iframe> ou <object> e recomenda uma página de exibição cujo objetivo principal seja um único vídeo",
+      "[Google: práticas recomendadas de SEO para vídeos](https://developers.google.com/search/docs/appearance/video)",
+      "Dê aos vídeos importantes uma página própria"
+     ],
+     [
+      "A maioria das citações do YouTube veio do Perplexity (38,7%), do Google AI Overviews (36,6%) e do AI Mode (19,6%); o ChatGPT respondeu por 4,4%",
+      "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/) (02/03/2026; seis ferramentas de IA, 30 dias, mais de 100 milhões de citações)",
+      "Também no YouTube, escreva os pontos principais na descrição"
+     ]
+    ]
+   },
+   "after": [
+    "Em resumo, a única coisa que todas as ferramentas de IA recebem com segurança é o texto do HTML inicial da sua página. Trate imagens e vídeos como apoio a esse texto."
+   ]
+  },
+  {
+   "heading": "Imagens no seu site: o que vai no texto alternativo e o que vai no corpo",
+   "paragraphs": [
+    "Nem toda imagem precisa de um texto alternativo longo. Deixe vazias as imagens decorativas (alt=\"\") e dê às relevantes uma breve descrição do que mostram. As informações que você quer que a IA use nas respostas, como preços e horários, pertencem ao texto do corpo, não ao texto alternativo."
+   ],
+   "table": {
+    "head": [
+     "Tipo de imagem",
+     "Texto alternativo (exemplo)",
+     "Escreva também no corpo"
+    ],
+    "rows": [
+     [
+      "Tabela de preços ou cardápio em imagem",
+      "“Tabela de preços de corte e coloração (impostos incluídos)”: o que é a tabela",
+      "Todo o conteúdo da tabela. No WordPress, use um bloco Tabela"
+     ],
+     [
+      "Fotos de produtos ou pratos",
+      "“Prato executivo de legumes da estação com sopa”",
+      "Nome, preço, porção, alergênicos"
+     ],
+     [
+      "Fotos de obras ou portfólio",
+      "“Casa de 30 anos, banheiro depois da troca por um módulo pré-fabricado”",
+      "O que foi feito, quanto tempo levou, custo aproximado, região"
+     ],
+     [
+      "Mapa ou gráfico de como chegar",
+      "“Trajeto a pé da saída leste da estação até a loja”",
+      "Endereço, como chegar a partir da estação, número e localização das vagas de estacionamento"
+     ],
+     [
+      "Gráficos e diagramas",
+      "“Gráfico comparando os contatos recebidos em 2025 e 2026”",
+      "Os números do gráfico em texto ou tabela, com fonte e período"
+     ],
+     [
+      "Fotos da equipe ou do responsável",
+      "“Dra. Jane Smith, diretora da clínica”",
+      "Nome, qualificações, trajetória ([páginas de perfil de pessoas](/guide/person-profile-page-ai-search))"
+     ],
+     [
+      "Logotipo",
+      "Nome da empresa ou da loja",
+      "(basta que o nome esteja no corpo e nos dados estruturados)"
+     ],
+     [
+      "Imagens decorativas, de fundo ou divisórias",
+      "Deixe vazio (alt=\"\")",
+      "Nada"
+     ]
+    ]
+   },
+   "after": [
+    "O texto alternativo também é o que os usuários de leitores de tela ouvem. Escreva uma frase que conte a quem não pode ver a foto o que ela mostra, e não uma lista de palavras-chave. O Google também cita o texto alternativo cheio de palavras-chave como mau exemplo ([Google: SEO para imagens](https://developers.google.com/search/docs/appearance/google-images))."
+   ]
+  },
+  {
+   "heading": "Outros ajustes para as imagens",
+   "list": [
+    "Legendas: uma frase abaixo da foto é lida como parte da página. Em uma foto de obra, inclua informações como “5 dias de obra, cerca de US$ 6.000 com impostos”.",
+    "Nomes de arquivo: use nomes que digam o que a imagem é, como banheiro-modulo-depois.jpg em vez de IMG_0023.jpg (o Google também recomenda nomes de arquivo descritivos).",
+    "Coloque texto explicativo perto da imagem: o Google diz que também usa as legendas e o texto em volta da imagem.",
+    "A imagem principal da página: o Google diz que escolhe uma imagem representativa a partir de og:image ou dos dados estruturados. Defina uma foto que mostre o conteúdo, não um logotipo nem uma arte cheia de texto.",
+    "Formatos: o Google aceita BMP, GIF, JPEG, PNG, WebP, SVG e AVIF. Ao usar srcset ou picture, mantenha um src normal como alternativa."
+   ]
+  },
+  {
+   "heading": "Vídeos no seu site: coloque um resumo e uma transcrição na página",
+   "paragraphs": [
+    "Incorporar um vídeo do YouTube não coloca as legendas nem a descrição dele no HTML da sua página. O vídeo incorporado é um iframe, e o conteúdo fica na página do YouTube. Se você quer que as informações de um vídeo sejam lidas na sua própria página, escreva-as abaixo do vídeo."
+   ],
+   "list": [
+    "Dê aos vídeos importantes (o que esperar na primeira visita, como funciona um tratamento ou serviço, como usar um produto) uma página própria. O Google chama de página de exibição a página cujo objetivo principal é mostrar um vídeo e recomenda criá-las; um post de blog que comenta um vídeo incorporado não é uma página de exibição ([Google: SEO para vídeos](https://developers.google.com/search/docs/appearance/video)).",
+    "Escreva um resumo de três a cinco linhas abaixo do vídeo: os preços, prazos, público e eventuais cuidados mencionados no vídeo.",
+    "Adicione uma transcrição em seguida. Você pode partir das legendas automáticas do YouTube, mas sempre corrija nomes, nomes de produtos e números mal reconhecidos. Se ela for longa, pode colocá-la em um bloco Detalhes; o texto dentro dele continua no HTML ([crawlers de IA e JavaScript](/guide/ai-crawlers-javascript-rendering)).",
+    "Se o vídeo mostra preços ou números de telefone na tela, confira se esses números também estão no corpo. Parta do princípio de que o texto exibido na tela não é lido.",
+    "Adicione dados estruturados VideoObject. O Google exige name, thumbnailUrl e uploadDate e recomenda description, duration, embedUrl, entre outros ([Google: dados estruturados de vídeo](https://developers.google.com/search/docs/appearance/structured-data/video)). Ele continua recomendando os dados estruturados mesmo quando você usa um player de terceiros, como o YouTube.",
+    "Para indicar os momentos principais, use dados estruturados Clip ou marcações de tempo na descrição do YouTube. O Google aceita Clip em todos os idiomas da Pesquisa, e as marcações de tempo na descrição do YouTube funcionam em todos os idiomas."
+   ]
+  },
+  {
+   "heading": "Vídeos no YouTube: descrições e capítulos",
+   "paragraphs": [
+    "A OtterlyAI analisou mais de 100 milhões de citações coletadas ao longo de 30 dias no ChatGPT, AI Overviews, AI Mode, Perplexity, Copilot e Gemini, e resumiu os padrões de citação de vídeos do YouTube ([OtterlyAI: The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/), 2 de março de 2026)."
+   ],
+   "table": {
+    "head": [
+     "Constatação",
+     "Número"
+    ],
+    "rows": [
+     [
+      "Proporção de itens do YouTube citados que eram vídeos normais e Shorts",
+      "94% contra 5,7%"
+     ],
+     [
+      "Duração dos vídeos citados",
+      "10-20 min 32,1%, 5-10 min 26,1%, mais de 20 min 17,6%"
+     ],
+     [
+      "Correlação de visualizações e inscritos com a frequência de citação",
+      "r = -0,03 em ambos (quase nenhuma)"
+     ],
+     [
+      "Correlação do tamanho da descrição com a frequência de citação",
+      "r = 0,31 (fraca a moderada)"
+     ],
+     [
+      "Vídeos citados com menos de 1.000 visualizações",
+      "40,83%"
+     ],
+     [
+      "Onde apareceram citações com marcação de tempo",
+      "Só no Google (AI Overviews 73%, AI Mode 27%)"
+     ]
+    ]
+   },
+   "after": [
+    "Os autores observam que correlação não é causalidade e que, como estudaram apenas vídeos já citados, os resultados descrevem mais a citação repetida do que a primeira seleção. Mesmo assim, duas hipóteses de trabalho se seguem: vídeos de pequenas empresas com poucas visualizações podem ser citados, e o texto da descrição pode ser um sinal útil.",
+    "Na descrição, escreva a pergunta que o vídeo responde e os pontos principais da resposta, informações como seu nome, região e preços, e a URL da página correspondente no seu site. Para os capítulos, siga as regras do YouTube: a primeira marcação de tempo é 00:00, há pelo menos três em ordem crescente e cada capítulo tem no mínimo 10 segundos ([Ajuda do YouTube: capítulos de vídeo](https://support.google.com/youtube/answer/9884579?hl=en)). Não deixe as legendas automáticas como estão; corrija nomes e números."
+   ]
+  },
+  {
+   "heading": "Passos no WordPress",
+   "list": [
+    "Texto alternativo: abra a imagem na Biblioteca de mídia e preencha o “Texto alternativo”. O mesmo campo aparece nas configurações da barra lateral do bloco Imagem. Deixe vazias as imagens decorativas.",
+    "Legendas: escreva uma frase com uma informação concreta abaixo da imagem usando “Adicionar legenda” do bloco Imagem.",
+    "Tabelas de preços e cardápios: se você publica uma tabela como imagem, escreva o mesmo conteúdo também em um bloco Tabela. Você pode manter a imagem.",
+    "Vídeo: insira o YouTube com o bloco Incorporar (YouTube) e depois adicione o resumo em um bloco Parágrafo e a transcrição em um bloco Detalhes ou em parágrafos abaixo dele.",
+    "Imagem destacada: defina em posts e páginas uma imagem destacada que mostre o conteúdo. O plugin gratuito [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) adiciona a imagem destacada como image nos dados estruturados da página (WebPage ou BlogPosting) e, nos produtos do WooCommerce, a imagem principal do produto.",
+    "VideoObject: o Nurevo AEO não gera VideoObject por conta própria. Para adicioná-lo a uma página de vídeo, use o filtro para desenvolvedores webmcp_canary_schema_graph como mostrado abaixo. Ele funciona junto com Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK e VK All in One Expansion Unit sem duplicar dados estruturados. Se um plugin de vídeo ou de SEO já gera VideoObject, não adicione um segundo."
+   ],
+   "code": "<?php\n// Add a VideoObject to the page (ID 123) that carries the video.\n// Put this in a child theme's functions.php or a small plugin.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => 'Your first visit: from consultation to finish (6 min)',\n        'description'  => 'How booking, timing and payment work, and what the price includes.',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+   "after": [
+    "Altere o título, a descrição, a URL da miniatura, a data de envio e a duração (PT6M30S significa 6 minutos e 30 segundos) de acordo com o vídeo real. Depois confirme que o VideoObject aparece no código-fonte da página e verifique-o no Teste de pesquisa aprimorada do Google."
+   ]
+  },
+  {
+   "heading": "Como verificar",
+   "paragraphs": [
+    "Você pode verificar as imagens e o texto de uma página pelo terminal. Experimente em páginas com muitas imagens, como tabelas de preços e cardápios."
+   ],
+   "code": "# 1) Count images on the page with no alt or an empty alt\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) List the alt text in use (look for \"image1\", \"IMG_0023\" and the like)\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) Are the prices and times that sit in images also in the body text?\nfor WORD in 'Haircut $45' 'Last booking 7pm' '3 parking spaces'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) Does the video page carry a summary, a transcript and VideoObject?\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+   "after": [
+    "Se muitas imagens estiverem sem alt, adicione o texto alternativo na Biblioteca de mídia. Um alt vazio não é problema em imagens decorativas. As informações que o passo 3 indica como MISSING provavelmente existem só dentro de imagens ou vídeos; então, adicione-as ao corpo.",
+    "Sem linha de comando, abra a página, clique com o botão direito em “Exibir código-fonte da página” e procure seus preços ou horários com Ctrl+F (Command+F no Mac). Um texto que só existe dentro de uma imagem não será encontrado ali.",
+    "Depois das correções, faça as mesmas perguntas às ferramentas de IA e observe as mudanças. Não tire conclusões a partir de uma única resposta; repita as mesmas perguntas em dias diferentes ([como medir a visibilidade na IA](/guide/measure-ai-visibility)). O Nurevo Pro mede se você aparece nas respostas da IA (atualmente no Perplexity, em versão beta)."
+   ]
+  },
+  {
+   "heading": "Checklist",
+   "list": [
+    "Todo o conteúdo das imagens de tabelas de preços, cardápios e horários de funcionamento também está no corpo como texto (uma tabela)",
+    "As imagens relevantes têm um texto alternativo curto que diz o que elas mostram",
+    "As imagens decorativas têm alt vazio",
+    "O texto alternativo não é uma lista de palavras-chave",
+    "As fotos de obras e de portfólio têm legendas com informações concretas",
+    "As fotos importantes não estão só em fundos CSS ou em galerias de carregamento tardio",
+    "Os vídeos importantes têm uma página própria, com resumo e transcrição no corpo",
+    "Os preços e números de telefone mostrados na tela dos vídeos também estão no corpo",
+    "As páginas de vídeo têm VideoObject (name, thumbnailUrl, uploadDate)",
+    "As descrições no YouTube trazem os pontos principais e a URL da sua página, e os capítulos seguem as regras"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "O ChatGPT e o Perplexity leem o texto dentro das imagens de uma página?",
+   "a": "A documentação deles não diz, então não se sabe. O ChatGPT consegue ler uma imagem que você envia, mas se ele lê as imagens das páginas ao fazer buscas é outra questão. Parta do princípio de que não lê e coloque preços, horários e outras informações no corpo."
+  },
+  {
+   "q": "Toda imagem deve ter texto alternativo?",
+   "a": "Coloque nas imagens relevantes e deixe vazias as decorativas. Preencher todas as imagens atrapalha os usuários de leitores de tela e dificulta encontrar as descrições importantes."
+  },
+  {
+   "q": "Qual deve ser o tamanho do texto alternativo?",
+   "a": "Não há um tamanho fixo. Ele deve ser longo o bastante para contar, em uma frase curta, o que a foto mostra a quem não pode vê-la. Coloque informações detalhadas, como preços, no corpo, e não no texto alternativo."
+  },
+  {
+   "q": "Se meus vídeos estão no YouTube, preciso colocá-los também no meu site?",
+   "a": "Os vídeos do YouTube podem ser citados, mas a fonte exibida passa a ser a página do YouTube. Se você quer que a sua própria página seja a fonte, crie no seu site uma página de vídeo com resumo e transcrição."
+  },
+  {
+   "q": "Vídeos com poucas visualizações podem ser citados?",
+   "a": "No estudo da OtterlyAI, 40,83% dos vídeos citados tinham menos de 1.000 visualizações. Deixar claro em texto qual pergunta o vídeo responde parece importar mais do que as visualizações, embora nada garanta uma citação."
+  },
+  {
+   "q": "Devo parar de fazer Shorts?",
+   "a": "No estudo da OtterlyAI, 94% das citações foram para vídeos de duração normal, mas isso não torna os Shorts inúteis. Se o objetivo são as citações na IA, priorize vídeos de alguns minutos que respondam a uma pergunta e use os Shorts para outras finalidades."
+  },
+  {
+   "q": "O VideoObject vai colocar meu vídeo nas respostas da IA?",
+   "a": "Isso não pode ser garantido. O VideoObject ajuda o Google a entender um vídeo; como as outras ferramentas de IA o usam não é divulgado. Um resumo e uma transcrição no corpo chegam a todas as ferramentas de IA de forma mais confiável."
+  }
+ ],
+ "relatedHeading": "Guias relacionados",
+ "cta": {
+  "heading": "Torne legíveis pela IA as páginas com muitas imagens e vídeos",
+  "body": "A verificação gratuita não exige cadastro: informe uma URL para ver o estado dos dados estruturados, do llms.txt e do acesso dos crawlers de IA. No WordPress, o plugin gratuito gera dados estruturados que incluem suas imagens destacadas.",
+  "label": "Verificar a legibilidade pela IA grátis",
+  "href": "/check",
+  "secondary": {
+   "label": "Experimentar o plugin gratuito",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT é marca registrada da OpenAI; Claude, da Anthropic; Perplexity, da Perplexity AI; Google, Gemini e YouTube, da Google LLC; Microsoft Copilot, da Microsoft. WordPress é marca registrada da WordPress Foundation, e WooCommerce, da Automattic. Os demais nomes de produtos e estudos são marcas de seus respectivos proprietários. A Nurevo não tem vínculo com essas empresas nem é endossada por elas."
+}

@@ -1,0 +1,300 @@
+{
+ "title": "Gambar dan Video di Pencarian AI: Teks Alt dan Transkrip | Nurevo",
+ "description": "Pencarian AI mengandalkan teks di sekitar gambar dan video. Teks alt, keterangan, tabel di halaman, ringkasan dan transkrip video, deskripsi dan bab YouTube, VideoObject.",
+ "h1": "Gambar dan video di pencarian AI: cara agar teks alt, keterangan gambar, dan transkrip video terbaca oleh AI",
+ "lead": "Jika Anda ingin ChatGPT, Perplexity, atau fitur AI Google memanfaatkan apa yang ditampilkan foto dan video Anda, aturan dasarnya adalah menuliskannya juga sebagai teks di halaman. Google menyatakan bahwa mereka memahami gambar melalui teks alt, isi halaman di sekitarnya, dan computer vision sekaligus, tetapi perusahaan AI lain tidak mengungkapkan sejauh mana mereka membaca gambar di halaman. Jangan menerbitkan daftar harga atau menu hanya dalam bentuk gambar, beri teks alt yang menjelaskan isi foto yang bermakna, dan letakkan ringkasan serta transkrip di samping setiap video penting. Dalam studi OtterlyAI, video YouTube paling sering dikutip oleh Perplexity dan fitur AI Google.",
+ "intro": [
+  "Ditulis pada 26 November 2026 (JST). Panduan ini ditujukan bagi pengelola situs yang banyak memuat foto dan video, serta agensi yang membangunnya. Di dalamnya ada langkah-langkah WordPress dan cara memeriksa lewat baris perintah.",
+  "Perusahaan AI mengubah sistemnya tanpa pemberitahuan, dan jawaban AI berbeda tergantung hari dan cara bertanya. Langkah-langkah ini menyiapkan gambar dan video Anda agar dapat dibaca; langkah-langkah ini tidak menjamin Anda muncul dalam jawaban AI."
+ ],
+ "sections": [
+  {
+   "heading": "Apa yang dibahas artikel teratas, dan apa yang terlewat",
+   "paragraphs": [
+    "Pada 26 November 2026 kami membaca empat artikel berbahasa Jepang dan tujuh artikel berbahasa Inggris yang berperingkat untuk kueri seperti \"optimasi gambar dan video untuk pencarian AI\" dan \"kutipan YouTube di AI\": dalam bahasa Jepang, [Uravation tentang gambar](https://uravation.com/llmo/gazo-alt-ai-search-design/) (diperbarui 5 Sep 2026), [Uravation tentang video](https://uravation.com/llmo/video-content-ai-search/) (diperbarui 5 Sep), [Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/) (diperbarui 10 Jul) dan [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/) (26 Nov); dalam bahasa Inggris, [Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852), [Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide), [Wistia](https://wistia.com/blog/optimize-videos-for-llms) (23 Jan), [iPullRank](https://ipullrank.com/ai-search-manual/youtube) (diperbarui 18 Nov), [AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide) (15 Jun) dan [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/) (23 Sep), ditambah [studi asli](https://otterly.ai/blog/youtube-ai-citation-study-2026/) dari OtterlyAI.",
+    "Secara umum artikel-artikel itu sepakat bahwa AI membaca teks di sekitar gambar dan video alih-alih \"melihat\" gambar dan video itu sendiri, dan bahwa transkrip itu penting. Namun beberapa hal masih tipis atau tidak dibahas sama sekali:"
+   ],
+   "table": {
+    "head": [
+     "Yang belum dibahas",
+     "Yang ditambahkan panduan ini"
+    ],
+    "rows": [
+     [
+      "Sebagian angka seperti \"x kali lebih mungkin dikutip\" tidak disertai metode",
+      "Hanya angka dengan metode yang dipublikasikan (dokumentasi Google, studi OtterlyAI atas lebih dari 100 juta kutipan), dan tulisan \"tidak diketahui\" yang jelas jika tidak ada informasi yang dipublikasikan"
+     ],
+     [
+      "YouTube serta gambar dan video di situs dibahas campur aduk",
+      "Langkah terpisah untuk gambar di situs Anda, video di situs Anda, dan YouTube"
+     ],
+     [
+      "Tidak ada panduan untuk gambar yang benar-benar dipakai situs usaha kecil (daftar harga, menu, peta, foto proyek)",
+      "Tabel yang menunjukkan apa yang masuk ke teks alt dan apa yang masuk ke isi halaman untuk tiap jenis gambar"
+     ],
+     [
+      "Tidak ada detail khusus WordPress",
+      "Langkah untuk Pustaka Media, blok Gambar, blok Sematan, dan gambar unggulan, plus kode untuk menambahkan VideoObject"
+     ],
+     [
+      "Tidak ada cara memeriksa hasilnya",
+      "Perintah untuk menemukan gambar tanpa teks alt dan fakta yang hanya ada di dalam gambar"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Jawabannya: apa yang didapat AI dari gambar dan video (sejauh yang diketahui)",
+   "table": {
+    "head": [
+     "Yang diketahui",
+     "Sumber",
+     "Yang perlu dilakukan di situs Anda"
+    ],
+    "rows": [
+     [
+      "Google memahami gambar melalui teks alt, computer vision, dan isi halaman sekaligus, serta menyebut teks alt sebagai metadata gambar yang paling penting",
+      "[Google: Praktik terbaik SEO gambar](https://developers.google.com/search/docs/appearance/google-images) (diperbarui 2 Mar 2026)",
+      "Beri gambar yang bermakna teks alt yang menjelaskan isinya"
+     ],
+     [
+      "Google menemukan gambar dari atribut src pada <img>; Google tidak mengindeks gambar latar CSS",
+      "Halaman yang sama",
+      "Jangan letakkan foto penting sebagai latar CSS"
+     ],
+     [
+      "Crawler utama ChatGPT, Claude, dan Perplexity tidak menjalankan JavaScript. Teks yang dibuat dengan CSS ::before/::after tidak terbaca oleh satu pun dari enam asisten yang diuji",
+      "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (Des 2024), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (Mar 2026)",
+      "Jangan simpan fakta penting di galeri yang dimuat belakangan atau di elemen dekorasi"
+     ],
+     [
+      "Dokumentasi ChatGPT dan Perplexity tidak menjelaskan apakah keduanya membaca teks di dalam gambar halaman saat melakukan pencarian",
+      "(tidak ditemukan di dokumentasi vendor mana pun)",
+      "Anggap teks dalam gambar tidak terbaca; tulis ulang harga, jam, dan ketentuan di isi halaman"
+     ],
+     [
+      "Google menemukan video yang dipasang dengan <video>, <embed>, <iframe>, atau <object>, dan merekomendasikan halaman tontonan yang tujuan utamanya satu video",
+      "[Google: Praktik terbaik SEO video](https://developers.google.com/search/docs/appearance/video)",
+      "Buat halaman tersendiri untuk video penting"
+     ],
+     [
+      "Sebagian besar kutipan YouTube berasal dari Perplexity (38,7%), Google AI Overviews (36,6%), dan AI Mode (19,6%); ChatGPT menyumbang 4,4%",
+      "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/) (2 Mar 2026; enam alat AI, 30 hari, lebih dari 100 juta kutipan)",
+      "Di YouTube pun, tulis poin-poin utama di deskripsi"
+     ]
+    ]
+   },
+   "after": [
+    "Singkatnya, satu-satunya hal yang pasti didapat semua alat AI adalah teks di HTML awal halaman Anda. Perlakukan gambar dan video sebagai pendukung teks tersebut."
+   ]
+  },
+  {
+   "heading": "Gambar di situs Anda: apa yang masuk ke teks alt dan apa yang masuk ke isi halaman",
+   "paragraphs": [
+    "Tidak semua gambar memerlukan teks alt yang panjang. Biarkan gambar dekoratif kosong (alt=\"\") dan beri gambar yang bermakna deskripsi singkat tentang isinya. Fakta yang ingin Anda jadikan bahan jawaban AI, seperti harga dan jam buka, sebaiknya ditulis di isi halaman, bukan di teks alt."
+   ],
+   "table": {
+    "head": [
+     "Jenis gambar",
+     "Teks alt (contoh)",
+     "Tulis juga di isi halaman"
+    ],
+    "rows": [
+     [
+      "Daftar harga atau menu berbentuk gambar",
+      "\"Daftar harga potong dan cat rambut (termasuk pajak)\": tabel apa itu",
+      "Seluruh isi tabel. Di WordPress, gunakan blok Tabel"
+     ],
+     [
+      "Foto produk atau hidangan",
+      "\"Piring makan siang sayuran musiman dengan sup\"",
+      "Nama, harga, porsi, alergen"
+     ],
+     [
+      "Foto proyek atau portofolio",
+      "\"Rumah berusia 30 tahun, kamar mandi setelah diganti dengan unit modular\"",
+      "Apa yang dikerjakan, berapa lama, perkiraan biaya, wilayah"
+     ],
+     [
+      "Peta atau gambar petunjuk arah",
+      "\"Rute jalan kaki dari pintu timur stasiun ke toko\"",
+      "Alamat, petunjuk arah dari stasiun, jumlah dan lokasi tempat parkir"
+     ],
+     [
+      "Grafik dan diagram",
+      "\"Grafik perbandingan pertanyaan masuk tahun 2025 dan 2026\"",
+      "Angka grafik dalam teks atau tabel, beserta sumber dan periodenya"
+     ],
+     [
+      "Foto staf atau pemilik",
+      "\"Dr. Jane Smith, direktur klinik\"",
+      "Nama, kualifikasi, latar belakang ([halaman profil orang](/guide/person-profile-page-ai-search))"
+     ],
+     [
+      "Logo",
+      "Nama perusahaan atau toko",
+      "(cukup jika nama sudah ada di isi halaman dan data terstruktur)"
+     ],
+     [
+      "Gambar dekoratif, latar, atau pembatas",
+      "Biarkan kosong (alt=\"\")",
+      "Tidak ada"
+     ]
+    ]
+   },
+   "after": [
+    "Teks alt juga yang didengar oleh pengguna pembaca layar. Tulis kalimat yang memberi tahu orang yang tidak bisa melihat foto tentang apa isinya, bukan daftar kata kunci. Google juga mencantumkan teks alt yang dijejali kata kunci sebagai contoh buruk ([Google: SEO gambar](https://developers.google.com/search/docs/appearance/google-images))."
+   ]
+  },
+  {
+   "heading": "Hal lain yang perlu dirapikan untuk gambar",
+   "list": [
+    "Keterangan gambar: satu kalimat di bawah foto dibaca sebagai bagian dari halaman. Untuk foto proyek, sertakan fakta seperti \"5 hari pengerjaan di lokasi, sekitar USD 6.000 termasuk pajak\".",
+    "Nama file: gunakan nama yang menjelaskan isi gambar, misalnya bathroom-unit-after.jpg alih-alih IMG_0023.jpg (Google juga merekomendasikan nama file yang deskriptif).",
+    "Letakkan teks penjelasan di dekat gambar: Google menyatakan bahwa mereka juga menggunakan keterangan gambar dan teks di sekitarnya.",
+    "Gambar utama halaman: Google menyatakan bahwa mereka memilih gambar representatif dari og:image atau data terstruktur. Pasang foto yang menunjukkan isi halaman, bukan logo atau grafik yang penuh teks.",
+    "Format: Google mendukung BMP, GIF, JPEG, PNG, WebP, SVG, dan AVIF. Saat menggunakan srcset atau picture, tetap sediakan src biasa sebagai cadangan."
+   ]
+  },
+  {
+   "heading": "Video di situs Anda: cantumkan ringkasan dan transkrip di halaman",
+   "paragraphs": [
+    "Menyematkan video YouTube tidak memasukkan teks terjemahan atau deskripsinya ke HTML halaman Anda. Sematan itu berupa iframe, dan kontennya berada di halaman YouTube. Jika Anda ingin fakta dalam video terbaca di halaman Anda sendiri, tuliskan di bawah video."
+   ],
+   "list": [
+    "Buat halaman tersendiri untuk video penting (apa yang terjadi pada kunjungan pertama, bagaimana perawatan atau pekerjaan berlangsung, cara memakai produk). Google menyebut halaman yang tujuan utamanya menampilkan satu video sebagai halaman tontonan dan merekomendasikan pembuatannya; artikel blog yang membahas video tersemat bukan halaman tontonan ([Google: SEO video](https://developers.google.com/search/docs/appearance/video)).",
+    "Tulis ringkasan tiga sampai lima baris di bawah video: harga, waktu, untuk siapa video itu, dan catatan penting yang disebutkan dalam video.",
+    "Tambahkan transkrip di bawahnya. Anda bisa memulai dari teks otomatis YouTube, tetapi selalu perbaiki nama orang, nama produk, dan angka yang salah dengar. Jika panjang, Anda bisa memasukkannya ke blok Detail; teks di dalamnya tetap ada di HTML ([crawler AI dan JavaScript](/guide/ai-crawlers-javascript-rendering)).",
+    "Jika video menampilkan harga atau nomor telepon di layar, pastikan angka-angka itu juga ada di isi halaman. Anggap teks di layar tidak terbaca.",
+    "Tambahkan data terstruktur VideoObject. Google mewajibkan name, thumbnailUrl, dan uploadDate, serta merekomendasikan description, duration, embedUrl, dan lainnya ([Google: Data terstruktur video](https://developers.google.com/search/docs/appearance/structured-data/video)). Google tetap merekomendasikan data terstruktur saat Anda memakai pemutar pihak ketiga seperti YouTube.",
+    "Untuk menandai momen penting, gunakan data terstruktur Clip atau stempel waktu di deskripsi YouTube. Google mendukung Clip di semua bahasa Penelusuran, dan stempel waktu di deskripsi YouTube berfungsi di semua bahasa."
+   ]
+  },
+  {
+   "heading": "Video di YouTube: deskripsi dan bab",
+   "paragraphs": [
+    "OtterlyAI menganalisis lebih dari 100 juta kutipan yang dikumpulkan selama 30 hari dari ChatGPT, AI Overviews, AI Mode, Perplexity, Copilot, dan Gemini, lalu merangkum pola cara video YouTube dikutip ([OtterlyAI: The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/), 2 Maret 2026)."
+   ],
+   "table": {
+    "head": [
+     "Temuan",
+     "Angka"
+    ],
+    "rows": [
+     [
+      "Porsi video reguler dibandingkan Shorts di antara konten YouTube yang dikutip",
+      "94% berbanding 5,7%"
+     ],
+     [
+      "Durasi video yang dikutip",
+      "10-20 menit 32,1%, 5-10 menit 26,1%, lebih dari 20 menit 17,6%"
+     ],
+     [
+      "Korelasi jumlah tayangan dan pelanggan dengan frekuensi kutipan",
+      "r = -0,03 untuk keduanya (hampir tidak ada)"
+     ],
+     [
+      "Korelasi panjang deskripsi dengan frekuensi kutipan",
+      "r = 0,31 (lemah hingga sedang)"
+     ],
+     [
+      "Video yang dikutip dengan kurang dari 1.000 tayangan",
+      "40,83%"
+     ],
+     [
+      "Tempat munculnya kutipan dengan stempel waktu",
+      "Hanya Google (AI Overviews 73%, AI Mode 27%)"
+     ]
+    ]
+   },
+   "after": [
+    "Para penulis mencatat bahwa korelasi bukan kausalitas, dan karena mereka hanya meneliti video yang sudah dikutip, hasilnya lebih menggambarkan kutipan berulang daripada pemilihan pertama. Meski begitu, ada dua asumsi kerja yang bisa diambil: video usaha kecil dengan sedikit tayangan tetap bisa dikutip, dan teks deskripsi bisa menjadi sinyal yang berguna.",
+    "Di deskripsi, tuliskan pertanyaan yang dijawab video dan poin-poin utama jawabannya, fakta seperti nama, wilayah, dan harga Anda, serta URL halaman terkait di situs Anda. Untuk bab, ikuti aturan YouTube: stempel waktu pertama adalah 00:00, minimal tiga stempel dengan urutan naik, dan setiap bab berdurasi minimal 10 detik ([Bantuan YouTube: Bab video](https://support.google.com/youtube/answer/9884579?hl=en)). Jangan biarkan teks otomatis apa adanya; perbaiki nama dan angkanya."
+   ]
+  },
+  {
+   "heading": "Langkah-langkah WordPress",
+   "list": [
+    "Teks alt: buka gambar di Pustaka Media dan isi \"Teks Alternatif\". Kolom yang sama ada di pengaturan bilah samping blok Gambar. Biarkan kosong untuk gambar dekoratif.",
+    "Keterangan gambar: tulis satu kalimat berisi fakta di bawah gambar dengan \"Tambahkan keterangan\" pada blok Gambar.",
+    "Daftar harga dan menu: jika Anda menerbitkan tabel sebagai gambar, tulis juga isi yang sama di blok Tabel. Gambarnya boleh tetap dipasang.",
+    "Video: pasang video YouTube dengan blok Sematan (YouTube), lalu tambahkan ringkasan di blok Paragraf dan transkrip di blok Detail atau paragraf di bawahnya.",
+    "Gambar unggulan: pasang gambar unggulan yang menunjukkan isi pos dan halaman. Plugin gratis [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) menambahkan gambar unggulan sebagai image ke data terstruktur halaman tersebut (WebPage atau BlogPosting), dan gambar produk utama untuk produk WooCommerce.",
+    "VideoObject: Nurevo AEO tidak menghasilkan VideoObject dengan sendirinya. Untuk menambahkannya ke halaman video, gunakan filter pengembang webmcp_canary_schema_graph seperti di bawah. Filter ini berjalan berdampingan dengan Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK, dan VK All in One Expansion Unit tanpa menduplikasi data terstruktur. Jika plugin video atau SEO sudah menghasilkan VideoObject, jangan tambahkan yang kedua."
+   ],
+   "code": "<?php\n// Add a VideoObject to the page (ID 123) that carries the video.\n// Put this in a child theme's functions.php or a small plugin.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => 'Your first visit: from consultation to finish (6 min)',\n        'description'  => 'How booking, timing and payment work, and what the price includes.',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+   "after": [
+    "Ubah judul, deskripsi, URL thumbnail, tanggal unggah, dan durasi (PT6M30S berarti 6 menit 30 detik) agar sesuai dengan video sebenarnya. Lalu pastikan VideoObject muncul di sumber halaman dan periksa dengan Uji Hasil Kaya dari Google."
+   ]
+  },
+  {
+   "heading": "Cara memeriksa",
+   "paragraphs": [
+    "Anda bisa memeriksa gambar dan teks sebuah halaman dari terminal. Cobalah pada halaman yang banyak gambarnya, seperti daftar harga dan menu."
+   ],
+   "code": "# 1) Count images on the page with no alt or an empty alt\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) List the alt text in use (look for \"image1\", \"IMG_0023\" and the like)\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) Are the prices and times that sit in images also in the body text?\nfor WORD in 'Haircut $45' 'Last booking 7pm' '3 parking spaces'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) Does the video page carry a summary, a transcript and VideoObject?\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+   "after": [
+    "Jika banyak gambar tidak memiliki alt, tambahkan teks alt di Pustaka Media. Alt kosong tidak masalah untuk gambar dekoratif. Fakta yang dilaporkan MISSING pada langkah 3 kemungkinan hanya ada di dalam gambar atau video, jadi tambahkan ke isi halaman.",
+    "Tanpa baris perintah, buka halaman, klik kanan \"Lihat sumber halaman\", lalu cari harga atau jam buka Anda dengan Ctrl+F (Command+F di Mac). Teks yang hanya ada di dalam gambar tidak akan ditemukan di sana.",
+    "Setelah memperbaiki, ajukan pertanyaan yang sama ke alat AI dan amati perubahannya. Jangan menilai dari satu jawaban; ulangi pertanyaan yang sama di hari yang berbeda ([cara mengukur visibilitas AI](/guide/measure-ai-visibility)). Nurevo Pro mengukur apakah Anda muncul dalam jawaban AI (saat ini di Perplexity, versi beta)."
+   ]
+  },
+  {
+   "heading": "Daftar periksa",
+   "list": [
+    "Semua isi gambar daftar harga, menu, dan jam buka juga ada di isi halaman sebagai teks (tabel)",
+    "Gambar yang bermakna memiliki teks alt singkat yang menjelaskan isinya",
+    "Gambar dekoratif memiliki alt kosong",
+    "Teks alt bukan daftar kata kunci",
+    "Foto proyek dan portofolio memiliki keterangan berisi fakta",
+    "Foto penting tidak hanya berada di latar CSS atau galeri yang dimuat belakangan",
+    "Video penting memiliki halaman sendiri, dengan ringkasan dan transkrip di isi halaman",
+    "Harga dan nomor telepon yang tampil di layar video juga ada di isi halaman",
+    "Halaman video memuat VideoObject (name, thumbnailUrl, uploadDate)",
+    "Deskripsi YouTube memuat poin-poin utama dan URL halaman Anda, dan bab mengikuti aturan"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Apakah ChatGPT dan Perplexity membaca teks di dalam gambar pada halaman?",
+   "a": "Dokumentasi mereka tidak menyebutkannya, jadi hal ini tidak diketahui. ChatGPT bisa membaca gambar yang Anda kirimkan kepadanya, tetapi apakah ia membaca gambar di halaman saat melakukan pencarian adalah soal lain. Anggap saja tidak, dan cantumkan harga, jam buka, dan fakta lainnya di isi halaman."
+  },
+  {
+   "q": "Apakah setiap gambar harus memiliki teks alt?",
+   "a": "Beri teks alt pada gambar yang bermakna dan biarkan gambar dekoratif kosong. Mengisi semua gambar justru mengganggu pengguna pembaca layar dan membuat deskripsi penting lebih sulit ditemukan."
+  },
+  {
+   "q": "Seberapa panjang teks alt sebaiknya?",
+   "a": "Tidak ada panjang yang baku. Cukup panjang untuk memberi tahu orang yang tidak bisa melihat foto tentang isinya dalam satu frasa. Fakta terperinci seperti harga tulis di isi halaman, bukan di teks alt."
+  },
+  {
+   "q": "Jika video saya ada di YouTube, apakah perlu dipasang juga di situs saya?",
+   "a": "Video YouTube bisa dikutip, tetapi sumber yang ditampilkan adalah halaman YouTube. Jika Anda ingin halaman Anda sendiri yang menjadi sumber, buat halaman video di situs Anda dengan ringkasan dan transkrip."
+  },
+  {
+   "q": "Apakah video dengan sedikit tayangan bisa dikutip?",
+   "a": "Dalam studi OtterlyAI, 40,83% video yang dikutip memiliki kurang dari 1.000 tayangan. Menjelaskan dalam teks pertanyaan apa yang dijawab sebuah video tampaknya lebih penting daripada jumlah tayangan, meski tidak ada yang menjamin akan dikutip."
+  },
+  {
+   "q": "Apakah saya sebaiknya berhenti membuat Shorts?",
+   "a": "Dalam studi OtterlyAI, 94% kutipan mengarah ke video berdurasi reguler, tetapi itu tidak berarti Shorts tidak ada gunanya. Jika tujuannya kutipan AI, prioritaskan video berdurasi beberapa menit yang menjawab sebuah pertanyaan, dan gunakan Shorts untuk tujuan lain."
+  },
+  {
+   "q": "Apakah VideoObject akan membuat video saya muncul dalam jawaban AI?",
+   "a": "Hal itu tidak bisa dijamin. VideoObject membantu Google memahami video; bagaimana alat AI lain menggunakannya tidak dipublikasikan. Ringkasan dan transkrip di isi halaman menjangkau semua alat AI dengan lebih andal."
+  }
+ ],
+ "relatedHeading": "Panduan terkait",
+ "cta": {
+  "heading": "Buat halaman yang kaya gambar dan video dapat dibaca AI",
+  "body": "Pemeriksaan gratis tanpa perlu mendaftar: masukkan URL untuk melihat kondisi data terstruktur, llms.txt, dan akses crawler AI. Di WordPress, plugin gratis menghasilkan data terstruktur yang mencakup gambar unggulan Anda.",
+  "label": "Periksa keterbacaan AI secara gratis",
+  "href": "/check",
+  "secondary": {
+   "label": "Coba plugin gratis",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT adalah merek dagang OpenAI; Claude milik Anthropic; Perplexity milik Perplexity AI; Google, Gemini, dan YouTube milik Google LLC; Microsoft Copilot milik Microsoft. WordPress adalah merek dagang WordPress Foundation dan WooCommerce milik Automattic. Nama produk dan studi lainnya adalah merek dagang dari pemiliknya masing-masing. Nurevo tidak berafiliasi dengan atau didukung oleh perusahaan-perusahaan ini."
+}

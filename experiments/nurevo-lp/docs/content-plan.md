@@ -896,3 +896,12 @@
 3. 制作会社向け：クライアントの乗り換えページ・比較ページ・キャンペーンページの月次の点検（終わった特典・古い料金の洗い出し）【制作会社向け】
 4. 時計・宝飾店（修理・電池交換・買取）のAI検索対策：修理の日数と見積もり、買取の条件【業種別】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-04 8時 | watch-jewelry-shop-ai-search | 時計店・宝飾店のAI検索対策：修理の日数と見積もり、電池交換、買取の条件をAIに正しく読ませる手順（業種別。eyewear-optical-shop-ai-search〔メガネ店〕・online-shop-ai-search／ec-product-variants-specs-ai-search〔商品ページ〕・pricing-page-ai-search・local-business-schema-seo-plugins とは分け、持ち込む前に決める事実に絞る：質問の型6行、電池交換の表〔その場／預かり／受けない時計／締切〕、オーバーホールの見積もり・日数・保証・誰が直すか・預かり、宝飾の加工の「できない」、買取〔古物商の表示：警視庁 法12条2項・施行規則13条の2の例外と特定古物商、静岡県警 URLの届出と表示、山梨県警 犯収法 200万円超の貴金属等〕、品位と天然／合成の書き方、米国FTC Jewelry Guides §23.3・§23.12・§23.14、JewelryStore＋Service のJSON-LD、WordPress手順、確かめ方）。上位記事11本〔uravation 時計・宝飾店（06-06／09-24更新）・uravation 買取リユース（08-15）・@SOHO 時計修理技能士（08-24更新）・AI PICKS・なんぼや修理ページ（店の例）／National Jeweler（09-15）・Branvas（04-19）・INSTORE（02-17）・Jewelry Store Marketers（07-08）・Texta 時計修理（2025-03）・Digital Commerce 360 Draco Diamond（08-26）〕の抜け〔AI検索ではなくAI活用の記事・料金や日数が空欄・出典なし・Shopifyのみ・コードなし・WordPress手順なし・古い〕を埋めた。全41言語。 |
+メモ：2026-12-04 8時の回は、愛知県警の古物のページが取得の許可待ちで読めず、静岡県警・警視庁で確認した。古物営業法の金額による本人確認の例外、犯収法の記録の保存年数と「現金のみか」、時計修理の技能検定の現在の等級、鑑定書と鑑別書の違いは一次情報で確かめておらず書いていない。JewelryStore は schema-dts 1.1.5 の型定義で確認。
+翻訳の残り（8時台で補完）：今回 images-video-ai-search に39言語を追加（41言語）。次は ja/en のみの記事の公開順で agency-review-reply-service-ai-search、その次に insurance-agency-ai-search・fix-business-listings-ai-search
+次の候補：
+1. 税理士・会計事務所のAI検索対策（報酬の表示・対応業務・顧問の範囲。未マージPR #63 の士業記事と重ならない形で）【業種別】
+2. 制作会社向け：クライアントの乗り換えページ・比較ページ・キャンペーンページの月次の点検（終わった特典・古い料金の洗い出し）【制作会社向け】
+3. 質屋・リサイクルショップのAI検索対策（質預かりの期間と利息の表示、買取の品目。watch-jewelry-shop-ai-search の買取の節と分け、質の契約に絞る）【業種別】
+4. 楽器店・楽器修理のAI検索対策（修理の見積もりと日数、レンタル、教室との違い）【業種別】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）

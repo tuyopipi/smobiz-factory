@@ -1,0 +1,300 @@
+{
+ "title": "Imagini și video în căutarea AI: text alt și transcrieri | Nurevo",
+ "description": "Căutarea AI citește textul din jurul imaginilor și videoclipurilor: text alt, legende, tabele în corp, rezumate, transcrieri, descrieri și capitole YouTube, VideoObject.",
+ "h1": "Imagini și video în căutarea AI: cum faceți ca AI să citească textul alternativ, legendele și transcrierile videoclipurilor",
+ "lead": "Dacă vreți ca ChatGPT, Perplexity sau funcțiile AI ale Google să folosească ceea ce arată fotografiile și videoclipurile dvs., regula de bază este să spuneți același lucru și în text, pe pagină. Google afirmă că înțelege imaginile combinând textul alternativ, conținutul paginii și viziunea computerizată, însă celelalte companii de AI nu publică în ce măsură citesc imaginile de pe o pagină. Nu publicați liste de prețuri sau meniuri doar ca imagini, dați fotografiilor relevante un text alternativ care spune ce arată ele și puneți un rezumat și o transcriere lângă fiecare videoclip important. În studiul OtterlyAI, videoclipurile YouTube au fost citate cel mai des de Perplexity și de funcțiile AI ale Google.",
+ "intro": [
+  "Text scris pe 26.11.2026 (ora Japoniei). Se adresează celor care administrează site-uri cu multe fotografii și videoclipuri, precum și agențiilor care le construiesc. Include pași pentru WordPress și o verificare din linia de comandă.",
+  "Companiile de AI își schimbă sistemele fără anunț, iar răspunsurile AI variază de la o zi la alta și în funcție de formulare. Acești pași vă pregătesc imaginile și videoclipurile pentru a fi citite; nu garantează că veți apărea în răspunsurile AI."
+ ],
+ "sections": [
+  {
+   "heading": "Ce acoperă articolele de top și ce le lipsește",
+   "paragraphs": [
+    "Pe 26.11.2026 am citit patru articole în japoneză și șapte în engleză care se clasează pentru căutări precum „optimizarea imaginilor și videoclipurilor pentru căutarea AI” și „citări YouTube în AI”: în japoneză, [Uravation despre imagini](https://uravation.com/llmo/gazo-alt-ai-search-design/) (actualizat pe 05.09.2026), [Uravation despre video](https://uravation.com/llmo/video-content-ai-search/) (actualizat pe 05.09), [Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/) (actualizat pe 10.07) și [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/) (26.11); în engleză, [Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852), [Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide), [Wistia](https://wistia.com/blog/optimize-videos-for-llms) (23.01), [iPullRank](https://ipullrank.com/ai-search-manual/youtube) (actualizat pe 18.11), [AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide) (15.06) și [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/) (23.09), plus [studiul original](https://otterly.ai/blog/youtube-ai-citation-study-2026/) al OtterlyAI.",
+    "În mare, sunt de acord că AI citește textul din jurul imaginilor și videoclipurilor, în loc să le „vadă”, și că transcrierile contează. Mai multe aspecte sunt tratate superficial sau lipsesc:"
+   ],
+   "table": {
+    "head": [
+     "Ce lipsește",
+     "Ce adaugă acest ghid"
+    ],
+    "rows": [
+     [
+      "Unele cifre de tipul „de x ori mai multe șanse de a fi citat” nu au nicio metodă",
+      "Doar cifre cu metodă publicată (documentația Google, studiul OtterlyAI pe peste 100 de milioane de citări) și un simplu „nu se știe” acolo unde nu s-a publicat nimic"
+     ],
+     [
+      "YouTube și imaginile și videoclipurile de pe propriul site sunt amestecate",
+      "Pași separați pentru imaginile de pe site-ul dvs., videoclipurile de pe site-ul dvs. și YouTube"
+     ],
+     [
+      "Nicio îndrumare pentru imaginile pe care le folosesc efectiv site-urile micilor afaceri (liste de prețuri, meniuri, hărți, fotografii de lucrări)",
+      "Un tabel cu ce intră în textul alternativ și ce intră în corp pentru fiecare tip de imagine"
+     ],
+     [
+      "Nimic specific pentru WordPress",
+      "Pași pentru Biblioteca media, blocul Imagine, blocul Înglobare și imaginea reprezentativă, plus cod pentru a adăuga VideoObject"
+     ],
+     [
+      "Nicio modalitate de a verifica rezultatul",
+      "Comenzi care găsesc textul alternativ lipsă și informațiile care există doar în imagini"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Răspunsul: ce obține AI din imagini și video (din câte se știe)",
+   "table": {
+    "head": [
+     "Ce se știe",
+     "Sursă",
+     "Ce să faceți pe site"
+    ],
+    "rows": [
+     [
+      "Google înțelege imaginile combinând textul alternativ, viziunea computerizată și conținutul paginii și consideră textul alternativ cel mai important metadat al imaginii",
+      "[Google: cele mai bune practici SEO pentru imagini](https://developers.google.com/search/docs/appearance/google-images) (actualizat pe 02.03.2026)",
+      "Dați imaginilor relevante un text alternativ care spune ce arată"
+     ],
+     [
+      "Google găsește imaginile în atributul src al <img>; nu indexează imaginile de fundal din CSS",
+      "Aceeași pagină",
+      "Nu puneți fotografii importante ca fundaluri CSS"
+     ],
+     [
+      "Principalele crawlere ale ChatGPT, Claude și Perplexity nu rulează JavaScript. Textul generat cu CSS ::before/::after nu a fost citit de niciunul dintre cei șase asistenți testați",
+      "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (dec. 2024), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (mar. 2026)",
+      "Nu țineți informații doar în galerii cu încărcare întârziată sau în elemente decorative"
+     ],
+     [
+      "Documentația ChatGPT și Perplexity nu spune dacă, atunci când caută, citesc textul din imaginile de pe pagini",
+      "(nu apare în nicio documentație a furnizorilor)",
+      "Porniți de la ideea că textul din imagini nu este citit; repetați prețurile, orele și condițiile în corp"
+     ],
+     [
+      "Google găsește videoclipurile inserate cu <video>, <embed>, <iframe> sau <object> și recomandă o pagină de vizionare al cărei scop principal este un singur videoclip",
+      "[Google: cele mai bune practici SEO pentru video](https://developers.google.com/search/docs/appearance/video)",
+      "Dați videoclipurilor importante o pagină proprie"
+     ],
+     [
+      "Majoritatea citărilor YouTube au venit de la Perplexity (38,7%), Google AI Overviews (36,6%) și AI Mode (19,6%); ChatGPT a reprezentat 4,4%",
+      "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/) (02.03.2026; șase instrumente AI, 30 de zile, peste 100 de milioane de citări)",
+      "Și pe YouTube, scrieți ideile principale în descriere"
+     ]
+    ]
+   },
+   "after": [
+    "Pe scurt, singurul lucru pe care îl primesc sigur toate instrumentele AI este textul din HTML-ul inițial al paginii. Tratați imaginile și videoclipurile ca sprijin pentru acest text."
+   ]
+  },
+  {
+   "heading": "Imaginile de pe site: ce intră în textul alternativ și ce intră în corp",
+   "paragraphs": [
+    "Nu orice imagine are nevoie de un text alternativ lung. Lăsați goale imaginile decorative (alt=\"\") și dați-le celor relevante o scurtă descriere a ceea ce arată. Informațiile cu care vreți ca AI să răspundă, cum ar fi prețurile și programul, își au locul în textul din corp, nu în textul alternativ."
+   ],
+   "table": {
+    "head": [
+     "Tipul imaginii",
+     "Text alternativ (exemplu)",
+     "Scrieți și în corp"
+    ],
+    "rows": [
+     [
+      "Listă de prețuri sau meniu ca imagine",
+      "„Listă de prețuri pentru tuns și vopsit (TVA inclus)”: ce este tabelul",
+      "Tot conținutul tabelului. În WordPress, folosiți un bloc Tabel"
+     ],
+     [
+      "Fotografii de produse sau preparate",
+      "„Farfurie de prânz cu legume de sezon și supă”",
+      "Denumire, preț, porție, alergeni"
+     ],
+     [
+      "Fotografii de lucrări sau portofoliu",
+      "„Casă veche de 30 de ani, baia după înlocuirea cu o cabină modulară”",
+      "Ce s-a făcut, cât a durat, costul aproximativ, zona"
+     ],
+     [
+      "Hartă sau schiță de acces",
+      "„Traseu pe jos de la ieșirea de est a gării până la magazin”",
+      "Adresa, indicații de la gară, numărul și amplasarea locurilor de parcare"
+     ],
+     [
+      "Grafice și diagrame",
+      "„Grafic care compară solicitările primite în 2025 și 2026”",
+      "Cifrele graficului în text sau într-un tabel, cu sursa și perioada"
+     ],
+     [
+      "Fotografii ale personalului sau ale proprietarului",
+      "„Dr. Jane Smith, directoarea clinicii”",
+      "Nume, calificări, experiență ([pagini de profil pentru persoane](/guide/person-profile-page-ai-search))"
+     ],
+     [
+      "Logo",
+      "Numele firmei sau al magazinului",
+      "(e suficient dacă numele apare în corp și în datele structurate)"
+     ],
+     [
+      "Imagini decorative, de fundal sau separatoare",
+      "Lăsați gol (alt=\"\")",
+      "Nimic"
+     ]
+    ]
+   },
+   "after": [
+    "Textul alternativ este și ceea ce aud utilizatorii de cititoare de ecran. Scrieți o propoziție care îi spune cuiva care nu poate vedea fotografia ce arată ea, nu o listă de cuvinte cheie. Și Google dă textul alternativ îndesat cu cuvinte cheie drept exemplu negativ ([Google: SEO pentru imagini](https://developers.google.com/search/docs/appearance/google-images))."
+   ]
+  },
+  {
+   "heading": "Alte lucruri de pus în ordine la imagini",
+   "list": [
+    "Legende: o propoziție sub o fotografie este citită ca parte a paginii. La o fotografie de lucrare, includeți informații precum „5 zile de lucru, aproximativ 6.000 USD cu TVA”.",
+    "Numele fișierelor: folosiți nume care spun ce este imaginea, de exemplu baie-cabina-dupa.jpg în loc de IMG_0023.jpg (Google recomandă și el nume de fișiere descriptive).",
+    "Puneți text explicativ lângă imagine: Google spune că folosește și legendele și textul din jurul unei imagini.",
+    "Imaginea principală a paginii: Google spune că alege o imagine reprezentativă din og:image sau din datele structurate. Setați o fotografie care arată conținutul, nu un logo sau o grafică plină de text.",
+    "Formate: Google acceptă BMP, GIF, JPEG, PNG, WebP, SVG și AVIF. Când folosiți srcset sau picture, păstrați un src obișnuit ca rezervă."
+   ]
+  },
+  {
+   "heading": "Videoclipurile de pe site: puneți un rezumat și o transcriere pe pagină",
+   "paragraphs": [
+    "Înglobarea unui videoclip YouTube nu pune subtitrările sau descrierea lui în HTML-ul paginii dvs. Videoclipul înglobat este un iframe, iar conținutul se află pe pagina YouTube. Dacă vreți ca informațiile dintr-un videoclip să fie citite pe propria pagină, scrieți-le sub videoclip."
+   ],
+   "list": [
+    "Dați videoclipurilor importante (la ce să vă așteptați la prima vizită, cum decurge un tratament sau o lucrare, cum se folosește un produs) o pagină proprie. Google numește pagină de vizionare o pagină al cărei scop principal este afișarea unui videoclip și recomandă crearea lor; o postare de blog care discută un videoclip înglobat nu este o pagină de vizionare ([Google: SEO pentru video](https://developers.google.com/search/docs/appearance/video)).",
+    "Scrieți sub videoclip un rezumat de trei-cinci rânduri: prețurile, duratele, cui se adresează și eventualele avertismente menționate în videoclip.",
+    "Adăugați dedesubt o transcriere. Puteți porni de la subtitrările automate YouTube, dar corectați întotdeauna numele, denumirile de produse și cifrele recunoscute greșit. Dacă este lungă, o puteți pune într-un bloc Detalii; textul din interior rămâne în HTML ([crawlerele AI și JavaScript](/guide/ai-crawlers-javascript-rendering)).",
+    "Dacă videoclipul afișează pe ecran prețuri sau numere de telefon, verificați că aceste cifre apar și în corp. Porniți de la ideea că textul de pe ecran nu este citit.",
+    "Adăugați date structurate VideoObject. Google cere name, thumbnailUrl și uploadDate și recomandă description, duration, embedUrl și altele ([Google: date structurate pentru video](https://developers.google.com/search/docs/appearance/structured-data/video)). Recomandă datele structurate și atunci când folosiți un player terț, cum ar fi YouTube.",
+    "Pentru a indica momentele-cheie, folosiți date structurate Clip sau marcaje de timp în descrierea YouTube. Google acceptă Clip în toate limbile Căutării, iar marcajele de timp din descrierea YouTube funcționează în toate limbile."
+   ]
+  },
+  {
+   "heading": "Videoclipurile de pe YouTube: descrieri și capitole",
+   "paragraphs": [
+    "OtterlyAI a analizat peste 100 de milioane de citări colectate timp de 30 de zile în ChatGPT, AI Overviews, AI Mode, Perplexity, Copilot și Gemini și a rezumat tiparele după care sunt citate videoclipurile YouTube ([OtterlyAI: The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/), 2 martie 2026)."
+   ],
+   "table": {
+    "head": [
+     "Constatare",
+     "Cifră"
+    ],
+    "rows": [
+     [
+      "Ponderea videoclipurilor obișnuite față de Shorts în elementele YouTube citate",
+      "94% față de 5,7%"
+     ],
+     [
+      "Durata videoclipurilor citate",
+      "10-20 min 32,1%, 5-10 min 26,1%, peste 20 min 17,6%"
+     ],
+     [
+      "Corelația vizualizărilor și abonaților cu frecvența citărilor",
+      "r = -0,03 în ambele cazuri (aproape niciuna)"
+     ],
+     [
+      "Corelația lungimii descrierii cu frecvența citărilor",
+      "r = 0,31 (slabă spre moderată)"
+     ],
+     [
+      "Videoclipuri citate cu mai puțin de 1.000 de vizualizări",
+      "40,83%"
+     ],
+     [
+      "Unde au apărut citări cu marcaj de timp",
+      "Doar la Google (AI Overviews 73%, AI Mode 27%)"
+     ]
+    ]
+   },
+   "after": [
+    "Autorii subliniază că o corelație nu înseamnă cauzalitate și că, deoarece au studiat doar videoclipuri deja citate, rezultatele descriu mai degrabă citarea repetată decât prima selecție. Chiar și așa, rezultă două ipoteze de lucru: videoclipurile cu puține vizualizări ale micilor afaceri pot fi citate, iar textul descrierii poate fi un semnal util.",
+    "În descriere, scrieți întrebarea la care răspunde videoclipul și ideile principale ale răspunsului, informații precum numele, zona și prețurile dvs., plus URL-ul paginii corespunzătoare de pe site. Pentru capitole, respectați regulile YouTube: primul marcaj de timp este 00:00, cel puțin trei în ordine crescătoare, iar fiecare capitol are cel puțin 10 secunde ([Ajutor YouTube: capitolele videoclipurilor](https://support.google.com/youtube/answer/9884579?hl=en)). Nu lăsați subtitrările automate așa cum sunt; corectați numele și cifrele."
+   ]
+  },
+  {
+   "heading": "Pași în WordPress",
+   "list": [
+    "Text alternativ: deschideți imaginea în Biblioteca media și completați „Text alternativ”. Același câmp apare în setările din bara laterală a blocului Imagine. Lăsați goale imaginile decorative.",
+    "Legende: scrieți sub imagine o propoziție cu o informație concretă, folosind „Adaugă legendă” din blocul Imagine.",
+    "Liste de prețuri și meniuri: dacă publicați un tabel ca imagine, scrieți același conținut și într-un bloc Tabel. Puteți păstra imaginea.",
+    "Video: inserați YouTube cu blocul Înglobare (YouTube), apoi adăugați rezumatul într-un bloc Paragraf și transcrierea într-un bloc Detalii sau în paragrafe dedesubt.",
+    "Imagine reprezentativă: setați la articole și pagini o imagine reprezentativă care arată conținutul. Modulul gratuit [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) adaugă imaginea reprezentativă ca image în datele structurate ale paginii respective (WebPage sau BlogPosting), iar la produsele WooCommerce, imaginea principală a produsului.",
+    "VideoObject: Nurevo AEO nu generează singur VideoObject. Pentru a-l adăuga pe o pagină video, folosiți filtrul pentru dezvoltatori webmcp_canary_schema_graph, ca mai jos. Funcționează împreună cu Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK și VK All in One Expansion Unit fără a dubla datele structurate. Dacă un modul video sau SEO generează deja VideoObject, nu adăugați un al doilea."
+   ],
+   "code": "<?php\n// Add a VideoObject to the page (ID 123) that carries the video.\n// Put this in a child theme's functions.php or a small plugin.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => 'Your first visit: from consultation to finish (6 min)',\n        'description'  => 'How booking, timing and payment work, and what the price includes.',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+   "after": [
+    "Modificați titlul, descrierea, URL-ul miniaturii, data încărcării și durata (PT6M30S înseamnă 6 minute și 30 de secunde) conform videoclipului real. Apoi confirmați că VideoObject apare în sursa paginii și verificați-l în Testul pentru rezultate îmbogățite al Google."
+   ]
+  },
+  {
+   "heading": "Cum verificați",
+   "paragraphs": [
+    "Puteți verifica imaginile și textul unei pagini dintr-un terminal. Încercați pe pagini cu multe imagini, cum ar fi listele de prețuri și meniurile."
+   ],
+   "code": "# 1) Count images on the page with no alt or an empty alt\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) List the alt text in use (look for \"image1\", \"IMG_0023\" and the like)\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) Are the prices and times that sit in images also in the body text?\nfor WORD in 'Haircut $45' 'Last booking 7pm' '3 parking spaces'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) Does the video page carry a summary, a transcript and VideoObject?\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+   "after": [
+    "Dacă multe imagini nu au alt, adăugați textul alternativ în Biblioteca media. Un alt gol este în regulă pentru imaginile decorative. Informațiile pe care pasul 3 le raportează ca MISSING există probabil doar în imagini sau videoclipuri, așa că adăugați-le în corp.",
+    "Fără linia de comandă, deschideți pagina, faceți clic dreapta pe „Vizualizează sursa paginii” și căutați prețurile sau programul cu Ctrl+F (Command+F pe Mac). Textul care există doar într-o imagine nu va fi găsit acolo.",
+    "După corectare, puneți aceleași întrebări instrumentelor AI și urmăriți schimbările. Nu trageți concluzii dintr-un singur răspuns; repetați aceleași întrebări în zile diferite ([cum măsurați vizibilitatea în AI](/guide/measure-ai-visibility)). Nurevo Pro măsoară dacă apăreți în răspunsurile AI (în prezent pe Perplexity, în versiune beta)."
+   ]
+  },
+  {
+   "heading": "Listă de verificare",
+   "list": [
+    "Tot conținutul imaginilor cu liste de prețuri, meniuri și program apare și în corp ca text (un tabel)",
+    "Imaginile relevante au un text alternativ scurt care spune ce arată",
+    "Imaginile decorative au alt gol",
+    "Textul alternativ nu este o listă de cuvinte cheie",
+    "Fotografiile de lucrări și de portofoliu au legende cu informații concrete",
+    "Fotografiile importante nu se află doar în fundaluri CSS sau în galerii cu încărcare întârziată",
+    "Videoclipurile importante au pagina lor, cu rezumat și transcriere în corp",
+    "Prețurile și numerele de telefon afișate pe ecran în videoclipuri apar și în corp",
+    "Paginile video au VideoObject (name, thumbnailUrl, uploadDate)",
+    "Descrierile YouTube conțin ideile principale și URL-ul paginii dvs., iar capitolele respectă regulile"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "ChatGPT și Perplexity citesc textul din imaginile de pe o pagină?",
+   "a": "Documentația lor nu spune, așa că nu se știe. ChatGPT poate citi o imagine pe care i-o trimiteți, dar dacă citește imaginile de pe pagini atunci când caută este o altă întrebare. Porniți de la ideea că nu le citește și puneți prețurile, programul și alte informații în corp."
+  },
+  {
+   "q": "Orice imagine trebuie să aibă text alternativ?",
+   "a": "Dați-l imaginilor relevante și lăsați-le goale pe cele decorative. Dacă îl completați la toate imaginile, îi încurcați pe utilizatorii de cititoare de ecran și descrierile importante devin mai greu de găsit."
+  },
+  {
+   "q": "Cât de lung ar trebui să fie textul alternativ?",
+   "a": "Nu există o lungime fixă. Trebuie să fie suficient de lung încât să-i spună, în câteva cuvinte, cuiva care nu poate vedea fotografia ce arată ea. Puneți informațiile detaliate, cum ar fi prețurile, în corp, nu în textul alternativ."
+  },
+  {
+   "q": "Dacă videoclipurile mele sunt pe YouTube, trebuie să le am și pe site?",
+   "a": "Videoclipurile YouTube pot fi citate, dar atunci sursa afișată este pagina YouTube. Dacă vreți ca sursa să fie propria pagină, creați pe site o pagină video cu rezumat și transcriere."
+  },
+  {
+   "q": "Pot fi citate videoclipurile cu puține vizualizări?",
+   "a": "În studiul OtterlyAI, 40,83% dintre videoclipurile citate aveau sub 1.000 de vizualizări. Să arătați clar, în text, la ce întrebare răspunde un videoclip pare să conteze mai mult decât vizualizările, deși nimic nu garantează o citare."
+  },
+  {
+   "q": "Ar trebui să renunț la Shorts?",
+   "a": "În studiul OtterlyAI, 94% dintre citări au mers către videoclipuri de durată obișnuită, dar asta nu face Shorts inutile. Dacă obiectivul sunt citările în AI, prioritizați videoclipuri de câteva minute care răspund la o întrebare și folosiți Shorts în alte scopuri."
+  },
+  {
+   "q": "VideoObject îmi va aduce videoclipul în răspunsurile AI?",
+   "a": "Acest lucru nu poate fi garantat. VideoObject ajută Google să înțeleagă un videoclip; modul în care îl folosesc alte instrumente AI nu este publicat. Un rezumat și o transcriere în corp ajung mai sigur la toate instrumentele AI."
+  }
+ ],
+ "relatedHeading": "Ghiduri conexe",
+ "cta": {
+  "heading": "Faceți paginile cu multe imagini și video ușor de citit de AI",
+  "body": "Verificarea gratuită nu necesită înregistrare: introduceți un URL pentru a vedea starea datelor structurate, a llms.txt și a accesului crawlerelor AI. În WordPress, modulul gratuit generează date structurate care includ imaginile reprezentative.",
+  "label": "Verificați gratuit lizibilitatea pentru AI",
+  "href": "/check",
+  "secondary": {
+   "label": "Încercați modulul gratuit",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT este marcă comercială a OpenAI; Claude, a Anthropic; Perplexity, a Perplexity AI; Google, Gemini și YouTube, ale Google LLC; Microsoft Copilot, a Microsoft. WordPress este marcă comercială a WordPress Foundation, iar WooCommerce, a Automattic. Celelalte denumiri de produse și studii sunt mărci ale proprietarilor respectivi. Nurevo nu este afiliată cu aceste companii și nu este susținută de ele."
+}
