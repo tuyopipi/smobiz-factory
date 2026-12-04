@@ -1,0 +1,255 @@
+{
+ "title": "钟表珠宝店的 AI 搜索：维修、换电池与回收 | Nurevo",
+ "description": "面向钟表珠宝店的 AEO：公开换电池、大修报价与工期、戒指改圈、回收条件和宝石信息，让 AI 正确作答。",
+ "h1": "钟表珠宝店的 AI 搜索：让 AI 正确读懂维修工期、报价、换电池和回收条件",
+ "lead": "钟表店或珠宝店做 AI 搜索优化（AEO），首先要做一件事：连同条件一起，写清楚要花多少钱、顾客什么时候能取回物品。向 AI 提问“Example 站附近哪里今天能换手表电池？”“机械表大修要多久？”“卖金项链要带什么？”的人，比起店面装修，更想知道价格怎么定、物品要留多久、保修和需要的证件。把这些信息写在网页上，再用结构化数据（JewelryStore）和 llms.txt 公开同样的内容，AI 就不容易答错。",
+ "intro": [
+  "撰写于 2026 年 12 月 4 日（日本时间）。文中引用的官方页面（东京都警视厅、静冈县和山梨县警察、日本厚生劳动省及美国 eCFR）以及排名靠前的文章，均于 2026 年 12 月 4 日查阅。示例来自 Nurevo 所在的日本以及美国，请以你经营所在地的规定为准。",
+  "AI 的回答每天都在变化，也会因提问方式而不同。本文的步骤能让 AI 读懂你的信息，但不能保证 AI 一定会提到你，也不保证任何排名。"
+ ],
+ "sections": [
+  {
+   "heading": "人们向 AI 询问钟表珠宝店的问题：到店前要确认的六件事",
+   "paragraphs": [
+    "维修和回收的价格取决于物品本身，工期也是。所以人们问 AI 的不只是“哪家店好”，而是“我的手表（或戒指）要花多少钱、什么时候能取回”。下面列出问题类型以及 AI 回答所需的信息。"
+   ],
+   "table": {
+    "head": [
+     "问题类型",
+     "示例问题",
+     "AI 需要的信息"
+    ],
+    "rows": [
+     [
+      "换电池",
+      "“今天哪里能当场换手表电池？多少钱？”",
+      "哪些手表可当场处理、价格、所需时间、哪些手表需要留店"
+     ],
+     [
+      "大修与维修",
+      "“机械表大修要几周？报价免费吗？”",
+      "报价费用及不修时的费用、一般工期及延长的原因、保修"
+     ],
+     [
+      "首饰加工",
+      "“戒指改圈要多久、多少钱？”",
+      "接受与不接受的材质和项目、价格的定法、所需时间"
+     ],
+     [
+      "回收",
+      "“想卖一条金项链，要带什么？”",
+      "回收哪些物品、如何鉴定、可用的身份证件、古物商许可"
+     ],
+     [
+      "材质与证书",
+      "“这家店的钻石是天然的吗？有证书吗？”",
+      "金属及纯度标记、天然还是实验室培育、证书名称及出具机构"
+     ],
+     [
+      "保修与保管",
+      "“维修中坏了怎么办？我的表实际在哪里修？”",
+      "保修期与范围、自家修理还是送厂、出具的取件凭证"
+     ]
+    ],
+    "caption": "示例问题仅用于说明本文，我们没有统计这些问题的提问频率。"
+   }
+  },
+  {
+   "heading": "排名靠前的文章缺了什么",
+   "paragraphs": [
+    "2026 年 12 月 4 日，我们针对“jewelry store AI search”“watch repair shop ChatGPT”等搜索，选取了日文和英文的 12 个靠前结果，阅读了其中 11 篇（有一篇是索引页而非文章）。[National Jeweler 的专栏](https://nationaljeweler.com/articles/15315-the-levels-your-website-must-clear-before-ai-recommends-you)（2026 年 9 月 15 日）提出了正确的观点——事实胜过形容词，但没有给出示例措辞或代码。[Branvas](https://branvas.com/blogs/news/generative-engine-optimization-geo-jewelers)（2026 年 4 月 19 日）只展示了 Shopify 的结构化数据，许多数字转引自某厂商博客。[INSTORE 的专栏](https://instoremag.com/from-optional-to-essential-how-ai-search-is-raising-the-standard-for-jewelry-seo/)（2026 年 2 月 17 日）没有数据也没有出处。[Texta 的钟表维修指南](https://www.texta.ai/how-to-rank-business-on-ai/automotive/watch-repair)最后更新于 2025 年 3 月，给出了“至少 50 条评价”之类的门槛却没有出处。",
+    "日文方面，最接近的 [uravation 面向钟表珠宝店的指南](https://uravation.com/media/watch-jewelry-shop-ai-guide-2026/)（2026 年 6 月 6 日，9 月 24 日更新）讲的是用 AI 写帖子和做客服，而不是 AI 搜索如何读取店铺信息，价格和工期也只留了待填的空白。[它面向回收与二手店的指南](https://uravation.com/llmo/kaitori-reuse-llmo-taisaku/)（2026 年 8 月 15 日）提到要展示古物商许可编号和价格区间，但没有结构化数据代码，也没有 WordPress 步骤。本文补充了换电池、维修、首饰加工和回收的措辞表，古物商许可和高额贵金属交易的官方规定，JewelryStore 的 JSON-LD，WordPress 设置步骤，以及检查效果的方法。"
+   ]
+  },
+  {
+   "heading": "换电池：把“当场完成”和“需要留店”分开写",
+   "paragraphs": [
+    "只写“手表电池 $X 起”，AI 无法回答“我的表今天能换吗”。请把当场处理的条件和需要留店的条件分开写。"
+   ],
+   "table": {
+    "head": [
+     "项目",
+     "要写什么",
+     "示例措辞"
+    ],
+    "rows": [
+     [
+      "当场完成",
+      "手表类型和所需时间",
+      "大多数石英表约 15 分钟；繁忙时约 30 分钟"
+     ],
+     [
+      "价格",
+      "基本价格及加价因素",
+      "$15；旋入式后盖 $20"
+     ],
+     [
+      "需要留店的手表",
+      "需做防水测试的、需送厂的品牌",
+      "防水 100 米及以上的手表需测试，留店 7 至 10 天。部分品牌送原厂"
+     ],
+     [
+      "不接受的手表",
+      "不提供服务的类型",
+      "光动能手表的充电电池：仅限原厂维修"
+     ],
+     [
+      "截止时间",
+      "当天取件的最晚送修时间",
+      "打烊前 30 分钟交件，可当天取回"
+     ]
+    ],
+    "caption": "价格、时间和条件均为示例，请写你店里的实际情况。"
+   },
+   "after": [
+    "写明不接受哪些手表，可以避免 AI 说成“任何手表都能当场换”，也能让顾客少跑冤枉路。"
+   ]
+  },
+  {
+   "heading": "大修与维修：把报价、工期和保修写成一个流程",
+   "paragraphs": [
+    "维修往往要开盖后才知道价格。正因如此，才更要说明价格何时、如何确定。不必把未定的价格写成固定价格。",
+    "以实际店铺页面为例，[日本一家大型回收连锁店的钟表维修页面](https://nanboya.com/watch-repair/)将价目表标为参考价格，并列出了机械表和石英表大修及换电池的含税价格、一般大修工期和维修保修期（2026 年 12 月 4 日查阅）。小店也可以用自己的条件写清同样的要点。"
+   ],
+   "list": [
+    "报价：免费还是收费，顾客不修时要付多少（含寄回运费），以及几天内给出报价。",
+    "价格的定法：基本价格（“$X 起”）以及零件、表壳抛光等额外费用。明确说明价格在报价后确定。",
+    "工期：自家维修与送原厂或代理商的一般时间，以及延长的原因（零件需订购、节假日）。",
+    "保修：期限（例如维修后一年）、范围（仅维修部位还是整只表）以及除外情况（摔落、进水、之后经他店处理）。",
+    "由谁维修：自家工坊、合作工坊还是原厂。如列出资格证书，请使用准确名称。",
+    "保管：会出具取件凭证，表盒和保修卡如何处理，未取物品保管多久。"
+   ],
+   "after": [
+    "关于资格：在日本，国家技能检定设有钟表修理职种（[厚生劳动省说明](https://www.mhlw.go.jp/bunya/nouryoku/class3/dl/ginoukenteiannai3.pdf)、[技能检定概要](https://www.mhlw.go.jp/bunya/nouryoku/ginoukentei/)）。在其他地区，请列出当地适用的资格认证。写明持有的准确等级以及持证人所在的门店；如果不是某品牌的授权服务中心，请避免让人误以为是的措辞。"
+   ]
+  },
+  {
+   "heading": "首饰加工：改圈、改款和维修，要写明做不了什么",
+   "paragraphs": [
+    "戒指改圈、链子修理、宝石重镶和旧首饰改款，都取决于材质和款式。请写清以下四点。"
+   ],
+   "list": [
+    "接受和不接受的项目，例如“全圈排钻戒指无法改圈”“不承接不锈钢或钛金属改圈”。",
+    "价格的定法：如果价格取决于材质（金、铂金、银）以及改大或改小几号，请给出价目表。如需补加金属，说明另行收费。",
+    "所需时间：改圈、从设计开始的改款，以及送外部工坊时的一般天数。",
+    "他店购买的物品：是否承接，以及承接条件（例如没有印记的首饰需先检测再报价）。"
+   ]
+  },
+  {
+   "heading": "回收：展示古物商许可和顾客需携带的物品",
+   "paragraphs": [
+    "回收二手物品的店铺，必须按法律要求展示许可信息。在日本，据东京都警视厅介绍，自 2024 年 4 月 1 日起施行的修订要求古物商在自己的网站上公布姓名或名称、颁发许可的公安委员会名称以及许可编号（《古物营业法》第 12 条第 2 款）。常雇员工 5 人以下或没有自有网站的经营者可以豁免，但在网上交易的古物商不在豁免之列（[东京都警视厅](https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kobutsu/kaisetsu/kobutu_eigyo_r6.html)）。通过自有网站进行交易的古物商，需申报网站 URL，并在网站上显示姓名或名称和许可编号（[静冈县警察](https://www.pref.shizuoka.jp/police/shinse/seikatsu/kobutsu/internet/index.html)）。",
+    "金、铂、银及其合金，钻石等宝石，珍珠，以及用它们制成的产品，在日本《犯罪收益转移防止法》中属于“贵金属等”。山梨县警察说明，买卖此类物品金额超过 200 万日元时，需要核实身份并保存身份核实记录和交易记录，可疑交易还必须申报（[山梨县警察](https://www.pref.yamanashi.jp/police/p_seikankyo/kobutsu/kobutsu_kikinzoku.html)）。其他国家也有各自的经营许可和反洗钱规定，请确认你所在地的规定。",
+    "这些公示也有助于 AI 确认你是持证回收商。接下来，写清顾客到店前想知道的内容。"
+   ],
+   "list": [
+    "回收与不回收的物品，例如“回收金、铂金的金条和首饰，钻石，名牌手表。不走的手表也可估价。不回收镀金制品。”",
+    "鉴定方法：检查哪些项目（比重、印记、宝石检测）、需要多长时间，是否收取鉴定费或取消费。",
+    "价格的定法：金和铂金按当日行情计价，以及店内公布价格的更新时间。不要把过去的价格写成保证收购价。",
+    "需携带的物品：可接受的身份证件，以及保修卡或包装盒是否影响估价。",
+    "出售方式：到店、邮寄或上门，以及各自的服务范围和条件。"
+   ]
+  },
+  {
+   "heading": "金属、宝石与证书：经得起 AI 摘要的写法",
+   "paragraphs": [
+    "在所有页面上统一纯度的写法（“18K”“Pt900”）。对于钻石，请在商品名称或描述的第一句中写明是天然还是实验室培育，以及是否经过处理。关于证书，不要只写“附证书”，要写出报告名称和出具机构。",
+    "AI 是通过概括你的描述来作答的。如果页面只写“钻石项链”，实验室培育的说明放在页面很靠下的地方，摘要可能会漏掉。请把关键区别放在摘要会保留的位置：商品名称、标题或第一句。商品规格的写法见[面向 AI 搜索的商品变体与规格](/guide/ec-product-variants-specs-ai-search/)。"
+   ]
+  },
+  {
+   "heading": "在美国：FTC 珠宝指南涵盖黄金标记与实验室培育钻石",
+   "paragraphs": [
+    "FTC 的《珠宝、贵金属和锡器行业指南》（16 CFR Part 23）规定，金合金上的“gold”一词前应标明开数，除非整件为 24K，否则仅称“gold”属于误导（§23.3）。“cultured”一词用于实验室制造的钻石时，必须同时清楚标明“laboratory-grown”或“laboratory-created”等字样（§23.12）。钻石的处理应按 §23.24 的规定披露（§23.14）（[eCFR](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-23)）。如果你在美国销售，让商品名称和描述与这些用语一致，AI 概括时就能保留这些区别。各国规定不同，请确认你经营所在地的规定。"
+   ]
+  },
+  {
+   "heading": "结构化数据：使用 JewelryStore，把换电池、维修和回收写成 Service",
+   "paragraphs": [
+    "schema.org 有专门用于珠宝店的类型 [JewelryStore](https://schema.org/JewelryStore)，它是 Store 的一种（2026 年 12 月 4 日通过 schema-dts 1.1.5 的类型定义确认）。钟表店没有专用类型，因此兼卖钟表和珠宝的店可以用 JewelryStore，只卖钟表的店用 Store。然后把换电池、大修、改圈和回收鉴定作为带 Offer 的 Service 发布，让 AI 获得与你的表格相同的信息。",
+    "Google 表示，要出现在 AI Overviews 或 AI 模式中，没有额外的要求，也不需要特殊的结构化数据，并要求结构化数据与页面上可见的文字一致（[Google：AI 功能与你的网站](https://developers.google.com/search/docs/appearance/ai-features)）。页面上没有的价格或保修条件，不要写进结构化数据。"
+   ],
+   "code": "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"JewelryStore\",\n      \"@id\": \"https://example.com/#organization\",\n      \"name\": \"Example Watch & Jewelry\",\n      \"description\": \"Watch and jewelry shop by Example Station. Battery replacement for most quartz watches in about 15 minutes while you wait. Overhauls: free estimate, 3 to 5 weeks. We also buy gold, platinum and diamonds.\",\n      \"url\": \"https://example.com/\",\n      \"telephone\": \"+1-000-000-0000\",\n      \"openingHours\": \"Mo-Tu,Th-Su 10:00-19:00\",\n      \"address\": {\n        \"@type\": \"PostalAddress\",\n        \"addressRegion\": \"Example State\",\n        \"addressLocality\": \"Example City\",\n        \"streetAddress\": \"1 Example Road\"\n      }\n    },\n    {\n      \"@type\": \"Service\",\n      \"name\": \"Watch battery replacement\",\n      \"serviceType\": \"Battery replacement\",\n      \"provider\": { \"@id\": \"https://example.com/#organization\" },\n      \"offers\": {\n        \"@type\": \"Offer\",\n        \"price\": \"15\",\n        \"priceCurrency\": \"USD\",\n        \"description\": \"Most quartz watches, $15, about 15 minutes. Watches that need a water-resistance test, and some brands, stay with us for 7 to 10 days.\"\n      }\n    },\n    {\n      \"@type\": \"Service\",\n      \"name\": \"Mechanical watch overhaul\",\n      \"serviceType\": \"Watch repair\",\n      \"provider\": { \"@id\": \"https://example.com/#organization\" },\n      \"offers\": {\n        \"@type\": \"Offer\",\n        \"price\": \"250\",\n        \"priceCurrency\": \"USD\",\n        \"description\": \"From $250 (parts extra, confirmed after the estimate). Free estimate, 3 to 5 weeks, 1-year warranty on the work.\"\n      }\n    }\n  ]\n}"
+  },
+  {
+   "heading": "在 WordPress 钟表珠宝店网站上进行设置",
+   "list": [
+    "从 [WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/) 安装并启用 Nurevo AEO（免费）。Yoast SEO、Rank Math、All in One SEO、SEO SIMPLE PACK 和 VK All in One Expansion Unit 可继续使用（从 0.9.1 起，结构化数据也不再与 SEO SIMPLE PACK 或 VK All in One Expansion Unit 重复）。",
+    "在设置向导中选择“零售店”（业务类型为 Store）。如果也卖珠宝，在设置中把“业务类型（schema.org 类型）”改为 JewelryStore，即可以 JewelryStore 发布。",
+    "名称、地址、电话、营业时间和休息日，要与 Google 商家资料完全一致。在简介中用一两句话说明换电池何时可当场完成，以及你们提供维修和回收。如果回收二手物品，也请在页脚或公司介绍页展示古物商许可信息。",
+    "把换电池、大修、改圈、改款和回收鉴定添加为服务（最多 20 项），填写名称、价格、URL，以及包含所需时间和条件的说明。服务也会出现在 llms.txt 中。",
+    "在 FAQ 中回答“今天能换电池吗？”“报价免费吗？”“要几周？”“卖东西要带什么？”等问题，并在维修和回收页面放置 Nurevo FAQ 区块（或 [nurevo_faq] 短代码）。",
+    "如需在 llms.txt 中集中列出维修、换电池和回收页面，请用下面的 webmcp_canary_llms_txt_lines 过滤器添加一个标题。",
+    "打开 /llms.txt 确认内容，在 AEO 分数页面运行诊断，并补全缺少的项目。"
+   ],
+   "code": "// 添加到主题的 functions.php 或代码片段插件中。\n// 在 llms.txt 中用一个标题集中列出维修、换电池和回收页面。\nadd_filter('webmcp_canary_llms_txt_lines', function (array $lines) {\n    $lines[] = '## Repairs, batteries and buying';\n    $lines[] = '';\n    $lines[] = '- [Battery replacement: price and which watches we keep](https://example.com/repair/battery/)';\n    $lines[] = '- [Overhaul and repair: estimate, turnaround, warranty](https://example.com/repair/overhaul/)';\n    $lines[] = '- [Ring resizing and remakes: prices and timing](https://example.com/jewelry/remake/)';\n    $lines[] = '- [Selling to us: how it works and what to bring](https://example.com/we-buy/)';\n    return $lines;\n});",
+   "after": [
+    "不使用 WordPress 的网站也适用同样的检查。在[免费检测](/check)中输入网址，无需注册，即可查看结构化数据、llms.txt 和 AI 爬虫的访问情况。价目表的一般写法请参阅[面向 AI 搜索的价格页面](/guide/pricing-page-ai-search/)。"
+   ]
+  },
+  {
+   "heading": "发布前检查清单",
+   "list": [
+    "换电池的价格和时间、哪些可当场完成、哪些手表需留店、哪些不接受。",
+    "大修和维修的报价费用及不修时的费用、一般工期及延长的原因。",
+    "价格以“起”表示，并注明报价后确定；网站上没有残留过期的优惠价格。",
+    "维修保修的期限、范围和除外情况，以及由谁维修（自家、合作工坊或原厂）。",
+    "改圈和改款：接受与不接受的项目、价格的定法、所需时间。",
+    "如果回收二手物品，网站上已展示法律要求的许可信息。",
+    "回收与不回收的物品、鉴定方法、可接受的身份证件以及出售方式。",
+    "纯度标记统一，天然、实验室培育或经过处理已写在商品名称或第一句中。",
+    "资格证书使用准确名称，没有让人误以为是授权服务中心的措辞。",
+    "名称、地址、电话和营业时间与 Google 商家资料一致，结构化数据（JewelryStore + Service）与页面一致。[什么是 llms.txt？](/guide/llms-txt/)"
+   ]
+  },
+  {
+   "heading": "检查 AI 是否提到你，以及说得对不对",
+   "paragraphs": [
+    "页面整理好后，用顾客会问的问题去问 AI。试试带条件的本地问题，例如“Example 站附近 当场换手表电池”“Example City 手表大修”“Example City 卖金首饰 要带什么”。看看是否提到了你的店，价格、工期、保修和证件是否正确。如果有错，找出导致错误的页面和措辞并加以修改。",
+    "AI 的回答每次都可能不同，所以要定期重复同样的问题并做好记录。Nurevo AEO 即使在 Free 和 Standard 方案中，也会每月一次向 Perplexity 发送三个根据你的业务类型和地区生成的问题（绝不使用店名），并记录回答中是否提到你或引用了你的网站。在 Pro 方案（每月 $99 起）中，测试版 AI 可见度测量可显示对比和趋势（目前针对 Perplexity）。两者看的都是部分回答样本，而不是全部回答。请参阅[如何测量 AI 可见度](/guide/measure-ai-visibility/)。"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "钟表珠宝店做 AI 搜索应该从哪里开始？",
+   "a": "先在网页上用表格或列表写清：换电池何时可当场完成、费用多少，大修的报价、工期和保修怎么安排，回收哪些物品、卖家需要带什么。然后用结构化数据（JewelryStore + Service）和 llms.txt 公开同样的信息。"
+  },
+  {
+   "q": "钟表店应该使用哪个 schema.org 类型？",
+   "a": "没有专门的钟表店类型。兼卖珠宝的店可以用 JewelryStore，只卖钟表的店用 Store。把换电池、大修和回收鉴定作为带 Offer 的 Service 发布，并与页面文字保持一致。"
+  },
+  {
+   "q": "报价后才能确定的维修价格该怎么写？",
+   "a": "写出基本价格（“$X 起”）、零件等额外费用、报价是否免费以及不修时的费用，并明确说明价格在报价后确定。不必把未定的价格写成固定价格。"
+  },
+  {
+   "q": "回收二手物品的店铺必须在网站上展示什么？",
+   "a": "因国家而异。在日本，自 2024 年 4 月 1 日起，古物商必须在网站上公布姓名或名称、颁发许可的公安委员会和许可编号（员工 5 人以下等可豁免，但网上交易的古物商不适用豁免）；通过网站交易的古物商还须申报网站 URL。请向你经营所在地的主管机关确认。"
+  },
+  {
+   "q": "实验室培育钻石应该怎么描述？",
+   "a": "在商品名称或第一句中写明，这样 AI 摘要时也能保留这一区别。在美国，FTC 珠宝指南规定，“cultured”用于实验室制造的钻石时，必须同时清楚标明“laboratory-grown”等字样。请确认你销售所在地的规定。"
+  },
+  {
+   "q": "Nurevo AEO 是免费的吗？",
+   "a": "是的。业务类型、地址、营业时间、服务和 FAQ 的结构化数据，以及 llms.txt、AI 爬虫设置、AEO 分数和每月一次的免费 AI 检查，都包含在免费方案中。付费方案增加始终保持最新的规则（Standard，每月 $20）和测试版 AI 可见度测量（Pro，每月 $99 起）。[WordPress.org 上的 Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/)"
+  },
+  {
+   "q": "这样做能保证 ChatGPT 推荐我的店吗？",
+   "a": "不能。AI 的回答会变化，任何工具或方法都无法保证出现或排名。你能做的是以 AI 能读懂的形式公开换电池、维修和回收的条件，并持续检查自己是否出现、回答是否正确。"
+  }
+ ],
+ "relatedHeading": "相关指南",
+ "cta": {
+  "heading": "先看看 AI 如何读取你的钟表珠宝店网站",
+  "body": "免费检测无需注册，即可查看结构化数据、llms.txt 和 AI 爬虫的访问情况。在 WordPress 上，Nurevo AEO 可免费发布你的换电池、维修、回收服务和 FAQ。",
+  "label": "免费检测网站",
+  "href": "/check",
+  "secondary": {
+   "label": "从 WordPress.org 免费安装",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT 是 OpenAI 的商标，Perplexity 是 Perplexity AI 的商标，Google 和 Gemini 是 Google LLC 的商标。Nanboya、Yoast SEO、Rank Math、All in One SEO、SEO SIMPLE PACK 和 VK All in One Expansion Unit 是其各自所有者的商标。Nurevo 与上述公司均无关联。"
+}

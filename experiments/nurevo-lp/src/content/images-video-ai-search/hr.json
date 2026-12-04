@@ -1,0 +1,300 @@
+{
+ "title": "Slike i video u AI pretraživanju: alt tekst i transkripti | Nurevo",
+ "description": "AI pretraživanje oslanja se na tekst oko slika i videa. Alt tekst, opisi slika, tablice u tekstu, sažeci i transkripti videa, opisi i poglavlja na YouTubeu, VideoObject.",
+ "h1": "Slike i video u AI pretraživanju: kako postići da AI pročita alternativni tekst, opise slika i transkripte videa",
+ "lead": "Ako želite da ChatGPT, Perplexity ili Googleove AI značajke iskoriste ono što prikazuju vaše fotografije i videozapisi, osnovno je pravilo: recite to i tekstom na stranici. Google navodi da slike razumije pomoću alternativnog teksta, okolnog sadržaja stranice i računalnog vida zajedno, no ostale AI tvrtke ne objavljuju u kojoj mjeri čitaju slike na stranicama. Ne objavljujte cjenike ni jelovnike samo kao slike, značajnim fotografijama dodajte alternativni tekst koji kaže što prikazuju, a uz svaki važan videozapis stavite sažetak i transkript. U istraživanju OtterlyAI videozapise s YouTubea najčešće su citirali Perplexity i Googleove AI značajke.",
+ "intro": [
+  "Napisano 26. studenoga 2026. (JST). Namijenjeno je onima koji vode web-stranice s mnogo fotografija i videa te agencijama koje ih izrađuju. Uključuje korake za WordPress i provjeru iz naredbenog retka.",
+  "AI tvrtke mijenjaju svoje sustave bez najave, a AI odgovori razlikuju se ovisno o danu i formulaciji pitanja. Ovi koraci pripremaju vaše slike i videozapise za čitanje; ne jamče da ćete se pojaviti u AI odgovorima."
+ ],
+ "sections": [
+  {
+   "heading": "Što pokrivaju najbolje rangirani članci, a što im nedostaje",
+   "paragraphs": [
+    "Dana 26. studenoga 2026. pročitali smo četiri japanska i sedam engleskih članaka koji se rangiraju za upite poput „optimize images and videos for AI search” i „YouTube AI citations”. Na japanskom: [Uravation o slikama](https://uravation.com/llmo/gazo-alt-ai-search-design/) (ažurirano 5. rujna 2026.), [Uravation o videu](https://uravation.com/llmo/video-content-ai-search/) (ažurirano 5. rujna), [Ahrefs](https://ahrefs.com/ja/blog/how-to-rank-in-ai-overviews/) (ažurirano 10. srpnja) i [Marke Driven](https://pamxy.co.jp/marke-driven/sns-marketing/youtube/youtube-ai-taisaku/) (26. studenoga); na engleskom: [Search Engine Land](https://searchengineland.com/youtube-citations-google-ai-overviews-surge-2025-451852), [Texta](https://www.texta.ai/blog/how-to-optimize-images-and-videos-for-ai-complete-guide), [Wistia](https://wistia.com/blog/optimize-videos-for-llms) (23. siječnja), [iPullRank](https://ipullrank.com/ai-search-manual/youtube) (ažurirano 18. studenoga), [AltText.ai](https://alttext.ai/blog/ai-search-visibility-guide) (15. lipnja) i [Digiday](https://digiday.com/marketing/in-graphic-detail-llms-keep-citing-youtube-in-search-results/) (23. rujna), uz [izvorno istraživanje](https://otterly.ai/blog/youtube-ai-citation-study-2026/) tvrtke OtterlyAI.",
+    "Uglavnom se slažu da AI čita tekst oko slika i videozapisa umjesto da ih „vidi” te da su transkripti važni. Nekoliko je stvari ipak obrađeno površno ili nedostaje:"
+   ],
+   "table": {
+    "head": [
+     "Što nedostaje",
+     "Što dodaje ovaj vodič"
+    ],
+    "rows": [
+     [
+      "Neki podaci tipa „x puta veća vjerojatnost citiranja” navode se bez metodologije",
+      "Samo podaci s objavljenom metodologijom (Googleova dokumentacija, istraživanje OtterlyAI s više od 100 mil. citata), a gdje ništa nije objavljeno, jasno „nije poznato”"
+     ],
+     [
+      "YouTube te slike i video na vlastitoj stranici miješaju se zajedno",
+      "Zasebni koraci za slike na stranici, video na stranici i YouTube"
+     ],
+     [
+      "Nema smjernica za slike koje male tvrtke stvarno koriste (cjenici, jelovnici, karte, fotografije izvedenih radova)",
+      "Tablica koja za svaku vrstu slike pokazuje što ide u alternativni tekst, a što u tekst stranice"
+     ],
+     [
+      "Nema pojedinosti za WordPress",
+      "Koraci za medijsku knjižnicu, blok Slika, blok za ugradnju i istaknutu sliku te kod za dodavanje VideoObject"
+     ],
+     [
+      "Nema načina da se provjeri rezultat",
+      "Naredbe koje pronalaze nedostajući alternativni tekst i podatke koji postoje samo unutar slika"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Odgovor: što AI dobiva iz slika i videa (koliko je poznato)",
+   "table": {
+    "head": [
+     "Što je poznato",
+     "Izvor",
+     "Što učiniti na svojoj stranici"
+    ],
+    "rows": [
+     [
+      "Google razumije slike pomoću alternativnog teksta, računalnog vida i sadržaja stranice zajedno, a alternativni tekst naziva najvažnijim metapodacima slike",
+      "[Google: Najbolji primjeri iz prakse za SEO slika](https://developers.google.com/search/docs/appearance/google-images) (ažurirano 2. ožujka 2026.)",
+      "Značajnim slikama dodajte alternativni tekst koji kaže što prikazuju"
+     ],
+     [
+      "Google pronalazi slike u atributu src elementa <img>; ne indeksira pozadinske slike postavljene u CSS-u",
+      "Ista stranica",
+      "Ne stavljajte važne fotografije u CSS pozadine"
+     ],
+     [
+      "Glavni pretraživački botovi ChatGPT-a, Claudea i Perplexityja ne izvršavaju JavaScript. Tekst iscrtan pomoću CSS ::before/::after nije pročitao nijedan od šest testiranih asistenata",
+      "[Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) (prosinac 2024.), [Writesonic](https://writesonic.com/blog/ai-crawler-study-what-llms-see-on-your-website) (ožujak 2026.)",
+      "Ne držite podatke u galerijama koje se kasno učitavaju ni u dekorativnim elementima"
+     ],
+     [
+      "Čitaju li ChatGPT ili Perplexity pri pretraživanju tekst unutar slika na stranicama, nije opisano u njihovoj dokumentaciji",
+      "(nije pronađeno ni u jednoj dokumentaciji pružatelja)",
+      "Pretpostavite da se tekst u slikama ne čita; ponovite cijene, vremena i uvjete u tekstu stranice"
+     ],
+     [
+      "Google pronalazi video postavljen pomoću <video>, <embed>, <iframe> ili <object> i preporučuje stranicu za gledanje čija je glavna svrha jedan videozapis",
+      "[Google: Najbolji primjeri iz prakse za SEO videozapisa](https://developers.google.com/search/docs/appearance/video)",
+      "Važnim videozapisima dajte vlastitu stranicu"
+     ],
+     [
+      "Većina citata s YouTubea došla je iz Perplexityja (38,7 %), Google AI Overviews (36,6 %) i AI Modea (19,6 %); ChatGPT je činio 4,4 %",
+      "[OtterlyAI](https://otterly.ai/blog/youtube-ai-citation-study-2026/) (2. ožujka 2026.; šest AI alata, 30 dana, više od 100 mil. citata)",
+      "I na YouTubeu napišite ključne točke u opis"
+     ]
+    ]
+   },
+   "after": [
+    "Ukratko: jedino što svaki AI alat pouzdano dobiva jest tekst u početnom HTML-u vaše stranice. Slike i video tretirajte kao podršku tom tekstu."
+   ]
+  },
+  {
+   "heading": "Slike na stranici: što ide u alternativni tekst, a što u tekst stranice",
+   "paragraphs": [
+    "Ne treba svaka slika dug alternativni tekst. Dekorativne slike ostavite praznima (alt=\"\"), a značajnima dajte kratak opis onoga što prikazuju. Podaci kojima želite da AI odgovara, poput cijena i radnog vremena, pripadaju tekstu stranice, a ne alternativnom tekstu."
+   ],
+   "table": {
+    "head": [
+     "Vrsta slike",
+     "Alternativni tekst (primjer)",
+     "Napišite i u tekstu stranice"
+    ],
+    "rows": [
+     [
+      "Cjenik ili jelovnik kao slika",
+      "„Cjenik šišanja i bojanja (s PDV-om)”: što je u tablici",
+      "Sve iz tablice. U WordPressu upotrijebite blok Tablica"
+     ],
+     [
+      "Fotografije proizvoda ili jela",
+      "„Ručak sa sezonskim povrćem i juhom”",
+      "Naziv, cijena, veličina porcije, alergeni"
+     ],
+     [
+      "Fotografije izvedenih radova ili portfelja",
+      "„Kuća stara 30 godina, kupaonica nakon zamjene montažnom kupaonskom jedinicom”",
+      "Što je napravljeno, koliko je trajalo, okvirni trošak, područje"
+     ],
+     [
+      "Karta ili skica dolaska",
+      "„Pješačka ruta od istočnog izlaza stanice do trgovine”",
+      "Adresa, upute od stanice, broj i položaj parkirnih mjesta"
+     ],
+     [
+      "Grafikoni i dijagrami",
+      "„Grafikon koji uspoređuje upite u 2025. i 2026.”",
+      "Brojke iz grafikona u tekstu ili tablici, s izvorom i razdobljem"
+     ],
+     [
+      "Fotografije zaposlenika ili vlasnika",
+      "„Dr. Jane Smith, ravnateljica klinike”",
+      "Ime, kvalifikacije, iskustvo ([profilne stranice osoba](/guide/person-profile-page-ai-search))"
+     ],
+     [
+      "Logotip",
+      "Naziv tvrtke ili trgovine",
+      "(dovoljno je ako je naziv u tekstu i strukturiranim podacima)"
+     ],
+     [
+      "Dekorativne slike, pozadine i razdjelnici",
+      "Ostavite prazno (alt=\"\")",
+      "Ništa"
+     ]
+    ]
+   },
+   "after": [
+    "Alternativni tekst čuju i korisnici čitača zaslona. Napišite rečenicu koja nekome tko ne vidi fotografiju kaže što prikazuje, a ne popis ključnih riječi. Google također navodi alternativni tekst pretrpan ključnim riječima kao loš primjer ([Google: SEO slika](https://developers.google.com/search/docs/appearance/google-images))."
+   ]
+  },
+  {
+   "heading": "Što još srediti kod slika",
+   "list": [
+    "Opisi slika: rečenica ispod fotografije čita se kao dio stranice. Uz fotografiju izvedenog rada navedite podatke poput „5 dana rada na licu mjesta, oko 6.000 USD s PDV-om”.",
+    "Nazivi datoteka: koristite nazive koji kažu što slika prikazuje, npr. bathroom-unit-after.jpg umjesto IMG_0023.jpg (Google također preporučuje opisne nazive datoteka).",
+    "Objašnjavajući tekst stavite blizu slike: Google navodi da koristi i opise slika i tekst oko slike.",
+    "Glavna slika stranice: Google navodi da reprezentativnu sliku bira iz og:image ili strukturiranih podataka. Postavite fotografiju koja prikazuje sadržaj, a ne logotip ili grafiku punu teksta.",
+    "Formati: Google podržava BMP, GIF, JPEG, PNG, WebP, SVG i AVIF. Kada koristite srcset ili picture, zadržite običan atribut src kao rezervu."
+   ]
+  },
+  {
+   "heading": "Video na stranici: stavite sažetak i transkript na stranicu",
+   "paragraphs": [
+    "Ugradnjom videozapisa s YouTubea njegovi titlovi i opis ne dospijevaju u HTML vaše stranice. Ugradnja je iframe, a sadržaj se nalazi na stranici YouTubea. Ako želite da se podaci iz videozapisa čitaju na vašoj stranici, napišite ih ispod videozapisa."
+   ],
+   "list": [
+    "Važnim videozapisima (što očekivati pri prvom posjetu, kako izgleda tretman ili posao, kako koristiti proizvod) dajte vlastitu stranicu. Google stranicu čija je glavna svrha prikaz jednog videozapisa naziva stranicom za gledanje i preporučuje njihovo izrađivanje; blog objava koja raspravlja o ugrađenom videozapisu nije stranica za gledanje ([Google: SEO videozapisa](https://developers.google.com/search/docs/appearance/video)).",
+    "Ispod videozapisa napišite sažetak od tri do pet redaka: cijene, vremena, kome je namijenjeno i sva upozorenja koja videozapis spominje.",
+    "Ispod toga dodajte transkript. Možete krenuti od YouTubeovih automatskih titlova, ali uvijek ispravite pogrešno prepoznata imena, nazive proizvoda i brojke. Ako je dug, možete ga staviti u blok Detalji; tekst u njemu i dalje je u HTML-u ([AI botovi i JavaScript](/guide/ai-crawlers-javascript-rendering)).",
+    "Ako videozapis na zaslonu prikazuje cijene ili telefonske brojeve, provjerite jesu li te brojke i u tekstu stranice. Pretpostavite da se tekst na zaslonu ne čita.",
+    "Dodajte strukturirane podatke VideoObject. Google zahtijeva name, thumbnailUrl i uploadDate, a preporučuje, među ostalim, description, duration i embedUrl ([Google: Strukturirani podaci za videozapise](https://developers.google.com/search/docs/appearance/structured-data/video)). Strukturirane podatke preporučuje i kada koristite reproduktor treće strane poput YouTubea.",
+    "Za isticanje ključnih trenutaka koristite strukturirane podatke Clip ili vremenske oznake u opisu na YouTubeu. Google podržava Clip na svim jezicima Pretraživanja, a vremenske oznake u YouTube opisu rade na svim jezicima."
+   ]
+  },
+  {
+   "heading": "Videozapisi na YouTubeu: opisi i poglavlja",
+   "paragraphs": [
+    "OtterlyAI je analizirao više od 100 milijuna citata prikupljenih tijekom 30 dana u ChatGPT-u, AI Overviews, AI Modeu, Perplexityju, Copilotu i Geminiju te sažeo obrasce citiranja YouTube videozapisa ([OtterlyAI: The YouTube Citation Study 2026](https://otterly.ai/blog/youtube-ai-citation-study-2026/), 2. ožujka 2026.)."
+   ],
+   "table": {
+    "head": [
+     "Nalaz",
+     "Podatak"
+    ],
+    "rows": [
+     [
+      "Udio običnih videozapisa i Shorts među citiranim YouTube sadržajima",
+      "94 % naspram 5,7 %"
+     ],
+     [
+      "Duljina citiranih videozapisa",
+      "10–20 min 32,1 %, 5–10 min 26,1 %, više od 20 min 17,6 %"
+     ],
+     [
+      "Korelacija pregleda i pretplatnika s učestalošću citiranja",
+      "r = -0,03 za oboje (gotovo nikakva)"
+     ],
+     [
+      "Korelacija duljine opisa s učestalošću citiranja",
+      "r = 0,31 (slaba do umjerena)"
+     ],
+     [
+      "Citirani videozapisi s manje od 1.000 pregleda",
+      "40,83 %"
+     ],
+     [
+      "Gdje su se pojavljivali citati s vremenskom oznakom",
+      "Samo u Googleu (AI Overviews 73 %, AI Mode 27 %)"
+     ]
+    ]
+   },
+   "after": [
+    "Autori napominju da korelacija nije uzročnost te da, budući da su proučavali samo već citirane videozapise, rezultati više opisuju ponovno citiranje nego prvi odabir. Ipak, iz njih proizlaze dvije radne pretpostavke: videozapisi malih tvrtki s malo pregleda mogu biti citirani, a tekst opisa može biti koristan signal.",
+    "U opis napišite pitanje na koje videozapis odgovara i ključne točke odgovora, podatke poput naziva tvrtke, područja i cijena te URL odgovarajuće stranice na vašem webu. Za poglavlja slijedite YouTubeova pravila: prva vremenska oznaka je 00:00, najmanje tri oznake uzlaznim redoslijedom, a svako poglavlje traje najmanje 10 sekundi ([Pomoć za YouTube: Poglavlja videozapisa](https://support.google.com/youtube/answer/9884579?hl=en)). Ne ostavljajte automatske titlove kakvi jesu; ispravite imena i brojke."
+   ]
+  },
+  {
+   "heading": "Koraci u WordPressu",
+   "list": [
+    "Alternativni tekst: otvorite sliku u medijskoj knjižnici i ispunite polje „Alternativni tekst”. Isto polje nalazi se i u postavkama bloka Slika na bočnoj traci. Dekorativne slike ostavite praznima.",
+    "Opisi slika: ispod slike pomoću opcije „Dodaj opis” u bloku Slika napišite podatak u jednoj rečenici.",
+    "Cjenici i jelovnici: ako tablicu objavljujete kao sliku, isti sadržaj napišite i u blok Tablica. Sliku možete zadržati.",
+    "Video: postavite YouTube pomoću bloka za ugradnju (YouTube), zatim dodajte sažetak u blok Odlomak, a transkript u blok Detalji ili u odlomke ispod.",
+    "Istaknuta slika: na objavama i stranicama postavite istaknutu sliku koja prikazuje sadržaj. Besplatni dodatak [Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/) dodaje istaknutu sliku kao image u strukturirane podatke te stranice (WebPage ili BlogPosting), a za WooCommerce proizvode glavnu sliku proizvoda.",
+    "VideoObject: Nurevo AEO sam ne generira VideoObject. Da biste ga dodali na stranicu s videozapisom, upotrijebite razvojni filtar webmcp_canary_schema_graph kao u nastavku. Radi zajedno s Yoast SEO, Rank Math, AIOSEO, SEO SIMPLE PACK i VK All in One Expansion Unit bez dupliciranja strukturiranih podataka. Ako dodatak za video ili SEO već generira VideoObject, ne dodajte drugi."
+   ],
+   "code": "<?php\n// Add a VideoObject to the page (ID 123) that carries the video.\n// Put this in a child theme's functions.php or a small plugin.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_page(123)) {\n        return $bundle;\n    }\n    $bundle['extra'][] = array(\n        '@type'        => 'VideoObject',\n        'name'         => 'Your first visit: from consultation to finish (6 min)',\n        'description'  => 'How booking, timing and payment work, and what the price includes.',\n        'thumbnailUrl' => 'https://example.com/wp-content/uploads/2026/11/flow-thumb.jpg',\n        'uploadDate'   => '2026-11-20T10:00:00+09:00',\n        'duration'     => 'PT6M30S',\n        'embedUrl'     => 'https://www.youtube.com/embed/XXXXXXXXXXX',\n        'publisher'    => array('@id' => $bundle['org_id']),\n    );\n    return $bundle;\n});",
+   "after": [
+    "Promijenite naslov, opis, URL sličice, datum prijenosa i trajanje (PT6M30S znači 6 minuta i 30 sekundi) prema stvarnom videozapisu. Zatim provjerite pojavljuje li se VideoObject u izvornom kodu stranice i provjerite ga u Googleovu Testu obogaćenih rezultata."
+   ]
+  },
+  {
+   "heading": "Kako provjeriti",
+   "paragraphs": [
+    "Slike i tekst stranice možete provjeriti iz terminala. Isprobajte to na stranicama s mnogo slika, poput cjenika i jelovnika."
+   ],
+   "code": "# 1) Count images on the page with no alt or an empty alt\nURL=\"https://example.com/menu/\"\ncurl -sS -L --compressed \"$URL\" -o page.html\necho \"images:     $(grep -o '<img[^>]*>' page.html | wc -l)\"\necho \"no alt:     $(grep -o '<img[^>]*>' page.html | grep -vc 'alt=')\"\necho \"empty alt:  $(grep -o '<img[^>]*>' page.html | grep -c 'alt=\"\"')\"\n\n# 2) List the alt text in use (look for \"image1\", \"IMG_0023\" and the like)\ngrep -o '<img[^>]*>' page.html | grep -o 'alt=\"[^\"]*\"' | sort | uniq -c | sort -rn | head -30\n\n# 3) Are the prices and times that sit in images also in the body text?\nfor WORD in 'Haircut $45' 'Last booking 7pm' '3 parking spaces'; do\n  if grep -qF \"$WORD\" page.html; then echo \"found    $WORD\"; else echo \"MISSING  $WORD\"; fi\ndone\n\n# 4) Does the video page carry a summary, a transcript and VideoObject?\ngrep -c 'VideoObject' page.html\ngrep -o '<iframe[^>]*youtube[^>]*>' page.html | head -5",
+   "after": [
+    "Ako mnogo slika nema alt, dodajte alternativni tekst u medijskoj knjižnici. Prazan alt u redu je za dekorativne slike. Podaci koje korak 3 prijavljuje kao MISSING vjerojatno postoje samo unutar slika ili videa, pa ih dodajte u tekst stranice.",
+    "Bez naredbenog retka: otvorite stranicu, desnim klikom odaberite „Prikaži izvorni kod stranice” i potražite svoje cijene ili radno vrijeme pomoću Ctrl+F (na Macu Command+F). Tekst koji postoji samo unutar slike tamo nećete pronaći.",
+    "Nakon ispravaka postavljajte AI alatima ista pitanja i pratite promjene. Ne prosuđujte prema jednom odgovoru; ponavljajte ista pitanja u različite dane ([kako mjeriti vidljivost u AI-ju](/guide/measure-ai-visibility)). Nurevo Pro mjeri pojavljujete li se u AI odgovorima (trenutačno u Perplexityju, u beta verziji)."
+   ]
+  },
+  {
+   "heading": "Kontrolni popis",
+   "list": [
+    "Sav sadržaj slika s cjenikom, jelovnikom i radnim vremenom nalazi se i u tekstu stranice (kao tablica)",
+    "Značajne slike imaju kratak alternativni tekst koji kaže što prikazuju",
+    "Dekorativne slike imaju prazan alt",
+    "Alternativni tekst nije popis ključnih riječi",
+    "Fotografije izvedenih radova i portfelja imaju opise s podacima",
+    "Važne fotografije nisu samo u CSS pozadinama ili galerijama koje se kasno učitavaju",
+    "Važni videozapisi imaju vlastitu stranicu sa sažetkom i transkriptom u tekstu",
+    "Cijene i telefonski brojevi prikazani na zaslonu u videozapisima nalaze se i u tekstu stranice",
+    "Stranice s videozapisima sadrže VideoObject (name, thumbnailUrl, uploadDate)",
+    "Opisi na YouTubeu sadrže ključne točke i URL vaše stranice, a poglavlja slijede pravila"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Čitaju li ChatGPT i Perplexity tekst unutar slika na stranici?",
+   "a": "Njihova dokumentacija to ne navodi, pa nije poznato. ChatGPT može pročitati sliku koju mu pošaljete, ali čita li pri pretraživanju slike na stranicama zasebno je pitanje. Pretpostavite da ne čita i stavite cijene, radno vrijeme i druge podatke u tekst stranice."
+  },
+  {
+   "q": "Treba li svaka slika imati alternativni tekst?",
+   "a": "Dodajte ga značajnim slikama, a dekorativne ostavite praznima. Ispunjavanje svih slika smeta korisnicima čitača zaslona i otežava pronalaženje važnih opisa."
+  },
+  {
+   "q": "Koliko dug treba biti alternativni tekst?",
+   "a": "Nema propisane duljine. Dovoljno da nekome tko ne vidi fotografiju jednim izrazom kaže što prikazuje. Detaljne podatke poput cijena stavite u tekst stranice, a ne u alternativni tekst."
+  },
+  {
+   "q": "Ako su moji videozapisi na YouTubeu, trebam li ih i na svojoj stranici?",
+   "a": "YouTube videozapisi mogu biti citirani, ali tada se kao izvor prikazuje stranica YouTubea. Ako želite da izvor bude vaša stranica, izradite na svom webu stranicu s videozapisom, sažetkom i transkriptom."
+  },
+  {
+   "q": "Mogu li biti citirani videozapisi s malo pregleda?",
+   "a": "U istraživanju OtterlyAI 40,83 % citiranih videozapisa imalo je manje od 1.000 pregleda. Jasno napisati u tekstu na koje pitanje videozapis odgovara čini se važnijim od broja pregleda, iako ništa ne jamči citiranje."
+  },
+  {
+   "q": "Trebam li prestati snimati Shorts?",
+   "a": "U istraživanju OtterlyAI 94 % citata odnosilo se na videozapise uobičajene duljine, ali to ne znači da su Shorts besmisleni. Ako su cilj AI citati, dajte prednost videozapisima od nekoliko minuta koji odgovaraju na pitanje, a Shorts koristite u druge svrhe."
+  },
+  {
+   "q": "Hoće li VideoObject dovesti moj videozapis u AI odgovore?",
+   "a": "To se ne može zajamčiti. VideoObject pomaže Googleu razumjeti videozapis; kako ga koriste drugi AI alati, nije objavljeno. Sažetak i transkript u tekstu stranice pouzdanije dopiru do svakog AI alata."
+  }
+ ],
+ "relatedHeading": "Povezani vodiči",
+ "cta": {
+  "heading": "Učinite stranice pune slika i videa čitljivima za AI",
+  "body": "Besplatna provjera ne zahtijeva registraciju: unesite URL i pogledajte stanje strukturiranih podataka, llms.txt i pristupa AI botova. Na WordPressu besplatni dodatak generira strukturirane podatke koji uključuju vaše istaknute slike.",
+  "label": "Besplatno provjerite čitljivost za AI",
+  "href": "/check",
+  "secondary": {
+   "label": "Isprobajte besplatni dodatak",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT je zaštitni znak tvrtke OpenAI; Claude tvrtke Anthropic; Perplexity tvrtke Perplexity AI; Google, Gemini i YouTube tvrtke Google LLC; Microsoft Copilot tvrtke Microsoft. WordPress je zaštitni znak zaklade WordPress Foundation, a WooCommerce tvrtke Automattic. Ostali nazivi proizvoda i istraživanja zaštitni su znakovi svojih vlasnika. Nurevo nije povezan s tim tvrtkama niti ga one podržavaju."
+}
