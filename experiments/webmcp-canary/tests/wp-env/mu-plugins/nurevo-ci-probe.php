@@ -10,8 +10,9 @@
  *   Every request that reaches pre_http_request is appended to
  *   wp-content/nurevo-ci-http.jsonl with its URL, whether the host is external
  *   (not this site / localhost) and whether a Nurevo file is on the call stack.
- *   External requests are then answered with a WP_Error, so the smoke test never
- *   talks to nurevo.jp, wordpress.org or anything else on the network. Loopback
+ *   External requests are then answered with a WP_Error (from Nurevo) or a 503
+ *   (from core and other plugins), so the smoke test never talks to nurevo.jp,
+ *   wordpress.org or anything else on the network. Loopback
  *   requests pass through unchanged.
  *
  * Output for the orchestrator is one line per command, prefixed NUREVO_CI_JSON,
@@ -81,6 +82,21 @@ function nurevo_ci_record_http($pre, $args, $url) {
         return $pre;
     }
     if ($external) {
+        if (!$entry['nurevo']) {
+            // WordPress core and other plugins (update checks to wordpress.org)
+            // get a plain 503 instead of a WP_Error: core turns a WP_Error from
+            // its HTTPS update check into a PHP Warning ("could not establish a
+            // secure connection to WordPress.org"), which would fail the
+            // debug.log check for a reason unrelated to Nurevo. Still blocked
+            // and still recorded above.
+            return array(
+                'headers'  => array(),
+                'body'     => '',
+                'response' => array('code' => 503, 'message' => 'Blocked in CI'),
+                'cookies'  => array(),
+                'filename' => null,
+            );
+        }
         return new WP_Error('nurevo_ci_blocked', 'External HTTP is blocked in the CI smoke test: ' . $url);
     }
     return $pre;
