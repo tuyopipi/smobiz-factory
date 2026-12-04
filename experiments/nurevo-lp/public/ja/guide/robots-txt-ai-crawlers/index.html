@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIの学習は止めて検索には出るrobots.txtの書き方 | Nurevo AIO</title>
+<meta name="description" content="GPTBotとOAI-SearchBotなどAIクローラーを学習用・検索用・ユーザーの取得に分けた一覧と、目的別のrobots.txt、名前のグループの落とし穴、WordPressでの手順と確かめ方。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://nurevo.jp/ja/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="ja" href="https://nurevo.jp/ja/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="en" href="https://nurevo.jp/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="en-GB" href="https://nurevo.jp/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="en-AU" href="https://nurevo.jp/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="en-CA" href="https://nurevo.jp/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="en-NZ" href="https://nurevo.jp/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="en-ZA" href="https://nurevo.jp/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="x-default" href="https://nurevo.jp/ja/guide/robots-txt-ai-crawlers/">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6f4df6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nurevo AIO">
+<meta property="og:title" content="AIの学習は止めて検索には出るrobots.txtの書き方 | Nurevo AIO">
+<meta property="og:description" content="GPTBotとOAI-SearchBotなどAIクローラーを学習用・検索用・ユーザーの取得に分けた一覧と、目的別のrobots.txt、名前のグループの落とし穴、WordPressでの手順と確かめ方。">
+<meta property="og:url" content="https://nurevo.jp/ja/guide/robots-txt-ai-crawlers/">
+<meta property="og:image" content="https://nurevo.jp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIの学習は止めて検索には出るrobots.txtの書き方 | Nurevo AIO">
+<meta name="twitter:description" content="GPTBotとOAI-SearchBotなどAIクローラーを学習用・検索用・ユーザーの取得に分けた一覧と、目的別のrobots.txt、名前のグループの落とし穴、WordPressでの手順と確かめ方。">
+<meta name="twitter:image" content="https://nurevo.jp/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap"></noscript>
+<style>:root{color-scheme:light;--ink:#171423;--muted:#5c5768;--line:#eee6ef;--purple:#6f4df6;--purple-d:#4b31c6;--wash:#f2edff;--bg:#fff9f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP",ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--purple-d)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:clamp(20px,5vw,32px)}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;border:1px solid var(--purple);color:var(--purple-d);background:#fff}
+.btn.primary{background:var(--purple-d);border-color:var(--purple-d);color:#fff}
+.btn.lg{padding:14px 22px;font-size:16px}
+.crumbs{font-size:13px;color:var(--muted);margin:26px 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.18;letter-spacing:-.02em;margin:8px 0 14px}
+h2{font-size:clamp(20px,3.4vw,24px);line-height:1.3;margin:0 0 10px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+.qa p{margin:0 0 12px}.qa p:last-child{margin-bottom:0}
+.cta{background:var(--wash);border-radius:18px;padding:28px;margin:34px 0;text-align:center}
+.cta p{margin:0 0 18px;color:var(--muted)}
+.related{margin:0 0 44px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}
+.foot{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted);text-align:center}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.6}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.table-wrap thead th{background:var(--wash)}
+.table-wrap caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--muted);padding-top:8px}
+.cta .btn+.btn{margin:8px 0 0 10px}
+.foot .note{margin:0 0 10px;font-size:12px}
+.qa pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;margin:0 0 12px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}.qa pre.code code{font:inherit;color:inherit;background:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nurevo.jp/#organization","name":"Nurevo AIO","legalName":"Bestie.合同会社","alternateName":"Bestie.合同会社","brand":{"@type":"Brand","name":"Nurevo AIO"},"url":"https://nurevo.jp/","logo":{"@type":"ImageObject","url":"https://nurevo.jp/assets/logo.png","width":128,"height":128},"email":"info@nurevo.jp","foundingDate":"2025-05","founder":{"@type":"Person","name":"橋本 剛"},"address":{"@type":"PostalAddress","streetAddress":"神田三崎町3-2-6","addressLocality":"千代田区","addressRegion":"東京都","addressCountry":"JP"},"sameAs":["https://wordpress.org/plugins/nurevo-webmcp/"]},{"@type":"WebSite","@id":"https://nurevo.jp/#website","name":"Nurevo AIO","url":"https://nurevo.jp/","publisher":{"@id":"https://nurevo.jp/#organization"},"inLanguage":["ja","en","ar","bg","ca","cs","da","de","el","es","et","fa","fi","fr","fy","gl","gu","he","hi","hr","hu","id","it","ko","lo","nb","nl","pl","pt-BR","pt-PT","ro","ru","sk","sl","sr","sv","tr","uk","vi","zh-Hans","zh-Hant"]},{"@type":"WebPage","@id":"https://nurevo.jp/ja/guide/robots-txt-ai-crawlers/#webpage","url":"https://nurevo.jp/ja/guide/robots-txt-ai-crawlers/","name":"AIの学習は止めて検索には出るrobots.txtの書き方 | Nurevo AIO","description":"GPTBotとOAI-SearchBotなどAIクローラーを学習用・検索用・ユーザーの取得に分けた一覧と、目的別のrobots.txt、名前のグループの落とし穴、WordPressでの手順と確かめ方。","inLanguage":"ja","isPartOf":{"@id":"https://nurevo.jp/#website"},"publisher":{"@id":"https://nurevo.jp/#organization"},"breadcrumb":{"@id":"https://nurevo.jp/ja/guide/robots-txt-ai-crawlers/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nurevo.jp/ogp.png","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://nurevo.jp/ja/guide/robots-txt-ai-crawlers/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nurevo.jp/"},{"@type":"ListItem","position":2,"name":"AEOガイド","item":"https://nurevo.jp/ja/guide/"},{"@type":"ListItem","position":3,"name":"AIの学習は止めて、AI検索には出るrobots.txtの書き方：クローラー別の一覧と例","item":"https://nurevo.jp/ja/guide/robots-txt-ai-crawlers/"}]},{"@type":"FAQPage","@id":"https://nurevo.jp/ja/guide/robots-txt-ai-crawlers/#faq","mainEntity":[{"@type":"Question","name":"GPTBot を止めると、ChatGPT の検索に出なくなりますか？","acceptedAnswer":{"@type":"Answer","text":"OpenAI の説明では、GPTBot は学習用で、ChatGPT の検索に出るかは OAI-SearchBot で決まり、各設定は互いに独立しています。OAI-SearchBot を止めていなければ、GPTBot を止めても検索の読み込みは続きます。"}},{"@type":"Question","name":"「User-agent: *」で全部許可していれば、AIのクローラーの名前は書かなくてよいですか？","acceptedAnswer":{"@type":"Answer","text":"はい。名前のグループがなければ、クローラーは * のグループに従います。AIにすべて読ませてよいなら書く必要はありません。名前を書くのは、学習用を止めたいときや、特定のクローラーだけ扱いを変えたいときです。"}},{"@type":"Question","name":"Google-Extended を止めると、AIによる概要から消えますか？","acceptedAnswer":{"@type":"Answer","text":"Google は、Google-Extended は Google 検索への掲載にも順位にも影響しないとしています。AIによる概要・AIモードは Googlebot が読んだページから作られます。影響するのは Gemini の学習と Gemini アプリなどでの回答の根拠です。"}},{"@type":"Question","name":"Applebot-Extended を止めると、Siri や Spotlight に出なくなりますか？","acceptedAnswer":{"@type":"Answer","text":"Apple の説明では、Applebot-Extended はクロールをせず、Applebot が集めたデータを学習に使うかどうかだけを決めます。止めても Spotlight・Siri・Safari では引き続き見つかる、と明記されています。"}},{"@type":"Question","name":"Perplexity-User や ChatGPT-User を robots.txt で止められますか？","acceptedAnswer":{"@type":"Answer","text":"Perplexity は Perplexity-User が robots.txt を一般に無視するとし、OpenAI も ChatGPT-User には robots.txt が適用されないことがあるとしています。どちらも利用者の依頼でその場でページを読むためです。確実に止めたいページはログインなどで守ってください。"}},{"@type":"Question","name":"robots.txt を変えてから、どれくらいで反映されますか？","acceptedAnswer":{"@type":"Answer","text":"OpenAI は約24時間、Perplexity と Meta は最大24時間としています。RFC 9309 でもキャッシュは最大24時間が目安です。AIの回答に出るかどうかは設定とは別にAIが決めるので、変更日を記録して数日あけて確かめます。"}},{"@type":"Question","name":"WordPress で robots.txt を書き換えたのに、変わりません。","acceptedAnswer":{"@type":"Answer","text":"サーバーに robots.txt の実ファイルがあると、仮想 robots.txt やプラグインが足す行は使われません。Cloudflare の管理された robots.txt が行を足していることもあります。ブラウザで /robots.txt を開き、実際に配信されている中身を確かめてください。"}}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="28" height="28">Nurevo AIO</a>
+  <a class="btn primary" href="/check">AI対応を無料でチェック</a>
+</div></header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト"><a href="/">ホーム</a> <span aria-hidden="true">›</span> <a href="/ja/guide/">AEOガイド</a> <span aria-hidden="true">›</span> <span>AIの学習は止めて、AI検索には出るrobots.txtの書き方：クローラー別の一覧と例</span></nav>
+  <article>
+    <h1>AIの学習は止めて、AI検索には出るrobots.txtの書き方：クローラー別の一覧と例</h1>
+    <p class="lead">できます。AIの会社の多くは、学習に使うクローラーと、検索や回答のためにページを読むクローラーに別の名前を付けているので、robots.txt で GPTBot・ClaudeBot・Applebot-Extended・CCBot などの学習用だけを Disallow にし、OAI-SearchBot・Claude-SearchBot・PerplexityBot などの検索用は止めない、と書けば分けられます。いちばん多い失敗は、クローラーの名前でグループを作ったときに「User-agent: *」の決まり（/wp-admin/ など）がそのクローラーに効かなくなることで、名前のグループには共通の決まりを書き写す必要があります。例外は Google-Extended で、止めると Gemini の学習だけでなく Gemini アプリの回答の根拠にも使われなくなります。</p>
+<p>作成日：2026年12月4日（JST）。クローラーの名前と役割は、各社の公式ページ（OpenAI・Perplexity・Apple・Meta・Common Crawl は2026年12月4日、Google と Anthropic は2026年11月19日に読んだもの）で確かめました。名前は増えたり変わったりするので、設定する前に表の出典を開いてください。</p>
+<p>CloudflareやWAFがクローラーを止めていないかの確かめ方は<a href="/ja/guide/agency-ai-crawler-blocking-audit/">制作会社向けの点検手順</a>、GeminiとClaudeの詳しい扱いは<a href="/ja/guide/gemini-claude-citations/">GeminiとClaudeに出る仕組み</a>にまとめました。この記事は robots.txt の書き方そのものに絞ります。robots.txt はクローラーが読めるかを決めるだけで、AIの回答に出ることや順位を保証するものではありません。AIの回答は日や聞き方によって変わります。</p>
+<section class="qa"><h2>目的別の早見表</h2><p>先に、よくある4つの目的ごとに何を書けばよいかを並べます。どれを選んでも、検索エンジン（Googlebot・Bingbot）は止めないのが前提です。GoogleのAIによる概要・AIモードは Googlebot が読んだページから作られるので、Googlebot を止めると通常の検索結果ごと消えます。</p><div class="table-wrap"><table><thead><tr><th scope="col">目的</th><th scope="col">書くこと</th><th scope="col">注意</th></tr></thead><tbody><tr><th scope="row">AIの検索にも学習にも使ってよい</th><td>何も書かなくてよい（AIの名前を書かなければ「User-agent: *」の決まりが使われる）</td><td>* のグループで / を止めていないか確かめる</td></tr><tr><th scope="row">AIの検索には出たい・学習は止めたい（いちばん多い）</th><td>学習用の名前だけ Disallow: /。検索用は書かないか、書くなら * の決まりを書き写す</td><td>Google-Extended を止めると Gemini アプリの根拠からも外れる</td></tr><tr><th scope="row">AIにはまったく読ませたくない</th><td>検索用・学習用・ユーザーの取得の名前をすべて Disallow: /</td><td>ChatGPT・Claude・Perplexity の検索で出典に出なくなる。ユーザーの取得は robots.txt を守らないものがある</td></tr><tr><th scope="row">一部のページだけAIに読ませたくない（会員ページなど）</th><td>* と各グループに Disallow: /members/ などを書く</td><td>robots.txt は鍵ではない。見せたくないページはログインで守る</td></tr></tbody></table></div></section>
+<section class="qa"><h2>AIクローラーの一覧：学習用・検索用・ユーザーの取得</h2><p>AIの会社のクローラーは、役割で3つに分かれます。①学習用（AIモデルを作るために集める）、②検索用（AIの検索の索引を作り、回答で出典に出す）、③ユーザーの取得（利用者の質問やリンクに応じて、その場でページを読む）です。止めたいのが①だけなら、①の名前だけを書きます。</p><div class="table-wrap"><table><thead><tr><th scope="col">会社</th><th scope="col">名前</th><th scope="col">役割</th><th scope="col">robots.txt との関係（各社の説明）</th></tr></thead><tbody><tr><th scope="row">OpenAI</th><td>GPTBot</td><td>学習用</td><td>Disallow で学習に使わない意思表示になる。各設定は互いに独立</td></tr><tr><th scope="row">OpenAI</th><td>OAI-SearchBot</td><td>検索用（ChatGPTの検索）</td><td>止めたサイトは ChatGPT の検索の回答に出ない。変更の反映に約24時間</td></tr><tr><th scope="row">OpenAI</th><td>ChatGPT-User</td><td>ユーザーの取得</td><td>利用者の操作によるため robots.txt が適用されないことがある。検索に出るかの判断には使わない</td></tr><tr><th scope="row">Anthropic</th><td>ClaudeBot</td><td>学習用</td><td>robots.txt に従う</td></tr><tr><th scope="row">Anthropic</th><td>Claude-SearchBot</td><td>検索用（Claudeの検索の品質）</td><td>robots.txt に従う</td></tr><tr><th scope="row">Anthropic</th><td>Claude-User</td><td>ユーザーの取得</td><td>robots.txt に従う。止めると利用者の検索で出にくくなる、と説明</td></tr><tr><th scope="row">Perplexity</th><td>PerplexityBot</td><td>検索用</td><td>基盤モデルの学習には使わない、と明記。反映に最大24時間</td></tr><tr><th scope="row">Perplexity</th><td>Perplexity-User</td><td>ユーザーの取得</td><td>利用者の依頼による取得のため robots.txt を一般に無視する</td></tr><tr><th scope="row">Google</th><td>Googlebot</td><td>検索（AIによる概要・AIモードを含む）</td><td>止めると Google 検索そのものから外れる</td></tr><tr><th scope="row">Google</th><td>Google-Extended</td><td>学習とGeminiアプリの根拠（名前だけで、専用のクローラーはない）</td><td>Google 検索への掲載・順位には影響しない</td></tr><tr><th scope="row">Apple</th><td>Applebot</td><td>Siri・Spotlight などの検索</td><td>Applebot の名前がなく Googlebot の名前があれば、Googlebot の決まりに従う</td></tr><tr><th scope="row">Apple</th><td>Applebot-Extended</td><td>学習の可否だけ（クロールはしない）</td><td>止めても Spotlight・Siri・Safari では引き続き見つかる、と明記</td></tr><tr><th scope="row">Meta</th><td>meta-externalagent</td><td>基盤モデルの学習や、製品のための索引</td><td>robots.txt で止める対象として案内されている。反映に最大24時間</td></tr><tr><th scope="row">Meta</th><td>meta-externalfetcher</td><td>ユーザーの取得</td><td>robots.txt を守らないことがある</td></tr><tr><th scope="row">Common Crawl</th><td>CCBot</td><td>誰でも使える公開のクロールデータ</td><td>User-agent: CCBot と Disallow: / で止められる。CCBot を名乗る偽物もある</td></tr></tbody></table></div><p>出典：<a href="https://developers.openai.com/api/docs/bots">OpenAI</a>、<a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler">Anthropic</a>（<a href="https://support.claude.com/ja/articles/8896518">日本語版</a>）、<a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">Perplexity</a>、<a href="https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en">Google（2026-10-30更新）</a>、<a href="https://support.apple.com/en-us/119829">Apple（2026-09-04）</a>、<a href="https://developers.facebook.com/docs/sharing/webmasters/web-crawlers">Meta</a>、<a href="https://commoncrawl.org/ccbot">Common Crawl</a>。上位の記事には、Anthropic の古い名前（anthropic-ai・Claude-Web）を今も使えるものとして載せていたり、Applebot-Extended を「検索用なので許可」としていたりするものがありました。Apple の説明では Applebot-Extended はクロールをせず、学習に使うかどうかだけを決める名前です。</p></section>
+<section class="qa"><h2>いちばん多い失敗：名前のグループを作ると「*」の決まりが効かなくなる</h2><p>robots.txt の標準（<a href="https://www.rfc-editor.org/rfc/rfc9309.html">RFC 9309</a> 2.2.1）では、クローラーは自分の名前に合うグループを探し、合うものがなかったときだけ「User-agent: *」のグループに従います。つまり、OAI-SearchBot の名前でグループを作った時点で、OAI-SearchBot は * のグループを読まなくなります。* に書いた /wp-admin/ や会員ページの Disallow は、そのクローラーには効きません。</p><pre class="code" dir="ltr"><code># よくある失敗：GPTBot のグループを作ったら、/wp-admin/ の決まりが GPTBot に効かなくなった
+User-agent: *
+Disallow: /wp-admin/
+Disallow: /members/
+
+User-agent: OAI-SearchBot
+Allow: /
+# ← OAI-SearchBot はこのグループだけを見る。
+#   /members/ も読んでよい、という意味になる</code></pre><p>直し方は、名前のグループの中にも同じ Disallow を書き写すことです。もうひとつの方法は、検索用の名前をそもそも書かないことです。名前がなければ * の決まりがそのまま使われるので、「学習用だけ止める」なら学習用の名前だけを書くのがいちばん事故が少ない書き方です。</p>
+<p>同じ RFC の 2.2.2 では、Allow と Disallow のどちらが効くかは「パスがより長く一致した行」で決まり、同じ長さなら Allow が使われます。書いた順番は関係ありません。上位の記事には「Allow が Disallow より優先」と書くものがありましたが、「Disallow: /wp-admin/」と「Allow: /」が並んでいれば、/wp-admin/ のほうが長く一致するので /wp-admin/ は止まったままです。名前の大文字・小文字は区別されません。</p></section>
+<section class="qa"><h2>テンプレート：AIの検索には出る・学習は止める</h2><p>WordPress の標準の robots.txt に、検索用と学習用のグループを足した例です。検索用の6つは1つのグループに User-agent 行を並べ、* の決まりを書き写しています。学習用は1つのグループでまとめて Disallow: / にしています。</p><pre class="code" dir="ltr"><code># 目的：AIの検索・回答には読ませる。AIの学習には使わせない。
+# （2026年12月4日時点。名前と役割は各社の公式ページで確かめた）
+
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+# AI検索で読んで出典に出すもの（* の決まりを書き写す）
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Allow: /
+
+# 学習用（止めても各社の検索には影響しない、と各社が説明）
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Applebot-Extended
+User-agent: CCBot
+Disallow: /
+
+# Google-Extended は止めるかどうかを別に決める（下の説明）
+Sitemap: https://example.jp/sitemap.xml</code></pre><p>Google-Extended をこのテンプレートに入れていないのは、Google の説明では Google-Extended が「Gemini の学習」と「Gemini アプリなどでの回答の根拠（グラウンディング）」をまとめて管理していて、片方だけを止められないからです。Gemini アプリで出典として出たいなら止めない、学習を止めることを優先するなら Disallow にする、のどちらかを選びます。どちらにしても Google 検索の AIによる概要・AIモードには影響しません。</p>
+<p>meta-externalagent も、Meta の説明では学習だけでなく「製品のための索引」にも使われるため、止めるかどうかは Meta のサービスでの見え方とあわせて決めてください。ここに挙げていない学習用の名前も多くあります。名前の一覧を丸ごと貼るより、各社の公式ページで役割を確かめた名前だけを書くほうが、間違って検索用を止める事故を防げます。</p></section>
+<section class="qa"><h2>robots.txt でできないこと</h2><ol><li>鍵の代わりにはならない：RFC 9309 は「この決まりはアクセスの許可の仕組みではない」としています（<a href="https://www.rfc-editor.org/rfc/rfc9309.html">第1章</a>）。従うかどうかはクローラー次第です。</li><li>ユーザーの取得は止まらないことがある：ChatGPT-User は robots.txt が適用されないことがあり、Perplexity-User は一般に無視し、meta-externalfetcher も守らないことがある、と各社が書いています。確実に止めたいページは、ログインやサーバー側の制限で守ります。</li><li>すぐには反映されない：OpenAI は約24時間、Perplexity と Meta は最大24時間としています。RFC 9309 でもクローラーは robots.txt を最大24時間キャッシュしてよいとされています。</li><li>robots.txt 自体のエラーに注意：robots.txt が 404 などの4xxならクローラーはどこでも読んでよい扱い、500 などの5xxなら「全部禁止」と同じ扱いになります（RFC 9309 2.3.1.3・2.3.1.4）。サーバーが重いときに5xxを返すと、意図せずAIの検索から外れます。</li><li>ページの中身の使い方までは決められない：AIの回答で引用する長さなどは robots.txt では指定できません。Google の検索では nosnippet などのメタタグが別にあります。</li></ol></section>
+<section class="qa"><h2>新しい動き：学習の可否を伝える共通の書き方（AIPREF）と Cloudflare の Content-Signal</h2><p>IETF で、学習に使ってよいかを会社ごとの名前ではなく共通の書き方で伝える仕組み（AIPREF）の草案が議論されています。Google は2027年の初めにこの共通の信号（「user-agent: __usage_ai-training」）に対応する予定とし、Anthropic は2026年10月30日からこの信号を認識し始めたうえで、ClaudeBot を名指しした robots.txt の決まりがあればそちらを優先するとしています（どちらも2026年11月19日に読んだ公式ページ）。まだ草案で、対応する会社も時期もそろっていないため、当面は会社ごとの名前で書き、共通の書き方は足すとしても補いにとどめるのが安全です。</p>
+<p>Cloudflare の「管理された robots.txt」（<a href="https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/">2026-11-02更新</a>）を有効にすると、サイトの robots.txt の前に「Content-signal: search=yes, ai-train=no」という行と、GPTBot・ClaudeBot・Google-Extended・Applebot-Extended・CCBot・meta-externalagent などの Disallow が足されます。全プランで使えます。Cloudflare 自身が、Search Console が Content-Signal の行を「構文を認識できない」と表示することがあると書いています。自分で書いた robots.txt と Cloudflare が足した行が食い違っていないか、実際に配信されている robots.txt で確かめてください。</p></section>
+<section class="qa"><h2>WordPress での手順</h2><p>WordPress は、サーバーに robots.txt のファイルがなければ、/robots.txt へのアクセスにその場で中身を作って返します（仮想 robots.txt）。標準の中身は「User-agent: *」「Disallow: /wp-admin/」「Allow: /wp-admin/admin-ajax.php」で、プラグインやテーマは robots_txt フィルターで行を足せます（<a href="https://developer.wordpress.org/reference/functions/do_robots/">do_robots()</a>・<a href="https://developer.wordpress.org/reference/hooks/robots_txt/">robots_txt フィルター</a>）。「検索エンジンがサイトをインデックスしないようにする」にチェックを入れても、5.3 以降は robots.txt に「Disallow: /」は出ず、ページのメタタグで伝える形に変わっています。</p>
+<p>一方、サーバーの公開フォルダに robots.txt の実ファイルを置くと、通常の WordPress のサーバー設定ではそのファイルがそのまま返され、仮想 robots.txt もプラグインが足す行も使われません。SEOプラグインの robots.txt 編集画面には、実ファイルを書き換えるものと、仮想 robots.txt に行を足すものがあります。どれが効いているかは、ブラウザで /robots.txt を開いて確かめるのが確実です。</p><ol><li>ブラウザで /robots.txt を開き、実際に配信されている中身を保存しておく（変更前の記録）</li><li>サーバーに robots.txt の実ファイルがあるか確かめる。あれば、そのファイルを直接編集するか、消して仮想 robots.txt に任せるかを決める</li><li>SEOプラグイン・セキュリティプラグイン・Cloudflare が robots.txt に行を足していないか確かめる</li><li>学習用だけ止めるなら、学習用の名前だけを Disallow: / で書く。検索用の名前を書く場合は * の決まりを書き写す</li><li>Google-Extended と meta-externalagent を止めるかどうかを、Gemini アプリ・Meta での見え方とあわせて決める</li><li>下の確かめ方で、配信された中身と応答コードを確認する</li><li>変更した日をメモし、1〜2日あけてアクセスログで検索用のクローラーが来ているかを見る</li></ol></section>
+<section class="qa"><h2>Nurevo AEO を使う場合</h2><p>Nurevo AEO（無料のWordPressプラグイン）は、上のテンプレートと同じ考え方で仮想 robots.txt に行を足します。AI検索で使われる6つ（OAI-SearchBot・ChatGPT-User・Claude-SearchBot・Claude-User・PerplexityBot・Perplexity-User）にはグループを作って Allow: / とし、そのとき * のグループにある Allow・Disallow の行（/wp-admin/ など）を各グループに自動で書き写します。上で説明した「名前のグループを作ると * が効かなくなる」事故を防ぐためです。</p>
+<p>学習用（GPTBot・ClaudeBot・Google-Extended・Applebot-Extended・CCBot）は、初期設定では何も書かず、サイトの robots.txt に任せます。設定画面で「許可」か「ブロック」をワンクリックで選べ、ブロックしても AEO スコアは下がりません。ただし「ブロック」には Google-Extended も含まれるので、Gemini アプリの出典には出たい場合は、次のフィルターで Google-Extended だけ外せます。検索用の名前を足すこともできます。</p><pre class="code" dir="ltr"><code>// functions.php または小さなプラグインに書く（Nurevo AEO 0.9.2）
+// 学習用の「ブロック」から Google-Extended だけ外す
+// （Geminiアプリの出典には出たいが、ほかの学習は止めたい場合）
+add_filter('webmcp_canary_robots_training_agents', function (array $agents) {
+    return array_values(array_diff($agents, array('Google-Extended')));
+});
+
+// AI検索側の許可に、別のクローラーを足す
+add_filter('webmcp_canary_robots_search_agents', function (array $agents) {
+    $agents[] = 'MistralAI-User';
+    return $agents;
+});</code></pre><p>サイトが「検索エンジンがサイトをインデックスしないようにする」になっているとき、または robots.txt の実ファイルがあるときは、Nurevo が足す行は出ません。無料のAI対応チェックと、プラグインの診断は、公開されている /robots.txt を実際に取得して、AI検索のクローラーを止めていないかを確かめます。</p></section>
+<section class="qa"><h2>確かめ方</h2><p>見るのは、①実際に配信されている robots.txt の中身、②その応答コード、③名前のグループへの書き写し、④クローラーを名乗ったアクセスへの応答、⑤アクセスログの5つです。④で 403 や 503、確認画面が返るなら、robots.txt ではなく WAF やセキュリティの設定が止めています（<a href="/ja/guide/agency-ai-crawler-blocking-audit/">点検手順</a>）。</p><pre class="code" dir="ltr"><code># 1) いま配信されている robots.txt を見る（キャッシュを避けて取得）
+curl -s -H "Cache-Control: no-cache" https://example.jp/robots.txt
+
+# 2) 応答コード。200 か 404 なら読める。5xx は「全部禁止」と同じ扱いになる
+curl -s -o /dev/null -w "%{http_code}\n" https://example.jp/robots.txt
+
+# 3) 名前ごとのグループに /wp-admin/ などが書き写されているか
+curl -s https://example.jp/robots.txt | grep -i -A6 "oai-searchbot"
+
+# 4) そのクローラーを名乗ったアクセスがページで 200 になるか（403・503 は要確認）
+curl -s -o /dev/null -w "%{http_code}\n" -A "OAI-SearchBot" https://example.jp/
+
+# 5) 実際に来ているか（ログの場所はサーバーによって違う）
+grep -E "OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot" access.log | tail -20</code></pre><p>Google Search Console の <a href="https://support.google.com/webmasters/answer/6062598?hl=ja">robots.txt レポート</a>では、Google が最後に robots.txt を取得した日時・応答・エラーのある行が分かります。エラーのある行は無視されます。ただし見られるのは Google のクローラーの取得だけで、OpenAI や Anthropic の名前の決まりが意図どおりかは、上の①〜⑤で確かめます。ログのアクセスが本物かは、各社が公開しているIPの一覧（OpenAI・Perplexity・Anthropic）や逆引きDNS（Common Crawl）で照らし合わせます。</p></section>
+<section class="qa"><h2>チェックリスト</h2><ol><li>Googlebot・Bingbot を止めていない</li><li>学習用（GPTBot・ClaudeBot・Applebot-Extended・CCBot など）と検索用（OAI-SearchBot・Claude-SearchBot・PerplexityBot など）を分けて書いた</li><li>名前のグループに、* の Disallow（/wp-admin/ や会員ページ）を書き写した</li><li>Google-Extended を止めるかどうかを、Gemini アプリへの影響を踏まえて決めた</li><li>古い名前（anthropic-ai・Claude-Web）だけに頼っていない</li><li>robots.txt が 200 で返り、5xx を返していない</li><li>robots.txt の実ファイル・SEOプラグイン・Cloudflare のどれが中身を決めているか分かっている</li><li>見せたくないページは robots.txt ではなくログインで守っている</li><li>WAF・セキュリティプラグインが検索用のクローラーに 403 を返していない</li><li>変更した日を記録し、24時間以上あけてログと回答を確かめる</li></ol></section>
+    <section class="qa"><h2>よくある質問</h2><h3>GPTBot を止めると、ChatGPT の検索に出なくなりますか？</h3><p>OpenAI の説明では、GPTBot は学習用で、ChatGPT の検索に出るかは OAI-SearchBot で決まり、各設定は互いに独立しています。OAI-SearchBot を止めていなければ、GPTBot を止めても検索の読み込みは続きます。</p>
+<h3>「User-agent: *」で全部許可していれば、AIのクローラーの名前は書かなくてよいですか？</h3><p>はい。名前のグループがなければ、クローラーは * のグループに従います。AIにすべて読ませてよいなら書く必要はありません。名前を書くのは、学習用を止めたいときや、特定のクローラーだけ扱いを変えたいときです。</p>
+<h3>Google-Extended を止めると、AIによる概要から消えますか？</h3><p>Google は、Google-Extended は Google 検索への掲載にも順位にも影響しないとしています。AIによる概要・AIモードは Googlebot が読んだページから作られます。影響するのは Gemini の学習と Gemini アプリなどでの回答の根拠です。</p>
+<h3>Applebot-Extended を止めると、Siri や Spotlight に出なくなりますか？</h3><p>Apple の説明では、Applebot-Extended はクロールをせず、Applebot が集めたデータを学習に使うかどうかだけを決めます。止めても Spotlight・Siri・Safari では引き続き見つかる、と明記されています。</p>
+<h3>Perplexity-User や ChatGPT-User を robots.txt で止められますか？</h3><p>Perplexity は Perplexity-User が robots.txt を一般に無視するとし、OpenAI も ChatGPT-User には robots.txt が適用されないことがあるとしています。どちらも利用者の依頼でその場でページを読むためです。確実に止めたいページはログインなどで守ってください。</p>
+<h3>robots.txt を変えてから、どれくらいで反映されますか？</h3><p>OpenAI は約24時間、Perplexity と Meta は最大24時間としています。RFC 9309 でもキャッシュは最大24時間が目安です。AIの回答に出るかどうかは設定とは別にAIが決めるので、変更日を記録して数日あけて確かめます。</p>
+<h3>WordPress で robots.txt を書き換えたのに、変わりません。</h3><p>サーバーに robots.txt の実ファイルがあると、仮想 robots.txt やプラグインが足す行は使われません。Cloudflare の管理された robots.txt が行を足していることもあります。ブラウザで /robots.txt を開き、実際に配信されている中身を確かめてください。</p></section>
+  </article>
+  <aside class="cta">
+    <h2>AIのクローラーを止めていないか確かめる</h2>
+    <p>無料チェックは登録不要です。URLを入れると、公開されている robots.txt を実際に読み、AI検索のクローラーを止めていないか、構造化データと llms.txt の状態とあわせて分かります。WordPressなら無料のプラグインで、検索用の6つの許可（/wp-admin/ などの決まりも書き写す）と、学習用の許可・ブロックの選択をまとめて設定できます。</p>
+    <a class="btn primary lg" href="/check">AI対応を無料でチェック</a>
+    <a class="btn lg" href="https://wordpress.org/plugins/nurevo-webmcp/">無料のWordPressプラグインを入れてみる</a>
+  </aside>
+  <nav class="related" aria-label="関連ガイド"><h2>関連ガイド</h2><ul><li><a href="/ja/guide/agency-ai-crawler-blocking-audit/">CloudflareやWAFがAIのクローラーを止めていないか：制作会社のための確かめ方と設定の手順</a></li><li><a href="/ja/guide/gemini-claude-citations/">GeminiアプリとClaudeに自社サイトが出典として出る仕組みと、出ているかの確かめ方</a></li><li><a href="/ja/guide/perplexity-citations/">Perplexityに自社サイトが引用される仕組みと、引用されているかの確かめ方</a></li><li><a href="/ja/guide/llms-txt/">llms.txtとは？書き方の例、効果について分かっていること、WordPressでの置き方と確かめ方</a></li><li><a href="/ja/guide/ai-crawlers-javascript-rendering/">AIのクローラーはJavaScriptを読むのか：ChatGPTやPerplexityに見えている中身の確かめ方</a></li></ul></nav>
+  <nav class="langs" aria-label="他の言語"><h2>他の言語</h2><ul><li><a href="/guide/robots-txt-ai-crawlers/" hreflang="en" lang="en">English</a></li></ul></nav>
+</main>
+<footer class="foot"><div class="wrap"><p class="note">ChatGPTはOpenAI、ClaudeはAnthropic, PBC、PerplexityはPerplexity AI、Google、Gemini、Google 検索、Search ConsoleはGoogle LLC、Apple、Siri、Spotlight、SafariはApple Inc.、MetaはMeta Platforms, Inc.、CloudflareはCloudflare, Inc.、Common CrawlはCommon Crawl Foundationの商標です。WordPressはWordPress Foundationの商標です。Nurevoはこれらの企業・団体と提携・協賛関係にありません。</p><a href="/">Nurevo AIO</a> ・ <a href="/terms">利用規約</a> ・ <a href="/privacy">プライバシーポリシー</a></div></footer>
+<script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>
