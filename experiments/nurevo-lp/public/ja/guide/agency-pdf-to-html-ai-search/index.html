@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDFの資料をHTMLにするAI検索対策（制作会社向け） | Nurevo AIO</title>
+<meta name="description" content="料金表・パンフレット・会社案内のPDFを、どれからHTMLにし、元のPDFをどう残すか。棚卸しの手順、判断表、canonical と noindex のヘッダー、WordPressでの作業、測り方、見積もりの分け方。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://nurevo.jp/ja/guide/agency-pdf-to-html-ai-search/">
+<link rel="alternate" hreflang="ja" href="https://nurevo.jp/ja/guide/agency-pdf-to-html-ai-search/">
+<link rel="alternate" hreflang="en" href="https://nurevo.jp/guide/agency-pdf-to-html-ai-search/">
+<link rel="alternate" hreflang="en-GB" href="https://nurevo.jp/guide/agency-pdf-to-html-ai-search/">
+<link rel="alternate" hreflang="en-AU" href="https://nurevo.jp/guide/agency-pdf-to-html-ai-search/">
+<link rel="alternate" hreflang="en-CA" href="https://nurevo.jp/guide/agency-pdf-to-html-ai-search/">
+<link rel="alternate" hreflang="en-NZ" href="https://nurevo.jp/guide/agency-pdf-to-html-ai-search/">
+<link rel="alternate" hreflang="en-ZA" href="https://nurevo.jp/guide/agency-pdf-to-html-ai-search/">
+<link rel="alternate" hreflang="x-default" href="https://nurevo.jp/ja/guide/agency-pdf-to-html-ai-search/">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6f4df6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nurevo AIO">
+<meta property="og:title" content="PDFの資料をHTMLにするAI検索対策（制作会社向け） | Nurevo AIO">
+<meta property="og:description" content="料金表・パンフレット・会社案内のPDFを、どれからHTMLにし、元のPDFをどう残すか。棚卸しの手順、判断表、canonical と noindex のヘッダー、WordPressでの作業、測り方、見積もりの分け方。">
+<meta property="og:url" content="https://nurevo.jp/ja/guide/agency-pdf-to-html-ai-search/">
+<meta property="og:image" content="https://nurevo.jp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDFの資料をHTMLにするAI検索対策（制作会社向け） | Nurevo AIO">
+<meta name="twitter:description" content="料金表・パンフレット・会社案内のPDFを、どれからHTMLにし、元のPDFをどう残すか。棚卸しの手順、判断表、canonical と noindex のヘッダー、WordPressでの作業、測り方、見積もりの分け方。">
+<meta name="twitter:image" content="https://nurevo.jp/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap"></noscript>
+<style>:root{color-scheme:light;--ink:#171423;--muted:#5c5768;--line:#eee6ef;--purple:#6f4df6;--purple-d:#4b31c6;--wash:#f2edff;--bg:#fff9f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP",ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--purple-d)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:clamp(20px,5vw,32px)}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;border:1px solid var(--purple);color:var(--purple-d);background:#fff}
+.btn.primary{background:var(--purple-d);border-color:var(--purple-d);color:#fff}
+.btn.lg{padding:14px 22px;font-size:16px}
+.crumbs{font-size:13px;color:var(--muted);margin:26px 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.18;letter-spacing:-.02em;margin:8px 0 14px}
+h2{font-size:clamp(20px,3.4vw,24px);line-height:1.3;margin:0 0 10px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+.qa p{margin:0 0 12px}.qa p:last-child{margin-bottom:0}
+.cta{background:var(--wash);border-radius:18px;padding:28px;margin:34px 0;text-align:center}
+.cta p{margin:0 0 18px;color:var(--muted)}
+.related{margin:0 0 44px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}
+.foot{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted);text-align:center}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.6}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.table-wrap thead th{background:var(--wash)}
+.table-wrap caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--muted);padding-top:8px}
+.cta .btn+.btn{margin:8px 0 0 10px}
+.foot .note{margin:0 0 10px;font-size:12px}
+.qa pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;margin:0 0 12px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}.qa pre.code code{font:inherit;color:inherit;background:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nurevo.jp/#organization","name":"Nurevo AIO","legalName":"Bestie.合同会社","alternateName":"Bestie.合同会社","brand":{"@type":"Brand","name":"Nurevo AIO"},"url":"https://nurevo.jp/","logo":{"@type":"ImageObject","url":"https://nurevo.jp/assets/logo.png","width":128,"height":128},"email":"info@nurevo.jp","foundingDate":"2025-05","founder":{"@type":"Person","name":"橋本 剛"},"address":{"@type":"PostalAddress","streetAddress":"神田三崎町3-2-6","addressLocality":"千代田区","addressRegion":"東京都","addressCountry":"JP"},"sameAs":["https://wordpress.org/plugins/nurevo-webmcp/"]},{"@type":"WebSite","@id":"https://nurevo.jp/#website","name":"Nurevo AIO","url":"https://nurevo.jp/","publisher":{"@id":"https://nurevo.jp/#organization"},"inLanguage":["ja","en","ar","bg","ca","cs","da","de","el","es","et","fa","fi","fr","fy","gl","gu","he","hi","hr","hu","id","it","ko","lo","nb","nl","pl","pt-BR","pt-PT","ro","ru","sk","sl","sr","sv","tr","uk","vi","zh-Hans","zh-Hant"]},{"@type":"WebPage","@id":"https://nurevo.jp/ja/guide/agency-pdf-to-html-ai-search/#webpage","url":"https://nurevo.jp/ja/guide/agency-pdf-to-html-ai-search/","name":"PDFの資料をHTMLにするAI検索対策（制作会社向け） | Nurevo AIO","description":"料金表・パンフレット・会社案内のPDFを、どれからHTMLにし、元のPDFをどう残すか。棚卸しの手順、判断表、canonical と noindex のヘッダー、WordPressでの作業、測り方、見積もりの分け方。","inLanguage":"ja","isPartOf":{"@id":"https://nurevo.jp/#website"},"publisher":{"@id":"https://nurevo.jp/#organization"},"breadcrumb":{"@id":"https://nurevo.jp/ja/guide/agency-pdf-to-html-ai-search/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nurevo.jp/ogp.png","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://nurevo.jp/ja/guide/agency-pdf-to-html-ai-search/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nurevo.jp/"},{"@type":"ListItem","position":2,"name":"AEOガイド","item":"https://nurevo.jp/ja/guide/"},{"@type":"ListItem","position":3,"name":"PDFの資料をHTMLにするAI検索対策：どれを変えて、元のPDFをどう残すか（制作会社向け）","item":"https://nurevo.jp/ja/guide/agency-pdf-to-html-ai-search/"}]},{"@type":"FAQPage","@id":"https://nurevo.jp/ja/guide/agency-pdf-to-html-ai-search/#faq","mainEntity":[{"@type":"Question","name":"PDFはAIに読まれないのですか？","acceptedAnswer":{"@type":"Answer","text":"読まれることはあります。GoogleはPDFを登録しており、AI OverviewsなどにPDFが出ることもあると報じられています。ただ、スキャンした画像だけのPDFは文字が取れず、表や段組みは読み取りが崩れやすいため、AIに聞かれる事実はHTMLにも書く方が確実です。"}},{"@type":"Question","name":"HTMLにしたら、元のPDFは消した方がよいですか？","acceptedAnswer":{"@type":"Answer","text":"消さずにURLを残すのが基本です。外部や印刷物からのリンクが切れるためです。HTMLを正規にする canonical のヘッダーを付けるか、PDFを検索に出さない noindex のヘッダーを付けるかを、1本ずつ決めます。"}},{"@type":"Question","name":"PDFとHTMLで同じ内容を公開すると重複になりますか？","acceptedAnswer":{"@type":"Answer","text":"同じ内容が2つのURLにある状態にはなります。GoogleはPDFのようなファイルにHTTPヘッダーで正規のURLを伝える方法を案内しているので、どちらを正規にするかを決めて伝えます。"}},{"@type":"Question","name":"robots.txt でPDFを止めればよいですか？","acceptedAnswer":{"@type":"Answer","text":"勧めません。robots.txt で取得を止めると、noindex のヘッダーも読まれず、他のサイトからのリンクだけでURLが残ることがあります。検索から外したいなら、取得はさせたうえで noindex のヘッダーを付けます。"}},{"@type":"Question","name":"WordPressのプラグインでPDFにヘッダーを付けられますか？","acceptedAnswer":{"@type":"Answer","text":"多くの場合できません。PDFは /wp-content/uploads/ からWebサーバーがそのまま返すため、PHPが動かないからです。.htaccess や nginx の設定、ホスティングの管理画面で付けます。"}},{"@type":"Question","name":"パンフレットが50ページあります。全部HTMLにすべきですか？","acceptedAnswer":{"@type":"Answer","text":"全部でなくてかまいません。料金・サービスの範囲・会社の情報など、お客様に聞かれる事実の部分から、話題ごとのページに分けて作ります。デザインを見せるためのページはPDFのままでよいことが多いです。"}},{"@type":"Question","name":"NurevoはPDFをHTMLにしてくれますか？","acceptedAnswer":{"@type":"Answer","text":"しません。Nurevo は、作ったHTMLのページを llms.txt に載せ、構造化データやよくある質問を出す側の作業を受け持ちます。PDFの変換とPDFのヘッダーの設定は、制作の作業として別に行います。"}}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="28" height="28">Nurevo AIO</a>
+  <a class="btn primary" href="/check">無料でAI読み取りチェック</a>
+</div></header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト"><a href="/">ホーム</a> <span aria-hidden="true">›</span> <a href="/ja/guide/">AEOガイド</a> <span aria-hidden="true">›</span> <span>PDFの資料をHTMLにするAI検索対策：どれを変えて、元のPDFをどう残すか（制作会社向け）</span></nav>
+  <article>
+    <h1>PDFの資料をHTMLにするAI検索対策：どれを変えて、元のPDFをどう残すか（制作会社向け）</h1>
+    <p class="lead">PDFはGoogleにも登録され、AIの回答に使われることもあります。ただ、スキャンした画像だけのPDFは文字が取れず、表や段組みは読み取りの順番が崩れやすく、構造化データやページの中のリンクの役目も果たせません。料金・サービスの範囲・申込の手順など、お客様がAIに聞かれる事実がPDFにしかないなら、同じ内容のHTMLページを作り、PDFはそのページから「印刷用」として渡す形が扱いやすくなります。元のPDFは消さずにURLを残し、HTMLを正規のページにするか、PDFを検索に出さないかを1本ずつ決めます。</p>
+<p>作成日：2026年12月5日（JST）。対象は、お客様のサイトにPDFの資料がたまっている制作会社・WordPress保守会社・フリーランスです。アクセシビリティの作業と一緒に提案する場合は<a href="/ja/guide/agency-web-accessibility-ai-search/">アクセシビリティ対応とAI検索対策</a>、JavaScriptで本文を出すページは<a href="/ja/guide/ai-crawlers-javascript-rendering/">AIのクローラーとJavaScript</a>を参照してください。この記事は、PDFの棚卸しから、変換、元のPDFの扱い、見積もりまでの作業に絞ります。</p>
+<p>AIの回答は日や聞き方によって変わります。HTMLにすればChatGPTやPerplexityに必ず表示される、といった約束はできません。</p>
+<section class="qa"><h2>上位の記事に書かれていないこと</h2><p>「PDF AI検索」「PDF HTML化」「PDF vs HTML AI search」などで上位に出る日本語5本・英語6本を読みました（2026年12月5日）。日本語は uravation の3本（PDFの読みやすさ、自治体、製造業。2026年7〜9月）、<a href="https://webtan.impress.co.jp/e/2024/06/06/47091">Web担当者Forum</a>（2024年6月）、Zenn の個人の検証、英語は <a href="https://www.tryanalyze.ai/blog/seo-for-pdfs">Analyze AI</a>（2026年4月）、<a href="https://maxaeo.ai/blog/can-ai-cite-pdfs-videos/">MaxAEO</a>（2026年7月、11月更新）、<a href="https://www.siteimprove.com/blog/why-pdfs-are-not-ideal-for-seo/">Siteimprove</a>（2026年11月更新）、<a href="https://www.found.co.uk/blog/dealing-with-pdfs-an-seos-guide/">Found</a>（2024年11月）、<a href="https://www.ir-impact.com/2026/02/how-can-iros-increase-annual-report-visibility-in-generative-ai/">IR Impact</a>（2026年2月）、<a href="https://greenbananaseo.com/4-file-types-ai-prefers-citations-video-31/">GreenBanana SEO</a>（2026年11月更新）です。</p><div class="table-wrap"><table><caption>読んだ記事の個別の評価ではなく、PDFをHTMLにする作業を請けるときに抜けやすい点を挙げています。</caption><thead><tr><th scope="col">抜けていた点</th><th scope="col">なぜ困るか</th></tr></thead><tbody><tr><th scope="row">元のPDFの扱い（canonical のヘッダー・noindex）</th><td>PDFに正規URLを指定する方法を具体的に書いていたのは2024年の Found だけ。AI検索の記事は「HTMLも作る」で終わり、PDFとHTMLのどちらが検索に出るかを決めていない</td></tr><tr><th scope="row">WordPressでの手順</th><td>PDFがメディアに上がる場所、ヘッダーがPHPでは付かないこと、添付ファイルのページの扱いを書いた記事がない</td></tr><tr><th scope="row">どの資料から変えるか</th><td>資料の種類ごとの判断は一部の記事だけ。お客様のサイトの何十本ものPDFを並べて順番を決める手順がない</td></tr><tr><th scope="row">測り方</th><td>「AIに聞いてみる」が中心。AIからPDFへ直接来た人はGA4に出ないことに触れた記事がない</td></tr><tr><th scope="row">制作会社の見積もりと毎月の運用</th><td>変換の作業をどう分けて見積もり、お客様が新しいPDFを上げたときにどうするかがない</td></tr><tr><th scope="row">数字の根拠</th><td>「AIはHTMLを強く好む」などの言い切りに出典がない記事が多い。測った記事は売り手自身の小さな試験だった</td></tr></tbody></table></div></section>
+<section class="qa"><h2>公式の情報で分かっていること、分かっていないこと</h2><p>Googleは、登録できるファイルの種類としてPDFを挙げています（<a href="https://developers.google.com/search/docs/crawling-indexing/indexable-file-types">Google によるインデックス登録が可能なファイル形式</a>、2026年2月3日更新）。2011年の公式ブログでは、PDFの検索結果のタイトルは主にPDFのタイトル情報（メタデータ）とリンクの文字から決まること、PDFの中の画像は当時は登録していないこと、パスワードや暗号化のかかったPDFは登録しないこと、検索に出したくないPDFはHTTPヘッダーの X-Robots-Tag: noindex で止められることが説明されています（<a href="https://developers.google.com/search/blog/2011/09/pdfs-in-google-search-results?hl=ja">Google 検索結果における PDF</a>）。古い記事なので、細かな扱いは今と違う可能性があります。</p>
+<p>2026年10月13日のGoogleのポッドキャスト「Search Off the Record」を報じた<a href="https://www.techwyse.com/news/search-seo/google-pdf-indexing-ai-search-seo-limitations">TechWyse の記事</a>（10月15日）によると、GoogleはPDFを内部でHTMLのような形に変えてから処理し、PDFはAI OverviewsやAI モードに出ることはあるが特別に有利なわけではなく、スキャンした画像だけのPDFは文字が取れないことがあり、PDFを差し替えても反映に時間がかかることがある、と話されています。番組そのものではなく報道の要約です。</p>
+<p>ChatGPTやPerplexityが、PDFをどこまで取得し、どう文字にしているかを説明した公式の資料は見つけられませんでした。分からないことは分からないまま、取得の記録（アクセスログ）と実際の答えで確かめるのが現実的です。</p></section>
+<section class="qa"><h2>売り手の試験：PDFだけより、HTMLのページを添えた方が引用された</h2><p>AEOツールの MaxAEO は、PDF・動画・音声・ウェビナーを公開し、8つのAI（ChatGPT の検索、Gemini、Perplexity、Claude、Copilot、Grok、Google のAI モードとAI Overviews）に1つの形式あたり48回ずつ聞く試験をしています（2026年7月8〜10日、米国、<a href="https://maxaeo.ai/blog/can-ai-cite-pdfs-videos/">MaxAEO の記事</a>）。PDFだけのときに引用されたのは48回中17回（35.4%）、同じ内容のHTMLのページを添えると48回中29回（60.4%）でした。4つの形式を合わせると、HTMLを添えたときの引用109回のうち82回（75.2%）はHTMLのページの方が引用されています。</p>
+<p>同社自身、1回の試験で2回ずつしか聞いていないこと、HTMLを添えた条件ではURLと文字の両方が増えていて形式の効果を分けられないことを限界として書いています。売り手自身の、方向を示す程度の結果として読みます。それでも、「PDFだけ」より「HTMLのページ＋PDF」の方が答えに使われる入口が増える、という作業の考え方とは合っています。</p></section>
+<section class="qa"><h2>手順1：お客様のサイトのPDFを棚卸しする</h2><p>最初にPDFを全部並べ、1本ずつ「中身」「文字が取れるか」「今も正しいか」「どこからリンクされているか」を表にします。WordPressなら、メディアに上がったPDFは WP-CLI で一覧にできます。テーマやプラグインの外に置いたPDFは、サイトのクロールツールやサーバーのファイル一覧で拾います。</p><pre class="code" dir="ltr"><code># 1. WordPress に上がっているPDFの一覧（WP-CLI）
+wp post list --post_type=attachment --post_mime_type=application/pdf \
+  --fields=ID,post_title,post_date,guid --format=csv &gt; pdf-list.csv
+
+# 2. 1本ずつ：文字が取れるか・タイトル・暗号化・ページ数
+pdftotext -l 2 price-2026.pdf - | head -20
+pdfinfo price-2026.pdf | grep -E "Title|Encrypted|Pages"
+
+# 3. AIのクローラーがPDFを取りに来ているか（アクセスログ）
+grep -E "\.pdf" access.log | grep -Ei "GPTBot|OAI-SearchBot|ChatGPT-User|PerplexityBot|ClaudeBot|Claude-SearchBot" | wc -l</code></pre><p>pdftotext で文字がほとんど出ないPDFは、スキャンした画像か、文字を図形にしたものです。pdfinfo の Title が空か「Microsoft Word - 文書1」のようなものなら、検索結果のタイトルが意図しないものになりやすい状態です。Encrypted が yes で開くのにパスワードが要るPDFは、検索にもAIにも読まれない前提で扱います。</p>
+<p>Search Console の検索パフォーマンスで「ページ」に .pdf を含むものに絞ると、どのPDFに検索から人が来ているかが分かります。AIのクローラーの取得は、上のようにアクセスログのユーザーエージェントで数えます（名前の一覧は<a href="/ja/guide/robots-txt-ai-crawlers/">robots.txt の書き方</a>にまとめています）。</p></section>
+<section class="qa"><h2>手順2：どれをHTMLにするか決める</h2><div class="table-wrap"><table><caption>一般的な目安です。どの資料から変えるかは、お客様に寄せられる質問と、棚卸しの表のアクセスの数で決めます。</caption><thead><tr><th scope="col">資料</th><th scope="col">おすすめ</th><th scope="col">理由</th></tr></thead><tbody><tr><th scope="row">料金表・メニュー表</th><td>HTMLにする（最優先）</td><td>AIに最も聞かれる事実。改定のたびに直すのでHTMLの方が更新しやすい</td></tr><tr><th scope="row">サービス案内・パンフレット</th><td>HTMLにする</td><td>対応範囲・流れ・対象者がPDFにしかないことが多い。サービスごとのページに分ける</td></tr><tr><th scope="row">会社案内</th><td>HTMLにする（会社概要のページへ）</td><td>所在地・設立・代表者・許認可は会社概要のページに文字で書く</td></tr><tr><th scope="row">よくある質問・手順書・取扱説明</th><td>HTMLにする</td><td>質問ごとに見出しを付けると、答えの場所がはっきりする</td></tr><tr><th scope="row">製品カタログ・仕様書</th><td>主要な製品からHTMLに</td><td>全部は大変。問い合わせの多い製品の仕様表から</td></tr><tr><th scope="row">申込書・記入用の様式</th><td>PDFのまま</td><td>印刷して書く用途。手続きの説明だけをHTMLにする</td></tr><tr><th scope="row">約款・規約・契約書のひな形</th><td>PDFのまま＋HTMLの要約</td><td>正式な文面はPDF。要約のページに「正式な内容はPDF」と書き、版と日付を合わせる</td></tr><tr><th scope="row">決算公告・IR資料</th><td>PDFのまま（数字の要点はHTMLにしてもよい）</td><td>原本としての役目がある</td></tr><tr><th scope="row">終わったキャンペーンのチラシ・古い版</th><td>消すか noindex</td><td>古い料金がAIの答えに混ざる原因になる</td></tr></tbody></table></div><p>古い版のPDFは特に注意が必要です。2023年版と2026年版の料金表が両方とも公開されていると、どちらが今の料金かを機械は判断しにくくなります。古い版は、内部のリンクを外して noindex にするか、今の版のページへ転送します。</p></section>
+<section class="qa"><h2>手順3：HTMLのページの作り方</h2><ol><li>1つの資料を1ページに流し込まず、話題ごとにページを分ける（パンフレット1冊 → サービスごとのページ＋会社概要）。</li><li>見出しを h2→h3 の順に付け、料金や仕様は画像にせず表ブロックで書く。</li><li>ページの上に「最終更新日」と、どの版のPDFと同じ内容かを書く（例：2026年4月版のパンフレットと同じ内容）。</li><li>PDFへのリンクは「印刷用のPDF（2.1MB、2026年4月版）」のように、ファイルの種類・大きさ・版を書く。</li><li>PDFの中にしかなかった図や写真は、代替テキストを付けて載せ、図の中の数字は本文にも書く。</li><li>PDFの側も直せるなら、文書のタイトル情報を正しく入れ、HTMLのページのURLを1ページ目か最後に書いておく。</li></ol><p>PDFからの変換ツールで自動でHTMLにすると、段組みの順番が崩れたり、表が画像になったりします。料金や仕様の数字は、変換後に元のPDFと1つずつ照らし合わせてからお客様に確認してもらいます。</p></section>
+<section class="qa"><h2>手順4：元のPDFをどう残すか</h2><p>PDFのURLは消さずに残すのが基本です。外部のサイトやメール、印刷物のQRコードからリンクされていることがあり、消すとリンク切れになります。そのうえで、PDFとHTMLのどちらを検索に出すかを1本ずつ決めます。Googleは、PDFのようなHTMLでない文書には、HTTPヘッダーの Link: &lt;URL&gt;; rel="canonical" で正規のURLを伝えられるとしており、URLは絶対URLで書き、方法は1つに絞るよう勧めています（<a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">正規URLを指定する方法</a>、2026年7月10日更新。ヘッダーの方法はウェブ検索の結果だけが対象）。</p><pre class="code" dir="ltr"><code># Apache（.htaccess、mod_headers が必要）
+# A. 1本のPDFの正規URLを、同じ内容のHTMLページにする
+&lt;Files "price-2026.pdf"&gt;
+  Header set Link "&lt;https://example.com/price/&gt;; rel=\"canonical\""
+&lt;/Files&gt;
+
+# B. または：PDFを検索の結果に出さない（Aとどちらか一方）
+&lt;Files "old-campaign-2024.pdf"&gt;
+  Header set X-Robots-Tag "noindex"
+&lt;/Files&gt;
+
+# nginx（server ブロック内）
+location = /wp-content/uploads/2026/04/price-2026.pdf {
+  add_header Link '&lt;https://example.com/price/&gt;; rel="canonical"';
+}
+
+# 確かめ方
+curl -sI https://example.com/wp-content/uploads/2026/04/price-2026.pdf | grep -iE "^link|^x-robots-tag"</code></pre><div class="table-wrap"><table><caption>どれを選んでも、AIの回答にPDFが出なくなる、HTMLだけが引用される、という保証はありません。</caption><thead><tr><th scope="col">やり方</th><th scope="col">向いている場合</th><th scope="col">注意</th></tr></thead><tbody><tr><th scope="row">A. PDFに canonical のヘッダー（HTMLを正規に）</th><td>HTMLとPDFが同じ内容で、PDFも配布し続ける</td><td>内容がずれるとHTMLが正規として扱われないことがある。改定のたびに両方を直す</td></tr><tr><th scope="row">B. PDFに noindex のヘッダー</th><td>PDFは印刷用・配布用だけにしたい、古い版を検索から外したい</td><td>robots.txt でPDFを止めると、noindex のヘッダー自体が読まれなくなる</td></tr><tr><th scope="row">C. 今の版のページへ転送（301）</th><td>古い版で、もう配る必要がない</td><td>印刷物のQRコードのリンク先なら、転送先で何が変わったかを書く</td></tr><tr><th scope="row">D. 何もしない</th><td>PDFにしかない価値があり、HTMLは要約だけ</td><td>PDFが検索に出続ける。PDFのタイトル情報は直しておく</td></tr></tbody></table></div><p>WordPressでは、PDFは /wp-content/uploads/ に置かれ、ふつうはPHPを通らずにWebサーバーがそのまま返します。そのため、WordPressのプラグインの設定ではPDFのヘッダーを付けられないことが多く、.htaccess か nginx の設定、ホスティングの管理画面で付けます。共用サーバーでは mod_headers が使えるかを先に確かめ、付けたあと curl -sI で実際に返っているかを見ます。</p></section>
+<section class="qa"><h2>WordPressでの手順（Nurevoを使う場合）</h2><ol><li>棚卸し：上の WP-CLI でPDFの一覧を出す。PDFを差し替えると同じ名前でもURLの末尾に -1 などが付いて変わることがあるので、「どのURLがどこからリンクされているか」を一覧に入れておく。</li><li>添付ファイルのページ：WordPress 6.4 から、新しく作ったサイトでは添付ファイルのページが無効になり、ファイルそのものへ転送されます。古いサイトからの更新では有効のまま残ります（option の wp_attachment_pages_enabled、<a href="https://make.wordpress.org/core/2023/10/16/changes-to-attachment-pages/">WordPress の開発者向けのお知らせ</a>）。PDFごとに中身の薄いページが公開されていないか確かめ、必要なら0にする。</li><li>HTMLのページ：固定ページでサービスや料金のページを作り、表ブロックで料金を書き、印刷用のPDFへのリンクを置く。本文中のPDFへのリンクは、新しいHTMLのページへ張り替える。</li><li>ヘッダー：PDFの canonical か noindex を .htaccess か nginx で付ける（上の例）。</li><li>llms.txt：Nurevo の /llms.txt は、公開中の固定ページと投稿（更新の新しい30件）を載せ、メディアのPDFは載せません。HTMLにしたページは自動で入ります。印刷用のPDFも案内したいときは、webmcp_canary_llms_txt_lines フィルターで行を足せます。</li><li>よくある質問：PDFの「よくある質問」は、Nurevo の設定で質問と答えを入れ、「Nurevo FAQ」ブロックでページに出す。FAQPage の構造化データはそのページにだけ出る。</li><li>プラグインは無料です（<a href="https://wordpress.org/plugins/nurevo-webmcp/">WordPress.org</a>）。Yoast SEO・Rank Math・All in One SEO・Slim SEO、0.9.1 からは SEO SIMPLE PACK・VK All in One Expansion Unit と併用しても構造化データは重複しません。なお、Nurevo はPDFをHTMLに変換せず、PDFのヘッダーも付けません。</li></ol></section>
+<section class="qa"><h2>確かめ方：変換の前と後で同じものを測る</h2><ol><li>検索：Search Console で、PDFとHTMLのページそれぞれの表示回数・クリック数を、変換の前後4週間で比べる。canonical を付けたPDFが、しばらくして結果に出にくくなるかも見る。</li><li>AIのクローラー：アクセスログで、PDFとHTMLのページへのAIのクローラーの取得回数を数える。</li><li>人の流入：GA4の参照元で chatgpt.com・perplexity.ai などからの流入を見る。ただし、AIの回答からPDFへ直接来た人は、PDFにGA4のタグが入らないためGA4には出ない。HTMLにすると、AIからの流入が初めて数えられるようになる面もある。</li><li>AIの答え：料金や対応範囲について、同じ質問を同じAIに同じ回数だけ聞き、答えと出典のURLを記録する。Nurevo の無料のAIチェック（月3問、Perplexity）や Pro の計測（ベータ、Perplexity）も使える。1回の結果で判断しない。</li></ol></section>
+<section class="qa"><h2>見積もりと毎月の作業にする</h2><div class="table-wrap"><table><caption>金額は自社の作業時間から組み立てます。この記事では相場は示していません。</caption><thead><tr><th scope="col">項目</th><th scope="col">中身</th><th scope="col">数え方の例</th></tr></thead><tbody><tr><th scope="row">棚卸し</th><td>PDFの一覧・文字の有無・リンク元・アクセス数の表</td><td>サイト1つあたり</td></tr><tr><th scope="row">判断の打ち合わせ</th><td>どれをHTMLにし、元のPDFをどう扱うかを決める</td><td>1回</td></tr><tr><th scope="row">HTMLのページ作成</th><td>見出し・表・画像の代替テキスト・数字の照合</td><td>ページ数（PDFのページ数ではなく、作るHTMLのページ数）</td></tr><tr><th scope="row">ヘッダーの設定</th><td>canonical / noindex / 転送、curl での確認</td><td>PDFの本数</td></tr><tr><th scope="row">内部リンクの張り替え</th><td>本文中のPDFへのリンクをHTMLのページへ</td><td>サイト1つあたり</td></tr><tr><th scope="row">前後の計測</th><td>Search Console・ログ・AIの答えの記録</td><td>変換の前と4週間後</td></tr></tbody></table></div><p>見積もりの組み立て方は<a href="/ja/guide/agency-aeo-estimate-work-hours/">AI検索対策の見積もりの出し方</a>にまとめています。</p>
+<p>納品後は、お客様が新しいPDFを上げることで元に戻りがちです。毎月の保守に「新しく上がったPDFの確認（HTMLのページが要るか、古い版を外したか）」を1行入れておくと、続けやすくなります。既存のページの定期的な見直しの組み方は<a href="/ja/guide/agency-content-refresh-service/">既存記事の更新サービス</a>を参照してください。</p></section>
+<section class="qa"><h2>始める前の確認表</h2><ol><li>お客様のサイトのPDFを全部一覧にし、リンク元とアクセス数を入れた。</li><li>pdftotext と pdfinfo で、文字が取れないPDF・タイトルが空のPDF・暗号化されたPDFを分けた。</li><li>料金表・サービス案内・会社案内からHTMLにする順番を決めた。</li><li>申込書や約款のように、PDFのまま残す資料と理由をお客様と決めた。</li><li>HTMLのページに最終更新日と、どの版のPDFと同じ内容かを書いた。</li><li>PDFのURLは消さず、canonical・noindex・転送のどれにするかを1本ずつ決めた。</li><li>ヘッダーを付けたあと、curl -sI で実際に返っていることを確かめた。</li><li>古い版のPDFが公開されたままになっていないことを確かめた。</li><li>本文中のPDFへのリンクを、新しいHTMLのページへ張り替えた。</li><li>変換の前のSearch Console・ログ・AIの答えを記録し、4週間後に同じ条件で比べる日を決めた。</li></ol></section>
+    <section class="qa"><h2>よくある質問</h2><h3>PDFはAIに読まれないのですか？</h3><p>読まれることはあります。GoogleはPDFを登録しており、AI OverviewsなどにPDFが出ることもあると報じられています。ただ、スキャンした画像だけのPDFは文字が取れず、表や段組みは読み取りが崩れやすいため、AIに聞かれる事実はHTMLにも書く方が確実です。</p>
+<h3>HTMLにしたら、元のPDFは消した方がよいですか？</h3><p>消さずにURLを残すのが基本です。外部や印刷物からのリンクが切れるためです。HTMLを正規にする canonical のヘッダーを付けるか、PDFを検索に出さない noindex のヘッダーを付けるかを、1本ずつ決めます。</p>
+<h3>PDFとHTMLで同じ内容を公開すると重複になりますか？</h3><p>同じ内容が2つのURLにある状態にはなります。GoogleはPDFのようなファイルにHTTPヘッダーで正規のURLを伝える方法を案内しているので、どちらを正規にするかを決めて伝えます。</p>
+<h3>robots.txt でPDFを止めればよいですか？</h3><p>勧めません。robots.txt で取得を止めると、noindex のヘッダーも読まれず、他のサイトからのリンクだけでURLが残ることがあります。検索から外したいなら、取得はさせたうえで noindex のヘッダーを付けます。</p>
+<h3>WordPressのプラグインでPDFにヘッダーを付けられますか？</h3><p>多くの場合できません。PDFは /wp-content/uploads/ からWebサーバーがそのまま返すため、PHPが動かないからです。.htaccess や nginx の設定、ホスティングの管理画面で付けます。</p>
+<h3>パンフレットが50ページあります。全部HTMLにすべきですか？</h3><p>全部でなくてかまいません。料金・サービスの範囲・会社の情報など、お客様に聞かれる事実の部分から、話題ごとのページに分けて作ります。デザインを見せるためのページはPDFのままでよいことが多いです。</p>
+<h3>NurevoはPDFをHTMLにしてくれますか？</h3><p>しません。Nurevo は、作ったHTMLのページを llms.txt に載せ、構造化データやよくある質問を出す側の作業を受け持ちます。PDFの変換とPDFのヘッダーの設定は、制作の作業として別に行います。</p></section>
+  </article>
+  <aside class="cta">
+    <h2>まず1つのお客様のサイトで、AIから読める状態を確かめる</h2>
+    <p>無料のAI読み取りチェックは登録不要です。URLを入れると、構造化データ・llms.txt・AIクローラーの許可の状態が分かります。PDFの棚卸しの表と並べて、提案の最初の資料に使えます。</p>
+    <a class="btn primary lg" href="/check">無料でAI読み取りチェック</a>
+    <a class="btn lg" href="https://nurevo.jp/partner/">パートナープログラムを見る</a>
+  </aside>
+  <nav class="related" aria-label="関連ガイド"><h2>関連ガイド</h2><ul><li><a href="/ja/guide/agency-web-accessibility-ai-search/">アクセシビリティ対応とAI検索対策を一緒に提案する方法：重なる作業、重ならない作業、約束しないこと（制作会社向け）</a></li><li><a href="/ja/guide/ai-crawlers-javascript-rendering/">AIのクローラーはJavaScriptを読むのか：ChatGPTやPerplexityに見えている中身の確かめ方</a></li><li><a href="/ja/guide/llms-txt/">llms.txtとは？書き方の例、効果について分かっていること、WordPressでの置き方と確かめ方</a></li><li><a href="/ja/guide/agency-content-refresh-service/">既存記事のAI検索向けの見直しを、制作会社の月額サービスにする方法</a></li><li><a href="/ja/guide/agency-aeo-estimate-work-hours/">AI検索対策の見積もりの出し方：作業ごとの工数表と、見積書・発注書に書くこと</a></li></ul></nav>
+  <nav class="langs" aria-label="他の言語"><h2>他の言語</h2><ul><li><a href="/guide/agency-pdf-to-html-ai-search/" hreflang="en" lang="en">English</a></li></ul></nav>
+</main>
+<footer class="foot"><div class="wrap"><p class="note">ChatGPTはOpenAI、PerplexityはPerplexity AI、Google・Gemini・Search ConsoleはGoogle LLCの商標です。Claude、Microsoft Copilot、Grok、Adobe Acrobat、WordPress、Yoast SEO、Rank Math、All in One SEO、Slim SEO、SEO SIMPLE PACK、VK All in One Expansion Unit、MaxAEOはそれぞれの権利者の商標です。Nurevoはこれらの企業と提携・承認の関係にありません。</p><a href="/">Nurevo AIO</a> ・ <a href="/terms">利用規約</a> ・ <a href="/privacy">プライバシーポリシー</a></div></footer>
+<script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>
