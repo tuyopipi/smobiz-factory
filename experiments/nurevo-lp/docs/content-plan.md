@@ -932,3 +932,12 @@
 3. 確定申告の時期の受付・締切ページのAI検索対策（季節の受付を止めたことをAIに伝える）【全業種】
 4. 展示会に出展する会社のAI検索対策（出展情報のページ・ブース番号・会期後の報告。主催者側の今回の記事と分ける）【BtoB】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-05 8時 | labor-social-security-attorney-ai-search | 社労士事務所のAI検索対策：顧問料・助成金・担当する社労士をAIに正しく読ませる手順（業種別。tax-accountant-office-ai-search〔税理士〕・未マージPR #63 の士業全般・agency-regulated-industry-clients-ai-search〔制作会社の側〕・pricing-page-ai-search・person-profile-page-ai-search とは分け、経営者が依頼前に決める事実に絞る：質問の型6行、従業員数で決まる顧問料と含まれる業務の表、助成金の受ける範囲・着手金と成功報酬・不支給の扱い〔社労士法第15条・第27条、厚労省の勧誘注意のチラシ〕と避けたい書き方の表、労務トラブルと特定社会保険労務士〔第2条第2項〕、登録の照合〔第14条の2・14条の3・26条、懲戒処分事案のページ〕、ProfessionalService＋Service のJSON-LD、WordPress 7手順、チェックリスト10項目、FAQ 7問）。41言語 | 業種別 | content/daily-20261205-08 |
+メモ：2026-12-05 8時の回は、社労士の登録者数と特定社労士の人数は一次資料で確かめられず書いていない。社労士会の広告の規程は読めておらず「所属する社労士会の会則・規程で確かめる」と書いた。年度更新・算定基礎届の時期、助成金ごとの根拠法、報酬の相場は書いていない（表の金額はすべて書き方の例と明記）。schema.org のページは読まず schema-dts 2.1.0 の型定義で ProfessionalService の非推奨の注記と LegalService の定義を確かめた。stellagent の記事は別ホストに転送されたため読んでいない。
+翻訳の補完ログ：2026-12-05 agency-review-reply-service-ai-search に39言語を追加（41言語。返信の型・合意書の型のテキストのコードブロックは各言語に訳した）。翻訳の残り（8時台で補完）：次は insurance-agency-ai-search、その次に fix-business-listings-ai-search（images-video-ai-search は未マージPR #196・#202 に原稿あり）。
+次の候補：
+1. 制作会社向け：セミナー・説明会を開くクライアントの開催ページの運用代行（告知・中止・開催報告の作業をどう月額に入れるか）【制作会社向け】
+2. 行政書士事務所のAI検索対策（許認可の種類ごとの報酬と日数、官公庁の手数料の別表示）【業種別】
+3. 確定申告の時期の受付・締切ページのAI検索対策（季節の受付を止めたことをAIに伝える）【全業種】
+4. 展示会に出展する会社のAI検索対策（出展情報のページ・ブース番号・会期後の報告）【BtoB】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
