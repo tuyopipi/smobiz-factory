@@ -950,3 +950,12 @@
 3. 展示会に出展する会社のAI検索対策（出展情報のページ・ブース番号・会期後の報告）【BtoB】
 4. 司法書士事務所のAI検索対策（相続登記の義務化と報酬・登録免許税の分け方。今回の行政書士の記事と分ける）【業種別】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-05 14時 | agency-pdf-to-html-ai-search | PDFの資料をHTMLにするAI検索対策：どれを変えて、元のPDFをどう残すか（制作会社向け。agency-web-accessibility-ai-search〔PDFは1行だけ〕・ai-crawlers-javascript-rendering・llms-txt・agency-content-refresh-service・agency-aeo-estimate-work-hours とは分け、PDFの棚卸し→判断→変換→元のPDFの扱い→見積もりに絞る：上位記事の抜け6点、公式の情報〔Google 登録可能なファイル形式（2026-02-03更新）・2011年の PDF の公式ブログ（古い記事と明記）・Search Off the Record 2026-10-13 の TechWyse の報道（報道の要約と明記）〕、MaxAEO の384回の試験〔PDFだけ17/48→HTMLを添えて29/48、HTML側に82/109。売り手の試験・限界も記載〕、棚卸しのコード〔WP-CLI・pdftotext・pdfinfo・ログのAIクローラー〕、資料9種の判断表、HTMLのページの作り方6項目、元のPDFの扱い4通りの表〔canonical ヘッダー（Google 正規URLの指定 2026-07-10更新）・noindex・301・何もしない〕と Apache/nginx の例、uploads はPHPを通らないのでプラグインでヘッダーが付かない、WordPress 6.4 の添付ファイルのページ〔wp_attachment_pages_enabled〕、Nurevo〔llms.txt は固定ページ・投稿の30件でPDFは載らない・フィルターで追加・PDFの変換はしない〕、測り方〔AIからPDFへ直接来た人はGA4に出ない〕、見積もりの項目の表、チェックリスト10、FAQ 7問。上位記事11本〔uravation PDF（2026-07-27、09-05更新）・uravation 自治体（07-18）・uravation 製造業（07-18）・Web担（2024-06-06）・Zenn mseabass（2025-05-06）／Analyze AI（04-23）・MaxAEO（07-15、11-14更新）・Siteimprove（11-13更新）・Found（2024-11-06）・IR Impact（02-25）・GreenBanana（11-22更新）。lovedby.ai は別ページが返り読めず〕。ja/en のみ） | 制作会社向け | content/daily-20261205-14 |
+メモ：2026-12-05 14時の回は、Google の robots meta tag のページと Googlebot のページが取得の許可待ちで読めず、PDFの取得サイズの上限（TechWyse が 2026-03-31 の Google のブログとして書く 64MB）は一次資料で確かめられず書いていない。Apache・nginx の例は Google のページの写しではなく、一般的なサーバーの書き方で書いた。2011年の Google のブログは要約での取得のため、古い記事として扱いを書いた。IR Impact の研究（HTMLは3.05倍など）は方法が書かれておらず使っていない。変換作業の相場は出典がなく書いていない。今日は8時・11時が業種別（社労士・行政書士）のため、この回で制作会社向けを入れた。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に agency-pdf-to-html-ai-search を追加、ja/en のみ。次は insurance-agency-ai-search、その次に fix-business-listings-ai-search）
+次の候補：
+1. 司法書士事務所のAI検索対策（相続登記の義務化と報酬・登録免許税の分け方。行政書士の記事と分ける）【業種別】
+2. 確定申告の時期の受付・締切ページのAI検索対策（季節の受付を止めたことをAIに伝える）【全業種】
+3. 展示会に出展する会社のAI検索対策（出展情報のページ・ブース番号・会期後の報告）【BtoB】
+4. 制作会社向け：セミナー・説明会を開くクライアントの開催ページの運用代行（告知・中止・開催報告の作業をどう月額に入れるか）【制作会社向け】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
