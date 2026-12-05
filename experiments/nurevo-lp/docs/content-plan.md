@@ -959,3 +959,12 @@
 3. 展示会に出展する会社のAI検索対策（出展情報のページ・ブース番号・会期後の報告）【BtoB】
 4. 制作会社向け：セミナー・説明会を開くクライアントの開催ページの運用代行（告知・中止・開催報告の作業をどう月額に入れるか）【制作会社向け】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-05 17時 | trade-show-exhibitor-ai-search | 展示会に出展する会社のAI検索対策：出展ページ・ブース番号・会期後の報告をAIに正しく読ませる手順（BtoB・全業種。event-seminar-page-ai-search〔主催する側の開催ページ〕・agency-press-release-ai-search・media-coverage-page-ai-search・b2b-saas-ai-search と分ける。出展する側の自社サイト、主催者・プレスリリースとの表記合わせ、会期前後の切り替え、主催者のふりをしない構造化データ〔自社のブースセミナーの superEvent に ExhibitionEvent〕、llms.txt で出展予定と出展報告を分けるフィルター） | ja/en |
+メモ：2026-12-05 17時の回は、schema.org・developers.google.com・help.openai.com が取得の許可待ちで読めず、schema.org の型と項目（ExhibitionEvent の定義、Event に exhibitor の項目がないこと、attendee・superEvent・Organization の event）は schema-dts 2.1.0 の型定義で確かめた。Google のAI機能と OpenAI の utm_source は既存記事で確かめた内容を引いた。Google のイベントのリッチリザルトの対象国・出展者のマークアップの可否、AIで展示会を調べる人の割合、リード・ROIの統計は書いていない。media-radar の記事（detail35867）は読み込めなかった。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に trade-show-exhibitor-ai-search を追加、ja/en のみ。次は insurance-agency-ai-search、その次に fix-business-listings-ai-search）
+次の候補：
+1. 司法書士事務所のAI検索対策（相続登記の義務化と報酬・登録免許税の分け方。行政書士の記事と分ける）【業種別】
+2. 確定申告の時期の受付・締切ページのAI検索対策（季節の受付を止めたことをAIに伝える）【全業種】
+3. 制作会社向け：展示会に出展するクライアントの出展ページの運用代行（会期前後の更新作業を月額に入れる方法）【制作会社向け】
+4. 製品カタログ・仕様書のダウンロードページのAI検索対策（BtoBの資料請求フォームの前に何を本文に出すか）【BtoB】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
