@@ -968,3 +968,12 @@
 3. 制作会社向け：展示会に出展するクライアントの出展ページの運用代行（会期前後の更新作業を月額に入れる方法）【制作会社向け】
 4. 製品カタログ・仕様書のダウンロードページのAI検索対策（BtoBの資料請求フォームの前に何を本文に出すか）【BtoB】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-05 20時 | gated-content-whitepaper-ai-search | ホワイトペーパー・資料請求のAI検索対策：フォームの前に公開する事実と、奥に残すもの（BtoB・全業種。agency-pdf-to-html-ai-search〔既存PDFのHTML化・元PDFの扱い〕・original-research-data-page-ai-search〔調査データの公開ページ〕・b2b-saas-ai-search・pricing-page-ai-search とは分け、フォームを残したまま中身を答えの材料にする方法に絞る：AIに聞かれる質問5行、資料9種の判断表〔公開／要約を公開／フォームに残す〕、紹介ページに書く8項目の表、フォームの置き方4通り〔全文をHTMLに入れてフォームで覆う形はクローキングに近いので避ける〕、漏れと隠れの確かめ方〔uploads のPDF・サンクスページ・noindex・MAツールの iframe・robots.txt〕と curl 4つ、構造化データ〔Nurevo の WebPage/BlogPosting の description は抜粋、Report・abstract は二重に注意〕、WordPress 7手順、llms.txt に /resources/ の子ページを要約つきで並べるフィルター、測り方の表〔フォーム数・utm_source=chatgpt.com・「何で知りましたか」・決めた質問〕、チェックリスト10、FAQ 7問。上位記事13本〔voix EXTAGE（2026-09-15）・GiftX（08-17）・一創（09-17、10-12更新）・ECのミカタ（07-16更新、本文は会員限定）／SEL DiNardi・SEL Shelby（日付なし）・Conductor（06-17更新）・Skyword（07-22、09-15更新）・MarketingProfs・Pravin Kumar（10-08）・Deepak Gupta（06-23、08-18更新）・Marketing Mag・Storyly（07-03）〕。ja/en のみ） | BtoB・全業種 | content/daily-20261205-20 |
+メモ：2026-12-05 20時の回は、developers.google.com（有料・会員向けコンテンツの構造化データ、スパムに関するポリシー、AI機能）と platform.openai.com が取得の許可待ちで読めず、Google のAI機能の要件・クローキング・OAI-SearchBot・utm_source は既存記事（blog-articles-ai-citations・agency-ai-search-manipulation-risks）で確かめた内容を引いた。Google の paywalled content（isAccessibleForFree・hasPart・cssSelector）の扱いは確かめられず書いていない。ゲートを外したときのリード・引用の増減の数字（Deepak Gupta 氏の自社データ、Skyword の自社調査など）は一般化できないため使っていない。特定電子メール法の同意の扱いは一次資料を読めず書いていない。media-radar detail35870 は取得エラー、ziptie は別ホストへ転送で読んでいない。今日は8時・11時が業種別、14時が制作会社向け、17時・20時がBtoB・全業種。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に gated-content-whitepaper-ai-search を追加、ja/en のみ。次は insurance-agency-ai-search、その次に fix-business-listings-ai-search）
+次の候補：
+1. 司法書士事務所のAI検索対策（相続登記の義務化と報酬・登録免許税の分け方。行政書士の記事と分ける）【業種別】
+2. 確定申告の時期の受付・締切ページのAI検索対策（季節の受付を止めたことをAIに伝える）【全業種】
+3. 制作会社向け：クライアントの資料請求ページを「要約つき」に作り直す作業の見積もりと月額への入れ方【制作会社向け】
+4. 製品カタログ・仕様のページのAI検索対策（型番・対応規格・寸法を製品ページの本文に出す。今回の資料の記事と分け、製造業の製品ページに絞る）【BtoB・業種別】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
