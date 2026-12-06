@@ -988,3 +988,12 @@
 3. 製品カタログ・仕様のページのAI検索対策（型番・対応規格・寸法を製品ページの本文に出す）【BtoB・業種別】
 4. 土地家屋調査士事務所のAI検索対策（表示登記・境界確定の費用と期間。司法書士の記事と分ける）【業種別】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-06 11時 | manufacturer-product-spec-pages-ai-search | 製造業の製品ページのAI検索対策：型番・仕様・対応規格・生産終了をAIに正しく読ませる手順（業種別・BtoB。ec-product-variants-specs-ai-search〔ネットショップの色・サイズ〕・gated-content-whitepaper-ai-search〔フォームの前に出す事実〕・agency-pdf-to-html-ai-search・b2b-saas-ai-search・trade-show-exhibitor-ai-search とは分け、部品・機械・材料メーカーの型番ページに絞る：条件つきの質問6行、型番ページの最初に置く8項目、仕様表の書き方〔値・単位・条件を分ける、最大・標準・定格、範囲と公差〕とHTMLの表の例、規格・認証の書き分け〔認証取得・適合（自己宣言）・試験方法・相当。JISマーク（経産省 2026-03-04更新）〕、カタログPDF・CAD・取扱説明書、生産終了品と後継機の切り替え表〔301は限定、Product に後継の項目はない〕、代理店との値合わせ、価格なしの Product〔mpn・model・additionalProperty＋unitCode・hasCertification は持っているものだけ・isAccessoryOrSparePartFor・offers は出さない。schema-dts 2.1.0〕を webmcp_canary_schema_graph で足すPHP、WordPress 7手順、測り方の表、チェックリスト10、FAQ 7問。上位記事13本を選び10本を読んだ〔uravation 製造業（2026-07-18）・MONOist（2025-06-12、2ページ目のみ）・仁頼 製造業（05-27、12-03更新）・Surmado（05-29）／eSEOspace（10-13、11-16確認）・New Perspective（08-06）・OneIMS（日付なし）・Weidert（2025-12-17）・The Commerce Shop（日付なし）・Direct Online Marketing（2025-11-07）。funnel-ai・stellagent は別ホストへ転送、Global Sources は本文なし〕。ja/en のみ） | 業種別 | content/daily-20261206-11 |
+メモ：2026-12-06 11時の回は、developers.google.com（商品の構造化データ・製品スニペット）が取得の許可待ちで読めず、Google の商品のリッチリザルトの条件は書いていない（「この記事では扱わない」と明記）。Google のAI機能と OpenAI のクローラー・utm_source は既存記事で確かめた内容を引いた。Googlebot のPDFの取得サイズ上限、AIで仕入先を調べる人の割合（G2 等、二次引用のみ）、JISマークの無断表示の罰則は書いていない。MONOist のテクノポート調査（54.1%）は MONOist の紹介として引用。UN/CEFACT の単位コード（WTT・MMT）は例として記載。check-static が "reseller" を禁止語として拾うため英語は "trading company" にした。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に manufacturer-product-spec-pages-ai-search を追加、ja/en のみ。次は fix-business-listings-ai-search、その次に administrative-scrivener-office-ai-search）
+次の候補：
+1. 制作会社向け：士業・製造業のクライアントのサイトで、法改正・期限つきの措置・規格の改訂の記載を定期的に見直す作業を月額に入れる方法【制作会社向け】
+2. 確定申告の時期の受付・締切ページのAI検索対策（季節の受付を止めたことをAIに伝える）【全業種】
+3. 土地家屋調査士事務所のAI検索対策（表示登記・境界確定の費用と期間。司法書士の記事と分ける）【業種別】
+4. 金属加工・受託加工の会社のAI検索対策（加工の種類・材質・公差・ロットを「できること」のページに書く。今回の製品ページの記事と分け、受託側に絞る）【業種別・BtoB】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
