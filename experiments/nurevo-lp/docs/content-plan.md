@@ -1015,3 +1015,12 @@
 3. 補助金の申請支援をする会社・士業のAI検索対策（公募回ごとの期限・対象・成功報酬の書き方）【業種別】
 4. 制作会社向け：製造業のクライアントの「加工できる範囲」の表・設備一覧を毎月更新する作業を月額に入れる方法【制作会社向け】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-06 20時 | wordpress-mcp-abilities-webmcp | WordPressをAIエージェントにつなぐ：Abilities API・MCP Adapter・WebMCPの違いと、公開してよい範囲（全業種・技術。aeo-wordpress・llms-txt・robots-txt-ai-crawlers〔読ませる層〕とは分け、「操作させる層」に絞る：3つの仕組みの比較表〔どこで動く・誰が使う・状態・誰の権限〕、AI検索の引用とは別の層〔Google AI機能は特別な対策不要、Semrush「WebMCPはAIの回答に出るのに不要」〕、能力の4段階の判断表、MCP Adapter の8手順〔6.9以上・本体外のパッケージ・meta.mcp.public・専用ユーザー・STDIO／HTTP＋@automattic/mcp-wordpress-remote・アプリケーションパスワード・記録〕、Nurevo の読むだけの4能力〔manage_options・mcp.public なし→ wp_register_ability_args で出すmu-plugin〕と管理者権限の注意、WebMCP〔Chrome 149 オリジントライアル・フラグ・確認ダイアログ・iframe〕を今入れるべきか、確認表10、FAQ 7問。上位記事13本を選び12本を読んだ〔WEEL（2026-10-09）・＠IT（03-18）・DevelopersIO（03-18）・Kinsta ja（08-24）・miniOrange（12-02更新）／Search Engine Land（日付不明）・Semrush（11-04）・Elementor（11-05、11-12更新）・Themeisle（10-12、11-23更新）・Kinsta（08-19）・InstaWP（04-14、11-06更新）・Nexter（06-26）。Seahawk は別ページへ転送で読めず〕。ja/en のみ） | 全業種・技術 | content/daily-20261206-20 |
+メモ：2026-12-06 20時の回は、WordPress 開発者ブログ（2026-02-04）・mcp-adapter README・Chrome for Developers の WebMCP（日本語版、2026-10-07更新。英語版は取得の許可待ちで読めず）・Chrome のブログ（2026-02-10）で確かめた。MCP Adapter の現行版の番号・PHPの最低版、WebMCP のAPIのメソッド名（navigator／document.modelContext で資料が食い違う）、ChatGPT が WebMCP の道具を使うという Semrush の記述（引用元の OpenAI ヘルプは未読）、正式提供の時期は書いていない。製品の事実：Nurevo の4能力は meta.mcp.public を付けていないため、MCP Adapter の既定のサーバーには出ない（readme の「MCP Adapter でつないだAIが読める」は、サイト側で公開の設定をした場合に当たる。readme の表現かコードのどちらかを合わせるか、オーナー確認が必要）。今日は8時・11時・17時が業種別、14時が制作会社向け、20時が全業種・技術。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に wordpress-mcp-abilities-webmcp を追加、ja/en のみ。次は fix-business-listings-ai-search、その次に administrative-scrivener-office-ai-search）
+次の候補：
+1. 確定申告の時期の受付・締切ページのAI検索対策（季節の受付を止めたことをAIに伝える。未マージのキャンペーンページの記事 #196 と重ならないよう、士業・相談窓口の受付に絞る）【全業種】
+2. 土地家屋調査士事務所のAI検索対策（表示登記・境界確定の費用と期間。司法書士の記事と分ける）【業種別】
+3. 補助金の申請支援をする会社・士業のAI検索対策（公募回ごとの期限・対象・成功報酬の書き方）【業種別】
+4. 制作会社向け：お客様のWordPressをAIエージェントにつなぐ作業を受けるときの範囲・権限・責任の決め方（今回の記事の制作会社版）【制作会社向け】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
