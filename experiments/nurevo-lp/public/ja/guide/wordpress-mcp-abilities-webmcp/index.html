@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WordPressとAIエージェント：MCP・WebMCPの違いと安全な範囲 | Nurevo AIO</title>
+<meta name="description" content="WordPress 6.9のAbilities API、公式のMCP Adapter、ChromeのWebMCPは別のものです。AI検索の引用との関係、公開してよい範囲、専用ユーザーでつなぐ手順、確認表をまとめました。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://nurevo.jp/ja/guide/wordpress-mcp-abilities-webmcp/">
+<link rel="alternate" hreflang="ja" href="https://nurevo.jp/ja/guide/wordpress-mcp-abilities-webmcp/">
+<link rel="alternate" hreflang="en" href="https://nurevo.jp/guide/wordpress-mcp-abilities-webmcp/">
+<link rel="alternate" hreflang="en-GB" href="https://nurevo.jp/guide/wordpress-mcp-abilities-webmcp/">
+<link rel="alternate" hreflang="en-AU" href="https://nurevo.jp/guide/wordpress-mcp-abilities-webmcp/">
+<link rel="alternate" hreflang="en-CA" href="https://nurevo.jp/guide/wordpress-mcp-abilities-webmcp/">
+<link rel="alternate" hreflang="en-NZ" href="https://nurevo.jp/guide/wordpress-mcp-abilities-webmcp/">
+<link rel="alternate" hreflang="en-ZA" href="https://nurevo.jp/guide/wordpress-mcp-abilities-webmcp/">
+<link rel="alternate" hreflang="x-default" href="https://nurevo.jp/ja/guide/wordpress-mcp-abilities-webmcp/">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6f4df6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nurevo AIO">
+<meta property="og:title" content="WordPressとAIエージェント：MCP・WebMCPの違いと安全な範囲 | Nurevo AIO">
+<meta property="og:description" content="WordPress 6.9のAbilities API、公式のMCP Adapter、ChromeのWebMCPは別のものです。AI検索の引用との関係、公開してよい範囲、専用ユーザーでつなぐ手順、確認表をまとめました。">
+<meta property="og:url" content="https://nurevo.jp/ja/guide/wordpress-mcp-abilities-webmcp/">
+<meta property="og:image" content="https://nurevo.jp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WordPressとAIエージェント：MCP・WebMCPの違いと安全な範囲 | Nurevo AIO">
+<meta name="twitter:description" content="WordPress 6.9のAbilities API、公式のMCP Adapter、ChromeのWebMCPは別のものです。AI検索の引用との関係、公開してよい範囲、専用ユーザーでつなぐ手順、確認表をまとめました。">
+<meta name="twitter:image" content="https://nurevo.jp/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap"></noscript>
+<style>:root{color-scheme:light;--ink:#171423;--muted:#5c5768;--line:#eee6ef;--purple:#6f4df6;--purple-d:#4b31c6;--wash:#f2edff;--bg:#fff9f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP",ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--purple-d)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:clamp(20px,5vw,32px)}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;border:1px solid var(--purple);color:var(--purple-d);background:#fff}
+.btn.primary{background:var(--purple-d);border-color:var(--purple-d);color:#fff}
+.btn.lg{padding:14px 22px;font-size:16px}
+.crumbs{font-size:13px;color:var(--muted);margin:26px 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.18;letter-spacing:-.02em;margin:8px 0 14px}
+h2{font-size:clamp(20px,3.4vw,24px);line-height:1.3;margin:0 0 10px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+.qa p{margin:0 0 12px}.qa p:last-child{margin-bottom:0}
+.cta{background:var(--wash);border-radius:18px;padding:28px;margin:34px 0;text-align:center}
+.cta p{margin:0 0 18px;color:var(--muted)}
+.related{margin:0 0 44px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}
+.foot{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted);text-align:center}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.6}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.table-wrap thead th{background:var(--wash)}
+.table-wrap caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--muted);padding-top:8px}
+.cta .btn+.btn{margin:8px 0 0 10px}
+.foot .note{margin:0 0 10px;font-size:12px}
+.qa pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;margin:0 0 12px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}.qa pre.code code{font:inherit;color:inherit;background:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nurevo.jp/#organization","name":"Nurevo AIO","legalName":"Bestie.合同会社","alternateName":"Bestie.合同会社","brand":{"@type":"Brand","name":"Nurevo AIO"},"url":"https://nurevo.jp/","logo":{"@type":"ImageObject","url":"https://nurevo.jp/assets/logo.png","width":128,"height":128},"email":"info@nurevo.jp","foundingDate":"2025-05","founder":{"@type":"Person","name":"橋本 剛"},"address":{"@type":"PostalAddress","streetAddress":"神田三崎町3-2-6","addressLocality":"千代田区","addressRegion":"東京都","addressCountry":"JP"},"sameAs":["https://wordpress.org/plugins/nurevo-webmcp/"]},{"@type":"WebSite","@id":"https://nurevo.jp/#website","name":"Nurevo AIO","url":"https://nurevo.jp/","publisher":{"@id":"https://nurevo.jp/#organization"},"inLanguage":["ja","en","ar","bg","ca","cs","da","de","el","es","et","fa","fi","fr","fy","gl","gu","he","hi","hr","hu","id","it","ko","lo","nb","nl","pl","pt-BR","pt-PT","ro","ru","sk","sl","sr","sv","tr","uk","vi","zh-Hans","zh-Hant"]},{"@type":"WebPage","@id":"https://nurevo.jp/ja/guide/wordpress-mcp-abilities-webmcp/#webpage","url":"https://nurevo.jp/ja/guide/wordpress-mcp-abilities-webmcp/","name":"WordPressとAIエージェント：MCP・WebMCPの違いと安全な範囲 | Nurevo AIO","description":"WordPress 6.9のAbilities API、公式のMCP Adapter、ChromeのWebMCPは別のものです。AI検索の引用との関係、公開してよい範囲、専用ユーザーでつなぐ手順、確認表をまとめました。","inLanguage":"ja","isPartOf":{"@id":"https://nurevo.jp/#website"},"publisher":{"@id":"https://nurevo.jp/#organization"},"breadcrumb":{"@id":"https://nurevo.jp/ja/guide/wordpress-mcp-abilities-webmcp/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nurevo.jp/ogp.png","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://nurevo.jp/ja/guide/wordpress-mcp-abilities-webmcp/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nurevo.jp/"},{"@type":"ListItem","position":2,"name":"AEOガイド","item":"https://nurevo.jp/ja/guide/"},{"@type":"ListItem","position":3,"name":"WordPressをAIエージェントにつなぐ：Abilities API・MCP Adapter・WebMCPの違いと、公開してよい範囲","item":"https://nurevo.jp/ja/guide/wordpress-mcp-abilities-webmcp/"}]},{"@type":"FAQPage","@id":"https://nurevo.jp/ja/guide/wordpress-mcp-abilities-webmcp/#faq","mainEntity":[{"@type":"Question","name":"WordPress の MCP と WebMCP は同じものですか？","acceptedAnswer":{"@type":"Answer","text":"違います。MCP Adapter はサイトのサーバーで動き、担当者が設定したAIアシスタントに WordPress の能力を渡します。WebMCP は訪問者のブラウザで動き、開いているページの機能をブラウザのエージェントに渡す標準案です。"}},{"@type":"Question","name":"MCP や WebMCP に対応すると、ChatGPT や Perplexity に出やすくなりますか？","acceptedAnswer":{"@type":"Answer","text":"そうした公式の説明は、確かめた範囲では見つかりませんでした。AI検索が使うのはページの本文や構造化データです。出典として選ばれたいなら、先にそちらを整えてください。"}},{"@type":"Question","name":"MCP Adapter は WordPress に最初から入っていますか？","acceptedAnswer":{"@type":"Answer","text":"入っていません。本体に入っているのは 6.9 からの Abilities API で、MCP Adapter は公式のパッケージとして GitHub や Composer から追加します。"}},{"@type":"Question","name":"能力を登録したのに、AIアシスタントに出てきません。","acceptedAnswer":{"@type":"Answer","text":"MCP Adapter の既定のサーバーは、meta.mcp.public が true の能力だけを出します。自分の能力なら登録時に、他のプラグインの能力なら wp_register_ability_args のフィルターで付けます。権限の確認でつないだユーザーが外れていないかも確かめます。"}},{"@type":"Question","name":"管理者のアカウントでつないでもよいですか？","acceptedAnswer":{"@type":"Answer","text":"勧めません。AIアシスタントはつないだユーザーとして動き、アプリケーションパスワードはそのユーザーの権限をすべて持ちます。必要な権限だけの専用ユーザーを作り、管理者が必要な読むだけの能力はサーバー上の WP-CLI でつなぐなど、範囲を狭くします。"}},{"@type":"Question","name":"Nurevo の能力でAIにサイトを直させることはできますか？","acceptedAnswer":{"@type":"Answer","text":"できません。Nurevo の4つの能力は読むだけで、状態・保存済みのスコア・直す項目・公開中の事業者情報を返します。直す作業は管理画面で人が行います。"}},{"@type":"Question","name":"WebMCP はいつ使えるようになりますか？","acceptedAnswer":{"@type":"Answer","text":"2026年12月時点では Chrome のオリジントライアルの段階で、仕様は変わることがあると Chrome のドキュメントに書かれています。正式な提供の時期は確かめられませんでした。"}}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="28" height="28">Nurevo AIO</a>
+  <a class="btn primary" href="/check">無料でAI読み取りチェック</a>
+</div></header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト"><a href="/">ホーム</a> <span aria-hidden="true">›</span> <a href="/ja/guide/">AEOガイド</a> <span aria-hidden="true">›</span> <span>WordPressをAIエージェントにつなぐ：Abilities API・MCP Adapter・WebMCPの違いと、公開してよい範囲</span></nav>
+  <article>
+    <h1>WordPressをAIエージェントにつなぐ：Abilities API・MCP Adapter・WebMCPの違いと、公開してよい範囲</h1>
+    <p class="lead">WordPressをAIエージェントにつなぐ仕組みは3つあります。WordPress本体（6.9以降）の Abilities API が「サイトでできること」を登録し、公式の MCP Adapter がそれを Claude などのAIアシスタントに渡し、Chrome の WebMCP はブラウザで開いているページの機能をエージェントに渡します。どれも「AIに操作させる」ための仕組みで、ChatGPT や Perplexity の回答に出典として選ばれるための仕組み（AEO）とは別の層です。先に読ませる準備を整え、エージェントに渡すのは読むだけの能力から始めるのが安全です。</p>
+<p>作成日：2026年12月6日（JST）。対象は、WordPressサイトを持つ事業者と、サイトを保守する制作会社です。仕様は動いている途中で、この記事の内容は2026年12月6日に公式のページで確かめた時点のものです。</p>
+<p>AIの回答は日や聞き方によって変わります。この記事の手順を行えばAIの回答に出る、という約束はできません。</p>
+<section class="qa"><h2>上位の記事に書かれていないこと</h2><p>「WordPress MCP」「WebMCP とは」「WordPress MCP Adapter」などで上位に出る日本語6本・英語7本を選び、読めた12本を比べました（2026年12月6日）。日本語は <a href="https://weel.co.jp/media/tech/webmcp/">WEEL</a>（2026年10月）、<a href="https://atmarkit.itmedia.co.jp/ait/articles/2603/18/news058.html">＠IT</a>（3月）、<a href="https://dev.classmethod.jp/articles/exploring-webmcp-and-testing-it/">DevelopersIO</a>（3月）、<a href="https://kinsta.com/jp/blog/wordpress-mcp/">Kinsta 日本語版</a>（8月）、<a href="https://plugins.miniorange.com/ja/connect-wordpress-with-claude-mcp-guide">miniOrange</a>（12月更新）。英語は <a href="https://searchengineland.com/webmcp-explained-inside-chrome-146s-agent-ready-web-preview-470630">Search Engine Land</a>、<a href="https://www.semrush.com/blog/webmcp">Semrush</a>（11月）、<a href="https://elementor.com/blog/webmcp-agent-ready/">Elementor</a>（11月）、<a href="https://themeisle.com/blog/wordpress-mcp-adapter-explained/">Themeisle</a>（10月、11月更新）、<a href="https://kinsta.com/blog/wordpress-mcp/">Kinsta</a>（8月）、<a href="https://instawp.com/how-to-connect-ai-agents-to-wordpress-using-mcp/">InstaWP</a>（4月、11月更新）、<a href="https://nexterwp.com/blog/webmcp-wordpress/">Nexter</a>（6月）です。</p><div class="table-wrap"><table><caption>個別の記事の評価ではなく、事業者のサイトでこの仕組みを考えるときに抜けやすい点を挙げています。</caption><thead><tr><th scope="col">抜けていた点</th><th scope="col">なぜ困るか</th></tr></thead><tbody><tr><th scope="row">3つの仕組みを並べた説明</th><td>WebMCP の記事は WordPress を、WordPress の記事は WebMCP を扱っていない。同じ「MCP」という言葉で別の層の話が混ざる</td></tr><tr><th scope="row">AI検索の引用との関係</th><td>「AIに対応」という言葉で、エージェント対応とAI検索対策が同じものとして売られやすい。両方をはっきり分けていたのは Nexter と Semrush の2本だけ</td></tr><tr><th scope="row">何を公開してよいかの判断</th><td>接続の手順はあっても、読む・下書き・公開・削除のどこまで渡すかの線引きがない記事が多い</td></tr><tr><th scope="row">権限の小さい専用ユーザー</th><td>管理者のままつなぐ例が多い。アプリケーションパスワードがそのユーザーの権限をすべて持つことに触れたのは一部だけ</td></tr><tr><th scope="row">公開前の確認表</th><td>どの記事にも、つなぐ前と後に見る項目の一覧がない</td></tr><tr><th scope="row">時点の明記</th><td>3月の記事は Chrome 146 のフラグの手順のまま。いまの状態（Chrome 149 からのオリジントライアル）とずれている</td></tr></tbody></table></div></section>
+<section class="qa"><h2>3つの仕組みの違い</h2><div class="table-wrap"><table><thead><tr><th scope="col"></th><th scope="col">Abilities API</th><th scope="col">MCP Adapter</th><th scope="col">WebMCP</th></tr></thead><tbody><tr><th scope="row">何か</th><td>サイトで「できること」を名前・説明・入出力の形・権限つきで登録する、WordPress本体の仕組み</td><td>登録された能力を、MCP（AIアシスタントが外部の道具を使う共通の約束ごと）の道具として渡す公式のパッケージ</td><td>Webページが、開いているブラウザのエージェントに道具を渡すための、ブラウザ側の標準案</td></tr><tr><th scope="row">どこで動くか</th><td>サイトのサーバー（WordPress本体）</td><td>サイトのサーバー（プラグインまたは Composer で追加）</td><td>訪問者のブラウザ（そのページのタブの中）</td></tr><tr><th scope="row">誰が使うか</th><td>プラグインやテーマ、管理画面、他の仕組み</td><td>サイトの持ち主や担当者が設定した Claude などのAIアシスタント</td><td>訪問者が使うブラウザのエージェント</td></tr><tr><th scope="row">いまの状態</th><td>WordPress 6.9 から本体に入っている（<a href="https://developer.wordpress.org/news/2026/02/from-abilities-to-ai-agents-introducing-the-wordpress-mcp-adapter/">WordPress 開発者ブログ</a>）</td><td>本体には入っていない。公式のパッケージとして配布（<a href="https://github.com/WordPress/mcp-adapter">GitHub</a>）</td><td>提案中の標準。Chrome 149 からオリジントライアル、仕様は変わることがある（<a href="https://developer.chrome.com/docs/ai/webmcp/?hl=ja">Chrome for Developers</a>、2026年10月7日更新）</td></tr><tr><th scope="row">誰の権限で動くか</th><td>能力ごとの permission_callback で決める</td><td>つないだ WordPress のユーザーとして動く</td><td>訪問者がそのページで持っている権限（ログイン中ならその状態）</td></tr></tbody></table></div><p>WordPress 6.9 には、サイトの情報・ユーザーの情報・環境の情報を読む3つの能力（core/get-site-info など）が最初から入っています（<a href="https://developer.wordpress.org/news/2026/02/from-abilities-to-ai-agents-introducing-the-wordpress-mcp-adapter/">WordPress 開発者ブログ</a>、2026年2月4日）。プラグインは自分の能力を足せます。MCP Adapter は、その能力を「探す」「中身を見る」「実行する」の3つの道具として AIアシスタントに見せます。</p>
+<p>WebMCP は、ページを開いている人のブラウザで動く点がほかの2つと大きく違います。Chrome のドキュメントは、JavaScript で道具を定義する方法（命令型）と、HTMLのフォームに属性を足して道具にする方法（宣言型）の2つを説明し、議論が続いていて変わることがあると書いています（<a href="https://developer.chrome.com/docs/ai/webmcp/?hl=ja">Chrome for Developers</a>）。Firefox は実装がなく、WebKit は反対の立場だと <a href="https://www.semrush.com/blog/webmcp">Semrush</a> はまとめています。</p></section>
+<section class="qa"><h2>AI検索の引用とは別の層：先にやるのは「読ませる」こと</h2><p>ChatGPT・Perplexity・Google のAIによる概要が回答を書くときに使うのは、クロールしたページの本文や構造化データです。Google は、AIによる概要やAIモードに出るための特別な対策や新しいファイルは必要ないと説明しています（<a href="https://developers.google.com/search/docs/appearance/ai-features?hl=ja">Google 検索セントラル</a>）。MCP や WebMCP を使っていることを、AI検索が出典を選ぶ条件にしているという公式の説明は、確かめた範囲では見つかりませんでした。<a href="https://www.semrush.com/blog/webmcp">Semrush</a> も、AIの回答に出るために WebMCP は必要ないと書いています。</p>
+<p>つまり、エージェント対応は「AIに操作してもらう」準備で、AEO は「AIに正しく読んで引用してもらう」準備です。お店や会社のサイトで先に整えるのは後者です。営業時間・料金・所在地が本文と構造化データにそろって書かれ、AIのクローラーが読め、llms.txt に要点がまとまっていれば、エージェントが来たときにも同じ事実を使えます。</p><div class="table-wrap"><table><thead><tr><th scope="col">やりたいこと</th><th scope="col">使う仕組み</th><th scope="col">この記事以外の参考</th></tr></thead><tbody><tr><th scope="row">AIの回答に正しく出たい</th><td>本文・構造化データ・robots.txt・llms.txt</td><td><a href="/ja/guide/aeo-wordpress/">WordPressのAEO</a>、<a href="/ja/guide/llms-txt/">llms.txt</a></td></tr><tr><th scope="row">AIのクローラーに読ませたい</th><td>robots.txt、サーバーやWAFの設定</td><td><a href="/ja/guide/robots-txt-ai-crawlers/">robots.txt の書き方</a></td></tr><tr><th scope="row">担当者のAIアシスタントにサイトの状態を聞きたい</th><td>Abilities API ＋ MCP Adapter</td><td>この記事</td></tr><tr><th scope="row">訪問者のブラウザのエージェントに予約や検索をさせたい</th><td>WebMCP（試験中）</td><td>この記事</td></tr></tbody></table></div></section>
+<section class="qa"><h2>何を公開してよいか：能力の4段階</h2><p>MCP Adapter の既定のサーバーは、能力に meta.mcp.public = true が付いたものだけを出します（<a href="https://developer.wordpress.org/news/2026/02/from-abilities-to-ai-agents-introducing-the-wordpress-mcp-adapter/">WordPress 開発者ブログ</a>、<a href="https://github.com/WordPress/mcp-adapter">README</a>）。何も設定しなければ出ないので、「どれを出すか」を1つずつ決めることになります。<a href="https://themeisle.com/blog/wordpress-mcp-adapter-explained/">Themeisle</a> が試した1つのサイトでは、プラグインが登録した能力が51個あり、うち5個が完全な削除でした。入れているプラグインによって、出せるものの中身は大きく変わります。</p><div class="table-wrap"><table><thead><tr><th scope="col">段階</th><th scope="col">例</th><th scope="col">判断</th></tr></thead><tbody><tr><th scope="row">読むだけ（公開情報）</th><td>サイト名、公開中の店舗情報、公開済みの記事の一覧</td><td>最初に出してよい。それでも、つなぐユーザーの権限は小さくする</td></tr><tr><th scope="row">読むだけ（管理情報）</th><td>設定の状態、診断の結果、プラグインの一覧、ユーザーの情報</td><td>担当者だけが使う接続に限る。インターネットに開いたHTTPの接続では慎重に</td></tr><tr><th scope="row">書く（元に戻せる）</th><td>下書きの作成、メタ情報の更新</td><td>人が確認してから公開する流れにする。編集者などの権限で足りるか確かめる</td></tr><tr><th scope="row">取り消せない・お金が動く</th><td>公開、削除、注文、支払い、ユーザーの追加</td><td>出さない。出すなら必ず人の確認を入れる。WordPress 開発者ブログも、破壊的な操作に誰でも通す権限確認を使わないよう勧めている</td></tr></tbody></table></div></section>
+<section class="qa"><h2>MCP Adapter でつなぐ手順（安全な順番）</h2><ol><li>テスト環境で始める：本番の前に、ステージングやローカルのコピーで試します。</li><li>WordPress 6.9 以降か確かめる：Abilities API は 6.9 から本体に入っています。それより前では能力そのものがありません。</li><li>MCP Adapter を入れる：<a href="https://github.com/WordPress/mcp-adapter">GitHub のリリース</a>からプラグインとして入れるか、Composer で入れます。WordPress 本体には入っていません。</li><li>出す能力を決める：上の4段階で、読むだけの能力から選び、meta.mcp.public を付けます。自分で登録する能力は登録時に、他のプラグインや本体の能力は wp_register_ability_args のフィルターで付けます。</li><li>専用のユーザーを作る：AIアシスタントは、つないだ WordPress のユーザーとして動きます。必要な権限だけを持つ専用のユーザーを作り、普段のアカウントは使いません。</li><li>つなぎ方を選ぶ：サーバーに WP-CLI で入れるなら STDIO（wp mcp-adapter serve --server=mcp-adapter-default-server --user=ユーザー名）。離れた場所からは HTTP（/wp-json/mcp/mcp-adapter-default-server）で、Node.js の @automattic/mcp-wordpress-remote を介してつなぎます。</li><li>認証を用意する：HTTP では、そのユーザーのアプリケーションパスワード（または独自の OAuth）を使います。アプリケーションパスワードはユーザーごとに名前をつけて発行・取り消しができ、そのユーザーの権限をすべて持ちます。AIアシスタントの設定ファイルに書いたら、ファイルの置き場所も管理します。</li><li>記録を残す：誰がいつ何を実行したかを見られるようにし、使わなくなったアプリケーションパスワードは取り消します。</li></ol><p>手順の詳しいコードは <a href="https://developer.wordpress.org/news/2026/02/from-abilities-to-ai-agents-introducing-the-wordpress-mcp-adapter/">WordPress 開発者ブログ</a>と <a href="https://kinsta.com/jp/blog/wordpress-mcp/">Kinsta の解説</a>にあります。AIが読んだページやコメントに書かれた指示に従ってしまう問題（プロンプトインジェクション）は、まだ解決していない課題として <a href="https://elementor.com/blog/webmcp-agent-ready/">Elementor</a> なども挙げています。書く能力を出すほど、この影響が大きくなります。</p></section>
+<section class="qa"><h2>Nurevo の4つの能力</h2><p>Nurevo のプラグイン（<a href="https://wordpress.org/plugins/nurevo-webmcp/">WordPress.org</a>、無料）は、WordPress 6.9 以降で「Nurevo AIO」という分類に4つの能力を登録します。どれも読むだけで、設定を書き換えず、Nurevo のサービスや他の有料のAPIにも接続しません。サイトキー・トークン・ライセンス・管理者のメールアドレスは返しません。6.9 より前の WordPress では何も登録しません。</p><div class="table-wrap"><table><caption>どれも manage_options（通常は管理者）の権限が必要で、入力はありません。</caption><thead><tr><th scope="col">能力</th><th scope="col">返すもの</th></tr></thead><tbody><tr><th scope="row">nurevo/get-status</th><td>AI向けの出力（構造化データ・llms.txt・robots.txt のルール）がオンか、AI学習のクローラーの扱い、検索エンジンに公開しているか、llms.txt のURL、接続とプランの状態、バージョン</td></tr><tr><th scope="row">nurevo/get-aeo-score</th><td>最後に保存された診断のスコアと各項目の状態。新しい診断は実行しない</td></tr><tr><th scope="row">nurevo/get-fixes</th><td>その診断で警告・要対応だった項目と、次にやること、操作する管理画面</td></tr><tr><th scope="row">nurevo/get-business-profile</th><td>Nurevo の構造化データが出している事業者の情報（名前・住所・電話・営業時間など）。公開している事実だけ</td></tr></tbody></table></div></section>
+<section class="qa"><h2>Nurevo の能力を MCP Adapter の既定のサーバーに出す設定</h2><p>この4つには meta.mcp.public を付けていないため、MCP Adapter の既定のサーバーには、そのままでは出ません。出したいサイトだけが、次のフィルターを must-use プラグインとして置きます。REST API（wp-abilities/v1）からは、管理者として認証すればそのまま読めます。</p><pre class="code" dir="ltr"><code>&lt;?php
+// wp-content/mu-plugins/nurevo-abilities-mcp.php
+// Nurevo の読むだけの4つの能力を、MCP Adapter の既定のサーバーに出す
+add_filter('wp_register_ability_args', function (array $args, string $ability_name) {
+    if (strpos($ability_name, 'nurevo/') === 0) {
+        $args['meta']['mcp']['public'] = true;
+    }
+    return $args;
+}, 10, 2);
+
+# 確認（サーバー上で、WP-CLI を使える場合）
+# wp mcp-adapter serve --server=mcp-adapter-default-server --user=&lt;ユーザー名&gt;
+#
+# REST で1つだけ読む（管理者として認証したうえで）
+# GET /wp-json/wp-abilities/v1/abilities/nurevo/get-aeo-score/run</code></pre></section>
+<section class="qa"><h2>Nurevo の能力を使うときの注意：管理者の権限</h2><p>4つの能力は管理者の権限で読むため、つなぐユーザーも管理者になります。管理者のアプリケーションパスワードは、MCP で出している能力だけでなく、そのユーザーで使える REST API のすべてに使えます。そのため次のように分けます。</p><ol><li>できればサーバー上の WP-CLI（STDIO）でつなぎ、管理者のアプリケーションパスワードをインターネット越しに使わない。</li><li>既定のサーバーに出す能力は、読むだけのものに絞る（Nurevo の4つは書き込みをしない）。</li><li>HTTP でつなぐ場合は、このためだけのアプリケーションパスワードを発行し、使い終わったら取り消す。</li><li>制作会社がお客様のサイトでつなぐ場合は、誰のAIアシスタントが、どのユーザーとしてつながるかを書面で決める。</li></ol><p>AIアシスタントに「このサイトのAI向けの設定で、次に直すことは？」と聞くと、保存済みの診断から直す項目と管理画面の場所が返ります。診断そのものは管理画面で実行します。</p></section>
+<section class="qa"><h2>WebMCP は事業者のサイトでいま入れるべきか</h2><p>2026年12月時点で、WebMCP は Chrome のオリジントライアル（Chrome 149 から）の段階で、手元で試すには chrome://flags/#enable-webmcp-testing を有効にします（<a href="https://developer.chrome.com/docs/ai/webmcp/?hl=ja">Chrome for Developers</a>）。購入などの大事な操作では、利用者に確認のダイアログを出す方法が用意されています。ほかのサイトの iframe の中では、既定では道具を使えません。</p>
+<p>予約・在庫検索・問い合わせのように、訪問者がブラウザの中のエージェントに頼みそうな操作があるサイトでは、テスト環境で試す価値があります。一方、店舗や会社の紹介が中心のサイトでは、いま急いで入れる理由は小さく、先に本文・構造化データ・llms.txt を整える方が、AI検索にも将来のエージェントにも効きます。API の名前や書き方はこの1年で変わっているので、記事の古いコードをそのまま本番に入れないでください。</p></section>
+<section class="qa"><h2>つなぐ前の確認表</h2><ol><li>目的を書いた：AI検索に出たいのか（AEO）、担当者のAIに作業させたいのか（MCP）、訪問者のエージェントに操作させたいのか（WebMCP）。</li><li>AEO の土台（本文・構造化データ・AIのクローラーの許可・llms.txt）が整っている。</li><li>WordPress が 6.9 以降で、テスト環境で先に試した。</li><li>出す能力の一覧を作り、4段階のどれかに分けた。取り消せない操作は出していない。</li><li>MCP 専用のユーザーを作り、権限を必要な分だけにした。</li><li>アプリケーションパスワードは接続ごとに分けて発行し、置き場所と取り消す日を決めた。</li><li>インターネットに開いたHTTPの接続では、読むだけの能力に絞った。</li><li>書く能力には、人が確認してから公開する流れを入れた。</li><li>実行の記録を見られるようにした。</li><li>制作会社の場合：接続の範囲と責任をお客様と書面で決めた。</li></ol></section>
+    <section class="qa"><h2>よくある質問</h2><h3>WordPress の MCP と WebMCP は同じものですか？</h3><p>違います。MCP Adapter はサイトのサーバーで動き、担当者が設定したAIアシスタントに WordPress の能力を渡します。WebMCP は訪問者のブラウザで動き、開いているページの機能をブラウザのエージェントに渡す標準案です。</p>
+<h3>MCP や WebMCP に対応すると、ChatGPT や Perplexity に出やすくなりますか？</h3><p>そうした公式の説明は、確かめた範囲では見つかりませんでした。AI検索が使うのはページの本文や構造化データです。出典として選ばれたいなら、先にそちらを整えてください。</p>
+<h3>MCP Adapter は WordPress に最初から入っていますか？</h3><p>入っていません。本体に入っているのは 6.9 からの Abilities API で、MCP Adapter は公式のパッケージとして GitHub や Composer から追加します。</p>
+<h3>能力を登録したのに、AIアシスタントに出てきません。</h3><p>MCP Adapter の既定のサーバーは、meta.mcp.public が true の能力だけを出します。自分の能力なら登録時に、他のプラグインの能力なら wp_register_ability_args のフィルターで付けます。権限の確認でつないだユーザーが外れていないかも確かめます。</p>
+<h3>管理者のアカウントでつないでもよいですか？</h3><p>勧めません。AIアシスタントはつないだユーザーとして動き、アプリケーションパスワードはそのユーザーの権限をすべて持ちます。必要な権限だけの専用ユーザーを作り、管理者が必要な読むだけの能力はサーバー上の WP-CLI でつなぐなど、範囲を狭くします。</p>
+<h3>Nurevo の能力でAIにサイトを直させることはできますか？</h3><p>できません。Nurevo の4つの能力は読むだけで、状態・保存済みのスコア・直す項目・公開中の事業者情報を返します。直す作業は管理画面で人が行います。</p>
+<h3>WebMCP はいつ使えるようになりますか？</h3><p>2026年12月時点では Chrome のオリジントライアルの段階で、仕様は変わることがあると Chrome のドキュメントに書かれています。正式な提供の時期は確かめられませんでした。</p></section>
+  </article>
+  <aside class="cta">
+    <h2>エージェントの前に、AIに読まれる状態かを確かめる</h2>
+    <p>無料のAI読み取りチェックは登録不要です。URLを入れると、構造化データ・llms.txt・AIのクローラーの許可の状態が分かります。</p>
+    <a class="btn primary lg" href="/check">無料でAI読み取りチェック</a>
+    <a class="btn lg" href="https://wordpress.org/plugins/nurevo-webmcp/">Nurevo を WordPress.org で入手（無料）</a>
+  </aside>
+  <nav class="related" aria-label="関連ガイド"><h2>関連ガイド</h2><ul><li><a href="/ja/guide/aeo-wordpress/">WordPressのAEO：サイトをAIに読ませる方法</a></li><li><a href="/ja/guide/llms-txt/">llms.txtとは？書き方の例、効果について分かっていること、WordPressでの置き方と確かめ方</a></li><li><a href="/ja/guide/robots-txt-ai-crawlers/">AIの学習は止めて、AI検索には出るrobots.txtの書き方：クローラー別の一覧と例</a></li><li><a href="/ja/guide/ai-crawlers-javascript-rendering/">AIのクローラーはJavaScriptを読むのか：ChatGPTやPerplexityに見えている中身の確かめ方</a></li><li><a href="/ja/guide/aeo-vs-seo-vs-geo/">AEO・GEO・LLMO・AIOとSEOの違い：用語の一覧表、測り方の違い、いまやる順番</a></li></ul></nav>
+  <nav class="langs" aria-label="他の言語"><h2>他の言語</h2><ul><li><a href="/guide/wordpress-mcp-abilities-webmcp/" hreflang="en" lang="en">English</a></li></ul></nav>
+</main>
+<footer class="foot"><div class="wrap"><p class="note">ChatGPTはOpenAI、PerplexityはPerplexity AI、Google・Chrome・GeminiはGoogle LLC、ClaudeはAnthropicの商標です。WordPress、Semrush、Elementor、Themeisle、Kinsta、InstaWP、Nexter、miniOrangeはそれぞれの権利者の商標です。Nurevoはこれらの企業と提携・承認の関係にありません。</p><a href="/">Nurevo AIO</a> ・ <a href="/terms">利用規約</a> ・ <a href="/privacy">プライバシーポリシー</a></div></footer>
+<script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>
