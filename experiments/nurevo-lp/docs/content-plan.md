@@ -1006,3 +1006,12 @@
 3. 金属加工・受託加工の会社のAI検索対策（加工の種類・材質・公差・ロットを「できること」のページに書く）【業種別・BtoB】
 4. 補助金の申請支援をする会社・士業のAI検索対策（公募回ごとの期限・対象・成功報酬の書き方。今回の台帳の記事と分け、支援する側に絞る）【業種別】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-06 17時 | contract-machining-job-shop-ai-search | 金属加工・受託加工のAI検索対策：加工の種類・材質・公差・ロット・納期をAIに正しく読ませる手順（業種別・BtoB。manufacturer-product-spec-pages-ai-search〔メーカーの型番ページ〕・gated-content-whitepaper-ai-search・trade-show-exhibitor-ai-search・b2b-saas-ai-search とは分け、図面どおりに作る受託側に絞る：条件つきの質問6行、加工の種類ごとのページ＋加工×材質の対応表、「加工できる範囲」の表〔ワーク寸法・公差は材質・大きさ・部位の条件つき・指示のない寸法の普通公差 JIS B 0405 f/m/c/v（ミキプーリーの抜粋ページ）・数量・納期・時点〕、自社／協力会社／相談／対応外の書き分け〔「一貫生産」が「全部自社」と要約される点〕、設備一覧を能力に言い換える、品質書類〔ISO 9001 は範囲つき・検査成績書・ミルシート・溶接の資格・守秘義務契約〕、守秘義務のある事例の書式、図面受付と見積もり、Nurevo の加工ごとの Service〔設定のサービス：名前・説明・URL・カテゴリー→provider で会社〕に serviceType・areaServed を足すフィルター、B2B と Local business の選び方、WordPress 8手順、測り方の表、チェックリスト10、FAQ 7問。上位記事13本を選び11本を読んだ〔uravation 金属加工・町工場（2026-10-06）・0120 製造業AIO（07-16、12-04更新）・仁頼（05-27、12-03更新）・ビジネス+IT 185554／185553（会員限定、冒頭のみ）／Bootstrap Creative（08-17、11-24更新）・Catalyst Connection（2025-12-04）・Xometry（2025-08-04、09-10更新）・Texta（2025-03更新）・heattreat.net MTI（02-19）・Paperless Parts（ウェビナー登録ページ）。Web担のPR・industrynet は取得エラー〕。ja/en のみ） | 業種別 | content/daily-20261206-17 |
+メモ：2026-12-06 17時の回は、Google のAI機能・OpenAI のクローラーと utm_source は既存記事で確かめた内容を引いた。JIS B 0405 の等級は規格本文ではなくミキプーリーの抜粋ページで確かめた。加工の相場、AIで外注先を探す人の割合（出典のない60%・Texta のレビュー件数・Catalyst の37%）、営業秘密の法的な扱い、Pew の数字（Bootstrap Creative 経由の二次引用）は書いていない。check-static の禁止語のため、受託の説明で「OEM」の語は使っていない。今日は8時・11時・17時が業種別、14時が制作会社向け。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に contract-machining-job-shop-ai-search を追加、ja/en のみ。次は fix-business-listings-ai-search、その次に administrative-scrivener-office-ai-search）
+次の候補：
+1. 確定申告の時期の受付・締切ページのAI検索対策（季節の受付を止めたことをAIに伝える）【全業種】
+2. 土地家屋調査士事務所のAI検索対策（表示登記・境界確定の費用と期間。司法書士の記事と分ける）【業種別】
+3. 補助金の申請支援をする会社・士業のAI検索対策（公募回ごとの期限・対象・成功報酬の書き方）【業種別】
+4. 制作会社向け：製造業のクライアントの「加工できる範囲」の表・設備一覧を毎月更新する作業を月額に入れる方法【制作会社向け】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
