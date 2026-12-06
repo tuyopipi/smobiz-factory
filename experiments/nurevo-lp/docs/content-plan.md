@@ -997,3 +997,12 @@
 3. 土地家屋調査士事務所のAI検索対策（表示登記・境界確定の費用と期間。司法書士の記事と分ける）【業種別】
 4. 金属加工・受託加工の会社のAI検索対策（加工の種類・材質・公差・ロットを「できること」のページに書く。今回の製品ページの記事と分け、受託側に絞る）【業種別・BtoB】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-06 14時 | agency-time-limited-facts-review | 期限のある記載の見直しを月額のサービスにする：法改正・特例・料金改定をAIに古いまま答えさせない（制作会社向け。agency-content-refresh-service〔記事単位の見直し〕・fix-business-listings-ai-search〔すでに間違えている情報の直し方〕・agency-regulated-industry-clients-ai-search〔規制業種の確認の流れ〕・business-hours-holidays-ai-search とは分け、「事実1つ」を単位に期限で管理する台帳に絞る：上位記事の抜け6点、Seer Interactive〔7,683ページ・47,097引用・75%が1年以内に更新、相関・顧客4ブランドと明記〕と Ahrefs〔約1,700万件・25.7%、公開日は初回クロールで推定と明記〕、期限のある記載8種の表〔相続登記の義務化・住所等変更登記・登録免許税の免税（法務省・法務局）、医療広告ガイドライン（令和8年3月30日最終改正）〕、台帳の7列〔期限後の文言を先に用意〕、書き方6つと前後の文例、wp db search／wp post list での探し方、同期パターン・更新日・Nurevo FAQ・llms.txt での直し方、構造化データの期限の項目〔Offer priceValidUntil・validThrough、CreativeWork expires。schema-dts 2.1.0。AIが読む公式説明はないと明記〕、毎月の流れ、サイトの外の掲載先、古い値の回数で確かめる方法、契約の責任分担と作業の表、チェックリスト10、FAQ 7問。上位記事13本を選び12本を読んだ〔GMO AIかんたん集客（2026-08-08、11-27更新）・uravation（07-07）・Ahrefs ja 2本（2025-08、2026-02-23更新／2026-01、02-23更新）・Adobe Brand Visibility（11-13更新）・SUNGROVE（11-10、11-18更新）／SEJ Carolyn Shelby（09-07）・Thrive（09-16）・Siteimprove（11-13更新）・Seer（07-24）・Pravin Kumar（09-28）・MarTech（2025-11-24）・AirOps（2025-08-04）。Nerdbot は取得エラー〕。ja/en のみ） | 制作会社向け | content/daily-20261206-14 |
+メモ：2026-12-06 14時の回は、法務省・法務局・国税庁・厚労省の日付は今朝の司法書士の記事と 11-27 の規制業種の記事で確かめた内容を例として使った（新しい事実は足していない）。Google の日付の説明とAI機能のページは既存記事で確かめた内容を引いた。schema.org の期限の項目は schema-dts 2.1.0 の型定義で確かめた。ChatGPT・Perplexity が変更を反映するまでの期間、この作業の相場、MarTech・AirOps の出典のない「賞味期限」の数字、Thrive が引く Searchable の誤り率（方法の記載なし）は書いていない。WordPress本体に公開中ページの書き換えを予約する機能がないこと、同期パターン（6.3〜）は一般的な仕様として記載。今日は8時・11時が業種別のため、この回で制作会社向けを入れた。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に agency-time-limited-facts-review を追加、ja/en のみ。次は fix-business-listings-ai-search、その次に administrative-scrivener-office-ai-search）
+次の候補：
+1. 確定申告の時期の受付・締切ページのAI検索対策（季節の受付を止めたことをAIに伝える）【全業種】
+2. 土地家屋調査士事務所のAI検索対策（表示登記・境界確定の費用と期間。司法書士の記事と分ける）【業種別】
+3. 金属加工・受託加工の会社のAI検索対策（加工の種類・材質・公差・ロットを「できること」のページに書く）【業種別・BtoB】
+4. 補助金の申請支援をする会社・士業のAI検索対策（公募回ごとの期限・対象・成功報酬の書き方。今回の台帳の記事と分け、支援する側に絞る）【業種別】
+5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
