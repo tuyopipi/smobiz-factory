@@ -1026,3 +1026,12 @@
 3. 補助金の申請支援をする会社・士業のAI検索対策（公募回ごとの期限・対象・成功報酬の書き方）【業種別】
 4. 制作会社向け：お客様のWordPressをAIエージェントにつなぐ作業を受けるときの範囲・権限・責任の決め方（今回の記事の制作会社版）【制作会社向け】
 5. 次の月曜（12-07）の書き直し候補：appear-in-chatgpt（ChatGPTに載る方法、初期版。how-to-appear-in-chatgpt と役割を分ける）
+| 2026-12-07 8時（月曜・書き直し） | appear-in-chatgpt | スカイスクレイパー方式で全面書き直し（2026-10の6項目の短い版から。ファイル名 how-to-appear-in-chatgpt.mjs はそのまま）：ChatGPTが会社や店を答える2つの経路の表〔学習した知識／ウェブ検索、OpenAI ヘルプ 9237897：自動で検索・本文の出典と Sources・Bing などの第三者の検索の提供元・IPから大まかな位置〕、OpenAIの資料で分かること・分からないことの表10行〔OAI-SearchBot 拒否で非表示・約24時間、GPTBot と独立、ChatGPT-User、utm_source=chatgpt.com、広告は回答に影響しない、出典の選び方・地図データ・llms.txt は資料なし〕、上位記事の主張と根拠の強さ7行〔Bing上位20件と87%一致（原典なし→不使用）、Ahrefs 約7.5万ブランドの相関、新しさ、SparkToro 100回に1回未満、3〜6か月（出典なし）〕、4つのクローラー〔OAI-SearchBot・ChatGPT-User・GPTBot・OAI-AdsBot〕と止めた場合の表＋robots.txt の例、「名前が出る」と「出典に出る」の違いの表、業種別に本文に書く事実の表5行、ショッピングと広告、WordPress 7手順〔Nurevo の仮想 robots.txt・サイト種類・FAQブロック・SEO SIMPLE PACK/VK 併用 0.9.1・llms.txt〕＋curl とログの確認、確かめ方の表〔手で記録・GA4 utm・ログ。Nurevo の計測はいま Perplexity で、ChatGPT は未計測と明記〕、間違えられたときの5手順、チェックリスト10、FAQ 7問。上位記事13本を読んだ〔koukoku.jp 3本（2026-09-07 11-27更新／07-18 10-26更新／08-15 10-26更新）・issoh（11-01更新）・Ahrefs ja（09-21更新）・Meltwater jp（09-10更新）／HubSpot（07-29更新）・Semrush（01-28）・Ahrefs（03-13）・SEO.com（09-17更新）・Thrive（09-02）・Rankability（09-09）・The Plus Addons（05-27）〕。41言語（39言語は書き直した英語から再翻訳） | 書き直し | content/daily-20261207-08 |
+メモ：2026-12-07 8時の回は、OpenAI のクローラーの説明ページとパブリッシャー向けFAQが取得の許可待ちで読めず、robots-txt-ai-crawlers（12-04）・chatgpt-shopping-product-feed／ai-search-ads-vs-aeo（11-22）・measure-ai-visibility で確かめた内容を引いた（新しい事実は足していない）。ChatGPT search のヘルプ（9237897）は今日読んだが「1か月以上前に更新」で、プラン別の提供状況は古い可能性があるため書いていない。ChatGPT が使う地図・店舗情報のデータの出どころ、Bing の割合、市場シェア、効果が出るまでの期間は書いていない。翻訳：fix-business-listings-ai-search を39言語に広げた（41言語）。一部の言語は記事内の事実の表と依頼文のひな形も訳し（URL・電話・日付はそのまま）、他の言語はひな形を英語のまま残して本文で説明している。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧から fix-business-listings-ai-search を除く。次は administrative-scrivener-office-ai-search、その次に manufacturer-product-spec-pages-ai-search）
+次の候補：
+1. 確定申告の時期の受付・締切ページのAI検索対策（士業・相談窓口の受付に絞る。未マージ #196 と重ならないように）【全業種】
+2. 土地家屋調査士事務所のAI検索対策（表示登記・境界確定の費用と期間）【業種別】
+3. 補助金の申請支援をする会社・士業のAI検索対策（公募回ごとの期限・対象・成功報酬の書き方）【業種別】
+4. 制作会社向け：お客様のWordPressをAIエージェントにつなぐ作業を受けるときの範囲・権限・責任の決め方【制作会社向け】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）

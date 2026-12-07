@@ -1,21 +1,423 @@
 {
-"title": "Cách xuất hiện trên ChatGPT (và câu trả lời AI khác) | Nurevo",
-"description": "Sáu bước để AI đọc và trích dẫn doanh nghiệp của bạn: thông tin từ máy chủ, quyền truy cập cho trình thu thập, llms.txt, câu trả lời rõ, tính nhất quán và đo lường.",
-"h1": "Cách xuất hiện trên ChatGPT (và các câu trả lời AI khác)",
-"lead": "Khi ai đó hỏi ChatGPT, Perplexity hay AI của Google “X tốt nhất gần tôi / cho Y là gì”, AI sẽ nêu một danh sách ngắn. Lọt vào danh sách đó là mục tiêu của AEO. Dưới đây là cách làm, từng bước một.",
-"sections": [
-{"heading": "1. Đảm bảo AI đọc được bạn", "paragraphs": ["Trình thu thập AI đọc HTML do máy chủ tạo và thường không chạy JavaScript. Nếu thông tin chính tải bằng JS, AI sẽ không bao giờ thấy. Hãy xuất thông tin doanh nghiệp dưới dạng dữ liệu schema.org từ phía máy chủ. [AEO cho WordPress](/guide/aeo-wordpress)"]},
-{"heading": "2. Cho phép trình thu thập AI", "paragraphs": ["Kiểm tra robots.txt có thực sự cho phép GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot và Google-Extended không. Nhiều website chặn chúng theo mặc định mà không hay biết."]},
-{"heading": "3. Thêm llms.txt", "paragraphs": ["Cho AI một bản đồ ngắn về website và những thông tin bạn muốn được trích dẫn. [llms.txt là gì?](/guide/llms-txt)"]},
-{"heading": "4. Trả lời những câu mọi người thật sự hỏi AI", "paragraphs": ["Viết câu trả lời ngắn, thực tế, có tiêu đề rõ cho các câu hỏi thật (“[dịch vụ] tốt nhất ở [địa điểm]”, “Chủ nhật có mở cửa không?”). AI lấy những câu khẳng định rõ ràng, dễ trích. Một mục câu hỏi thường gặp với FAQ schema sẽ giúp ích."]},
-{"heading": "5. Nhất quán và được nhắc đến ở nơi khác", "paragraphs": ["AI tin những nguồn nhất quán trên toàn web và được nơi khác nhắc đến – danh bạ, diễn đàn, đánh giá. Hãy giữ tên, địa chỉ và giờ mở cửa giống nhau ở mọi nơi."]},
-{"heading": "6. Đo lường", "paragraphs": ["Đặt các câu hỏi mục tiêu cho công cụ AI và xem bạn có xuất hiện không – rồi theo dõi theo thời gian. So sánh trước và sau chính là bằng chứng thật sự cho thấy AEO hiệu quả."]}
-],
-"faqs": [
-{"q": "Tôi có thể trả tiền để xuất hiện trong câu trả lời của ChatGPT không?", "a": "Không. Trích dẫn tự nhiên có được nhờ khả năng đọc và sự tin cậy, không phải quảng cáo (tính đến hiện tại)."},
-{"q": "Bao lâu thì tôi xuất hiện?", "a": "Tùy công cụ và tần suất thu thập lại. Đọc được là điều kiện tiên quyết."},
-{"q": "Nếu xếp hạng cao trên Google, tôi có xuất hiện trên AI không?", "a": "Không nhất thiết. Hai bên có phần trùng lặp, nhưng AI cần cấu trúc và tín hiệu nêu trên. [AEO, SEO và GEO](/guide/aeo-vs-seo-vs-geo)"}
-],
-"relatedHeading": "Hướng dẫn liên quan",
-"cta": {"heading": "Kiểm tra bạn có xuất hiện trong câu trả lời AI không", "body": "Không cần đăng ký.", "label": "Kiểm tra miễn phí", "href": "/check"}
+  "title": "Cách xuất hiện trên ChatGPT: tìm kiếm, crawler, kiểm tra | Nurevo",
+  "description": "Hai cách ChatGPT nhắc tên doanh nghiệp, khác biệt giữa OAI-SearchBot, ChatGPT-User và GPTBot, thông tin cần ghi theo loại hình, các bước WordPress và cách kiểm tra.",
+  "h1": "Cách xuất hiện trên ChatGPT: cơ chế tìm kiếm, các crawler và cách kiểm tra",
+  "lead": "ChatGPT nhắc đến một doanh nghiệp theo một trong hai cách: từ những gì mô hình đã học, hoặc từ một lượt tìm kiếm web trực tiếp. Nếu bạn muốn thông tin mới hoặc một doanh nghiệp địa phương xuất hiện, con đường quan trọng là tìm kiếm. Việc cần làm: (1) đảm bảo bạn không chặn OAI-SearchBot, crawler dành cho tìm kiếm ChatGPT, hay ChatGPT-User, crawler đọc trang khi có người hỏi; (2) ghi các thông tin trả lời câu hỏi dưới dạng văn bản thuần trên trang của bạn và giữ chúng nhất quán với các trang danh bạ của bạn ở nơi khác; (3) lặp lại các câu hỏi không chứa tên bạn và ghi lại bạn có được nhắc tên hay không, có được trích dẫn hay không.",
+  "intro": [
+    "Viết ngày 7 tháng 12 năm 2026 (JST). Bài này thay thế phiên bản ngắn sáu bước từ tháng 10 năm 2026, được viết lại sau khi đọc 13 bài xếp hạng cao và tài liệu chính thức của OpenAI. Perplexity được đề cập trong [cách Perplexity trích dẫn website](/guide/perplexity-citations), AI Overviews của Google trong [được trích dẫn trong AI Overviews](/guide/google-ai-overviews-citations), còn Gemini và Claude trong [trích dẫn của Gemini và Claude](/guide/gemini-claude-citations).",
+    "Câu trả lời của AI thay đổi theo ngày, cách diễn đạt, việc người dùng có đăng nhập hay không và họ đang ở đâu. Các bước này giúp ChatGPT đọc được thông tin của bạn và trả lời đúng về bạn; chúng không thể đảm bảo bạn sẽ xuất hiện hay xuất hiện ở vị trí nào."
+  ],
+  "sections": [
+    {
+      "heading": "Hai cách ChatGPT trả lời về một doanh nghiệp",
+      "paragraphs": [
+        "ChatGPT hoặc trả lời từ những gì mô hình đã học mà không tìm kiếm, hoặc tìm kiếm trên web rồi trả lời dựa trên các trang đã đọc. Trung tâm trợ giúp của OpenAI cho biết ChatGPT tự động tìm kiếm khi câu hỏi có thể được hưởng lợi từ thông tin trên web, và người dùng cũng có thể chủ động chọn tìm kiếm ([OpenAI: ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search))."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Trả lời từ những gì đã học",
+          "Trả lời từ tìm kiếm web"
+        ],
+        "rows": [
+          [
+            "Mức độ cập nhật",
+            "Đến thời điểm mô hình được huấn luyện; giá mới hay việc chuyển địa điểm không có",
+            "Nội dung trang tại thời điểm tìm kiếm"
+          ],
+          [
+            "Liên kết nguồn",
+            "Không có",
+            "Trích dẫn trong câu trả lời và danh sách Nguồn bên dưới"
+          ],
+          [
+            "Crawler liên quan",
+            "GPTBot (huấn luyện)",
+            "OAI-SearchBot (tìm kiếm), ChatGPT-User (tải trang theo yêu cầu)"
+          ],
+          [
+            "Bạn có thể làm gì",
+            "Không tác động trực tiếp được; hãy giữ website và danh bạ của bạn chính xác",
+            "Không chặn crawler; ghi các thông tin trả lời câu hỏi trên trang của bạn"
+          ],
+          [
+            "Câu hỏi điển hình",
+            "Công ty nổi tiếng, kiến thức chung",
+            "\"Nha khoa mở cửa thứ Bảy ở [khu vực]\", \"giá hiện tại\", so sánh"
+          ]
+        ]
+      },
+      "after": [
+        "Cửa hàng địa phương và công ty nhỏ thường hầu như không có mặt trong những gì mô hình đã học, nên khi được nhắc tên thì chủ yếu là nhờ tìm kiếm. Hướng dẫn này tập trung vào con đường tìm kiếm."
+      ]
+    },
+    {
+      "heading": "Những gì OpenAI có công bố và không công bố",
+      "paragraphs": [
+        "Một số bài xếp hạng cao mô tả \"các yếu tố xếp hạng của ChatGPT\", nhưng OpenAI không công bố cách họ chọn nguồn. Hướng dẫn này chỉ coi là sự thật những gì tài liệu chính thức của OpenAI nêu."
+      ],
+      "table": {
+        "head": [
+          "Chủ đề",
+          "Có tài liệu?",
+          "Nội dung"
+        ],
+        "rows": [
+          [
+            "Crawler cho tìm kiếm",
+            "Có",
+            "Các trang web chặn OAI-SearchBot trong robots.txt sẽ không được hiển thị trong câu trả lời tìm kiếm của ChatGPT; thay đổi mất khoảng 24 giờ ([OpenAI: overview of crawlers](https://developers.openai.com/api/docs/bots))"
+          ],
+          [
+            "Huấn luyện và tìm kiếm",
+            "Có",
+            "Thiết lập cho GPTBot (huấn luyện) và OAI-SearchBot (tìm kiếm) độc lập với nhau; bạn có thể từ chối huấn luyện mà vẫn xuất hiện trong tìm kiếm"
+          ],
+          [
+            "ChatGPT-User",
+            "Có",
+            "Tải trang khi người dùng thực hiện một thao tác; quy tắc robots.txt có thể không áp dụng; không dùng để quyết định việc đưa vào tìm kiếm"
+          ],
+          [
+            "Nhà cung cấp tìm kiếm",
+            "Một phần",
+            "ChatGPT có thể chia sẻ truy vấn tìm kiếm đã tách khỏi danh tính người dùng với các nhà cung cấp tìm kiếm bên thứ ba như Bing ([ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search)). Không nói rằng Bing là nhà cung cấp duy nhất"
+          ],
+          [
+            "Vị trí",
+            "Có",
+            "Vị trí chung suy ra từ địa chỉ IP có thể được chia sẻ với nhà cung cấp tìm kiếm, nên câu trả lời \"gần tôi\" khác nhau theo nơi"
+          ],
+          [
+            "Nhận biết lượt truy cập từ ChatGPT",
+            "Có",
+            "Liên kết trong kết quả tìm kiếm ChatGPT mang utm_source=chatgpt.com ([OpenAI: publishers and developers FAQ](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq))"
+          ],
+          [
+            "Quảng cáo và câu trả lời",
+            "Có",
+            "OpenAI cho biết quảng cáo không ảnh hưởng đến câu trả lời của ChatGPT ([OpenAI: our approach to advertising](https://openai.com/index/our-approach-to-advertising-and-expanding-access/))"
+          ],
+          [
+            "Nguồn được chọn thế nào, bao nhiêu, theo thứ tự nào",
+            "Không",
+            "Không công bố"
+          ],
+          [
+            "Dữ liệu bản đồ và địa điểm lấy từ đâu",
+            "Không tìm thấy",
+            "Tài liệu chúng tôi đã đọc không nói dùng dữ liệu bản đồ hay địa điểm nào"
+          ],
+          [
+            "llms.txt hoặc schema có được dùng không",
+            "Không tìm thấy",
+            "Chúng tôi không tìm thấy tuyên bố chính thức nào rằng ChatGPT dùng chúng để chọn nguồn"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Các nhận định phổ biến trong bài xếp hạng cao, và bằng chứng mạnh đến đâu",
+      "paragraphs": [
+        "Chúng tôi đã đọc sáu bài tiếng Nhật và bảy bài tiếng Anh xếp hạng cho \"cách xuất hiện trên ChatGPT\" và các truy vấn tương tự. Gần như tất cả đều đồng ý ba điều: đưa câu trả lời lên đầu, không chặn crawler, được nhắc đến ở nơi khác. Tuy nhiên, phần lớn các con số hoặc không có nguồn liên kết, hoặc đến từ nghiên cứu của chính bên xuất bản."
+      ],
+      "table": {
+        "head": [
+          "Nhận định phổ biến",
+          "Bằng chứng",
+          "Hướng dẫn này xử lý thế nào"
+        ],
+        "rows": [
+          [
+            "\"87% trích dẫn trùng với top 20 của Bing\"",
+            "Nhiều bài nêu tên một công ty nghiên cứu nhưng không bài nào dẫn link bản gốc; chúng tôi không thể kiểm chứng",
+            "Không sử dụng"
+          ],
+          [
+            "\"Đăng ký Bing Webmaster Tools là sẽ xuất hiện\"",
+            "OpenAI nêu Bing như một ví dụ về nhà cung cấp; không có gì cho thấy đăng ký dẫn đến việc xuất hiện",
+            "Khuyến nghị như một cách kiểm tra lập chỉ mục (không có hại)"
+          ],
+          [
+            "\"Được nhắc trên YouTube là quan trọng nhất\"",
+            "Trong nghiên cứu của Ahrefs với khoảng 75.000 thương hiệu, lượt nhắc trên YouTube có tương quan mạnh nhất ([Ahrefs](https://ahrefs.com/blog/how-to-rank-on-chatgpt)). Đây là tương quan, không phải bằng chứng nhân quả",
+            "Xem như một ví dụ về việc được nhắc đến ngoài website"
+          ],
+          [
+            "\"Trang mới hơn được trích dẫn nhiều hơn\"",
+            "Ahrefs thấy các trang được AI trích dẫn có xu hướng mới hơn kết quả tìm kiếm. Không cho thấy chỉ đổi ngày là có tác dụng",
+            "Cập nhật nội dung và ngày khi thông tin thay đổi"
+          ],
+          [
+            "\"Cùng một câu hỏi cho cùng một câu trả lời\"",
+            "Một nghiên cứu của SparkToro được Ahrefs trích dẫn: xác suất nhận được cùng một danh sách thương hiệu dưới 1/100",
+            "Không bao giờ đánh giá chỉ từ một lần hỏi"
+          ],
+          [
+            "\"Có kết quả sau 3 đến 6 tháng\"",
+            "Không có nguồn",
+            "Không sử dụng"
+          ],
+          [
+            "\"Schema FAQ làm tăng trích dẫn\"",
+            "Không có tuyên bố nào từ OpenAI",
+            "Xem như phần bổ sung cho các câu hỏi và câu trả lời có trên trang"
+          ]
+        ]
+      },
+      "after": [
+        "Trong 13 bài, chỉ vài bài phân biệt OAI-SearchBot, ChatGPT-User và GPTBot; không bài nào nhắc đến utm_source=chatgpt.com; một bài có các bước cho WordPress; không bài nào có các bước cho doanh nghiệp địa phương ngoài Mỹ. Phần còn lại của hướng dẫn này tập trung vào những khoảng trống đó."
+      ]
+    },
+    {
+      "heading": "Các crawler của OpenAI: chặn từng loại sẽ dẫn đến gì",
+      "paragraphs": [
+        "OpenAI liệt kê các crawler với nhiệm vụ khác nhau. Có hai lỗi phổ biến: chặn crawler tìm kiếm trong khi muốn xuất hiện, và chặn luôn cả tìm kiếm khi chỉ định chặn huấn luyện."
+      ],
+      "table": {
+        "head": [
+          "Crawler",
+          "Mục đích",
+          "Nếu bạn chặn"
+        ],
+        "rows": [
+          [
+            "OAI-SearchBot",
+            "Thu thập trang cho kết quả tìm kiếm của ChatGPT",
+            "Bạn không được hiển thị trong câu trả lời tìm kiếm của ChatGPT"
+          ],
+          [
+            "ChatGPT-User",
+            "Đọc trang khi người dùng đặt câu hỏi hoặc chia sẻ liên kết",
+            "ChatGPT không đọc được trang ngay lúc đó; robots.txt có thể không áp dụng, nên hãy dùng quy tắc tường lửa để chặn"
+          ],
+          [
+            "GPTBot",
+            "Thu thập trang để huấn luyện mô hình",
+            "Nội dung của bạn không được dùng cho các lần huấn luyện sau; kết quả tìm kiếm không bị ảnh hưởng"
+          ],
+          [
+            "OAI-AdsBot",
+            "Kiểm tra các trang được gửi làm quảng cáo",
+            "Chỉ ảnh hưởng đến việc duyệt quảng cáo; không liên quan đến câu trả lời thông thường"
+          ]
+        ]
+      },
+      "code": "# Xuất hiện trong tìm kiếm ChatGPT, nhưng không cho dùng nội dung để huấn luyện\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: GPTBot\nDisallow: /\n\n# Để cho phép cả huấn luyện, xóa nhóm GPTBot hoặc đổi thành Allow: /.\n# Crawler tìm thấy nhóm mang tên của chính nó sẽ bỏ qua \"User-agent: *\",\n# vì vậy hãy lặp lại các quy tắc như /wp-admin/ trong từng nhóm có tên.",
+      "after": [
+        "Ngay cả khi robots.txt đúng, tính năng chống bot của nhà cung cấp hosting hoặc CDN, plugin bảo mật hay việc chặn theo quốc gia vẫn có thể từ chối yêu cầu trước. Hướng dẫn đầy đủ về robots.txt có trong [robots.txt cho crawler AI](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Được nhắc tên và được trích dẫn là hai việc khác nhau",
+      "paragraphs": [
+        "Bạn có thể xuất hiện trong câu trả lời của ChatGPT theo hai cách: tên bạn có trong nội dung câu trả lời (được gợi ý), hoặc trang của bạn nằm trong nguồn của câu trả lời (được trích dẫn). Thường thì cái này xảy ra mà không có cái kia."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Được nhắc tên (gợi ý)",
+          "Được trích dẫn (nguồn)"
+        ],
+        "rows": [
+          [
+            "Ví dụ",
+            "\"Nha khoa mở cửa thứ Bảy ở [khu vực]: Nha khoa A, Nha khoa B…\"",
+            "Một liên kết đến trang của bạn làm căn cứ cho câu trả lời"
+          ],
+          [
+            "Dữ liệu đầu vào",
+            "Website của bạn cộng với những gì các trang khác nói về bạn: trang so sánh, bản đồ, đánh giá, bài viết",
+            "Nội dung văn bản trên chính trang của bạn"
+          ],
+          [
+            "Cần làm ở đâu",
+            "Làm cho thông tin nhất quán trên các trang danh bạ; được liệt kê chính xác trong các bài so sánh và tổng hợp",
+            "Ghi các thông tin trả lời câu hỏi dưới dạng văn bản trên trang của bạn"
+          ],
+          [
+            "Cách đo",
+            "Tên bạn có trong nội dung câu trả lời không?",
+            "URL của bạn có trong danh sách Nguồn không? Lượt truy cập có utm_source=chatgpt.com"
+          ]
+        ]
+      },
+      "after": [
+        "Việc sửa thông tin danh bạ ở nơi khác được trình bày trong [sửa thông tin doanh nghiệp trên các trang danh bạ](/guide/fix-business-listings-ai-search). Danh bạ doanh nghiệp của Bing được trình bày trong [Bing Places](/guide/bing-places-ai-search), nhưng vì OpenAI không nói ChatGPT dùng dữ liệu địa điểm nào, không ai có thể hứa rằng đăng ký ở đó sẽ đưa bạn lên ChatGPT."
+      ]
+    },
+    {
+      "heading": "Thông tin cần ghi trên trang, theo loại hình doanh nghiệp",
+      "paragraphs": [
+        "Câu hỏi gửi đến ChatGPT thường kèm điều kiện: \"có chỗ đậu xe\", \"vào thứ Bảy\", \"cho doanh nghiệp\", \"dưới X đô la\". Nếu trang của bạn không ghi thông tin cho thấy bạn có đáp ứng điều kiện đó hay không, câu trả lời sẽ không có gì để dùng."
+      ],
+      "table": {
+        "head": [
+          "Loại hình doanh nghiệp",
+          "Câu hỏi ví dụ",
+          "Thông tin cần ghi trên trang"
+        ],
+        "rows": [
+          [
+            "Doanh nghiệp địa phương (nha khoa, salon, nhà hàng, phòng khám)",
+            "\"Tiệm làm tóc gần [ga] có thể đặt lịch vào Chủ nhật?\"",
+            "Địa chỉ và ga gần nhất, giờ mở cửa theo từng ngày, cách đặt lịch, mức giá thường gặp, chỗ đậu xe, những gì bạn không làm"
+          ],
+          [
+            "Văn phòng dịch vụ chuyên môn",
+            "\"Luật sư thừa kế ở [khu vực] tiếp khách vào thứ Bảy?\"",
+            "Các việc nhận xử lý, khu vực phục vụ, phí tư vấn, ngày và giờ làm việc, họp trực tuyến"
+          ],
+          [
+            "Cửa hàng online",
+            "\"[Sản phẩm] miễn phí giao hàng, nhận ngay ngày mai?\"",
+            "Giá, tồn kho, phí giao hàng, thời gian giao và điều kiện đổi trả cho từng sản phẩm"
+          ],
+          [
+            "B2B và SaaS",
+            "\"Phần mềm chấm công cho công ty 50 người?\"",
+            "Quy mô và ngành mục tiêu, bảng giá, tích hợp, ví dụ khách hàng, điều kiện hủy"
+          ],
+          [
+            "Agency web",
+            "\"Ai có thể làm tối ưu tìm kiếm AI cho website WordPress?\"",
+            "Dịch vụ và giá, khu vực phục vụ, dự án mẫu, điều khoản hợp đồng"
+          ]
+        ]
+      },
+      "after": [
+        "Nguyên tắc cơ bản: trả lời trong một hai câu đầu tiên dưới tiêu đề, ghi ngày cho các con số (\"giá áp dụng từ tháng 12/2026\"), đừng để thông tin chỉ nằm trong hình ảnh hoặc PDF, và mỗi trang chỉ nên giải quyết vài câu hỏi. Hướng dẫn từng bước theo loại hình doanh nghiệp có trong [mục lục hướng dẫn](/guide)."
+      ]
+    },
+    {
+      "heading": "Cửa hàng online và quảng cáo",
+      "paragraphs": [
+        "Trang dành cho người bán của OpenAI cho biết tính năng mua sắm trong ChatGPT đã hoạt động với người dùng tại Mỹ, và không bắt buộc có product feed nếu ChatGPT đã thu thập dữ liệu website của bạn ([ChatGPT merchants](https://chatgpt.com/merchants/)). Những gì cửa hàng có thể làm hiện nay và feed trông như thế nào có trong [mua sắm trên ChatGPT và product feed](/guide/chatgpt-shopping-product-feed).",
+        "ChatGPT hiện hiển thị quảng cáo cho người dùng Free và Go ở một số quốc gia. OpenAI cho biết quảng cáo không ảnh hưởng đến câu trả lời của ChatGPT ([OpenAI](https://openai.com/index/our-approach-to-advertising-and-expanding-access/)). Hãy coi việc mua quảng cáo và việc được nhắc tên hay trích dẫn trong câu trả lời là hai chuyện riêng; sự khác biệt được trình bày trong [quảng cáo tìm kiếm AI và AEO](/guide/ai-search-ads-vs-aeo)."
+      ]
+    },
+    {
+      "heading": "Các bước trên WordPress",
+      "paragraphs": [
+        "Nếu thư mục gốc của website không có tệp robots.txt, WordPress sẽ tự tạo một tệp (robots.txt ảo). Các quy tắc do plugin thêm vào nằm trong tệp ảo này, nên một tệp robots.txt thật trên máy chủ sẽ ghi đè chúng."
+      ],
+      "list": [
+        "Mở https://your-domain/robots.txt trên trình duyệt và tìm các dòng chặn OAI-SearchBot hoặc ChatGPT-User, cũng như Disallow: / dưới User-agent: *.",
+        "Cài [Nurevo AEO (miễn phí)](https://wordpress.org/plugins/nurevo-webmcp/). Thiết lập crawler tìm kiếm AI của plugin thêm các dòng cho phép OAI-SearchBot và ChatGPT-User (cùng các crawler tìm kiếm của Claude và Perplexity) vào robots.txt ảo, đồng thời lặp lại các quy tắc sẵn có như /wp-admin/ trong các nhóm đó. Crawler huấn luyện như GPTBot mặc định được giữ nguyên, và bạn có thể cho phép hoặc chặn chúng trong màn hình quản trị.",
+        "Kiểm tra xem plugin bảo mật, tường lửa của hosting hay tính năng chống bot của CDN có đang chặn crawler của OpenAI hoặc lưu lượng từ nước ngoài không.",
+        "Trong cài đặt Nurevo AEO, chọn loại website (doanh nghiệp địa phương, cửa hàng online hoặc B2B/SaaS) và nhập thông tin doanh nghiệp (tên, địa chỉ, điện thoại, giờ mở cửa, dịch vụ). Khi dùng cùng Yoast SEO, Rank Math, All in One SEO hoặc Slim SEO, plugin bổ sung các thông tin còn thiếu vào dữ liệu có cấu trúc của chúng; từ bản 0.9.1 plugin cũng hoạt động với SEO SIMPLE PACK và VK All in One Expansion Unit mà không bị trùng markup.",
+        "Nhập các câu hỏi thường gặp và câu trả lời trong cài đặt, rồi đặt khối \"Nurevo FAQ\" vào trang cần hiển thị. Dữ liệu có cấu trúc FAQ chỉ được xuất bản trên trang hiển thị các câu hỏi đó.",
+        "Tệp /llms.txt được tạo tự động. Không có tuyên bố chính thức nào rằng ChatGPT dùng nó, nên hãy xem đây là lối vào các trang chính và bản tóm tắt thông tin của bạn.",
+        "Chạy các lệnh dưới đây để kiểm tra robots.txt, phản hồi và nhật ký truy cập."
+      ],
+      "code": "# 1) robots.txt có dòng nào cho crawler của OpenAI không?\ncurl -s https://example.com/robots.txt | grep -i -A3 \"OAI-SearchBot\\|ChatGPT-User\\|GPTBot\"\n\n# 2) Yêu cầu tự xưng là OAI-SearchBot có nhận mã 200 không? (chỉ kiểm tra chặn theo tên)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" \\\n  -A \"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot\" \\\n  https://example.com/\n\n# 3) Chúng có trong nhật ký truy cập không, và có bị lỗi không? (vị trí nhật ký tùy hosting)\ngrep -E \"OAI-SearchBot|ChatGPT-User\" access.log | awk '{print $9}' | sort | uniq -c",
+      "after": [
+        "Lệnh thứ hai chỉ cho biết bạn có chặn theo tên hay không; nó không kiểm tra quy tắc dựa trên IP. Nhật ký ở bước thứ ba cho thấy crawler có thực sự ghé không. Mã 403 hoặc 503 cho OAI-SearchBot nghĩa là có thứ gì đó đang chặn nó. ChatGPT-User xuất hiện trong nhật ký nghĩa là câu hỏi của ai đó đã khiến ChatGPT đọc trang."
+      ]
+    },
+    {
+      "heading": "Cách kiểm tra xem bạn có xuất hiện không",
+      "paragraphs": [
+        "Câu trả lời của ChatGPT thay đổi mỗi lần, vì vậy đừng bao giờ đánh giá chỉ từ một lần hỏi. Hãy kết hợp ba phương pháp."
+      ],
+      "table": {
+        "head": [
+          "Phương pháp",
+          "Cho thấy điều gì",
+          "Lưu ý"
+        ],
+        "rows": [
+          [
+            "Tự hỏi và ghi lại",
+            "Với câu hỏi không chứa tên bạn: bạn có được nhắc tên không, và URL của bạn có trong danh sách Nguồn không",
+            "Lặp lại cùng câu hỏi vào các ngày khác nhau. Ghi lại có dùng tìm kiếm không, trạng thái đăng nhập, gói và vị trí"
+          ],
+          [
+            "Công cụ phân tích (GA4 hoặc tương tự)",
+            "Lượt truy cập gắn utm_source=chatgpt.com và các trang đích",
+            "Trích dẫn không ai nhấp và những lần chỉ nhắc tên sẽ không hiện ra"
+          ],
+          [
+            "Nhật ký truy cập máy chủ",
+            "OAI-SearchBot và ChatGPT-User có ghé không, đọc trang nào, có lỗi không",
+            "Được đọc không đồng nghĩa với được dùng trong câu trả lời"
+          ]
+        ]
+      },
+      "after": [
+        "Dùng câu hỏi có chứa tên bạn (\"Nha khoa A mở cửa Chủ nhật mấy giờ?\") để kiểm tra thông tin trả về có đúng không, và đừng tính chúng vào tỷ lệ xuất hiện, vì tự nêu tên gần như chắc chắn khiến bạn xuất hiện. Phương pháp đầy đủ có trong [cách đo mức độ hiển thị trên AI](/guide/measure-ai-visibility).",
+        "Kiểm tra AI miễn phí của Nurevo (gói Free và Standard) và đo mức độ hiển thị AI của gói Pro (từ 99 USD mỗi tháng, beta) hiện đo trên Perplexity. ChatGPT sẽ được bổ sung khi cấu hình xong; hiện chưa đo, nên hãy ghi lại ChatGPT thủ công như trên. Trong nghiên cứu của Nurevo trên 62 doanh nghiệp địa phương, không có mối liên hệ giữa điểm AEO trên website và tần suất doanh nghiệp xuất hiện trên Perplexity ([chi tiết nghiên cứu](/guide/aeo-signals-ai-answers-study)). Hãy coi việc làm trên website là nền tảng để được đọc và được trả lời đúng."
+      ]
+    },
+    {
+      "heading": "Khi ChatGPT nói sai về doanh nghiệp của bạn",
+      "list": [
+        "Mở phần Nguồn của câu trả lời và xem nội dung sai đến từ trang nào.",
+        "Nếu đó là nội dung cũ trên chính website của bạn (địa chỉ cũ, giá năm ngoái), hãy sửa văn bản. Nếu trang cũ vẫn còn hoạt động, chuyển hướng nó sang trang hiện tại hoặc ghi rõ rằng nội dung đã lỗi thời.",
+        "Nếu nó đến từ trang so sánh, bản đồ hoặc cổng thông tin, hãy sửa theo quy trình của trang đó.",
+        "Nếu câu trả lời không có nguồn, có thể nó đến từ những gì mô hình đã học. Việc duy nhất bạn làm được là giữ website và danh bạ chính xác; không có thời hạn cố định để nó thay đổi.",
+        "Ghi lại ngày sửa và hỏi lại cùng câu hỏi sau khoảng thời gian cập nhật khoảng 24 giờ của OAI-SearchBot."
+      ],
+      "after": [
+        "Không có cách nào chỉnh sửa câu trả lời từ bên ngoài. Để xem danh sách theo từng nguyên nhân, hãy xem thêm [vì sao mức độ hiển thị trên AI giảm](/guide/ai-visibility-drop-causes)."
+      ]
+    },
+    {
+      "heading": "Danh sách kiểm tra",
+      "list": [
+        "robots.txt không chặn OAI-SearchBot hay ChatGPT-User (kể cả Disallow: / dưới User-agent: *)",
+        "Bạn đã quyết định về huấn luyện (GPTBot) tách biệt với tìm kiếm",
+        "Mọi nhóm có tên đều lặp lại các quy tắc như /wp-admin/",
+        "Không có tường lửa, CDN hay plugin bảo mật nào chặn crawler của OpenAI",
+        "OAI-SearchBot xuất hiện trong nhật ký truy cập mà không bị lỗi",
+        "Thông tin trả lời các câu hỏi có điều kiện (giờ mở cửa, khu vực, giá, dành cho ai, những gì bạn không làm) có trên trang dưới dạng văn bản",
+        "Các con số có ghi ngày",
+        "Tên, địa chỉ, điện thoại và giờ mở cửa khớp nhau trên website và các trang danh bạ bên ngoài",
+        "Bạn có một bộ câu hỏi cố định không chứa tên mình, hỏi lặp lại trong cùng điều kiện, ghi riêng việc được nhắc tên và được trích dẫn",
+        "Bạn theo dõi lượt truy cập gắn utm_source=chatgpt.com trong công cụ phân tích"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Tôi có thể trả tiền để xuất hiện trong câu trả lời của ChatGPT không?",
+      "a": "Chưa có cách trả tiền nào để được chọn làm nguồn được công bố. ChatGPT có hiển thị quảng cáo, nhưng OpenAI cho biết quảng cáo không ảnh hưởng đến câu trả lời."
+    },
+    {
+      "q": "Nếu cho phép OAI-SearchBot, tôi có xuất hiện trên ChatGPT không?",
+      "a": "Chưa chắc. Cho phép nó là điều kiện tiên quyết để có mặt trong kết quả tìm kiếm; ChatGPT quyết định trích dẫn trang nào và không công bố cách làm."
+    },
+    {
+      "q": "Nếu chặn GPTBot, tôi có biến mất khỏi tìm kiếm ChatGPT không?",
+      "a": "Theo OpenAI, thiết lập cho GPTBot (huấn luyện) và OAI-SearchBot (tìm kiếm) độc lập với nhau. Chặn GPTBot không ngăn bạn xuất hiện trong tìm kiếm, miễn là OAI-SearchBot được cho phép."
+    },
+    {
+      "q": "Đăng ký với Bing có giúp tôi lên ChatGPT không?",
+      "a": "OpenAI nêu Bing như một ví dụ về nhà cung cấp tìm kiếm, nhưng không nói gì về việc đăng ký Bing giúp xuất hiện trên ChatGPT. Dù vậy, Bing Webmaster Tools vẫn hữu ích để kiểm tra các trang của bạn đã được lập chỉ mục chưa."
+    },
+    {
+      "q": "Bao lâu thì thay đổi robots.txt có hiệu lực?",
+      "a": "OpenAI cho biết OAI-SearchBot cập nhật theo thay đổi trong khoảng 24 giờ. Sau đó bạn có xuất hiện trong câu trả lời hay không là chuyện khác và không có mốc thời gian cố định."
+    },
+    {
+      "q": "Làm sao nhận biết lượt truy cập từ ChatGPT?",
+      "a": "OpenAI cho biết liên kết trong kết quả tìm kiếm ChatGPT mang utm_source=chatgpt.com. Hãy tìm giá trị này, cùng các trang đích, trong GA4 hoặc công cụ phân tích của bạn."
+    },
+    {
+      "q": "Tệp llms.txt có giúp tôi xuất hiện trên ChatGPT không?",
+      "a": "Chúng tôi không tìm thấy tuyên bố chính thức nào rằng ChatGPT dùng llms.txt. Nếu bạn xuất bản tệp này, hãy xem nó như bản đồ các trang chính và bản tóm tắt thông tin của bạn. Xem [hướng dẫn llms.txt](/guide/llms-txt)."
+    }
+  ],
+  "relatedHeading": "Hướng dẫn liên quan",
+  "cta": {
+    "heading": "Kiểm tra xem ChatGPT có đọc được website của bạn không",
+    "body": "Kiểm tra miễn phí không cần đăng ký. Nhập URL để xem quyền truy cập của crawler AI, dữ liệu có cấu trúc và llms.txt. Trên WordPress, plugin miễn phí cho phép OAI-SearchBot và ChatGPT-User, đồng thời xuất bản thông tin doanh nghiệp của bạn dưới dạng dữ liệu có cấu trúc từ một nơi duy nhất.",
+    "label": "Chạy kiểm tra mức sẵn sàng cho AI miễn phí",
+    "href": "/check",
+    "secondary": {
+      "label": "Dùng thử plugin WordPress miễn phí",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT là nhãn hiệu của OpenAI. Bing và Copilot là nhãn hiệu của Microsoft Corporation, Google và YouTube của Google LLC, Perplexity của Perplexity AI và Ahrefs của Ahrefs Pte. Ltd. Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit, WooCommerce và WordPress là nhãn hiệu hoặc nhãn hiệu đã đăng ký của các chủ sở hữu tương ứng. Nurevo không liên kết với và không được bất kỳ công ty nào trong số này bảo trợ."
 }

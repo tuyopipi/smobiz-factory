@@ -1,21 +1,423 @@
 {
-"title": "如何出现在 ChatGPT（及其他 AI 回答）中 | Nurevo",
-"description": "让 AI 读懂并引用您业务的六个步骤：服务器端事实、爬虫访问、llms.txt、清晰的回答、一致的信息和效果测量。",
-"h1": "如何出现在 ChatGPT（及其他 AI 回答）中",
-"lead": "当有人问 ChatGPT、Perplexity 或 Google 的 AI“我附近 / 适合 Y 的最好的 X 是哪家”时，AI 会给出一个简短名单。进入这个名单，就是 AEO 的目标。下面一步步说明怎么做。",
-"sections": [
-{"heading": "1. 先确保 AI 能读到您", "paragraphs": ["AI 爬虫读取服务器渲染的 HTML，通常不执行 JavaScript。如果您的关键信息通过 JS 加载，AI 就永远看不到。请把业务信息作为服务器端的 schema.org 数据输出。[WordPress 的 AEO](/guide/aeo-wordpress)"]},
-{"heading": "2. 允许 AI 爬虫访问", "paragraphs": ["检查 robots.txt 是否真的允许 GPTBot、OAI-SearchBot、ChatGPT-User、ClaudeBot、PerplexityBot 和 Google-Extended。许多网站默认屏蔽了它们却毫不知情。"]},
-{"heading": "3. 添加 llms.txt", "paragraphs": ["给 AI 一份简短的网站地图，以及您希望被引用的事实。[什么是 llms.txt？](/guide/llms-txt)"]},
-{"heading": "4. 回答人们真正会问 AI 的问题", "paragraphs": ["针对真实问题（“[地点] 最好的 [服务]”“周日营业吗”）写出简短、基于事实、标题清楚的回答。AI 会摘取清晰、易于提取的陈述。带 FAQ schema 的常见问题板块会有帮助。"]},
-{"heading": "5. 保持一致，并在其他地方被提及", "paragraphs": ["AI 信任在网上信息一致、并被他人提及的来源——目录网站、论坛、评价。请让名称、地址和营业时间在各处保持完全一致。"]},
-{"heading": "6. 进行测量", "paragraphs": ["向各个 AI 引擎提出您的目标问题，看看自己是否出现，并持续跟踪。这种前后对比才是 AEO 生效的真正证据。"]}
-],
-"faqs": [
-{"q": "可以付费出现在 ChatGPT 的回答里吗？", "a": "不可以。自然引用要靠可读性和信任赢得，而不是广告（就目前而言）。"},
-{"q": "多久才会出现？", "a": "取决于各个引擎以及它们重新抓取的频率。能被读懂是前提。"},
-{"q": "在 Google 上排名靠前，就会出现在 AI 中吗？", "a": "不一定。两者有重叠，但 AI 需要上述结构和信号。[AEO、SEO 与 GEO](/guide/aeo-vs-seo-vs-geo)"}
-],
-"relatedHeading": "相关指南",
-"cta": {"heading": "检查您是否出现在 AI 的回答中", "body": "无需注册。", "label": "免费检测", "href": "/check"}
+  "title": "如何出现在 ChatGPT 中：搜索、爬虫与检查方法 | Nurevo",
+  "description": "ChatGPT 提及商家的两种方式，OAI-SearchBot、ChatGPT-User 与 GPTBot 的区别，各类商家应写明的信息、WordPress 步骤与检查方法。",
+  "h1": "如何出现在 ChatGPT 中：搜索的工作方式、爬虫与检查方法",
+  "lead": "ChatGPT 提及一家商家有两种方式：依据模型学到的内容，或依据实时网络搜索。如果希望新信息或本地商家出现在回答中，关键在于搜索这条路径。要做的事有三项：(1) 确认没有屏蔽 ChatGPT 搜索的爬虫 OAI-SearchBot，以及在有人提问时读取页面的 ChatGPT-User；(2) 用纯文本在网页上写明能回答问题的事实，并与其他平台上的商家信息保持一致；(3) 反复提出不含自家名称的问题，记录是否被提及、是否被引用。",
+  "intro": [
+    "撰写于 2026 年 12 月 7 日（日本时间）。本文取代 2026 年 10 月的六步简版，是在阅读 13 篇排名靠前的文章和 OpenAI 官方文档后重写的。Perplexity 请参阅[Perplexity 如何引用网站](/guide/perplexity-citations)，Google 的 AI Overviews 请参阅[如何在 AI Overviews 中被引用](/guide/google-ai-overviews-citations)，Gemini 和 Claude 请参阅[Gemini 与 Claude 的引用](/guide/gemini-claude-citations)。",
+    "AI 的回答会随日期、措辞、用户是否登录以及所在地点而变化。这些步骤能让 ChatGPT 读到你的信息并正确回答与你相关的问题，但无法保证你一定出现，也无法保证出现的位置。"
+  ],
+  "sections": [
+    {
+      "heading": "ChatGPT 回答商家相关问题的两种方式",
+      "paragraphs": [
+        "ChatGPT 要么不搜索、直接依据模型学到的内容回答，要么搜索网络、依据读到的页面回答。OpenAI 帮助中心表示，当问题可能需要网络信息时，ChatGPT 会自动搜索，用户也可以主动选择搜索（[OpenAI: ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search)）。"
+      ],
+      "table": {
+        "head": [
+          "",
+          "依据学到的内容回答",
+          "依据网络搜索回答"
+        ],
+        "rows": [
+          [
+            "时效性",
+            "截至模型训练时；新价格或搬迁信息不会包含在内",
+            "搜索时的页面内容"
+          ],
+          [
+            "来源链接",
+            "无",
+            "文中引用，以及回答下方的来源列表"
+          ],
+          [
+            "涉及的爬虫",
+            "GPTBot（训练）",
+            "OAI-SearchBot（搜索）、ChatGPT-User（按需读取）"
+          ],
+          [
+            "你能做什么",
+            "无法直接干预；保持网站和商家信息准确",
+            "不屏蔽爬虫；在网页上写明能回答问题的事实"
+          ],
+          [
+            "典型问题",
+            "知名企业、常识",
+            "“[城市]周六营业的牙科诊所”“目前的价格”、比较类问题"
+          ]
+        ]
+      },
+      "after": [
+        "本地店铺和中小企业在模型学到的内容中往往几乎没有存在感，因此被提及时大多是通过搜索。本指南重点介绍搜索这条路径。"
+      ]
+    },
+    {
+      "heading": "OpenAI 公开了什么，没有公开什么",
+      "paragraphs": [
+        "一些排名靠前的文章介绍了“ChatGPT 的排名因素”，但 OpenAI 并未公开其选择来源的方式。本指南只把 OpenAI 自己文档中写明的内容当作事实。"
+      ],
+      "table": {
+        "head": [
+          "主题",
+          "有文档说明？",
+          "内容"
+        ],
+        "rows": [
+          [
+            "搜索用爬虫",
+            "有",
+            "在 robots.txt 中禁止 OAI-SearchBot 的网站不会显示在 ChatGPT 搜索的回答中；更改约 24 小时后生效（[OpenAI: overview of crawlers](https://developers.openai.com/api/docs/bots)）"
+          ],
+          [
+            "训练与搜索",
+            "有",
+            "GPTBot（训练）与 OAI-SearchBot（搜索）的设置相互独立；可以拒绝训练，同时仍出现在搜索中"
+          ],
+          [
+            "ChatGPT-User",
+            "有",
+            "根据用户的操作读取页面；robots.txt 规则可能不适用；不用于决定是否纳入搜索"
+          ],
+          [
+            "搜索服务提供商",
+            "部分",
+            "ChatGPT 可能会与 Bing 等第三方搜索服务提供商共享已去除身份关联的搜索查询（[ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search)）。并未说明 Bing 是唯一的提供商"
+          ],
+          [
+            "位置",
+            "有",
+            "根据 IP 地址推断的大致位置可能会提供给搜索服务提供商，因此“附近”类问题的回答会因地点而异"
+          ],
+          [
+            "识别来自 ChatGPT 的访问",
+            "有",
+            "ChatGPT 搜索结果中的链接带有 utm_source=chatgpt.com（[OpenAI: publishers and developers FAQ](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq)）"
+          ],
+          [
+            "广告与回答",
+            "有",
+            "OpenAI 表示广告不会影响 ChatGPT 的回答（[OpenAI: our approach to advertising](https://openai.com/index/our-approach-to-advertising-and-expanding-access/)）"
+          ],
+          [
+            "如何选择来源、选多少、按什么顺序",
+            "无",
+            "未公开"
+          ],
+          [
+            "地图和地点数据的来源",
+            "未找到",
+            "我们阅读的文档中没有说明使用了哪些地图或地点数据"
+          ],
+          [
+            "是否使用 llms.txt 或 schema",
+            "未找到",
+            "我们没有找到 ChatGPT 用它们来选择来源的官方说明"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "排名靠前的文章中的常见说法及其证据强度",
+      "paragraphs": [
+        "我们阅读了在“如何出现在 ChatGPT 中”等搜索中排名靠前的 6 篇日文文章和 7 篇英文文章。几乎所有文章都认同三点：先给出答案、不屏蔽爬虫、争取在其他网站上被提及。但大多数数字要么没有附来源链接，要么出自发布者自己的调研。"
+      ],
+      "table": {
+        "head": [
+          "常见说法",
+          "证据",
+          "本指南的处理方式"
+        ],
+        "rows": [
+          [
+            "“87% 的引用与 Bing 前 20 名一致”",
+            "多篇文章提到某调研公司，但都没有链接原始资料；我们无法核实",
+            "不采用"
+          ],
+          [
+            "“注册 Bing Webmaster Tools 就能出现”",
+            "OpenAI 把 Bing 列为提供商的一个例子；没有任何证据表明注册会带来出现",
+            "推荐用于检查收录情况（没有坏处）"
+          ],
+          [
+            "“YouTube 上的提及最重要”",
+            "在 Ahrefs 对约 75,000 个品牌的研究中，YouTube 提及的相关性最强（[Ahrefs](https://ahrefs.com/blog/how-to-rank-on-chatgpt)）。这是相关性，不能证明因果",
+            "视为站外提及的一个例子"
+          ],
+          [
+            "“越新的页面越容易被引用”",
+            "Ahrefs 发现被 AI 引用的页面往往比搜索结果更新。但这并不表明只改日期就有用",
+            "事实变化时更新正文和日期"
+          ],
+          [
+            "“同一个问题会得到同一个回答”",
+            "Ahrefs 引用的 SparkToro 研究：得到相同品牌列表的概率不到百分之一",
+            "绝不凭一次结果下结论"
+          ],
+          [
+            "“3 到 6 个月见效”",
+            "无来源",
+            "不采用"
+          ],
+          [
+            "“FAQ schema 能增加引用”",
+            "OpenAI 没有相关说明",
+            "视为对页面上已有问答的补充"
+          ]
+        ]
+      },
+      "after": [
+        "这 13 篇文章中，只有少数区分了 OAI-SearchBot、ChatGPT-User 和 GPTBot；没有一篇提到 utm_source=chatgpt.com；只有一篇给出了 WordPress 步骤；没有一篇提供美国以外本地商家的步骤。本指南接下来重点弥补这些空白。"
+      ]
+    },
+    {
+      "heading": "OpenAI 的爬虫：屏蔽每一个会带来什么",
+      "paragraphs": [
+        "OpenAI 列出了用途各不相同的爬虫。常见错误有两种：想出现却屏蔽了搜索爬虫；只想拒绝训练，却连搜索一起屏蔽了。"
+      ],
+      "table": {
+        "head": [
+          "爬虫",
+          "用途",
+          "屏蔽后"
+        ],
+        "rows": [
+          [
+            "OAI-SearchBot",
+            "为 ChatGPT 搜索结果收集页面",
+            "你不会显示在 ChatGPT 搜索的回答中"
+          ],
+          [
+            "ChatGPT-User",
+            "在用户提问或分享链接时读取页面",
+            "ChatGPT 无法当场读取页面；robots.txt 可能不适用，如需屏蔽请使用防火墙规则"
+          ],
+          [
+            "GPTBot",
+            "为模型训练收集页面",
+            "你的内容不会用于今后的训练；搜索结果不受影响"
+          ],
+          [
+            "OAI-AdsBot",
+            "检查作为广告提交的页面",
+            "只影响广告审核；与普通回答无关"
+          ]
+        ]
+      },
+      "code": "# 出现在 ChatGPT 搜索中，但不让内容用于训练\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: GPTBot\nDisallow: /\n\n# 如果也允许训练，请删除 GPTBot 组或改为 Allow: /。\n# 爬虫找到写有自己名称的组后会忽略 \"User-agent: *\"，\n# 因此请在每个命名组中重复 /wp-admin/ 等规则。",
+      "after": [
+        "即使 robots.txt 正确，主机或 CDN 的机器人防护、安全插件或按国家/地区的访问限制也可能先一步拒绝请求。robots.txt 的完整说明请参阅[面向 AI 爬虫的 robots.txt](/guide/robots-txt-ai-crawlers)。"
+      ]
+    },
+    {
+      "heading": "被提及和被引用是两回事",
+      "paragraphs": [
+        "你可以通过两种方式出现在 ChatGPT 的回答中：名称出现在回答正文里（推荐），或页面出现在回答的来源中（引用）。两者常常只出现其一。"
+      ],
+      "table": {
+        "head": [
+          "",
+          "被提及（推荐）",
+          "被引用（来源）"
+        ],
+        "rows": [
+          [
+            "示例",
+            "“[城市]周六营业的牙科诊所有：A 牙科、B 牙科……”",
+            "回答中附上指向你页面的链接作为依据"
+          ],
+          [
+            "依据什么",
+            "你的网站，加上其他网站对你的描述：比较网站、地图、评价、文章",
+            "你自己页面上的文字"
+          ],
+          [
+            "从哪里着手",
+            "让各平台上的商家信息保持一致；在比较和盘点类文章中被正确列出",
+            "在页面上用文字写明能回答问题的事实"
+          ],
+          [
+            "如何衡量",
+            "回答正文中有没有你的名称？",
+            "来源列表中有没有你的 URL？带 utm_source=chatgpt.com 的访问"
+          ]
+        ]
+      },
+      "after": [
+        "如何修正其他平台上的商家信息，请参阅[修正商家信息](/guide/fix-business-listings-ai-search)。Bing 的商家信息请参阅 [Bing Places](/guide/bing-places-ai-search)，但由于 OpenAI 没有说明 ChatGPT 使用哪些地点数据，没人能保证在那里登记就能让你出现在 ChatGPT 中。"
+      ]
+    },
+    {
+      "heading": "按商家类型，网页上应写明的事实",
+      "paragraphs": [
+        "向 ChatGPT 提出的问题通常带有条件：“有停车位”“周六”“面向企业”“X 美元以内”。如果你的网页没有写明能判断你是否满足条件的事实，回答就没有可用的依据。"
+      ],
+      "table": {
+        "head": [
+          "商家类型",
+          "示例问题",
+          "页面上应写明的事实"
+        ],
+        "rows": [
+          [
+            "本地商家（牙科、美发店、餐厅、诊所）",
+            "“[车站]附近周日能预约的美发店？”",
+            "地址和最近车站、每天的营业时间、预约方式、常见价格、停车、不提供的服务"
+          ],
+          [
+            "专业事务所",
+            "“[城市]周六可以接待的遗产继承律师？”",
+            "受理业务、服务区域、咨询费、接待日期和时间、线上会面"
+          ],
+          [
+            "网店",
+            "“包邮且明天能到的[商品]？”",
+            "每件商品的价格、库存、运费、配送时间和退货条件"
+          ],
+          [
+            "B2B 和 SaaS",
+            "“适合 50 人公司的工时管理软件？”",
+            "目标规模和行业、价格表、集成、案例、解约条件"
+          ],
+          [
+            "网站制作公司",
+            "“谁能为 WordPress 网站做 AI 搜索优化？”",
+            "服务内容和价格、服务区域、案例、合同条件"
+          ]
+        ]
+      },
+      "after": [
+        "基本做法：在标题下的第一两句话中给出答案；为数字标注日期（“2026 年 12 月的价格”）；不要只把事实放在图片或 PDF 中；每个页面只聚焦少数几个问题。按商家类型的分步指南见[指南索引](/guide)。"
+      ]
+    },
+    {
+      "heading": "网店与广告",
+      "paragraphs": [
+        "OpenAI 的商家页面表示，ChatGPT 中的购物功能已向美国用户开放；如果 ChatGPT 已经在抓取你的网站，则不需要商品 Feed（[ChatGPT merchants](https://chatgpt.com/merchants/)）。网店目前能做什么、Feed 是什么样子，请参阅 [ChatGPT 购物与商品 Feed](/guide/chatgpt-shopping-product-feed)。",
+        "ChatGPT 现已在多个国家向 Free 和 Go 用户展示广告。OpenAI 表示广告不会影响 ChatGPT 的回答（[OpenAI](https://openai.com/index/our-approach-to-advertising-and-expanding-access/)）。请把投放广告和在回答中被提及或引用视为两件不同的事；两者的区别请参阅 [AI 搜索广告与 AEO](/guide/ai-search-ads-vs-aeo)。"
+      ]
+    },
+    {
+      "heading": "在 WordPress 上的步骤",
+      "paragraphs": [
+        "如果网站根目录下没有 robots.txt 文件，WordPress 会自动生成一个（虚拟 robots.txt）。插件添加的规则会写入这个虚拟文件，因此服务器上的实体 robots.txt 会覆盖它们。"
+      ],
+      "list": [
+        "在浏览器中打开 https://your-domain/robots.txt，查找屏蔽 OAI-SearchBot 或 ChatGPT-User 的行，以及 User-agent: * 下的 Disallow: /。",
+        "安装 [Nurevo AEO（免费）](https://wordpress.org/plugins/nurevo-webmcp/)。它的 AI 搜索爬虫设置会在虚拟 robots.txt 中添加允许 OAI-SearchBot 和 ChatGPT-User（以及 Claude 和 Perplexity 的搜索爬虫）的行，并在这些组中重复你已有的 /wp-admin/ 等规则。GPTBot 等训练爬虫默认保持原样，你可以在管理界面中允许或屏蔽它们。",
+        "确认安全插件、主机的防火墙或 CDN 的机器人防护没有屏蔽 OpenAI 的爬虫或来自海外的访问。",
+        "在 Nurevo AEO 的设置中选择网站类型（本地商家、网店或 B2B/SaaS），并填写商家信息（名称、地址、电话、营业时间、服务）。与 Yoast SEO、Rank Math、All in One SEO 或 Slim SEO 一起使用时，它会把缺少的信息补充到这些插件的结构化数据中；从 0.9.1 起，也可与 SEO SIMPLE PACK 和 VK All in One Expansion Unit 配合使用，不会产生重复标记。",
+        "在设置中填写常见问题和答案，并把“Nurevo FAQ”区块放到要显示它们的页面上。FAQ 结构化数据只会在显示这些问题的页面上输出。",
+        "会自动生成 /llms.txt 文件。目前没有 ChatGPT 使用它的官方说明，请把它当作通往主要页面的入口和商家信息的摘要。",
+        "运行下面的命令，检查 robots.txt、服务器响应和访问日志。"
+      ],
+      "code": "# 1) robots.txt 中有没有针对 OpenAI 爬虫的行？\ncurl -s https://example.com/robots.txt | grep -i -A3 \"OAI-SearchBot\\|ChatGPT-User\\|GPTBot\"\n\n# 2) 自称 OAI-SearchBot 的请求能否得到 200？（只检查按名称屏蔽）\ncurl -s -o /dev/null -w \"%{http_code}\\n\" \\\n  -A \"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot\" \\\n  https://example.com/\n\n# 3) 访问日志中有没有它们，是否出现错误？（日志位置因主机而异）\ngrep -E \"OAI-SearchBot|ChatGPT-User\" access.log | awk '{print $9}' | sort | uniq -c",
+      "after": [
+        "第二条命令只能看出是否按名称屏蔽，无法测试基于 IP 的规则。第三步的日志能看出爬虫是否真的来访。如果 OAI-SearchBot 收到 403 或 503，说明有东西在屏蔽它。日志中出现 ChatGPT-User，说明有人的提问让 ChatGPT 读取了该页面。"
+      ]
+    },
+    {
+      "heading": "如何检查自己是否出现",
+      "paragraphs": [
+        "ChatGPT 的回答每次都会变化，绝不能凭一次结果下结论。请结合以下三种方法。"
+      ],
+      "table": {
+        "head": [
+          "方法",
+          "能看出什么",
+          "注意事项"
+        ],
+        "rows": [
+          [
+            "手动提问并记录",
+            "对于不含你名称的问题：是否被提及，你的 URL 是否在来源列表中",
+            "在不同日期重复同一问题。记录是否使用了搜索、是否登录、套餐和所在地"
+          ],
+          [
+            "数据分析（GA4 等）",
+            "带 utm_source=chatgpt.com 标记的访问及其着陆页",
+            "没人点击的引用和只提到名称的情况不会显示"
+          ],
+          [
+            "服务器访问日志",
+            "OAI-SearchBot 和 ChatGPT-User 是否来访、读取了哪些页面、是否有错误",
+            "被读取不等于被用于回答"
+          ]
+        ]
+      },
+      "after": [
+        "用包含你名称的问题（“A 牙科周日的营业时间是？”）来检查事实是否被正确返回，但不要把它们计入出现率，因为提到自己的名称几乎必然会出现。完整方法请参阅[如何衡量 AI 可见度](/guide/measure-ai-visibility)。",
+        "Nurevo 的免费 AI 检查（Free 和 Standard 套餐）和 Pro 的 AI 可见度测量（每月 99 美元起，测试版）目前测量的是 Perplexity。ChatGPT 将在配置完成后加入；目前尚未测量，请按上文方法手动记录 ChatGPT。在 Nurevo 对 62 家本地商家的研究中，网站的 AEO 分数与商家在 Perplexity 中出现的频率之间没有关联（[研究详情](/guide/aeo-signals-ai-answers-study)）。请把网站上的工作视为让 AI 能读到信息并正确回答的基础。"
+      ]
+    },
+    {
+      "heading": "ChatGPT 把你的商家信息说错时",
+      "list": [
+        "打开回答的来源，查看错误说法出自哪个页面。",
+        "如果是你自己网站上的旧信息（旧地址、去年的价格），请修改正文。如果旧页面仍然在线，请将其重定向到当前页面，或清楚标明已过时。",
+        "如果出自比较网站、地图或门户网站，请通过该网站的流程进行修正。",
+        "如果回答没有来源，可能来自模型学到的内容。你能做的只有保持网站和商家信息准确；何时改变并没有固定时间。",
+        "记下修正的日期，并在 OAI-SearchBot 约 24 小时的更新周期过后再次提出同一问题。"
+      ],
+      "after": [
+        "无法从外部编辑回答。按原因分类的清单请另见[AI 可见度下降的原因](/guide/ai-visibility-drop-causes)。"
+      ]
+    },
+    {
+      "heading": "检查清单",
+      "list": [
+        "robots.txt 没有屏蔽 OAI-SearchBot 或 ChatGPT-User（包括 User-agent: * 下的 Disallow: /）",
+        "训练（GPTBot）与搜索分开做了决定",
+        "每个命名组中也重复了 /wp-admin/ 等规则",
+        "没有防火墙、CDN 或安全插件屏蔽 OpenAI 的爬虫",
+        "OAI-SearchBot 出现在访问日志中且没有错误",
+        "能回答带条件问题的事实（营业时间、区域、价格、面向谁、不提供什么）以文字形式写在页面上",
+        "数字标注了日期",
+        "名称、地址、电话和营业时间在你的网站和外部商家信息中一致",
+        "准备了一组不含你名称的固定问题，在相同条件下反复提问，并分别记录被提及和被引用",
+        "在数据分析中关注带 utm_source=chatgpt.com 标记的访问"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "可以付费出现在 ChatGPT 的回答中吗？",
+      "a": "目前没有公开任何付费被选为来源的方式。ChatGPT 确实会展示广告，但 OpenAI 表示广告不会影响其回答。"
+    },
+    {
+      "q": "允许 OAI-SearchBot 后就会出现在 ChatGPT 中吗？",
+      "a": "不一定。允许它是出现在搜索结果中的前提；引用哪些页面由 ChatGPT 决定，其方式并未公开。"
+    },
+    {
+      "q": "屏蔽 GPTBot 会让我从 ChatGPT 搜索中消失吗？",
+      "a": "根据 OpenAI 的说明，GPTBot（训练）与 OAI-SearchBot（搜索）的设置相互独立。只要允许 OAI-SearchBot，屏蔽 GPTBot 不会妨碍你出现在搜索中。"
+    },
+    {
+      "q": "在 Bing 注册能让我出现在 ChatGPT 中吗？",
+      "a": "OpenAI 把 Bing 列为搜索服务提供商的一个例子，但没有说在 Bing 注册会带来在 ChatGPT 中出现。不过，Bing Webmaster Tools 仍可用于检查页面是否已被收录。"
+    },
+    {
+      "q": "修改 robots.txt 后多久生效？",
+      "a": "OpenAI 表示 OAI-SearchBot 会在约 24 小时内适应更改。之后能否出现在回答中是另一回事，没有固定时间。"
+    },
+    {
+      "q": "如何识别来自 ChatGPT 的访问？",
+      "a": "OpenAI 表示 ChatGPT 搜索结果中的链接带有 utm_source=chatgpt.com。请在 GA4 或你的数据分析工具中查找这个值以及对应的着陆页。"
+    },
+    {
+      "q": "llms.txt 文件有助于出现在 ChatGPT 中吗？",
+      "a": "我们没有找到 ChatGPT 使用 llms.txt 的官方说明。如果发布，请把它当作主要页面的地图和商家信息的摘要。请参阅 [llms.txt 指南](/guide/llms-txt)。"
+    }
+  ],
+  "relatedHeading": "相关指南",
+  "cta": {
+    "heading": "检查 ChatGPT 能否读取你的网站",
+    "body": "免费检查无需注册。输入 URL 即可查看 AI 爬虫访问情况、结构化数据和 llms.txt。在 WordPress 上，免费插件可允许 OAI-SearchBot 和 ChatGPT-User，并在一处统一把商家信息发布为结构化数据。",
+    "label": "免费进行 AI 就绪度检查",
+    "href": "/check",
+    "secondary": {
+      "label": "试用免费 WordPress 插件",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT 是 OpenAI 的商标。Bing 和 Copilot 是 Microsoft Corporation 的商标，Google 和 YouTube 是 Google LLC 的商标，Perplexity 是 Perplexity AI 的商标，Ahrefs 是 Ahrefs Pte. Ltd. 的商标。Yoast SEO、Rank Math、All in One SEO、Slim SEO、SEO SIMPLE PACK、VK All in One Expansion Unit、WooCommerce 和 WordPress 是其各自所有者的商标或注册商标。Nurevo 与上述公司均无关联，也未获得其认可。"
 }

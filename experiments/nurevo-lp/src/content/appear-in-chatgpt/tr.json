@@ -1,21 +1,423 @@
 {
-"title": "ChatGPT'de (ve diğer yapay zekâ yanıtlarında) görünme | Nurevo",
-"description": "Yapay zekânın işletmenizi okuyup kaynak göstermesi için altı adım: sunucu tarafı bilgiler, tarayıcı erişimi, llms.txt, net yanıtlar, tutarlılık ve ölçüm.",
-"h1": "ChatGPT'de (ve diğer yapay zekâ yanıtlarında) nasıl görünürsünüz",
-"lead": "Biri ChatGPT'ye, Perplexity'ye veya Google'ın yapay zekâsına “yakınımdaki / Y için en iyi X hangisi” diye sorduğunda, yapay zekâ kısa bir liste verir. O listeye girmek AEO'nun hedefidir. İşte adım adım nasıl yapılacağı.",
-"sections": [
-{"heading": "1. Yapay zekânın sizi okuyabildiğinden emin olun", "paragraphs": ["Yapay zekâ tarayıcıları sunucuda üretilmiş HTML'i okur ve genellikle JavaScript çalıştırmaz. Önemli bilgileriniz JS ile yükleniyorsa yapay zekâ onları asla görmez. İşletme bilgilerinizi sunucu tarafında schema.org verisi olarak yayımlayın. [WordPress için AEO](/guide/aeo-wordpress)"]},
-{"heading": "2. Yapay zekâ tarayıcılarına izin verin", "paragraphs": ["robots.txt dosyanızın GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot ve Google-Extended'e gerçekten izin verdiğini kontrol edin. Birçok site farkında olmadan onları varsayılan olarak engeller."]},
-{"heading": "3. Bir llms.txt ekleyin", "paragraphs": ["Yapay zekâya sitenizin kısa bir haritasını ve alıntılanmasını istediğiniz bilgileri verin. [llms.txt nedir?](/guide/llms-txt)"]},
-{"heading": "4. İnsanların yapay zekâya gerçekten sorduğu soruları yanıtlayın", "paragraphs": ["Gerçek sorulara (“[yer] en iyi [hizmet]”, “pazar günleri açık mısınız?”) kısa, olgusal ve iyi başlıklandırılmış yanıtlar yazın. Yapay zekâ net ve kolayca alıntılanabilen ifadeleri alır. FAQ schema'lı bir SSS bölümü işe yarar."]},
-{"heading": "5. Tutarlı olun ve başka yerlerde anılın", "paragraphs": ["Yapay zekâ, web genelinde tutarlı olan ve başkalarınca anılan kaynaklara güvenir – rehberler, forumlar, yorumlar. Adınızı, adresinizi ve çalışma saatlerinizi her yerde aynı tutun."]},
-{"heading": "6. Ölçün", "paragraphs": ["Hedef sorularınızı yapay zekâ motorlarına sorun ve görünüp görünmediğinize bakın – sonra zaman içinde takip edin. Bu önce/sonra karşılaştırması, AEO'nun işe yaradığının gerçek kanıtıdır."]}
-],
-"faqs": [
-{"q": "ChatGPT'nin yanıtında görünmek için ödeme yapabilir miyim?", "a": "Hayır. Organik kaynak gösterilme reklamla değil, okunabilirlik ve güvenle kazanılır (bugün itibarıyla)."},
-{"q": "Görünmem ne kadar sürer?", "a": "Motora ve siteleri ne sıklıkla yeniden taradığına göre değişir. Okunabilir olmak ön koşuldur."},
-{"q": "Google'da üst sıralardaysam yapay zekâda da görünür müyüm?", "a": "Şart değil. Kısmen örtüşürler, ama yapay zekâ yukarıdaki yapıya ve sinyallere ihtiyaç duyar. [AEO, SEO ve GEO](/guide/aeo-vs-seo-vs-geo)"}
-],
-"relatedHeading": "İlgili rehberler",
-"cta": {"heading": "Yapay zekâ yanıtlarında görünüp görünmediğinizi kontrol edin", "body": "Kayıt gerekmez.", "label": "Ücretsiz kontrol edin", "href": "/check"}
+  "title": "ChatGPT'de Görünmek: Arama, Tarayıcılar ve Kontrol | Nurevo",
+  "description": "ChatGPT'nin bir işletmeyi anmasının iki yolu, OAI-SearchBot, ChatGPT-User ve GPTBot farkı, işletme türüne göre yazılacak bilgiler, WordPress adımları ve kontrol.",
+  "h1": "ChatGPT'de nasıl görünürsünüz: aramanın işleyişi, tarayıcılar ve kontrol yöntemi",
+  "lead": "ChatGPT bir işletmeyi iki yoldan biriyle anar: modelin öğrendiklerinden ya da canlı bir web aramasından. Yeni bilgilerin veya yerel bir işletmenin görünmesini istiyorsanız önemli olan yol aramadır. Yapılacaklar: (1) ChatGPT aramasının tarayıcısı OAI-SearchBot'u ve biri soru sorduğunda sayfaları okuyan ChatGPT-User'ı engellemediğinizden emin olun; (2) soruları yanıtlayan bilgileri sayfalarınızda düz metin olarak yazın ve başka yerlerdeki kayıtlarınızla tutarlı tutun; (3) adınızı içermeyen soruları tekrar tekrar sorun ve adınızın geçip geçmediğini, kaynak olarak gösterilip gösterilmediğinizi kaydedin.",
+  "intro": [
+    "7 Aralık 2026'da (JST) yazıldı. Ekim 2026'daki kısa, altı adımlık sürümün yerini alır; üst sıralardaki 13 makale ve OpenAI'ın kendi belgeleri okunarak yeniden yazıldı. Perplexity [Perplexity'nin web sitelerini nasıl kaynak gösterdiği](/guide/perplexity-citations) rehberinde, Google'ın AI Overviews özelliği [AI Overviews'ta kaynak gösterilmek](/guide/google-ai-overviews-citations) rehberinde, Gemini ve Claude ise [Gemini ve Claude'da kaynak gösterilmek](/guide/gemini-claude-citations) rehberinde ele alınıyor.",
+    "Yapay zekâ yanıtları güne, soru ifadesine, kullanıcının oturum açıp açmadığına ve nerede olduğuna göre değişir. Bu adımlar ChatGPT'nin bilgilerinizi okuyabilmesini ve sizin hakkınızda doğru yanıt verebilmesini sağlar; görünüp görünmeyeceğinizi ya da nerede görüneceğinizi garanti edemez."
+  ],
+  "sections": [
+    {
+      "heading": "ChatGPT'nin bir işletme hakkında yanıt vermesinin iki yolu",
+      "paragraphs": [
+        "ChatGPT ya arama yapmadan modelin öğrendiklerinden yanıt verir ya da web'de arama yapıp okuduğu sayfalardan yanıt verir. OpenAI'ın yardım merkezine göre ChatGPT, bir soru web'deki bilgilerden yararlanabilecekse otomatik olarak arama yapar; kullanıcılar da aramayı kendileri seçebilir ([OpenAI: ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search))."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Öğrendiklerinden yanıt",
+          "Web aramasından yanıt"
+        ],
+        "rows": [
+          [
+            "Ne kadar güncel",
+            "Modelin eğitildiği zamana kadar; yeni fiyatlar veya taşınma yer almaz",
+            "Sayfaların arama anındaki hâli"
+          ],
+          [
+            "Kaynak bağlantıları",
+            "Yok",
+            "Metin içi kaynaklar ve yanıtın altında bir Kaynaklar listesi"
+          ],
+          [
+            "İlgili tarayıcılar",
+            "GPTBot (eğitim)",
+            "OAI-SearchBot (arama), ChatGPT-User (istek üzerine sayfa getirir)"
+          ],
+          [
+            "Sizin yapabilecekleriniz",
+            "Doğrudan bir şey yok; sitenizi ve kayıtlarınızı doğru tutun",
+            "Tarayıcıları engellemeyin; yanıt veren bilgileri sayfalarınızda yazın"
+          ],
+          [
+            "Tipik sorular",
+            "Tanınmış şirketler, genel bilgi",
+            "\"[ilçe]'de cumartesi açık diş hekimi\", \"güncel fiyat\", karşılaştırmalar"
+          ]
+        ]
+      },
+      "after": [
+        "Yerel dükkânlar ve küçük şirketler modelin öğrendiklerinde çoğu zaman pek yer almaz; bu yüzden adları geçtiğinde bu çoğunlukla arama sayesinde olur. Bu rehber arama yoluna odaklanır."
+      ]
+    },
+    {
+      "heading": "OpenAI'ın belgelediği ve belgelemediği şeyler",
+      "paragraphs": [
+        "Üst sıralardaki bazı makaleler \"ChatGPT'nin sıralama faktörleri\"nden söz ediyor, ancak OpenAI kaynakları nasıl seçtiğini yayımlamıyor. Bu rehber yalnızca OpenAI'ın kendi belgelerinde yazanları olgu olarak kabul eder."
+      ],
+      "table": {
+        "head": [
+          "Konu",
+          "Belgelenmiş mi?",
+          "Ne diyor"
+        ],
+        "rows": [
+          [
+            "Arama tarayıcısı",
+            "Evet",
+            "robots.txt'te OAI-SearchBot'u engelleyen siteler ChatGPT arama yanıtlarında gösterilmez; değişikliklerin yansıması yaklaşık 24 saat sürer ([OpenAI: overview of crawlers](https://developers.openai.com/api/docs/bots))"
+          ],
+          [
+            "Eğitim ve arama",
+            "Evet",
+            "GPTBot (eğitim) ve OAI-SearchBot (arama) ayarları birbirinden bağımsızdır; eğitimi reddedip yine de aramada görünebilirsiniz"
+          ],
+          [
+            "ChatGPT-User",
+            "Evet",
+            "Sayfaları bir kullanıcının eylemine yanıt olarak getirir; robots.txt kuralları geçerli olmayabilir; aramaya dahil edilmeye karar vermek için kullanılmaz"
+          ],
+          [
+            "Arama sağlayıcıları",
+            "Kısmen",
+            "ChatGPT, kimlikten ayrıştırılmış arama sorgularını Bing gibi üçüncü taraf arama sağlayıcılarıyla paylaşabilir ([ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search)). Tek sağlayıcının Bing olduğunu söylemiyor"
+          ],
+          [
+            "Konum",
+            "Evet",
+            "IP adresinden çıkarılan genel konum arama sağlayıcılarıyla paylaşılabilir; bu nedenle \"yakınımdaki\" yanıtları yere göre değişir"
+          ],
+          [
+            "ChatGPT ziyaretlerini ayırt etmek",
+            "Evet",
+            "ChatGPT arama sonuçlarındaki bağlantılar utm_source=chatgpt.com taşır ([OpenAI: publishers and developers FAQ](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq))"
+          ],
+          [
+            "Reklamlar ve yanıtlar",
+            "Evet",
+            "OpenAI, reklamların ChatGPT'nin yanıtlarını etkilemediğini söylüyor ([OpenAI: our approach to advertising](https://openai.com/index/our-approach-to-advertising-and-expanding-access/))"
+          ],
+          [
+            "Kaynakların nasıl, kaç tane ve hangi sırayla seçildiği",
+            "Hayır",
+            "Yayımlanmamış"
+          ],
+          [
+            "Harita ve mekân verilerinin nereden geldiği",
+            "Bulunamadı",
+            "Okuduğumuz belgeler hangi harita veya mekân verilerinin kullanıldığını söylemiyor"
+          ],
+          [
+            "llms.txt veya şemanın kullanılıp kullanılmadığı",
+            "Bulunamadı",
+            "ChatGPT'nin kaynak seçerken bunları kullandığına dair resmî bir açıklama bulamadık"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Üst sıradaki makalelerdeki yaygın iddialar ve kanıtların gücü",
+      "paragraphs": [
+        "\"ChatGPT'de nasıl görünülür\" ve benzeri aramalarda üst sıralarda çıkan altı Japonca ve yedi İngilizce makaleyi okuduk. Neredeyse hepsi üç konuda hemfikir: önce yanıtı verin, tarayıcıları engellemeyin, başka yerlerde anılın. Ancak rakamların çoğunun ya bağlantılı bir kaynağı yoktu ya da yayıncının kendi araştırmasından geliyordu."
+      ],
+      "table": {
+        "head": [
+          "Yaygın iddia",
+          "Kanıt",
+          "Bu rehberde nasıl ele alınıyor"
+        ],
+        "rows": [
+          [
+            "\"Kaynakların %87'si Bing'in ilk 20 sonucuyla örtüşüyor\"",
+            "Birkaç makale bir araştırma şirketinin adını veriyor ama hiçbiri orijinaline bağlantı vermiyor; doğrulayamadık",
+            "Kullanılmıyor"
+          ],
+          [
+            "\"Bing Webmaster Tools'a kaydolursanız görünürsünüz\"",
+            "OpenAI Bing'i örnek bir sağlayıcı olarak anıyor; kaydın görünmeyi sağladığını gösteren bir şey yok",
+            "Dizine eklenmeyi kontrol etmenin bir yolu olarak öneriliyor (zararı yok)"
+          ],
+          [
+            "\"En önemlisi YouTube'da anılmak\"",
+            "Ahrefs'in yaklaşık 75.000 markayı kapsayan çalışmasında en güçlü korelasyon YouTube'daki anılmalardaydı ([Ahrefs](https://ahrefs.com/blog/how-to-rank-on-chatgpt)). Korelasyon, nedenselliğin kanıtı değil",
+            "Site dışı anılmaların bir örneği olarak ele alınıyor"
+          ],
+          [
+            "\"Daha yeni sayfalar daha çok kaynak gösteriliyor\"",
+            "Ahrefs, yapay zekânın kaynak gösterdiği sayfaların arama sonuçlarından daha yeni olma eğiliminde olduğunu buldu. Yalnızca tarihi değiştirmenin işe yaradığını göstermiyor",
+            "Bilgiler değiştiğinde metni ve tarihi güncelleyin"
+          ],
+          [
+            "\"Aynı soru aynı yanıtı verir\"",
+            "Ahrefs'in aktardığı bir SparkToro çalışması: aynı marka listesini alma olasılığı 100'de 1'in altında",
+            "Asla tek bir denemeye bakarak karar vermeyin"
+          ],
+          [
+            "\"Sonuçlar 3 ila 6 ayda gelir\"",
+            "Kaynak yok",
+            "Kullanılmıyor"
+          ],
+          [
+            "\"FAQ şeması kaynak gösterilmeyi artırır\"",
+            "OpenAI'dan bir açıklama yok",
+            "Sayfada yer alan soru ve yanıtlara bir ek olarak ele alınıyor"
+          ]
+        ]
+      },
+      "after": [
+        "13 makaleden yalnızca birkaçı OAI-SearchBot, ChatGPT-User ve GPTBot'u birbirinden ayırdı; hiçbiri utm_source=chatgpt.com'dan söz etmedi; birinde WordPress adımları vardı; hiçbirinde ABD dışındaki yerel işletmeler için adımlar yoktu. Rehberin geri kalanı bu boşluklara odaklanıyor."
+      ]
+    },
+    {
+      "heading": "OpenAI'ın tarayıcıları: her birini engellemek ne yapar",
+      "paragraphs": [
+        "OpenAI farklı görevleri olan tarayıcılar listeliyor. İki hata yaygın: görünmek isterken arama tarayıcısını engellemek ve yalnızca eğitimi engellemek isterken aramayı da engellemek."
+      ],
+      "table": {
+        "head": [
+          "Tarayıcı",
+          "Amaç",
+          "Engellerseniz"
+        ],
+        "rows": [
+          [
+            "OAI-SearchBot",
+            "ChatGPT arama sonuçları için sayfa toplar",
+            "ChatGPT arama yanıtlarında gösterilmezsiniz"
+          ],
+          [
+            "ChatGPT-User",
+            "Bir kullanıcı soru sorduğunda veya bağlantı paylaştığında sayfayı okur",
+            "ChatGPT sayfayı o anda okuyamaz; robots.txt geçerli olmayabileceğinden engellemek için bir güvenlik duvarı kuralı kullanın"
+          ],
+          [
+            "GPTBot",
+            "Model eğitimi için sayfa toplar",
+            "İçeriğiniz gelecekteki eğitimlerde kullanılmaz; arama sonuçları etkilenmez"
+          ],
+          [
+            "OAI-AdsBot",
+            "Reklam olarak gönderilen sayfaları kontrol eder",
+            "Yalnızca reklam incelemesini etkiler; normal yanıtlarla ilgisi yoktur"
+          ]
+        ]
+      },
+      "code": "# ChatGPT aramasında görün, ancak içeriği eğitimin dışında tut\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: GPTBot\nDisallow: /\n\n# Eğitime de izin vermek için GPTBot grubunu silin veya Allow: / olarak değiştirin.\n# Kendi adını taşıyan bir grup bulan tarayıcı \"User-agent: *\" grubunu yok sayar,\n# bu yüzden /wp-admin/ gibi kuralları her adlandırılmış grupta tekrarlayın.",
+      "after": [
+        "robots.txt doğru olsa bile barındırma firmanızın veya CDN'inizin bot koruması, bir güvenlik eklentisi ya da ülke engeli isteği daha önce reddedebilir. robots.txt'in ayrıntılı anlatımı [yapay zekâ tarayıcıları için robots.txt](/guide/robots-txt-ai-crawlers) rehberinde."
+      ]
+    },
+    {
+      "heading": "Adının geçmesi ile kaynak gösterilmek farklı şeylerdir",
+      "paragraphs": [
+        "Bir ChatGPT yanıtında iki şekilde yer alabilirsiniz: yanıt metninde adınızın geçmesi (öneri) ya da sayfanızın yanıtın kaynakları arasında olması (kaynak gösterme). Biri çoğu zaman diğeri olmadan gerçekleşir."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Adı geçmek (önerilmek)",
+          "Kaynak gösterilmek"
+        ],
+        "rows": [
+          [
+            "Örnek",
+            "\"[ilçe]'de cumartesi açık bir diş hekimi için: A Diş, B Diş…\"",
+            "Yanıtın dayanağı olarak sayfanıza verilen bir bağlantı"
+          ],
+          [
+            "Neyle beslenir",
+            "Siteniz ve başka sitelerin sizin hakkınızda söyledikleri: karşılaştırma siteleri, haritalar, yorumlar, makaleler",
+            "Kendi sayfanızın metni"
+          ],
+          [
+            "Nerede çalışmalı",
+            "Kayıtlardaki bilgilerinizi tutarlı hâle getirin; karşılaştırma ve derleme makalelerinde doğru şekilde yer alın",
+            "Yanıt veren bilgileri sayfanızda metin olarak yazın"
+          ],
+          [
+            "Nasıl ölçülür",
+            "Adınız yanıt metninde geçiyor mu?",
+            "URL'niz Kaynaklar listesinde mi? utm_source=chatgpt.com taşıyan ziyaretler"
+          ]
+        ]
+      },
+      "after": [
+        "Başka yerlerdeki kayıtları düzeltmek [işletme kayıtlarınızı düzeltmek](/guide/fix-business-listings-ai-search) rehberinde anlatılıyor. Bing'in işletme kayıtları [Bing Places](/guide/bing-places-ai-search) rehberinde ele alınıyor; ancak OpenAI ChatGPT'nin hangi mekân verilerini kullandığını söylemediği için orada kayıtlı olmanın sizi ChatGPT'ye taşıyacağını kimse vaat edemez."
+      ]
+    },
+    {
+      "heading": "İşletme türüne göre sayfalarınızda yazmanız gereken bilgiler",
+      "paragraphs": [
+        "ChatGPT'ye sorulan sorular genellikle koşul içerir: \"otoparklı\", \"cumartesi\", \"şirketler için\", \"X doların altında\". Sayfalarınız bu koşulu karşılayıp karşılamadığınızı gösteren bilgileri içermiyorsa yanıtın kullanabileceği bir şey yoktur."
+      ],
+      "table": {
+        "head": [
+          "İşletme türü",
+          "Örnek soru",
+          "Sayfada yazılacak bilgiler"
+        ],
+        "rows": [
+          [
+            "Yerel işletme (diş hekimi, kuaför, restoran, klinik)",
+            "\"[istasyon] yakınında pazar günü randevu alabileceğim kuaför?\"",
+            "Adres ve en yakın istasyon, günlere göre çalışma saatleri, randevu yöntemi, tipik fiyatlar, otopark, yapmadığınız işler"
+          ],
+          [
+            "Serbest meslek bürosu",
+            "\"[ilçe]'de cumartesi müvekkil kabul eden miras avukatı?\"",
+            "Bakılan işler, hizmet bölgesi, danışmanlık ücreti, gün ve saatler, çevrim içi görüşme"
+          ],
+          [
+            "Online mağaza",
+            "\"Ücretsiz kargolu, yarın gelen [ürün]?\"",
+            "Her ürün için fiyat, stok, kargo ücreti, teslim süresi ve iade koşulları"
+          ],
+          [
+            "B2B ve SaaS",
+            "\"50 kişilik bir şirket için mesai takip yazılımı?\"",
+            "Hedef ölçek ve sektörler, fiyat tablosu, entegrasyonlar, örnek vakalar, iptal koşulları"
+          ],
+          [
+            "Web ajansları",
+            "\"WordPress sitelerinde yapay zekâ arama çalışması kim yapabilir?\"",
+            "Hizmetler ve fiyatlar, hizmet bölgesi, örnek işler, sözleşme koşulları"
+          ]
+        ]
+      },
+      "after": [
+        "Temel kurallar: bir başlığın altındaki ilk bir iki cümlede yanıtı verin, rakamlarınıza tarih ekleyin (\"Aralık 2026 itibarıyla fiyatlar\"), bilgileri yalnızca görsellerde veya PDF'lerde bırakmayın ve her sayfayı birkaç soruyla sınırlı tutun. İşletme türüne göre adım adım rehberler [rehber dizininde](/guide)."
+      ]
+    },
+    {
+      "heading": "Online mağazalar ve reklamlar",
+      "paragraphs": [
+        "OpenAI'ın satıcılar sayfasına göre ChatGPT'de alışveriş ABD'deki kullanıcılar için kullanıma açık ve ChatGPT sitenizi zaten tarıyorsa ürün feed'i gerekmiyor ([ChatGPT merchants](https://chatgpt.com/merchants/)). Mağazaların bugün neler yapabileceği ve feed'in neye benzediği [ChatGPT alışverişi ve ürün feed'leri](/guide/chatgpt-shopping-product-feed) rehberinde.",
+        "ChatGPT artık birçok ülkede Free ve Go kullanıcılarına reklam gösteriyor. OpenAI, reklamların ChatGPT'nin yanıtlarını etkilemediğini söylüyor ([OpenAI](https://openai.com/index/our-approach-to-advertising-and-expanding-access/)). Reklam satın almak ile yanıtlarda adının geçmesi veya kaynak gösterilmek ayrı şeyler olarak görülmeli; farkı [yapay zekâ arama reklamları ve AEO](/guide/ai-search-ads-vs-aeo) rehberinde anlatılıyor."
+      ]
+    },
+    {
+      "heading": "WordPress'te adımlar",
+      "paragraphs": [
+        "Sitenizin kök dizininde robots.txt dosyası yoksa WordPress kendisi bir tane üretir (sanal robots.txt). Eklentilerin eklediği kurallar bu sanal dosyaya girer; bu yüzden sunucudaki fiziksel bir robots.txt onları geçersiz kılar."
+      ],
+      "list": [
+        "Tarayıcıda https://your-domain/robots.txt adresini açın; OAI-SearchBot'u veya ChatGPT-User'ı engelleyen satırları ve User-agent: * altında Disallow: / olup olmadığını kontrol edin.",
+        "[Nurevo AEO'yu (ücretsiz)](https://wordpress.org/plugins/nurevo-webmcp/) kurun. Yapay zekâ arama tarayıcısı ayarı, sanal robots.txt'e OAI-SearchBot ve ChatGPT-User'a (ayrıca Claude ve Perplexity arama tarayıcılarına) izin veren satırlar ekler ve /wp-admin/ gibi mevcut kurallarınızı bu gruplarda tekrarlar. GPTBot gibi eğitim tarayıcılarına varsayılan olarak dokunulmaz; yönetim ekranından bunlara izin verebilir veya engelleyebilirsiniz.",
+        "Bir güvenlik eklentisinin, barındırma firmanızın güvenlik duvarının veya CDN'inizin bot korumasının OpenAI'ın tarayıcılarını ya da yurt dışından gelen trafiği engellemediğini kontrol edin.",
+        "Nurevo AEO ayarlarında site türünüzü (yerel işletme, online mağaza veya B2B/SaaS) seçin ve işletme bilgilerinizi (ad, adres, telefon, çalışma saatleri, hizmetler) girin. Yoast SEO, Rank Math, All in One SEO veya Slim SEO ile birlikte eksik bilgileri onların yapılandırılmış verilerine ekler; 0.9.1 sürümünden beri SEO SIMPLE PACK ve VK All in One Expansion Unit ile de yinelenen işaretleme olmadan çalışır.",
+        "Sık sorulan soruları ve yanıtlarını ayarlara girin ve \"Nurevo FAQ\" bloğunu görünmeleri gereken sayfaya yerleştirin. FAQ yapılandırılmış verisi yalnızca soruları gösteren sayfada yayımlanır.",
+        "Otomatik olarak bir /llms.txt dosyası oluşturulur. ChatGPT'nin bunu kullandığına dair resmî bir açıklama yok; bunu ana sayfalarınıza bir giriş noktası ve bilgilerinizin bir özeti olarak görün.",
+        "robots.txt'i, yanıtı ve erişim günlüğünüzü kontrol etmek için aşağıdaki komutları çalıştırın."
+      ],
+      "code": "# 1) robots.txt'te OpenAI tarayıcıları için satırlar var mı?\ncurl -s https://example.com/robots.txt | grep -i -A3 \"OAI-SearchBot\\|ChatGPT-User\\|GPTBot\"\n\n# 2) Kendini OAI-SearchBot olarak tanıtan bir istek 200 alıyor mu? (yalnızca ada göre engellemeyi kontrol eder)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" \\\n  -A \"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot\" \\\n  https://example.com/\n\n# 3) Erişim günlüğünüzde görünüyorlar mı, hata alıyorlar mı? (günlüğün yeri barındırma firmanıza bağlıdır)\ngrep -E \"OAI-SearchBot|ChatGPT-User\" access.log | awk '{print $9}' | sort | uniq -c",
+      "after": [
+        "İkinci komut yalnızca ada göre engelleme yapıp yapmadığınızı gösterir; IP tabanlı kuralları test etmez. Üçüncü adımdaki günlük, tarayıcıların gerçekten gelip gelmediğini gösterir. OAI-SearchBot için 403 veya 503, bir şeyin onu engellediği anlamına gelir. Günlükte ChatGPT-User görmek, birinin sorusunun ChatGPT'nin sayfayı okumasına yol açtığı anlamına gelir."
+      ]
+    },
+    {
+      "heading": "Görünüp görünmediğinizi nasıl kontrol edersiniz",
+      "paragraphs": [
+        "ChatGPT'nin yanıtları her seferinde değişir; bu yüzden asla tek bir denemeye bakarak karar vermeyin. Üç yöntemi birlikte kullanın."
+      ],
+      "table": {
+        "head": [
+          "Yöntem",
+          "Ne gösterir",
+          "Dikkat edilecekler"
+        ],
+        "rows": [
+          [
+            "Elle sorup kaydetmek",
+            "Adınızı içermeyen sorularda: adınızın geçip geçmediği ve URL'nizin Kaynaklar listesinde olup olmadığı",
+            "Aynı soruyu farklı günlerde tekrarlayın. Arama kullanılıp kullanılmadığını, oturum durumunu, planı ve konumu kaydedin"
+          ],
+          [
+            "Analiz aracı (GA4 vb.)",
+            "utm_source=chatgpt.com etiketli ziyaretler ve indikleri sayfalar",
+            "Kimsenin tıklamadığı kaynak gösterimleri ve yalnızca adın geçtiği durumlar görünmez"
+          ],
+          [
+            "Sunucu erişim günlüğü",
+            "OAI-SearchBot ve ChatGPT-User'ın gelip gelmediği, hangi sayfaları okudukları, hatalar",
+            "Okunmak, bir yanıtta kullanılmakla aynı şey değildir"
+          ]
+        ]
+      },
+      "after": [
+        "Adınızı içeren soruları (\"A Diş'in pazar günü çalışma saatleri nedir?\") bilgilerin doğru dönüp dönmediğini kontrol etmek için kullanın ve görünme oranına dahil etmeyin; çünkü kendi adınızı söylemek görünmenizi neredeyse kesinleştirir. Yöntemin tamamı [yapay zekâ görünürlüğünü ölçmek](/guide/measure-ai-visibility) rehberinde.",
+        "Nurevo'nun ücretsiz yapay zekâ kontrolü (Free ve Standard planları) ve Pro yapay zekâ görünürlük ölçümü (aylık 99 USD'den başlayan, beta) şu anda Perplexity'yi ölçüyor. ChatGPT yapılandırıldığında eklenecek; bugün ölçülmüyor, bu yüzden ChatGPT'yi yukarıdaki gibi elle kaydedin. Nurevo'nun 62 yerel işletme üzerindeki çalışmasında, site içi AEO puanı ile bir işletmenin Perplexity'de ne sıklıkla göründüğü arasında bir ilişki bulunmadı ([çalışmanın ayrıntıları](/guide/aeo-signals-ai-answers-study)). Site çalışmasını, okunabilir olmanın ve doğru yanıtlanmanın zemini olarak görün."
+      ]
+    },
+    {
+      "heading": "ChatGPT işletmeniz hakkında yanlış bilgi verdiğinde",
+      "list": [
+        "Yanıtın Kaynaklar bölümünü açın ve yanlış ifadenin hangi sayfadan geldiğine bakın.",
+        "Kendi sitenizdeki eski bir ifadeyse (eski adres, geçen yılın fiyatı) metni düzeltin. Eski bir sayfa hâlâ yayındaysa onu güncel sayfaya yönlendirin veya güncelliğini yitirdiğini açıkça belirtin.",
+        "Bir karşılaştırma sitesinden, haritadan veya portaldan geliyorsa o sitenin süreci üzerinden düzeltin.",
+        "Yanıtta kaynak yoksa modelin öğrendiklerinden geliyor olabilir. Yapabileceğiniz tek şey sitenizi ve kayıtlarınızı doğru tutmaktır; değişmesi için belirli bir süre yoktur.",
+        "Düzeltmenin tarihini not edin ve OAI-SearchBot'un yaklaşık 24 saatlik güncelleme süresinden sonra aynı soruyu tekrar sorun."
+      ],
+      "after": [
+        "Bir yanıtı dışarıdan düzenlemenin yolu yoktur. Nedenlere göre bir liste için [yapay zekâ görünürlüğünün neden düştüğü](/guide/ai-visibility-drop-causes) rehberine de bakın."
+      ]
+    },
+    {
+      "heading": "Kontrol listesi",
+      "list": [
+        "robots.txt OAI-SearchBot'u veya ChatGPT-User'ı engellemiyor (User-agent: * altındaki Disallow: / dahil)",
+        "Eğitim (GPTBot) konusunda aramadan ayrı karar verdiniz",
+        "Her adlandırılmış grup /wp-admin/ gibi kuralları da tekrarlıyor",
+        "Hiçbir güvenlik duvarı, CDN veya güvenlik eklentisi OpenAI'ın tarayıcılarını engellemiyor",
+        "OAI-SearchBot erişim günlüğünüzde hatasız görünüyor",
+        "Koşullu soruları yanıtlayan bilgiler (çalışma saatleri, bölge, fiyat, kime yönelik olduğu, yapmadığınız işler) sayfada metin olarak var",
+        "Rakamların bir tarihi var",
+        "Ad, adres, telefon ve çalışma saatleri sitenizde ve dış kayıtlarda aynı",
+        "Adınızı içermeyen sabit bir soru setiniz var; aynı koşullarda tekrar tekrar soruyor, adının geçmesini ve kaynak gösterilmeyi ayrı kaydediyorsunuz",
+        "Analiz aracında utm_source=chatgpt.com etiketli ziyaretleri izliyorsunuz"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "ChatGPT'nin yanıtlarında görünmek için ödeme yapabilir miyim?",
+      "a": "Kaynak olarak seçilmek için ödeme yapmanın bir yolu yayımlanmadı. ChatGPT reklam gösteriyor, ancak OpenAI reklamların yanıtlarını etkilemediğini söylüyor."
+    },
+    {
+      "q": "OAI-SearchBot'a izin verirsem ChatGPT'de görünür müyüm?",
+      "a": "Mutlaka değil. İzin vermek arama sonuçlarında yer almanın ön koşuludur; hangi sayfaların kaynak gösterileceğine ChatGPT karar verir ve bunu nasıl yaptığını yayımlamaz."
+    },
+    {
+      "q": "GPTBot'u engellersem ChatGPT aramasından kaybolur muyum?",
+      "a": "OpenAI'a göre GPTBot (eğitim) ve OAI-SearchBot (arama) ayarları birbirinden bağımsızdır. OAI-SearchBot'a izin verildiği sürece GPTBot'u engellemek aramada görünmenizi engellemez."
+    },
+    {
+      "q": "Bing'e kaydolmak beni ChatGPT'ye taşır mı?",
+      "a": "OpenAI Bing'i bir arama sağlayıcısı örneği olarak anıyor, ancak Bing kaydının ChatGPT'de görünmeye yol açtığına dair bir şey söylemiyor. Yine de Bing Webmaster Tools sayfalarınızın dizine eklendiğini kontrol etmek için yararlıdır."
+    },
+    {
+      "q": "robots.txt değişikliği ne kadar sürede etkili olur?",
+      "a": "OpenAI'a göre OAI-SearchBot değişikliklere yaklaşık 24 saatte uyum sağlar. Ardından yanıtlarda görünüp görünmeyeceğiniz ayrı bir konudur ve belirli bir süresi yoktur."
+    },
+    {
+      "q": "ChatGPT'den gelen ziyaretleri nasıl tanırım?",
+      "a": "OpenAI'a göre ChatGPT arama sonuçlarındaki bağlantılar utm_source=chatgpt.com taşır. Bu değeri ve indiği sayfaları GA4'te veya analiz aracınızda arayın."
+    },
+    {
+      "q": "llms.txt dosyası ChatGPT'de görünmeme yardımcı olur mu?",
+      "a": "ChatGPT'nin llms.txt kullandığına dair resmî bir açıklama bulamadık. Yayımlarsanız bunu ana sayfalarınızın bir haritası ve bilgilerinizin bir özeti olarak görün. [llms.txt rehberine](/guide/llms-txt) bakın."
+    }
+  ],
+  "relatedHeading": "İlgili rehberler",
+  "cta": {
+    "heading": "ChatGPT'nin sitenizi okuyup okuyamadığını kontrol edin",
+    "body": "Ücretsiz kontrol için kayıt gerekmez. Yapay zekâ tarayıcı erişimini, yapılandırılmış verileri ve llms.txt'i görmek için bir URL girin. WordPress'te ücretsiz eklenti OAI-SearchBot ve ChatGPT-User'a izin verir ve işletme bilgilerinizi tek bir yerden yapılandırılmış veri olarak yayımlar.",
+    "label": "Ücretsiz yapay zekâ hazırlık kontrolünü çalıştırın",
+    "href": "/check",
+    "secondary": {
+      "label": "Ücretsiz WordPress eklentisini deneyin",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT, OpenAI'ın ticari markasıdır. Bing ve Copilot, Microsoft Corporation'ın; Google ve YouTube, Google LLC'nin; Perplexity, Perplexity AI'ın; Ahrefs ise Ahrefs Pte. Ltd.'nin ticari markalarıdır. Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit, WooCommerce ve WordPress, ilgili sahiplerinin ticari markaları veya tescilli ticari markalarıdır. Nurevo bu şirketlerin hiçbiriyle bağlantılı değildir ve bu şirketler tarafından onaylanmamıştır."
 }
