@@ -1,21 +1,423 @@
 {
-"title": "Ako sa objaviť v ChatGPT (a ďalších odpovediach AI) | Nurevo",
-"description": "Šesť krokov, aby AI vašu firmu čítala a citovala: údaje zo servera, prístup crawlerov, llms.txt, jasné odpovede, konzistentnosť a meranie.",
-"h1": "Ako sa objaviť v ChatGPT (a ďalších odpovediach AI)",
-"lead": "Keď sa niekto spýta ChatGPT, Perplexity alebo AI od Googlu „aké je najlepšie X v okolí / pre Y“, AI vymenuje krátky zoznam. Dostať sa naň je cieľom AEO. Takto na to, krok za krokom.",
-"sections": [
-{"heading": "1. Zabezpečte, aby vás AI vôbec dokázala prečítať", "paragraphs": ["AI crawlery čítajú HTML vygenerované serverom a JavaScript zvyčajne nespúšťajú. Ak sa kľúčové informácie načítavajú cez JS, AI ich nikdy neuvidí. Publikujte údaje o firme ako údaje schema.org na strane servera. [AEO pre WordPress](/guide/aeo-wordpress)"]},
-{"heading": "2. Povoľte AI crawlery", "paragraphs": ["Skontrolujte, že robots.txt skutočne povoľuje GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot a Google-Extended. Mnohé weby ich v predvolenom stave blokujú bez toho, aby o tom vedeli."]},
-{"heading": "3. Pridajte llms.txt", "paragraphs": ["Dajte AI krátku mapu svojho webu a faktov, ktoré chcete, aby citovala. [Čo je llms.txt?](/guide/llms-txt)"]},
-{"heading": "4. Odpovedajte na otázky, ktoré ľudia AI naozaj kladú", "paragraphs": ["Píšte krátke, vecné odpovede s dobrými nadpismi na skutočné otázky („najlepšia [služba] v [miesto]“, „máte otvorené v nedeľu?“). AI preberá jasné tvrdenia, ktoré sa dajú ľahko vyňať. Pomôže sekcia častých otázok so schema FAQ."]},
-{"heading": "5. Buďte konzistentní a spomínaní inde", "paragraphs": ["AI dôveruje zdrojom, ktoré sú konzistentné naprieč webom a spomínajú ich ostatní – katalógy, fóra, recenzie. Udržiavajte názov, adresu a otváracie hodiny všade rovnaké."]},
-{"heading": "6. Merajte to", "paragraphs": ["Položte odpoveďovým nástrojom AI svoje cieľové otázky a sledujte, či sa objavíte – a sledujte to v čase. Porovnanie pred a po je skutočný dôkaz, že AEO funguje."]}
-],
-"faqs": [
-{"q": "Môžem si zaplatiť, aby som sa objavil v odpovedi ChatGPT?", "a": "Nie. Organické citácie sa získavajú čitateľnosťou a dôverou, nie reklamou (k dnešnému dňu)."},
-{"q": "Ako dlho potrvá, kým sa objavím?", "a": "Závisí to od nástroja a od toho, ako často web znova prechádza. Čitateľnosť je predpoklad."},
-{"q": "Keď mám dobré pozície v Googli, objavím sa aj v AI?", "a": "Nie nutne. Čiastočne sa to prekrýva, ale AI potrebuje štruktúru a signály opísané vyššie. [AEO, SEO a GEO](/guide/aeo-vs-seo-vs-geo)"}
-],
-"relatedHeading": "Súvisiace návody",
-"cta": {"heading": "Zistite, či sa objavujete v odpovediach AI", "body": "Bez registrácie.", "label": "Skontrolovať zdarma", "href": "/check"}
+  "title": "Ako sa objaviť v ChatGPT: vyhľadávanie, crawlery a kontrola | Nurevo",
+  "description": "Dva spôsoby, ako ChatGPT menuje firmy, OAI-SearchBot vs. ChatGPT-User vs. GPTBot, aké fakty uviesť podľa typu firmy, kroky pre WordPress a ako to overiť.",
+  "h1": "Ako sa objaviť v ChatGPT: ako funguje jeho vyhľadávanie, crawlery a ako to overiť",
+  "lead": "ChatGPT spomenie firmu jedným z dvoch spôsobov: buď z toho, čo sa model naučil, alebo zo živého vyhľadávania na webe. Ak chcete, aby sa objavili nové fakty alebo miestna firma, rozhoduje vyhľadávanie. Práca spočíva v troch krokoch: (1) overte, že neblokujete OAI-SearchBot, crawler pre vyhľadávanie v ChatGPT, ani ChatGPT-User, ktorý číta stránky, keď sa niekto spýta; (2) uveďte fakty, ktoré odpovedajú na otázky, ako obyčajný text na svojich stránkach a udržiavajte ich v súlade so svojimi záznamami inde; (3) opakovane kladte otázky, ktoré neobsahujú vaše meno, a zaznamenávajte, či vás menovali a či citovali.",
+  "intro": [
+    "Napísané 7. decembra 2026 (JST). Tento text nahrádza krátku verziu so šiestimi krokmi z októbra 2026; prepísali sme ho po prečítaní 13 najlepšie hodnotených článkov a vlastnej dokumentácie OpenAI. Perplexity sa venuje článok [ako Perplexity cituje weby](/guide/perplexity-citations), Google AI Overviews článok [ako získať citáciu v AI Overviews](/guide/google-ai-overviews-citations) a Gemini a Claude článok [citácie v Gemini a Claude](/guide/gemini-claude-citations).",
+    "Odpovede AI sa menia podľa dňa, formulácie, toho, či je používateľ prihlásený, a miesta, kde sa nachádza. Tieto kroky zabezpečia, že ChatGPT dokáže vaše fakty prečítať a odpovedať o vás správne; nemôžu zaručiť, že sa objavíte, ani na akom mieste."
+  ],
+  "sections": [
+    {
+      "heading": "Dva spôsoby, ako ChatGPT odpovedá o firme",
+      "paragraphs": [
+        "ChatGPT buď odpovedá z toho, čo sa model naučil, bez vyhľadávania, alebo prehľadá web a odpovedá zo stránok, ktoré prečítal. Centrum pomoci OpenAI uvádza, že ChatGPT vyhľadáva automaticky, keď by otázke mohli prospieť informácie z webu, a že vyhľadávanie si môžu zvoliť aj samotní používatelia ([OpenAI: ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search))."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Odpovedá z naučeného",
+          "Odpovedá z vyhľadávania na webe"
+        ],
+        "rows": [
+          [
+            "Aktuálnosť",
+            "Do času tréningu modelu; nové ceny alebo sťahovanie chýbajú",
+            "Stránky v stave v čase vyhľadávania"
+          ],
+          [
+            "Odkazy na zdroje",
+            "Žiadne",
+            "Citácie v texte a zoznam Zdroje pod odpoveďou"
+          ],
+          [
+            "Zapojené crawlery",
+            "GPTBot (tréning)",
+            "OAI-SearchBot (vyhľadávanie), ChatGPT-User (načítava na požiadanie)"
+          ],
+          [
+            "Čo môžete urobiť",
+            "Priamo nič; udržiavajte web a záznamy presné",
+            "Neblokujte crawlery; uveďte na stránkach fakty, ktoré odpovedajú na otázky"
+          ],
+          [
+            "Typické otázky",
+            "Známe firmy, všeobecné vedomosti",
+            "„Zubár otvorený v sobotu v [mesto]“, „aktuálna cena“, porovnania"
+          ]
+        ]
+      },
+      "after": [
+        "Miestne obchody a menšie firmy sú v tom, čo sa model naučil, často takmer neprítomné, takže ak ich menuje, je to väčšinou vďaka vyhľadávaniu. Tento návod sa zameriava na cestu cez vyhľadávanie."
+      ]
+    },
+    {
+      "heading": "Čo OpenAI dokumentuje a čo nie",
+      "paragraphs": [
+        "Niektoré popredné články opisujú „faktory hodnotenia ChatGPT“, OpenAI však nezverejňuje, ako vyberá zdroje. Tento návod považuje za fakt iba to, čo uvádza vlastná dokumentácia OpenAI."
+      ],
+      "table": {
+        "head": [
+          "Téma",
+          "Zdokumentované?",
+          "Čo uvádza"
+        ],
+        "rows": [
+          [
+            "Crawler pre vyhľadávanie",
+            "Áno",
+            "Weby, ktoré v robots.txt zakazujú OAI-SearchBot, sa v odpovediach vyhľadávania ChatGPT nezobrazujú; zmeny sa prejavia približne za 24 hodín ([OpenAI: prehľad crawlerov](https://developers.openai.com/api/docs/bots))"
+          ],
+          [
+            "Tréning vs. vyhľadávanie",
+            "Áno",
+            "Nastavenia pre GPTBot (tréning) a OAI-SearchBot (vyhľadávanie) sú nezávislé; môžete odmietnuť tréning a vo vyhľadávaní sa aj tak zobrazovať"
+          ],
+          [
+            "ChatGPT-User",
+            "Áno",
+            "Načítava stránky na základe akcie používateľa; pravidlá robots.txt sa naň nemusia vzťahovať; nepoužíva sa na rozhodovanie o zaradení do vyhľadávania"
+          ],
+          [
+            "Poskytovatelia vyhľadávania",
+            "Čiastočne",
+            "ChatGPT môže zdieľať anonymizované vyhľadávacie dopyty s externými poskytovateľmi vyhľadávania, ako je Bing ([ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search)). Neuvádza, že by Bing bol jediný"
+          ],
+          [
+            "Poloha",
+            "Áno",
+            "Približná poloha z IP adresy môže byť zdieľaná s poskytovateľmi vyhľadávania, takže odpovede typu „v okolí“ sa líšia podľa miesta"
+          ],
+          [
+            "Rozpoznanie návštev z ChatGPT",
+            "Áno",
+            "Odkazy vo výsledkoch vyhľadávania ChatGPT nesú utm_source=chatgpt.com ([OpenAI: FAQ pre vydavateľov a vývojárov](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq))"
+          ],
+          [
+            "Reklamy a odpovede",
+            "Áno",
+            "OpenAI uvádza, že reklamy neovplyvňujú odpovede ChatGPT ([OpenAI: náš prístup k reklame](https://openai.com/index/our-approach-to-advertising-and-expanding-access/))"
+          ],
+          [
+            "Ako sa vyberajú zdroje, koľko ich je a v akom poradí",
+            "Nie",
+            "Nezverejnené"
+          ],
+          [
+            "Odkiaľ pochádzajú mapové údaje a údaje o miestach",
+            "Nenájdené",
+            "Dokumentácia, ktorú sme čítali, neuvádza, aké mapové údaje či údaje o miestach sa používajú"
+          ],
+          [
+            "Či sa používa llms.txt alebo schema",
+            "Nenájdené",
+            "Nenašli sme žiadne oficiálne vyhlásenie, že by ich ChatGPT používal na výber zdrojov"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Bežné tvrdenia v popredných článkoch a aké silné sú dôkazy",
+      "paragraphs": [
+        "Prečítali sme šesť japonských a sedem anglických článkov, ktoré sa umiestňujú na dopyty typu „ako sa objaviť v ChatGPT“. Takmer všetky sa zhodujú na troch veciach: odpoveď hneď na začiatku, neblokovať crawlery, získavať zmienky inde. Väčšina čísel však buď nemala odkaz na zdroj, alebo pochádzala z vlastného výskumu vydavateľa."
+      ],
+      "table": {
+        "head": [
+          "Bežné tvrdenie",
+          "Dôkazy",
+          "Ako s ním pracuje tento návod"
+        ],
+        "rows": [
+          [
+            "„87 % citácií zodpovedá top 20 výsledkom Bingu“",
+            "Niekoľko článkov menuje výskumnú firmu, ale žiadny neodkazuje na originál; nepodarilo sa nám to overiť",
+            "Nepoužité"
+          ],
+          [
+            "„Zaregistrujte sa v Bing Webmaster Tools a objavíte sa“",
+            "OpenAI uvádza Bing ako príklad poskytovateľa; nič nedokladá, že registrácia vedie k zobrazeniu",
+            "Odporúčané ako spôsob kontroly indexácie (neuškodí)"
+          ],
+          [
+            "„Najviac záleží na zmienkach na YouTube“",
+            "V štúdii Ahrefs približne 75 000 značiek mali zmienky na YouTube najsilnejšiu koreláciu ([Ahrefs](https://ahrefs.com/blog/how-to-rank-on-chatgpt)). Korelácia, nie dôkaz príčiny",
+            "Brané ako jeden príklad zmienok mimo webu"
+          ],
+          [
+            "„Čerstvejšie stránky sú citované častejšie“",
+            "Ahrefs zistil, že stránky citované AI bývajú novšie ako výsledky vyhľadávania. Neukazuje, že by pomohla iba zmena dátumu",
+            "Pri zmene faktov aktualizujte text aj dátum"
+          ],
+          [
+            "„Rovnaká otázka dáva rovnakú odpoveď“",
+            "Štúdia SparkToro citovaná Ahrefs: šanca na rovnaký zoznam značiek je menšia ako 1 ku 100",
+            "Nikdy nesúďte podľa jedného pokusu"
+          ],
+          [
+            "„Výsledky za 3 až 6 mesiacov“",
+            "Bez zdroja",
+            "Nepoužité"
+          ],
+          [
+            "„Schema FAQ zvyšuje počet citácií“",
+            "Žiadne vyhlásenie od OpenAI",
+            "Brané ako doplnok k otázkam a odpovediam, ktoré sú na stránke"
+          ]
+        ]
+      },
+      "after": [
+        "Z tých 13 iba niekoľko rozlišovalo OAI-SearchBot, ChatGPT-User a GPTBot; žiadny nespomenul utm_source=chatgpt.com; jeden obsahoval kroky pre WordPress; žiadny nemal kroky pre miestne firmy mimo USA. Zvyšok tohto návodu sa zameriava práve na tieto medzery."
+      ]
+    },
+    {
+      "heading": "Crawlery OpenAI: čo spôsobí zablokovanie každého z nich",
+      "paragraphs": [
+        "OpenAI uvádza crawlery s rôznymi úlohami. Časté sú dve chyby: zablokovanie crawlera pre vyhľadávanie, hoci sa chcete objavovať, a zablokovanie vyhľadávania spolu s tréningom, keď išlo iba o tréning."
+      ],
+      "table": {
+        "head": [
+          "Crawler",
+          "Účel",
+          "Ak ho zablokujete"
+        ],
+        "rows": [
+          [
+            "OAI-SearchBot",
+            "Zbiera stránky pre výsledky vyhľadávania ChatGPT",
+            "V odpovediach vyhľadávania ChatGPT sa nezobrazíte"
+          ],
+          [
+            "ChatGPT-User",
+            "Číta stránku, keď používateľ položí otázku alebo zdieľa odkaz",
+            "ChatGPT nemôže stránku prečítať na mieste; robots.txt sa naň nemusí vzťahovať, na blokovanie preto použite pravidlo firewallu"
+          ],
+          [
+            "GPTBot",
+            "Zbiera stránky na tréning modelov",
+            "Váš obsah sa nepoužije v budúcom tréningu; výsledky vyhľadávania to neovplyvní"
+          ],
+          [
+            "OAI-AdsBot",
+            "Kontroluje stránky odoslané ako reklamy",
+            "Týka sa iba schvaľovania reklám; s bežnými odpoveďami nesúvisí"
+          ]
+        ]
+      },
+      "code": "# Zobrazovať sa vo vyhľadávaní ChatGPT, ale nepúšťať obsah do tréningu\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: GPTBot\nDisallow: /\n\n# Ak chcete povoliť aj tréning, zmažte skupinu GPTBot alebo ju zmeňte na Allow: /.\n# Crawler, ktorý nájde skupinu so svojím menom, ignoruje \"User-agent: *\",\n# preto pravidlá ako /wp-admin/ zopakujte v každej pomenovanej skupine.",
+      "after": [
+        "Aj pri správnom robots.txt môže požiadavku skôr odmietnuť ochrana proti botom u hostingu alebo CDN, bezpečnostný plugin alebo blokovanie krajín. Kompletný sprievodca robots.txt je v článku [robots.txt pre AI crawlery](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Byť menovaný a byť citovaný nie je to isté",
+      "paragraphs": [
+        "V odpovedi ChatGPT sa môžete objaviť dvoma spôsobmi: vaše meno v texte odpovede (odporúčanie) alebo vaša stránka medzi zdrojmi odpovede (citácia). Jedno sa často deje bez druhého."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Menovaný (odporúčaný)",
+          "Citovaný (zdroj)"
+        ],
+        "rows": [
+          [
+            "Príklad",
+            "„Zubár otvorený v sobotu v [mesto]: Zubná A, Zubná B…“",
+            "Odkaz na vašu stránku ako doklad pre odpoveď"
+          ],
+          [
+            "Z čoho vychádza",
+            "Váš web plus to, čo o vás píšu iné weby: porovnávače, mapy, recenzie, články",
+            "Text vašej vlastnej stránky"
+          ],
+          [
+            "Kde pracovať",
+            "Zjednoťte svoje fakty v záznamoch; buďte správne uvedení v porovnávacích a prehľadových článkoch",
+            "Uveďte fakty odpovedajúce na otázky ako text na svojej stránke"
+          ],
+          [
+            "Ako merať",
+            "Je vaše meno v texte odpovede?",
+            "Je vaša URL v zozname Zdroje? Návštevy s utm_source=chatgpt.com"
+          ]
+        ]
+      },
+      "after": [
+        "Oprave záznamov inde sa venuje článok [oprava firemných záznamov](/guide/fix-business-listings-ai-search). Firemné záznamy v Bingu opisuje článok [Bing Places](/guide/bing-places-ai-search), keďže však OpenAI neuvádza, aké údaje o miestach ChatGPT používa, nikto nemôže sľúbiť, že vás záznam tam dostane do ChatGPT."
+      ]
+    },
+    {
+      "heading": "Fakty, ktoré uviesť na stránkach, podľa typu firmy",
+      "paragraphs": [
+        "Otázky pre ChatGPT zvyčajne obsahujú podmienky: „s parkovaním“, „v sobotu“, „pre firmy“, „do X USD“. Ak vaše stránky neuvádzajú fakty, z ktorých je vidieť, či podmienku spĺňate, odpoveď nemá z čoho vychádzať."
+      ],
+      "table": {
+        "head": [
+          "Typ firmy",
+          "Príklad otázky",
+          "Fakty, ktoré uviesť na stránke"
+        ],
+        "rows": [
+          [
+            "Miestna firma (zubár, salón, reštaurácia, klinika)",
+            "„Kaderníctvo pri [zastávka], kde sa dá objednať na nedeľu?“",
+            "Adresa a najbližšia zastávka, otváracie hodiny podľa dní, spôsob objednania, obvyklé ceny, parkovanie, čo nerobíte"
+          ],
+          [
+            "Kancelária odborníka",
+            "„Advokát na dedičstvo v [mesto], ktorý prijíma klientov v sobotu?“",
+            "Riešené záležitosti, obsluhovaná oblasť, cena konzultácie, dni a hodiny, online stretnutia"
+          ],
+          [
+            "E-shop",
+            "„[Produkt] s dopravou zadarmo, ktorý príde zajtra?“",
+            "Pri každom produkte cena, dostupnosť, cena dopravy, doba doručenia a podmienky vrátenia"
+          ],
+          [
+            "B2B a SaaS",
+            "„Softvér na evidenciu dochádzky pre firmu s 50 ľuďmi?“",
+            "Cieľová veľkosť a odvetvia, cenník, integrácie, prípadové štúdie, podmienky výpovede"
+          ],
+          [
+            "Webové agentúry",
+            "„Kto robí prácu na AI vyhľadávaní pre weby na WordPresse?“",
+            "Služby a ceny, obsluhovaná oblasť, ukážky, zmluvné podmienky"
+          ]
+        ]
+      },
+      "after": [
+        "Základy: odpovedzte v prvej jednej či dvoch vetách pod nadpisom, opatrite čísla dátumom („ceny k decembru 2026“), nenechávajte fakty iba v obrázkoch alebo PDF a na každej stránke riešte len niekoľko otázok. Návody krok za krokom podľa typu firmy nájdete v [prehľade návodov](/guide)."
+      ]
+    },
+    {
+      "heading": "E-shopy a reklamy",
+      "paragraphs": [
+        "Stránka OpenAI pre obchodníkov uvádza, že nakupovanie v ChatGPT je spustené pre používateľov v USA a že produktový feed nie je potrebný, ak ChatGPT váš web už prechádza ([ChatGPT merchants](https://chatgpt.com/merchants/)). Čo môžu obchody robiť dnes a ako feed vyzerá, opisuje článok [nakupovanie v ChatGPT a produktové feedy](/guide/chatgpt-shopping-product-feed).",
+        "ChatGPT teraz v rade krajín zobrazuje reklamy používateľom plánov Free a Go. OpenAI uvádza, že reklamy neovplyvňujú odpovede ChatGPT ([OpenAI](https://openai.com/index/our-approach-to-advertising-and-expanding-access/)). Kúpu reklamy a menovanie či citovanie v odpovediach berte ako oddelené veci; rozdiel vysvetľuje článok [reklamy v AI vyhľadávaní vs. AEO](/guide/ai-search-ads-vs-aeo)."
+      ]
+    },
+    {
+      "heading": "Postup vo WordPresse",
+      "paragraphs": [
+        "Ak v koreni webu nie je súbor robots.txt, WordPress si ho vygeneruje sám (virtuálny robots.txt). Pravidlá, ktoré pridávajú pluginy, idú do tohto virtuálneho súboru, takže fyzický robots.txt na serveri ich prepíše."
+      ],
+      "list": [
+        "Otvorte v prehliadači https://your-domain/robots.txt a hľadajte riadky, ktoré blokujú OAI-SearchBot alebo ChatGPT-User, a tiež Disallow: / pod User-agent: *.",
+        "Nainštalujte [Nurevo AEO (zadarmo)](https://wordpress.org/plugins/nurevo-webmcp/). Jeho nastavenie crawlerov AI vyhľadávania pridá do virtuálneho robots.txt riadky povoľujúce OAI-SearchBot a ChatGPT-User (a tiež vyhľadávacie crawlery Claude a Perplexity) a v týchto skupinách zopakuje vaše existujúce pravidlá, napríklad /wp-admin/. Tréningové crawlery ako GPTBot v predvolenom stave ponechá bez zmeny a v administrácii ich môžete povoliť alebo zablokovať.",
+        "Overte, že crawlery OpenAI ani prevádzku zo zahraničia neblokuje bezpečnostný plugin, firewall hostingu alebo ochrana proti botom vo vašej CDN.",
+        "V nastaveniach Nurevo AEO zvoľte typ webu (miestna firma, e-shop alebo B2B/SaaS) a zadajte údaje o firme (názov, adresa, telefón, otváracie hodiny, služby). S pluginmi Yoast SEO, Rank Math, All in One SEO alebo Slim SEO doplní chýbajúce fakty do ich štruktúrovaných údajov; od verzie 0.9.1 funguje aj so SEO SIMPLE PACK a VK All in One Expansion Unit bez duplicitného značkovania.",
+        "Zadajte v nastaveniach časté otázky a odpovede a vložte blok „Nurevo FAQ“ na stránku, kde sa majú zobraziť. Štruktúrované údaje FAQ sa zverejňujú iba na stránke, ktorá otázky zobrazuje.",
+        "Súbor /llms.txt sa vytvorí automaticky. Neexistuje oficiálne vyhlásenie, že ho ChatGPT používa, berte ho preto ako vstupný bod k hlavným stránkam a zhrnutie vašich faktov.",
+        "Spustite nižšie uvedené príkazy a skontrolujte robots.txt, odpoveď servera a prístupový log."
+      ],
+      "code": "# 1) Obsahuje robots.txt riadky pre crawlery OpenAI?\ncurl -s https://example.com/robots.txt | grep -i -A3 \"OAI-SearchBot\\|ChatGPT-User\\|GPTBot\"\n\n# 2) Dostane požiadavka, ktorá sa vydáva za OAI-SearchBot, odpoveď 200? (overuje iba blokovanie podľa mena)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" \\\n  -A \"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot\" \\\n  https://example.com/\n\n# 3) Sú v prístupovom logu a dostávajú chyby? (umiestnenie logu závisí od hostingu)\ngrep -E \"OAI-SearchBot|ChatGPT-User\" access.log | awk '{print $9}' | sort | uniq -c",
+      "after": [
+        "Druhý príkaz ukazuje iba to, či blokujete podľa mena; pravidlá založené na IP netestuje. Log z tretieho kroku ukazuje, či crawlery naozaj prichádzajú. Odpoveď 403 alebo 503 pre OAI-SearchBot znamená, že ho niečo blokuje. ChatGPT-User v logu znamená, že niečia otázka viedla ChatGPT k prečítaniu stránky."
+      ]
+    },
+    {
+      "heading": "Ako overiť, či sa objavujete",
+      "paragraphs": [
+        "Odpovede ChatGPT sa zakaždým menia, preto nikdy nesúďte podľa jediného pokusu. Skombinujte tri metódy."
+      ],
+      "table": {
+        "head": [
+          "Metóda",
+          "Čo ukazuje",
+          "Obmedzenia"
+        ],
+        "rows": [
+          [
+            "Pýtať sa a zapisovať ručne",
+            "Pri otázkach bez vášho mena: či vás menovali a či je vaša URL v zozname Zdroje",
+            "Opakujte rovnakú otázku v rôzne dni. Zaznamenajte, či bolo použité vyhľadávanie, prihlásenie, plán a polohu"
+          ],
+          [
+            "Analytika (GA4 a pod.)",
+            "Návštevy označené utm_source=chatgpt.com a stránky, na ktoré vstúpili",
+            "Citácie, na ktoré nikto neklikol, a zmienky iba menom sa neprejavia"
+          ],
+          [
+            "Prístupový log servera",
+            "Či OAI-SearchBot a ChatGPT-User prichádzajú, ktoré stránky čítajú a prípadné chyby",
+            "To, že je stránka prečítaná, neznamená, že bola použitá v odpovedi"
+          ]
+        ]
+      },
+      "after": [
+        "Otázky s vaším menom („Aké otváracie hodiny má Zubná A v nedeľu?“) používajte na kontrolu, či sa fakty vracajú správne, a do miery zobrazenia ich nezarátavajte, pretože s vaším menom v otázke je zobrazenie takmer isté. Celú metódu opisuje článok [ako merať viditeľnosť v AI](/guide/measure-ai-visibility).",
+        "Bezplatná AI kontrola Nurevo (plány Free a Standard) a meranie AI viditeľnosti v pláne Pro (od 99 USD mesačne, beta) v súčasnosti merajú Perplexity. ChatGPT bude pridaný, keď bude nastavený; dnes sa nemeria, preto ChatGPT zaznamenávajte ručne, ako je opísané vyššie. V štúdii Nurevo zahŕňajúcej 62 miestnych firiem nebol žiadny vzťah medzi skóre AEO na webe a tým, ako často sa firma objavovala v Perplexity ([podrobnosti štúdie](/guide/aeo-signals-ai-answers-study)). Prácu na webe berte ako základ pre to, aby bol čitateľný a odpovede o vás boli správne."
+      ]
+    },
+    {
+      "heading": "Keď ChatGPT o vašej firme uvádza nesprávne údaje",
+      "list": [
+        "Otvorte Zdroje odpovede a zistite, z ktorej stránky nesprávne tvrdenie pochádza.",
+        "Ak ide o staré tvrdenie na vašom vlastnom webe (stará adresa, vlaňajšia cena), opravte text. Ak je stará stránka stále dostupná, presmerujte ju na aktuálnu alebo ju jasne označte ako zastaranú.",
+        "Ak pochádza z porovnávača, mapy alebo portálu, nechajte ho opraviť postupom daného webu.",
+        "Ak odpoveď nemá žiadne zdroje, môže vychádzať z toho, čo sa model naučil. Môžete iba udržiavať web a záznamy presné; žiadna lehota na zmenu nie je stanovená.",
+        "Poznačte si dátum opravy a po približne 24-hodinovom intervale aktualizácie OAI-SearchBot položte rovnakú otázku znova."
+      ],
+      "after": [
+        "Odpoveď nemožno zvonka upraviť. Prehľad podľa jednotlivých príčin nájdete aj v článku [prečo klesá viditeľnosť v AI](/guide/ai-visibility-drop-causes)."
+      ]
+    },
+    {
+      "heading": "Kontrolný zoznam",
+      "list": [
+        "robots.txt neblokuje OAI-SearchBot ani ChatGPT-User (vrátane Disallow: / pod User-agent: *)",
+        "O tréningu (GPTBot) ste rozhodli oddelene od vyhľadávania",
+        "Každá pomenovaná skupina opakuje aj pravidlá ako /wp-admin/",
+        "Crawlery OpenAI neblokuje žiadny firewall, CDN ani bezpečnostný plugin",
+        "OAI-SearchBot sa objavuje vo vašom prístupovom logu bez chýb",
+        "Fakty odpovedajúce na otázky s podmienkami (otváracie hodiny, oblasť, cena, pre koho to je, čo nerobíte) sú na stránke ako text",
+        "Čísla majú uvedený dátum",
+        "Názov, adresa, telefón a otváracie hodiny sa zhodujú na webe aj v externých záznamoch",
+        "Máte pevnú sadu otázok bez vášho mena, ktorú opakovane kladiete za rovnakých podmienok, a menovanie a citácie zaznamenávate zvlášť",
+        "V analytike sledujete návštevy označené utm_source=chatgpt.com"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Môžem si zaplatiť, aby som sa objavil v odpovediach ChatGPT?",
+      "a": "Žiadny spôsob, ako si zaplatiť výber ako zdroj, nebol zverejnený. ChatGPT síce zobrazuje reklamy, ale OpenAI uvádza, že reklamy jeho odpovede neovplyvňujú."
+    },
+    {
+      "q": "Keď povolím OAI-SearchBot, objavím sa v ChatGPT?",
+      "a": "Nie nevyhnutne. Povolenie je predpokladom na zaradenie do výsledkov vyhľadávania; ktoré stránky citovať, rozhoduje ChatGPT a nezverejňuje ako."
+    },
+    {
+      "q": "Keď zablokujem GPTBot, zmiznem z vyhľadávania ChatGPT?",
+      "a": "Podľa OpenAI sú nastavenia GPTBot (tréning) a OAI-SearchBot (vyhľadávanie) nezávislé. Zablokovanie GPTBot vám nebráni objavovať sa vo vyhľadávaní, ak je OAI-SearchBot povolený."
+    },
+    {
+      "q": "Dostane ma registrácia v Bingu do ChatGPT?",
+      "a": "OpenAI uvádza Bing ako príklad poskytovateľa vyhľadávania, ale nehovorí nič o tom, že by registrácia v Bingu viedla do ChatGPT. Bing Webmaster Tools je napriek tomu užitočný na kontrolu, či sú vaše stránky indexované."
+    },
+    {
+      "q": "Za ako dlho sa zmena robots.txt prejaví?",
+      "a": "OpenAI uvádza, že OAI-SearchBot sa zmenám prispôsobí približne za 24 hodín. Či sa potom objavíte v odpovediach, je samostatná otázka bez stanovenej lehoty."
+    },
+    {
+      "q": "Ako spoznám návštevy z ChatGPT?",
+      "a": "OpenAI uvádza, že odkazy vo výsledkoch vyhľadávania ChatGPT nesú utm_source=chatgpt.com. Hľadajte túto hodnotu a vstupné stránky v GA4 alebo vo svojom analytickom nástroji."
+    },
+    {
+      "q": "Pomôže mi súbor llms.txt objaviť sa v ChatGPT?",
+      "a": "Nenašli sme žiadne oficiálne vyhlásenie, že ChatGPT používa llms.txt. Ak ho zverejníte, berte ho ako mapu svojich hlavných stránok a zhrnutie svojich faktov. Pozrite [návod k llms.txt](/guide/llms-txt)."
+    }
+  ],
+  "relatedHeading": "Súvisiace návody",
+  "cta": {
+    "heading": "Overte, či ChatGPT dokáže čítať váš web",
+    "body": "Bezplatná kontrola nevyžaduje registráciu. Zadajte URL a uvidíte prístup AI crawlerov, štruktúrované údaje a llms.txt. Vo WordPresse bezplatný plugin povolí OAI-SearchBot a ChatGPT-User a na jednom mieste zverejní fakty o vašej firme ako štruktúrované údaje.",
+    "label": "Spustiť bezplatnú kontrolu pripravenosti na AI",
+    "href": "/check",
+    "secondary": {
+      "label": "Vyskúšať bezplatný plugin pre WordPress",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT je ochranná známka spoločnosti OpenAI. Bing a Copilot sú ochranné známky spoločnosti Microsoft Corporation, Google a YouTube spoločnosti Google LLC, Perplexity spoločnosti Perplexity AI a Ahrefs spoločnosti Ahrefs Pte. Ltd. Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit, WooCommerce a WordPress sú ochranné známky alebo registrované ochranné známky príslušných vlastníkov. Nurevo nie je s žiadnou z týchto spoločností prepojené ani nimi podporované."
 }

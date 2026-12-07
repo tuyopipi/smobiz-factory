@@ -1,21 +1,423 @@
 {
-"title": "Så syns du i ChatGPT (och andra AI-svar) | Nurevo",
-"description": "Sex steg för att få AI att läsa och citera ditt företag: fakta från servern, crawleråtkomst, llms.txt, tydliga svar, enhetlighet och mätning.",
-"h1": "Så syns du i ChatGPT (och andra AI-svar)",
-"lead": "När någon frågar ChatGPT, Perplexity eller Googles AI ”vilket är det bästa X i närheten / för Y” nämner AI:n en kort lista. Att komma med på den listan är målet med AEO. Så här gör du, steg för steg.",
-"sections": [
-{"heading": "1. Se till att AI över huvud taget kan läsa dig", "paragraphs": ["AI-crawlers läser servergenererad HTML och kör oftast inte JavaScript. Laddas din viktigaste information via JS ser AI:n den aldrig. Leverera dina företagsuppgifter som schema.org-data från servern. [AEO för WordPress](/guide/aeo-wordpress)"]},
-{"heading": "2. Tillåt AI-crawlers", "paragraphs": ["Kontrollera att robots.txt faktiskt tillåter GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot och Google-Extended. Många webbplatser blockerar dem som standard utan att märka det."]},
-{"heading": "3. Lägg till en llms.txt", "paragraphs": ["Ge AI en kort karta över din webbplats och de fakta du vill få citerade. [Vad är llms.txt?](/guide/llms-txt)"]},
-{"heading": "4. Besvara frågorna som folk faktiskt ställer till AI", "paragraphs": ["Skriv korta, sakliga svar med bra rubriker på verkliga frågor (”bästa [tjänst] i [ort]”, ”har ni öppet på söndagar?”). AI lyfter tydliga påståenden som är lätta att plocka ut. En FAQ-sektion med FAQ-schema hjälper."]},
-{"heading": "5. Var enhetlig och nämnd på andra ställen", "paragraphs": ["AI litar på källor som är enhetliga över hela webben och nämns av andra – kataloger, forum, recensioner. Håll namn, adress och öppettider identiska överallt."]},
-{"heading": "6. Mät det", "paragraphs": ["Ställ dina målfrågor till AI-tjänsterna och se om du syns – och följ det över tid. Före och efter-jämförelsen är det verkliga beviset på att AEO fungerar."]}
-],
-"faqs": [
-{"q": "Kan jag betala för att synas i ChatGPT:s svar?", "a": "Nej. Organisk citering förtjänas genom läsbarhet och förtroende, inte annonser (i dag)."},
-{"q": "Hur lång tid tar det innan jag syns?", "a": "Det varierar mellan tjänsterna och hur ofta de crawlar om. Att vara läsbar är förutsättningen."},
-{"q": "Om jag rankar högt i Google, syns jag då i AI?", "a": "Inte nödvändigtvis. De överlappar, men AI behöver strukturen och signalerna ovan. [AEO, SEO och GEO](/guide/aeo-vs-seo-vs-geo)"}
-],
-"relatedHeading": "Relaterade guider",
-"cta": {"heading": "Kontrollera om du syns i AI-svar", "body": "Ingen registrering.", "label": "Kontrollera gratis", "href": "/check"}
+  "title": "Synas i ChatGPT: sökningen, crawlarna och kontroller | Nurevo",
+  "description": "De två sätt ChatGPT nämner ett företag på, OAI-SearchBot vs ChatGPT-User vs GPTBot, vilka fakta varje bransch ska ange, steg i WordPress och hur du kontrollerar.",
+  "h1": "Synas i ChatGPT: hur sökningen fungerar, crawlarna och hur du kontrollerar",
+  "lead": "ChatGPT nämner ett företag på ett av två sätt: utifrån vad modellen har lärt sig eller utifrån en webbsökning i realtid. Vill du att nya fakta eller ett lokalt företag ska synas är det sökningen som räknas. Arbetet består av att: (1) se till att du inte blockerar OAI-SearchBot, crawlern för ChatGPT-sökning, eller ChatGPT-User, som läser sidor när någon frågar; (2) skriva de fakta som besvarar frågorna som vanlig text på dina sidor och hålla dem samstämmiga med dina uppgifter på andra webbplatser; (3) upprepade gånger ställa frågor utan ditt namn och anteckna om du nämndes och om du citerades.",
+  "intro": [
+    "Skriven 7 december 2026 (JST). Den här versionen ersätter den korta versionen i sex steg från oktober 2026 och är omskriven efter att vi läst 13 högt rankade artiklar och OpenAI:s egen dokumentation. Perplexity tas upp i [hur Perplexity citerar webbplatser](/guide/perplexity-citations), Google AI Overviews i [bli citerad i AI Overviews](/guide/google-ai-overviews-citations), och Gemini och Claude i [citeringar i Gemini och Claude](/guide/gemini-claude-citations).",
+    "AI-svar ändras med dagen, formuleringen, om användaren är inloggad och var hen befinner sig. De här stegen ser till att ChatGPT kan läsa dina fakta och svara korrekt om dig; de kan inte garantera att du syns, eller var."
+  ],
+  "sections": [
+    {
+      "heading": "De två sätt ChatGPT svarar om ett företag på",
+      "paragraphs": [
+        "ChatGPT svarar antingen utifrån vad modellen har lärt sig, utan att söka, eller så söker den på webben och svarar utifrån de sidor den har läst. OpenAI:s hjälpcenter skriver att ChatGPT söker automatiskt när en fråga kan ha nytta av information från webben, och att användare också själva kan välja att söka ([OpenAI: ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search))."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Svarar utifrån vad den lärt sig",
+          "Svarar utifrån en webbsökning"
+        ],
+        "rows": [
+          [
+            "Hur aktuellt",
+            "Fram till när modellen tränades; nya priser eller en flytt saknas",
+            "Sidorna som de såg ut vid sökningen"
+          ],
+          [
+            "Källänkar",
+            "Inga",
+            "Citeringar i texten och en källista under svaret"
+          ],
+          [
+            "Inblandade crawlers",
+            "GPTBot (träning)",
+            "OAI-SearchBot (sökning), ChatGPT-User (hämtar på begäran)"
+          ],
+          [
+            "Vad du kan göra",
+            "Inget direkt; håll webbplatsen och dina uppgifter korrekta",
+            "Blockera inte crawlarna; skriv de svarande fakta på dina sidor"
+          ],
+          [
+            "Typiska frågor",
+            "Kända företag, allmänkunskap",
+            "”Tandläkare med lördagsöppet i [ort]”, ”aktuellt pris”, jämförelser"
+          ]
+        ]
+      },
+      "after": [
+        "Lokala butiker och mindre företag finns ofta knappt med i det en modell har lärt sig, så när de nämns sker det mest via sökning. Den här guiden fokuserar på sökvägen."
+      ]
+    },
+    {
+      "heading": "Vad OpenAI dokumenterar och vad den inte gör",
+      "paragraphs": [
+        "Vissa högt rankade artiklar beskriver ”ChatGPT:s rankningsfaktorer”, men OpenAI publicerar inte hur den väljer källor. Den här guiden behandlar bara som fakta det som står i OpenAI:s egen dokumentation."
+      ],
+      "table": {
+        "head": [
+          "Ämne",
+          "Dokumenterat?",
+          "Vad det står"
+        ],
+        "rows": [
+          [
+            "Crawler för sökning",
+            "Ja",
+            "Webbplatser som spärrar OAI-SearchBot i robots.txt visas inte i svar från ChatGPT-sökning; ändringar tar ungefär 24 timmar ([OpenAI: overview of crawlers](https://developers.openai.com/api/docs/bots))"
+          ],
+          [
+            "Träning vs sökning",
+            "Ja",
+            "Inställningarna för GPTBot (träning) och OAI-SearchBot (sökning) är oberoende av varandra; du kan säga nej till träning och ändå synas i sökningen"
+          ],
+          [
+            "ChatGPT-User",
+            "Ja",
+            "Hämtar sidor till följd av en användares handling; robots.txt-regler gäller kanske inte; används inte för att avgöra om du tas med i sökningen"
+          ],
+          [
+            "Sökleverantörer",
+            "Delvis",
+            "ChatGPT kan dela avidentifierade sökfrågor med externa sökleverantörer som Bing ([ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search)). Det står inte att Bing är den enda"
+          ],
+          [
+            "Plats",
+            "Ja",
+            "En ungefärlig plats utifrån IP-adressen kan delas med sökleverantörer, så svar på ”nära mig” varierar beroende på plats"
+          ],
+          [
+            "Känna igen besök från ChatGPT",
+            "Ja",
+            "Länkar i ChatGPT:s sökresultat har utm_source=chatgpt.com ([OpenAI: publishers and developers FAQ](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq))"
+          ],
+          [
+            "Annonser och svar",
+            "Ja",
+            "OpenAI säger att annonser inte påverkar ChatGPT:s svar ([OpenAI: our approach to advertising](https://openai.com/index/our-approach-to-advertising-and-expanding-access/))"
+          ],
+          [
+            "Hur källor väljs, hur många och i vilken ordning",
+            "Nej",
+            "Inte publicerat"
+          ],
+          [
+            "Var kart- och platsdata kommer ifrån",
+            "Hittades inte",
+            "Den dokumentation vi läste säger inte vilka kart- eller platsdata som används"
+          ],
+          [
+            "Om llms.txt eller schema används",
+            "Hittades inte",
+            "Vi hittade inget officiellt uttalande om att ChatGPT använder dem för att välja källor"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Vanliga påståenden i topprankade artiklar och hur starkt underlaget är",
+      "paragraphs": [
+        "Vi läste sex japanska och sju engelska artiklar som rankar för ”hur man syns i ChatGPT” och liknande sökningar. Nästan alla är överens om tre saker: svara direkt, blockera inte crawlarna och skaffa omnämnanden på andra ställen. De flesta siffrorna saknade dock antingen länkad källa eller kom från utgivarens egna undersökningar."
+      ],
+      "table": {
+        "head": [
+          "Vanligt påstående",
+          "Underlag",
+          "Hur guiden hanterar det"
+        ],
+        "rows": [
+          [
+            "”87 % av citeringarna matchar Bings topp 20”",
+            "Flera artiklar nämner ett analysföretag men ingen länkar till originalet; vi kunde inte verifiera det",
+            "Används inte"
+          ],
+          [
+            "”Registrera dig i Bing Webmaster Tools så syns du”",
+            "OpenAI nämner Bing som exempel på leverantör; inget visar att registrering leder till att man syns",
+            "Rekommenderas som ett sätt att kontrollera indexering (det skadar inte)"
+          ],
+          [
+            "”Omnämnanden på YouTube väger tyngst”",
+            "I Ahrefs studie av cirka 75 000 varumärken hade omnämnanden på YouTube den starkaste korrelationen ([Ahrefs](https://ahrefs.com/blog/how-to-rank-on-chatgpt)). Korrelation, inte bevis för orsak",
+            "Behandlas som ett exempel på omnämnanden utanför webbplatsen"
+          ],
+          [
+            "”Nyare sidor citeras oftare”",
+            "Ahrefs fann att sidor som AI citerar tenderar att vara nyare än sökresultat. Det visar inte att det hjälper att bara ändra datumet",
+            "Uppdatera text och datum när fakta ändras"
+          ],
+          [
+            "”Samma fråga ger samma svar”",
+            "En studie från SparkToro som Ahrefs citerar: under 1 chans på 100 att få samma lista med varumärken",
+            "Dra aldrig slutsatser av en enda körning"
+          ],
+          [
+            "”Resultat inom 3 till 6 månader”",
+            "Ingen källa",
+            "Används inte"
+          ],
+          [
+            "”FAQ-schema ökar antalet citeringar”",
+            "Inget uttalande från OpenAI",
+            "Behandlas som ett komplement till frågor och svar som finns på sidan"
+          ]
+        ]
+      },
+      "after": [
+        "Av de 13 var det bara några som skilde mellan OAI-SearchBot, ChatGPT-User och GPTBot; ingen nämnde utm_source=chatgpt.com; en hade steg för WordPress; ingen hade steg för lokala företag utanför USA. Resten av guiden fokuserar på de luckorna."
+      ]
+    },
+    {
+      "heading": "OpenAI:s crawlers: vad det innebär att blockera var och en",
+      "paragraphs": [
+        "OpenAI listar crawlers med olika uppgifter. Två misstag är vanliga: att blockera sökcrawlern fast man vill synas, och att blockera sökning tillsammans med träning när det bara var träning man ville stoppa."
+      ],
+      "table": {
+        "head": [
+          "Crawler",
+          "Syfte",
+          "Om du blockerar den"
+        ],
+        "rows": [
+          [
+            "OAI-SearchBot",
+            "Samlar in sidor till ChatGPT:s sökresultat",
+            "Du visas inte i svar från ChatGPT-sökning"
+          ],
+          [
+            "ChatGPT-User",
+            "Läser en sida när en användare ställer en fråga eller delar en länk",
+            "ChatGPT kan inte läsa sidan direkt; robots.txt gäller kanske inte, så använd en brandväggsregel för att blockera den"
+          ],
+          [
+            "GPTBot",
+            "Samlar in sidor för träning av modeller",
+            "Ditt innehåll används inte i framtida träning; sökresultaten påverkas inte"
+          ],
+          [
+            "OAI-AdsBot",
+            "Kontrollerar sidor som skickats in som annonser",
+            "Påverkar bara granskningen av annonser; har inget med vanliga svar att göra"
+          ]
+        ]
+      },
+      "code": "# Synas i ChatGPT-sökning men hålla innehållet utanför träning\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: GPTBot\nDisallow: /\n\n# Vill du också tillåta träning, ta bort GPTBot-gruppen eller ändra den till Allow: /.\n# En crawler som hittar en grupp med sitt eget namn ignorerar \"User-agent: *\",\n# så upprepa regler som /wp-admin/ i varje namngiven grupp.",
+      "after": [
+        "Även med en korrekt robots.txt kan webbhotellets eller CDN:ens botskydd, ett säkerhetsplugin eller en landsblockering neka förfrågan först. Hela genomgången av robots.txt finns i [robots.txt för AI-crawlers](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Att nämnas och att citeras är olika saker",
+      "paragraphs": [
+        "Du kan förekomma i ett svar från ChatGPT på två sätt: ditt namn i svarstexten (en rekommendation) eller din sida bland svarets källor (en citering). Ofta sker det ena utan det andra."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Nämnd (rekommenderad)",
+          "Citerad (källa)"
+        ],
+        "rows": [
+          [
+            "Exempel",
+            "”Tandläkare med lördagsöppet i [ort]: Tandvård A, Tandvård B…”",
+            "En länk till din sida som belägg för svaret"
+          ],
+          [
+            "Vad det bygger på",
+            "Din webbplats plus vad andra webbplatser säger om dig: jämförelsesajter, kartor, recensioner, artiklar",
+            "Texten på din egen sida"
+          ],
+          [
+            "Var du ska arbeta",
+            "Gör dina fakta enhetliga i företagsprofiler; bli korrekt listad i jämförelser och sammanställningar",
+            "Skriv de svarande fakta som text på din sida"
+          ],
+          [
+            "Hur du mäter",
+            "Finns ditt namn i svarstexten?",
+            "Finns din URL i källistan? Besök med utm_source=chatgpt.com"
+          ]
+        ]
+      },
+      "after": [
+        "Att rätta uppgifter på andra webbplatser tas upp i [rätta dina företagsuppgifter](/guide/fix-business-listings-ai-search). Bings företagsprofiler tas upp i [Bing Places](/guide/bing-places-ai-search), men eftersom OpenAI inte säger vilka platsdata ChatGPT använder kan ingen lova att en profil där tar dig in i ChatGPT."
+      ]
+    },
+    {
+      "heading": "Fakta att ange på dina sidor, per verksamhetstyp",
+      "paragraphs": [
+        "Frågor till ChatGPT innehåller oftast villkor: ”med parkering”, ”på lördagar”, ”för företag”, ”under X dollar”. Om dina sidor inte anger de fakta som visar om du uppfyller villkoret har svaret inget att använda."
+      ],
+      "table": {
+        "head": [
+          "Verksamhetstyp",
+          "Exempelfråga",
+          "Fakta att ange på sidan"
+        ],
+        "rows": [
+          [
+            "Lokalt företag (tandläkare, frisör, restaurang, klinik)",
+            "”Frisör nära [station] där jag kan boka på söndag?”",
+            "Adress och närmaste station, öppettider per dag, hur man bokar, vanliga priser, parkering, vad du inte gör"
+          ],
+          [
+            "Byrå med professionella tjänster",
+            "”Advokat inom arvsrätt i [ort] som tar emot på lördagar?”",
+            "Ärenden ni hanterar, verksamhetsområde, avgift för konsultation, dagar och tider, möten online"
+          ],
+          [
+            "Webbutik",
+            "”[Produkt] med fri frakt som kommer i morgon?”",
+            "Pris, lagerstatus, fraktkostnad, leveranstid och returvillkor för varje produkt"
+          ],
+          [
+            "B2B och SaaS",
+            "”Tidrapporteringsprogram för ett företag med 50 anställda?”",
+            "Målgruppens storlek och branscher, en pristabell, integrationer, kundcase, uppsägningsvillkor"
+          ],
+          [
+            "Webbyråer",
+            "”Vem kan göra AI-sökarbete på WordPress-sajter?”",
+            "Tjänster och priser, verksamhetsområde, exempel, avtalsvillkor"
+          ]
+        ]
+      },
+      "after": [
+        "Grunderna: svara i de första en eller två meningarna under en rubrik, datera dina siffror (”priser från december 2026”), lämna inte fakta enbart i bilder eller PDF:er och håll varje sida till några få frågor. Steg-för-steg-guider per verksamhetstyp finns i [guideöversikten](/guide)."
+      ]
+    },
+    {
+      "heading": "Webbutiker och annonser",
+      "paragraphs": [
+        "OpenAI:s sida för handlare säger att shopping i ChatGPT är live för användare i USA och att ett produktflöde inte krävs om ChatGPT redan crawlar din webbplats ([ChatGPT merchants](https://chatgpt.com/merchants/)). Vad butiker kan göra i dag och hur flödet ser ut finns i [shopping i ChatGPT och produktflöden](/guide/chatgpt-shopping-product-feed).",
+        "ChatGPT visar nu annonser för Free- och Go-användare i ett antal länder. OpenAI säger att annonser inte påverkar ChatGPT:s svar ([OpenAI](https://openai.com/index/our-approach-to-advertising-and-expanding-access/)). Se att köpa annonser och att nämnas eller citeras i svar som två skilda saker; skillnaden förklaras i [annonser i AI-sökning vs AEO](/guide/ai-search-ads-vs-aeo)."
+      ]
+    },
+    {
+      "heading": "Steg i WordPress",
+      "paragraphs": [
+        "Om det inte finns någon robots.txt-fil i roten av webbplatsen genererar WordPress en själv (en virtuell robots.txt). Regler som plugin lägger till hamnar i den virtuella filen, så en fysisk robots.txt på servern går före dem."
+      ],
+      "list": [
+        "Öppna https://your-domain/robots.txt i en webbläsare och leta efter rader som blockerar OAI-SearchBot eller ChatGPT-User, och efter Disallow: / under User-agent: *.",
+        "Installera [Nurevo AEO (gratis)](https://wordpress.org/plugins/nurevo-webmcp/). Inställningen för AI-sökcrawlers lägger till rader i den virtuella robots.txt som tillåter OAI-SearchBot och ChatGPT-User (och sökcrawlarna från Claude och Perplexity) och upprepar dina befintliga regler, som /wp-admin/, i de grupperna. Träningscrawlers som GPTBot lämnas som standard orörda, och du kan tillåta eller blockera dem i administrationen.",
+        "Kontrollera att ett säkerhetsplugin, webbhotellets brandvägg eller CDN:ens botskydd inte blockerar OpenAI:s crawlers eller trafik från utlandet.",
+        "Välj typ av webbplats i inställningarna för Nurevo AEO (lokalt företag, webbutik eller B2B/SaaS) och fyll i företagsuppgifterna (namn, adress, telefon, öppettider, tjänster). Tillsammans med Yoast SEO, Rank Math, All in One SEO eller Slim SEO lägger det till de fakta som saknas i deras strukturerade data; från 0.9.1 fungerar det också med SEO SIMPLE PACK och VK All in One Expansion Unit utan dubbel märkning.",
+        "Fyll i vanliga frågor och svar i inställningarna och placera blocket ”Nurevo FAQ” på sidan där de ska visas. Strukturerade FAQ-data publiceras bara på den sida som visar frågorna.",
+        "En /llms.txt-fil skapas automatiskt. Det finns inget officiellt uttalande om att ChatGPT använder den, så se den som en ingång till dina viktigaste sidor och en sammanfattning av dina fakta.",
+        "Kör kommandona nedan för att kontrollera robots.txt, serverns svar och din åtkomstlogg."
+      ],
+      "code": "# 1) Har robots.txt rader för OpenAI:s crawlers?\ncurl -s https://example.com/robots.txt | grep -i -A3 \"OAI-SearchBot\\|ChatGPT-User\\|GPTBot\"\n\n# 2) Får en förfrågan som utger sig för att vara OAI-SearchBot 200? (kontrollerar bara blockering på namn)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" \\\n  -A \"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot\" \\\n  https://example.com/\n\n# 3) Finns de i åtkomstloggen, och får de fel? (var loggen ligger beror på webbhotellet)\ngrep -E \"OAI-SearchBot|ChatGPT-User\" access.log | awk '{print $9}' | sort | uniq -c",
+      "after": [
+        "Det andra kommandot visar bara om du blockerar på namn; det testar inte IP-baserade regler. Loggen i det tredje steget visar om crawlarna faktiskt kommer. En 403 eller 503 för OAI-SearchBot betyder att något blockerar den. ChatGPT-User i loggen betyder att någons fråga fick ChatGPT att läsa sidan."
+      ]
+    },
+    {
+      "heading": "Så kontrollerar du om du syns",
+      "paragraphs": [
+        "ChatGPT:s svar ändras varje gång, så dra aldrig slutsatser av en enda körning. Kombinera tre metoder."
+      ],
+      "table": {
+        "head": [
+          "Metod",
+          "Vad den visar",
+          "Förbehåll"
+        ],
+        "rows": [
+          [
+            "Fråga och anteckna manuellt",
+            "För frågor utan ditt namn: om du nämndes och om din URL finns i källistan",
+            "Ställ samma fråga olika dagar. Anteckna om sökning användes, inloggning, abonnemang och plats"
+          ],
+          [
+            "Analys (GA4 eller liknande)",
+            "Besök taggade med utm_source=chatgpt.com och sidorna de landade på",
+            "Citeringar som ingen klickade på och omnämnanden av bara namnet syns inte"
+          ],
+          [
+            "Serverns åtkomstlogg",
+            "Om OAI-SearchBot och ChatGPT-User kommer, vilka sidor de läser, eventuella fel",
+            "Att bli läst är inte samma sak som att användas i ett svar"
+          ]
+        ]
+      },
+      "after": [
+        "Använd frågor med ditt namn (”Vilka öppettider har Tandvård A på söndagar?”) för att kontrollera att fakta kommer tillbaka korrekt, och håll dem utanför synlighetsgraden, eftersom du nästan säkert syns när du själv nämner ditt namn. Hela metoden finns i [så mäter du AI-synlighet](/guide/measure-ai-visibility).",
+        "Nurevos kostnadsfria AI-kontroll (abonnemangen Free och Standard) och Pro-mätningen av AI-synlighet (från 99 USD i månaden, beta) mäter i dag Perplexity. ChatGPT läggs till när det är konfigurerat; det mäts inte i dag, så anteckna ChatGPT manuellt enligt ovan. I Nurevos studie av 62 lokala företag fanns inget samband mellan webbplatsens AEO-poäng och hur ofta ett företag syntes i Perplexity ([detaljer om studien](/guide/aeo-signals-ai-answers-study)). Se arbetet på webbplatsen som grunden för att kunna läsas och få korrekta svar."
+      ]
+    },
+    {
+      "heading": "När ChatGPT har fel om ditt företag",
+      "list": [
+        "Öppna svarets källor och se vilken sida det felaktiga påståendet kom från.",
+        "Om det är en gammal uppgift på din egen webbplats (den gamla adressen, förra årets pris), rätta texten. Om en gammal sida fortfarande är publicerad, omdirigera den till den aktuella eller markera den tydligt som inaktuell.",
+        "Om den kommer från en jämförelsesajt, en karta eller en portal, rätta den via den webbplatsens process.",
+        "Om svaret saknar källor kan det komma från det modellen har lärt sig. Det enda du kan göra är att hålla webbplatsen och dina uppgifter korrekta; det finns ingen fast tid för när det ändras.",
+        "Anteckna datumet för rättelsen och ställ samma fråga igen efter OAI-SearchBots uppdateringsfönster på ungefär 24 timmar."
+      ],
+      "after": [
+        "Det går inte att redigera ett svar utifrån. För en genomgång orsak för orsak, se även [varför AI-synligheten sjunker](/guide/ai-visibility-drop-causes)."
+      ]
+    },
+    {
+      "heading": "Checklista",
+      "list": [
+        "robots.txt blockerar inte OAI-SearchBot eller ChatGPT-User (inte heller via Disallow: / under User-agent: *)",
+        "Du har bestämt dig om träning (GPTBot) separat från sökning",
+        "Varje namngiven grupp upprepar också regler som /wp-admin/",
+        "Ingen brandvägg, CDN eller säkerhetsplugin blockerar OpenAI:s crawlers",
+        "OAI-SearchBot finns i åtkomstloggen utan fel",
+        "De fakta som besvarar frågor med villkor (öppettider, område, pris, målgrupp, vad du inte gör) finns som text på sidan",
+        "Siffror är daterade",
+        "Namn, adress, telefon och öppettider stämmer överens på webbplatsen och i externa företagsprofiler",
+        "Du har en fast uppsättning frågor utan ditt namn som du ställer upprepade gånger under samma förhållanden, och du antecknar nämnd och citerad var för sig",
+        "Du följer besök taggade med utm_source=chatgpt.com i din analys"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Kan jag betala för att synas i ChatGPT:s svar?",
+      "a": "Inget sätt att betala för att väljas som källa har publicerats. ChatGPT visar annonser, men OpenAI säger att annonser inte påverkar svaren."
+    },
+    {
+      "q": "Om jag tillåter OAI-SearchBot, syns jag då i ChatGPT?",
+      "a": "Inte nödvändigtvis. Att tillåta den är en förutsättning för att finnas i sökresultaten; ChatGPT avgör vilka sidor som citeras och publicerar inte hur."
+    },
+    {
+      "q": "Om jag blockerar GPTBot, försvinner jag då från ChatGPT-sökning?",
+      "a": "Enligt OpenAI är inställningarna för GPTBot (träning) och OAI-SearchBot (sökning) oberoende av varandra. Att blockera GPTBot hindrar dig inte från att synas i sökningen så länge OAI-SearchBot är tillåten."
+    },
+    {
+      "q": "Hamnar jag i ChatGPT om jag registrerar mig hos Bing?",
+      "a": "OpenAI nämner Bing som exempel på sökleverantör men säger inget om att en registrering hos Bing leder till ChatGPT. Bing Webmaster Tools är ändå användbart för att kontrollera att dina sidor är indexerade."
+    },
+    {
+      "q": "Hur lång tid tar det innan en ändring i robots.txt får effekt?",
+      "a": "OpenAI säger att OAI-SearchBot anpassar sig till ändringar på ungefär 24 timmar. Om du sedan syns i svaren är en annan fråga utan fast tidsram."
+    },
+    {
+      "q": "Hur känner jag igen besök från ChatGPT?",
+      "a": "Enligt OpenAI har länkar i ChatGPT:s sökresultat utm_source=chatgpt.com. Leta efter det värdet, och landningssidorna, i GA4 eller ditt analysverktyg."
+    },
+    {
+      "q": "Hjälper en llms.txt-fil mig att synas i ChatGPT?",
+      "a": "Vi hittade inget officiellt uttalande om att ChatGPT använder llms.txt. Om du publicerar en, se den som en karta över dina viktigaste sidor och en sammanfattning av dina fakta. Se [guiden om llms.txt](/guide/llms-txt)."
+    }
+  ],
+  "relatedHeading": "Relaterade guider",
+  "cta": {
+    "heading": "Kontrollera om ChatGPT kan läsa din webbplats",
+    "body": "Den kostnadsfria kontrollen kräver ingen registrering. Ange en URL för att se AI-crawlers åtkomst, strukturerade data och llms.txt. I WordPress tillåter det kostnadsfria pluginet OAI-SearchBot och ChatGPT-User och publicerar dina företagsuppgifter som strukturerade data från ett och samma ställe.",
+    "label": "Gör den kostnadsfria AI-beredskapskontrollen",
+    "href": "/check",
+    "secondary": {
+      "label": "Testa det kostnadsfria WordPress-pluginet",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT är ett varumärke som tillhör OpenAI. Bing och Copilot är varumärken som tillhör Microsoft Corporation, Google och YouTube tillhör Google LLC, Perplexity tillhör Perplexity AI och Ahrefs tillhör Ahrefs Pte. Ltd. Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit, WooCommerce och WordPress är varumärken eller registrerade varumärken som tillhör respektive ägare. Nurevo är inte knutet till eller godkänt av något av dessa företag."
 }

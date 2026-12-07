@@ -1,21 +1,423 @@
 {
-"title": "Cara muncul di ChatGPT (dan jawaban AI lainnya) | Nurevo",
-"description": "Enam langkah agar AI membaca dan mengutip bisnis Anda: fakta dari server, akses crawler, llms.txt, jawaban yang jelas, konsistensi, dan pengukuran.",
-"h1": "Cara muncul di ChatGPT (dan jawaban AI lainnya)",
-"lead": "Saat seseorang bertanya kepada ChatGPT, Perplexity, atau AI Google “X terbaik di dekat saya / untuk Y apa?”, AI menyebut daftar pendek. Masuk ke daftar itu adalah tujuan AEO. Begini caranya, langkah demi langkah.",
-"sections": [
-{"heading": "1. Pastikan AI bisa membaca Anda", "paragraphs": ["Crawler AI membaca HTML yang dirender server dan biasanya tidak menjalankan JavaScript. Jika informasi penting Anda dimuat lewat JS, AI tidak akan pernah melihatnya. Keluarkan data bisnis Anda sebagai data schema.org di sisi server. [AEO untuk WordPress](/guide/aeo-wordpress)"]},
-{"heading": "2. Izinkan crawler AI", "paragraphs": ["Periksa apakah robots.txt benar-benar mengizinkan GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, dan Google-Extended. Banyak situs memblokirnya secara bawaan tanpa sadar."]},
-{"heading": "3. Tambahkan llms.txt", "paragraphs": ["Beri AI peta singkat situs Anda dan fakta yang ingin Anda lihat dikutip. [Apa itu llms.txt?](/guide/llms-txt)"]},
-{"heading": "4. Jawab pertanyaan yang benar-benar diajukan orang ke AI", "paragraphs": ["Tulis jawaban singkat, faktual, dan berjudul jelas untuk pertanyaan nyata (“[layanan] terbaik di [tempat]”, “apakah buka hari Minggu?”). AI mengambil pernyataan yang jelas dan mudah dikutip. Bagian FAQ dengan FAQ schema membantu."]},
-{"heading": "5. Konsisten dan disebut di tempat lain", "paragraphs": ["AI memercayai sumber yang konsisten di seluruh web dan disebut oleh pihak lain – direktori, forum, ulasan. Jaga nama, alamat, dan jam buka tetap sama di mana pun."]},
-{"heading": "6. Ukur hasilnya", "paragraphs": ["Ajukan pertanyaan target Anda ke mesin AI dan lihat apakah Anda muncul – lalu pantau dari waktu ke waktu. Perbandingan sebelum dan sesudah itulah bukti nyata bahwa AEO bekerja."]}
-],
-"faqs": [
-{"q": "Bisakah saya membayar agar muncul di jawaban ChatGPT?", "a": "Tidak. Kutipan organik diraih lewat keterbacaan dan kepercayaan, bukan iklan (untuk saat ini)."},
-{"q": "Berapa lama sampai saya muncul?", "a": "Tergantung mesinnya dan seberapa sering ia merayapi ulang. Terbaca adalah syarat utamanya."},
-{"q": "Kalau peringkat saya bagus di Google, apakah saya muncul di AI?", "a": "Belum tentu. Keduanya beririsan, tetapi AI membutuhkan struktur dan sinyal di atas. [AEO, SEO, dan GEO](/guide/aeo-vs-seo-vs-geo)"}
-],
-"relatedHeading": "Panduan terkait",
-"cta": {"heading": "Cek apakah Anda muncul di jawaban AI", "body": "Tanpa daftar.", "label": "Cek gratis", "href": "/check"}
+  "title": "Cara Muncul di ChatGPT: Pencarian, Crawler, Cek | Nurevo",
+  "description": "Dua cara ChatGPT menyebut bisnis, beda OAI-SearchBot, ChatGPT-User dan GPTBot, fakta yang perlu ditulis tiap jenis bisnis, langkah WordPress, dan cara mengecek.",
+  "h1": "Cara muncul di ChatGPT: cara kerja pencariannya, crawler-nya, dan cara mengeceknya",
+  "lead": "ChatGPT menyebut sebuah bisnis dengan salah satu dari dua cara: dari apa yang sudah dipelajari model, atau dari pencarian web secara langsung. Jika Anda ingin fakta baru atau bisnis lokal Anda muncul, jalur yang penting adalah pencarian. Yang perlu dilakukan: (1) pastikan Anda tidak memblokir OAI-SearchBot, crawler untuk pencarian ChatGPT, atau ChatGPT-User, yang membaca halaman saat seseorang bertanya; (2) tuliskan fakta yang menjawab pertanyaan sebagai teks biasa di halaman Anda dan jaga agar konsisten dengan listing Anda di tempat lain; (3) ajukan pertanyaan yang tidak menyertakan nama Anda secara berulang, lalu catat apakah Anda disebut dan apakah Anda dikutip.",
+  "intro": [
+    "Ditulis 7 Desember 2026 (JST). Panduan ini menggantikan versi singkat enam langkah dari Oktober 2026, ditulis ulang setelah membaca 13 artikel peringkat teratas dan dokumentasi resmi OpenAI. Perplexity dibahas di [cara Perplexity mengutip situs web](/guide/perplexity-citations), AI Overviews Google di [dikutip di AI Overviews](/guide/google-ai-overviews-citations), serta Gemini dan Claude di [kutipan Gemini dan Claude](/guide/gemini-claude-citations).",
+    "Jawaban AI berubah tergantung hari, susunan kata, apakah pengguna sudah login, dan di mana mereka berada. Langkah-langkah ini memastikan ChatGPT dapat membaca fakta Anda dan menjawab dengan benar tentang Anda; langkah ini tidak dapat menjamin Anda muncul atau di posisi mana."
+  ],
+  "sections": [
+    {
+      "heading": "Dua cara ChatGPT menjawab tentang sebuah bisnis",
+      "paragraphs": [
+        "ChatGPT menjawab dari apa yang dipelajari model tanpa mencari, atau mencari di web lalu menjawab dari halaman yang dibacanya. Pusat bantuan OpenAI menyebutkan bahwa ChatGPT mencari secara otomatis ketika sebuah pertanyaan bisa terbantu oleh informasi dari web, dan pengguna juga bisa memilih untuk mencari ([OpenAI: ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search))."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Menjawab dari yang dipelajari",
+          "Menjawab dari pencarian web"
+        ],
+        "rows": [
+          [
+            "Seberapa terkini",
+            "Sampai saat model dilatih; harga baru atau pindah alamat tidak tercakup",
+            "Halaman sebagaimana adanya saat pencarian"
+          ],
+          [
+            "Tautan sumber",
+            "Tidak ada",
+            "Kutipan di dalam teks dan daftar Sumber di bawah jawaban"
+          ],
+          [
+            "Crawler yang terlibat",
+            "GPTBot (pelatihan)",
+            "OAI-SearchBot (pencarian), ChatGPT-User (mengambil halaman atas permintaan)"
+          ],
+          [
+            "Yang bisa Anda lakukan",
+            "Tidak ada yang langsung; jaga akurasi situs dan listing Anda",
+            "Jangan blokir crawler; tuliskan fakta yang menjawab di halaman Anda"
+          ],
+          [
+            "Pertanyaan umum",
+            "Perusahaan terkenal, pengetahuan umum",
+            "\"Dokter gigi buka hari Sabtu di [kota]\", \"harga terbaru\", perbandingan"
+          ]
+        ]
+      },
+      "after": [
+        "Toko lokal dan perusahaan kecil sering kali hampir tidak ada dalam apa yang dipelajari model, sehingga ketika mereka disebut, biasanya itu melalui pencarian. Panduan ini berfokus pada jalur pencarian."
+      ]
+    },
+    {
+      "heading": "Apa yang didokumentasikan OpenAI, dan apa yang tidak",
+      "paragraphs": [
+        "Beberapa artikel teratas membahas \"faktor peringkat ChatGPT\", tetapi OpenAI tidak memublikasikan cara memilih sumber. Panduan ini hanya memperlakukan sebagai fakta apa yang tertulis di dokumentasi resmi OpenAI."
+      ],
+      "table": {
+        "head": [
+          "Topik",
+          "Terdokumentasi?",
+          "Isinya"
+        ],
+        "rows": [
+          [
+            "Crawler untuk pencarian",
+            "Ya",
+            "Situs yang melarang OAI-SearchBot di robots.txt tidak ditampilkan dalam jawaban pencarian ChatGPT; perubahan butuh sekitar 24 jam ([OpenAI: overview of crawlers](https://developers.openai.com/api/docs/bots))"
+          ],
+          [
+            "Pelatihan vs pencarian",
+            "Ya",
+            "Pengaturan GPTBot (pelatihan) dan OAI-SearchBot (pencarian) tidak saling bergantung; Anda bisa menolak pelatihan dan tetap muncul di pencarian"
+          ],
+          [
+            "ChatGPT-User",
+            "Ya",
+            "Mengambil halaman sebagai respons atas tindakan pengguna; aturan robots.txt mungkin tidak berlaku; tidak digunakan untuk menentukan masuk tidaknya ke pencarian"
+          ],
+          [
+            "Penyedia pencarian",
+            "Sebagian",
+            "ChatGPT dapat membagikan kueri pencarian yang sudah dilepaskan dari identitas pengguna kepada penyedia pencarian pihak ketiga seperti Bing ([ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search)). Tidak disebutkan bahwa Bing satu-satunya"
+          ],
+          [
+            "Lokasi",
+            "Ya",
+            "Lokasi umum dari alamat IP dapat dibagikan kepada penyedia pencarian, sehingga jawaban \"di dekat saya\" berbeda menurut tempat"
+          ],
+          [
+            "Mengenali kunjungan dari ChatGPT",
+            "Ya",
+            "Tautan di hasil pencarian ChatGPT membawa utm_source=chatgpt.com ([OpenAI: publishers and developers FAQ](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq))"
+          ],
+          [
+            "Iklan dan jawaban",
+            "Ya",
+            "OpenAI menyatakan iklan tidak memengaruhi jawaban ChatGPT ([OpenAI: our approach to advertising](https://openai.com/index/our-approach-to-advertising-and-expanding-access/))"
+          ],
+          [
+            "Bagaimana sumber dipilih, berapa banyak, dan urutannya",
+            "Tidak",
+            "Tidak dipublikasikan"
+          ],
+          [
+            "Dari mana data peta dan tempat berasal",
+            "Tidak ditemukan",
+            "Dokumentasi yang kami baca tidak menyebutkan data peta atau tempat mana yang digunakan"
+          ],
+          [
+            "Apakah llms.txt atau schema digunakan",
+            "Tidak ditemukan",
+            "Kami tidak menemukan pernyataan resmi bahwa ChatGPT menggunakannya untuk memilih sumber"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Klaim umum di artikel teratas, dan seberapa kuat buktinya",
+      "paragraphs": [
+        "Kami membaca enam artikel berbahasa Jepang dan tujuh berbahasa Inggris yang berperingkat untuk \"cara muncul di ChatGPT\" dan pencarian serupa. Hampir semuanya sepakat pada tiga hal: berikan jawaban di awal, jangan blokir crawler, dan dapatkan sebutan di tempat lain. Namun, sebagian besar angkanya tidak memiliki sumber bertautan atau berasal dari riset penerbitnya sendiri."
+      ],
+      "table": {
+        "head": [
+          "Klaim umum",
+          "Bukti",
+          "Cara panduan ini menyikapinya"
+        ],
+        "rows": [
+          [
+            "\"87% kutipan cocok dengan 20 teratas Bing\"",
+            "Beberapa artikel menyebut nama sebuah firma riset, tetapi tidak ada yang menautkan sumber aslinya; kami tidak dapat memverifikasinya",
+            "Tidak digunakan"
+          ],
+          [
+            "\"Daftar di Bing Webmaster Tools dan Anda akan muncul\"",
+            "OpenAI menyebut Bing sebagai contoh penyedia; tidak ada yang menunjukkan bahwa mendaftar membuat Anda muncul",
+            "Disarankan sebagai cara mengecek pengindeksan (tidak ada ruginya)"
+          ],
+          [
+            "\"Sebutan di YouTube paling penting\"",
+            "Dalam studi Ahrefs terhadap sekitar 75.000 merek, sebutan di YouTube memiliki korelasi terkuat ([Ahrefs](https://ahrefs.com/blog/how-to-rank-on-chatgpt)). Korelasi, bukan bukti sebab-akibat",
+            "Diperlakukan sebagai salah satu contoh sebutan di luar situs"
+          ],
+          [
+            "\"Halaman yang lebih baru lebih sering dikutip\"",
+            "Ahrefs menemukan halaman yang dikutip AI cenderung lebih baru daripada hasil pencarian. Tidak menunjukkan bahwa sekadar mengubah tanggal itu membantu",
+            "Perbarui teks dan tanggal ketika fakta berubah"
+          ],
+          [
+            "\"Pertanyaan yang sama memberi jawaban yang sama\"",
+            "Studi SparkToro yang dikutip Ahrefs: peluang mendapatkan daftar merek yang sama kurang dari 1 banding 100",
+            "Jangan pernah menilai dari satu kali percobaan"
+          ],
+          [
+            "\"Hasil dalam 3 sampai 6 bulan\"",
+            "Tidak ada sumber",
+            "Tidak digunakan"
+          ],
+          [
+            "\"Schema FAQ meningkatkan kutipan\"",
+            "Tidak ada pernyataan dari OpenAI",
+            "Diperlakukan sebagai tambahan untuk tanya jawab yang ada di halaman"
+          ]
+        ]
+      },
+      "after": [
+        "Dari 13 artikel, hanya sedikit yang membedakan OAI-SearchBot, ChatGPT-User, dan GPTBot; tidak ada yang menyebut utm_source=chatgpt.com; satu memuat langkah WordPress; tidak ada yang memuat langkah untuk bisnis lokal di luar AS. Sisa panduan ini berfokus pada celah-celah tersebut."
+      ]
+    },
+    {
+      "heading": "Crawler OpenAI: apa akibatnya jika masing-masing diblokir",
+      "paragraphs": [
+        "OpenAI mencantumkan beberapa crawler dengan tugas berbeda. Ada dua kesalahan umum: memblokir crawler pencarian padahal ingin muncul, dan ikut memblokir pencarian padahal hanya ingin memblokir pelatihan."
+      ],
+      "table": {
+        "head": [
+          "Crawler",
+          "Tujuan",
+          "Jika Anda memblokirnya"
+        ],
+        "rows": [
+          [
+            "OAI-SearchBot",
+            "Mengumpulkan halaman untuk hasil pencarian ChatGPT",
+            "Anda tidak ditampilkan dalam jawaban pencarian ChatGPT"
+          ],
+          [
+            "ChatGPT-User",
+            "Membaca halaman saat pengguna mengajukan pertanyaan atau membagikan tautan",
+            "ChatGPT tidak bisa membaca halaman saat itu juga; robots.txt mungkin tidak berlaku, jadi gunakan aturan firewall untuk memblokirnya"
+          ],
+          [
+            "GPTBot",
+            "Mengumpulkan halaman untuk pelatihan model",
+            "Konten Anda tidak digunakan untuk pelatihan mendatang; hasil pencarian tidak terpengaruh"
+          ],
+          [
+            "OAI-AdsBot",
+            "Memeriksa halaman yang diajukan sebagai iklan",
+            "Hanya memengaruhi peninjauan iklan; tidak terkait dengan jawaban biasa"
+          ]
+        ]
+      },
+      "code": "# Muncul di pencarian ChatGPT, tetapi konten tidak dipakai untuk pelatihan\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: GPTBot\nDisallow: /\n\n# Untuk mengizinkan pelatihan juga, hapus grup GPTBot atau ubah menjadi Allow: /.\n# Crawler yang menemukan grup dengan namanya sendiri mengabaikan \"User-agent: *\",\n# jadi ulangi aturan seperti /wp-admin/ di setiap grup bernama.",
+      "after": [
+        "Meskipun robots.txt sudah benar, perlindungan bot dari hosting atau CDN Anda, plugin keamanan, atau blokir negara bisa menolak permintaan lebih dulu. Panduan lengkap robots.txt ada di [robots.txt untuk crawler AI](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Disebut dan dikutip itu berbeda",
+      "paragraphs": [
+        "Anda bisa muncul dalam jawaban ChatGPT dengan dua cara: nama Anda ada di teks jawaban (rekomendasi), atau halaman Anda ada di sumber jawaban (kutipan). Sering kali yang satu terjadi tanpa yang lain."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Disebut (direkomendasikan)",
+          "Dikutip (sumber)"
+        ],
+        "rows": [
+          [
+            "Contoh",
+            "\"Untuk dokter gigi yang buka hari Sabtu di [kota]: Klinik Gigi A, Klinik Gigi B…\"",
+            "Tautan ke halaman Anda sebagai dasar jawaban"
+          ],
+          [
+            "Sumber masukannya",
+            "Situs Anda ditambah apa yang dikatakan situs lain tentang Anda: situs perbandingan, peta, ulasan, artikel",
+            "Teks halaman Anda sendiri"
+          ],
+          [
+            "Di mana bekerja",
+            "Buat fakta Anda konsisten di berbagai listing; pastikan tercantum dengan benar di artikel perbandingan dan rangkuman",
+            "Tuliskan fakta yang menjawab sebagai teks di halaman Anda"
+          ],
+          [
+            "Cara mengukur",
+            "Apakah nama Anda ada di teks jawaban?",
+            "Apakah URL Anda ada di daftar Sumber? Kunjungan dengan utm_source=chatgpt.com"
+          ]
+        ]
+      },
+      "after": [
+        "Memperbaiki listing di tempat lain dibahas di [memperbaiki listing bisnis Anda](/guide/fix-business-listings-ai-search). Listing bisnis Bing dibahas di [Bing Places](/guide/bing-places-ai-search), tetapi karena OpenAI tidak menyebutkan data tempat mana yang dipakai ChatGPT, tidak ada yang bisa menjanjikan bahwa terdaftar di sana membuat Anda muncul di ChatGPT."
+      ]
+    },
+    {
+      "heading": "Fakta yang perlu ditulis di halaman Anda, menurut jenis bisnis",
+      "paragraphs": [
+        "Pertanyaan yang diajukan ke ChatGPT biasanya disertai syarat: \"ada parkir\", \"hari Sabtu\", \"untuk perusahaan\", \"di bawah $X\". Jika halaman Anda tidak menyebutkan fakta yang menunjukkan apakah Anda memenuhi syarat itu, tidak ada yang bisa dipakai oleh jawaban."
+      ],
+      "table": {
+        "head": [
+          "Jenis bisnis",
+          "Contoh pertanyaan",
+          "Fakta yang perlu ditulis di halaman"
+        ],
+        "rows": [
+          [
+            "Bisnis lokal (dokter gigi, salon, restoran, klinik)",
+            "\"Salon rambut dekat [stasiun] yang bisa dipesan hari Minggu?\"",
+            "Alamat dan stasiun terdekat, jam buka per hari, cara reservasi, kisaran harga, parkir, apa yang tidak Anda layani"
+          ],
+          [
+            "Kantor jasa profesional",
+            "\"Pengacara waris di [kota] yang menerima klien hari Sabtu?\"",
+            "Perkara yang ditangani, wilayah layanan, biaya konsultasi, hari dan jam, pertemuan daring"
+          ],
+          [
+            "Toko online",
+            "\"[Produk] gratis ongkir yang sampai besok?\"",
+            "Harga, stok, ongkos kirim, waktu pengiriman, dan ketentuan retur untuk setiap produk"
+          ],
+          [
+            "B2B dan SaaS",
+            "\"Software pencatat waktu kerja untuk perusahaan 50 orang?\"",
+            "Ukuran dan industri sasaran, tabel harga, integrasi, studi kasus, ketentuan pembatalan"
+          ],
+          [
+            "Agensi web",
+            "\"Siapa yang bisa mengerjakan optimasi pencarian AI untuk situs WordPress?\"",
+            "Layanan dan harga, wilayah layanan, contoh pekerjaan, ketentuan kontrak"
+          ]
+        ]
+      },
+      "after": [
+        "Dasar-dasarnya: jawab di satu atau dua kalimat pertama di bawah judul, beri tanggal pada angka Anda (\"harga per Desember 2026\"), jangan biarkan fakta hanya ada di gambar atau PDF, dan batasi setiap halaman pada beberapa pertanyaan saja. Panduan langkah demi langkah per jenis bisnis ada di [indeks panduan](/guide)."
+      ]
+    },
+    {
+      "heading": "Toko online dan iklan",
+      "paragraphs": [
+        "Halaman merchant OpenAI menyebutkan bahwa belanja di ChatGPT sudah tersedia bagi pengguna di AS, dan feed produk tidak diwajibkan jika ChatGPT sudah meng-crawl situs Anda ([ChatGPT merchants](https://chatgpt.com/merchants/)). Apa yang bisa dilakukan toko saat ini dan seperti apa feed-nya dijelaskan di [belanja ChatGPT dan feed produk](/guide/chatgpt-shopping-product-feed).",
+        "ChatGPT kini menampilkan iklan kepada pengguna Free dan Go di sejumlah negara. OpenAI menyatakan iklan tidak memengaruhi jawaban ChatGPT ([OpenAI](https://openai.com/index/our-approach-to-advertising-and-expanding-access/)). Anggap membeli iklan dan disebut atau dikutip dalam jawaban sebagai hal yang terpisah; perbedaannya dibahas di [iklan pencarian AI vs AEO](/guide/ai-search-ads-vs-aeo)."
+      ]
+    },
+    {
+      "heading": "Langkah-langkah di WordPress",
+      "paragraphs": [
+        "Jika tidak ada file robots.txt di root situs Anda, WordPress membuatnya sendiri (robots.txt virtual). Aturan yang ditambahkan plugin masuk ke file virtual tersebut, sehingga robots.txt fisik di server akan menimpanya."
+      ],
+      "list": [
+        "Buka https://your-domain/robots.txt di browser dan cari baris yang memblokir OAI-SearchBot atau ChatGPT-User, serta Disallow: / di bawah User-agent: *.",
+        "Pasang [Nurevo AEO (gratis)](https://wordpress.org/plugins/nurevo-webmcp/). Pengaturan crawler pencarian AI-nya menambahkan baris yang mengizinkan OAI-SearchBot dan ChatGPT-User (serta crawler pencarian Claude dan Perplexity) ke robots.txt virtual, sambil mengulang aturan Anda yang sudah ada seperti /wp-admin/ di grup tersebut. Crawler pelatihan seperti GPTBot secara default dibiarkan apa adanya, dan Anda bisa mengizinkan atau memblokirnya di layar admin.",
+        "Pastikan plugin keamanan, firewall hosting, atau perlindungan bot CDN Anda tidak memblokir crawler OpenAI atau lalu lintas dari luar negeri.",
+        "Di pengaturan Nurevo AEO, pilih jenis situs Anda (bisnis lokal, toko online, atau B2B/SaaS) dan masukkan fakta bisnis Anda (nama, alamat, telepon, jam buka, layanan). Bersama Yoast SEO, Rank Math, All in One SEO, atau Slim SEO, plugin ini menambahkan fakta yang belum ada ke data terstruktur mereka; sejak 0.9.1 plugin ini juga bekerja dengan SEO SIMPLE PACK dan VK All in One Expansion Unit tanpa markup ganda.",
+        "Masukkan pertanyaan umum beserta jawabannya di pengaturan dan tempatkan blok \"Nurevo FAQ\" di halaman tempat pertanyaan itu harus tampil. Data terstruktur FAQ hanya dipublikasikan di halaman yang menampilkan pertanyaan tersebut.",
+        "File /llms.txt dibuat secara otomatis. Tidak ada pernyataan resmi bahwa ChatGPT menggunakannya, jadi anggap file ini sebagai pintu masuk ke halaman-halaman utama Anda dan ringkasan fakta Anda.",
+        "Jalankan perintah di bawah untuk mengecek robots.txt, respons server, dan log akses Anda."
+      ],
+      "code": "# 1) Apakah robots.txt memuat baris untuk crawler OpenAI?\ncurl -s https://example.com/robots.txt | grep -i -A3 \"OAI-SearchBot\\|ChatGPT-User\\|GPTBot\"\n\n# 2) Apakah permintaan yang mengaku OAI-SearchBot mendapat 200? (hanya mengecek blokir berdasarkan nama)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" \\\n  -A \"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot\" \\\n  https://example.com/\n\n# 3) Apakah mereka ada di log akses, dan apakah mendapat error? (lokasi log tergantung hosting Anda)\ngrep -E \"OAI-SearchBot|ChatGPT-User\" access.log | awk '{print $9}' | sort | uniq -c",
+      "after": [
+        "Perintah kedua hanya menunjukkan apakah Anda memblokir berdasarkan nama; perintah ini tidak menguji aturan berbasis IP. Log pada langkah ketiga menunjukkan apakah crawler benar-benar datang. Kode 403 atau 503 untuk OAI-SearchBot berarti ada sesuatu yang memblokirnya. ChatGPT-User di log berarti pertanyaan seseorang membuat ChatGPT membaca halaman tersebut."
+      ]
+    },
+    {
+      "heading": "Cara mengecek apakah Anda muncul",
+      "paragraphs": [
+        "Jawaban ChatGPT berubah setiap kali, jadi jangan pernah menilai dari satu kali percobaan. Gabungkan tiga metode."
+      ],
+      "table": {
+        "head": [
+          "Metode",
+          "Yang ditunjukkan",
+          "Catatan"
+        ],
+        "rows": [
+          [
+            "Bertanya dan mencatat secara manual",
+            "Untuk pertanyaan tanpa nama Anda: apakah Anda disebut, dan apakah URL Anda ada di daftar Sumber",
+            "Ulangi pertanyaan yang sama di hari berbeda. Catat apakah pencarian dipakai, status login, paket, dan lokasi"
+          ],
+          [
+            "Analitik (GA4 atau sejenisnya)",
+            "Kunjungan bertanda utm_source=chatgpt.com dan halaman tujuannya",
+            "Kutipan yang tidak diklik siapa pun dan sebutan nama saja tidak terlihat"
+          ],
+          [
+            "Log akses server",
+            "Apakah OAI-SearchBot dan ChatGPT-User berkunjung, halaman mana yang mereka baca, dan error apa pun",
+            "Dibaca tidak sama dengan dipakai dalam jawaban"
+          ]
+        ]
+      },
+      "after": [
+        "Gunakan pertanyaan yang menyertakan nama Anda (\"Jam buka hari Minggu Klinik Gigi A?\") untuk mengecek apakah fakta yang muncul sudah benar, dan jangan masukkan ke tingkat kemunculan, karena menyebut nama sendiri hampir pasti membuat Anda muncul. Metode lengkapnya ada di [cara mengukur visibilitas AI](/guide/measure-ai-visibility).",
+        "Cek AI gratis dari Nurevo (paket Free dan Standard) dan pengukuran visibilitas AI di Pro (mulai USD 99 per bulan, beta) saat ini mengukur Perplexity. ChatGPT akan ditambahkan setelah dikonfigurasi; saat ini belum diukur, jadi catat ChatGPT secara manual seperti di atas. Dalam studi Nurevo terhadap 62 bisnis lokal, tidak ada hubungan antara skor AEO di situs dan seberapa sering sebuah bisnis muncul di Perplexity ([detail studi](/guide/aeo-signals-ai-answers-study)). Anggap pekerjaan di situs sebagai fondasi agar dapat dibaca dan dijawab dengan benar."
+      ]
+    },
+    {
+      "heading": "Ketika ChatGPT salah tentang bisnis Anda",
+      "list": [
+        "Buka Sumber pada jawaban dan lihat dari halaman mana pernyataan yang salah itu berasal.",
+        "Jika itu pernyataan lama di situs Anda sendiri (alamat lama, harga tahun lalu), perbaiki teksnya. Jika halaman lama masih aktif, alihkan ke halaman terbaru atau tandai dengan jelas bahwa isinya sudah usang.",
+        "Jika berasal dari situs perbandingan, peta, atau portal, perbaiki melalui prosedur situs tersebut.",
+        "Jika jawaban tidak memiliki sumber, kemungkinan berasal dari apa yang dipelajari model. Yang bisa Anda lakukan hanyalah menjaga akurasi situs dan listing Anda; tidak ada waktu pasti kapan itu berubah.",
+        "Catat tanggal perbaikan Anda dan ajukan pertanyaan yang sama lagi setelah jangka pembaruan OAI-SearchBot yang sekitar 24 jam."
+      ],
+      "after": [
+        "Tidak ada cara untuk mengedit jawaban dari luar. Untuk daftar per penyebab, lihat juga [mengapa visibilitas AI menurun](/guide/ai-visibility-drop-causes)."
+      ]
+    },
+    {
+      "heading": "Daftar periksa",
+      "list": [
+        "robots.txt tidak memblokir OAI-SearchBot atau ChatGPT-User (termasuk Disallow: / di bawah User-agent: *)",
+        "Anda memutuskan soal pelatihan (GPTBot) secara terpisah dari pencarian",
+        "Setiap grup bernama juga mengulang aturan seperti /wp-admin/",
+        "Tidak ada firewall, CDN, atau plugin keamanan yang memblokir crawler OpenAI",
+        "OAI-SearchBot muncul di log akses Anda tanpa error",
+        "Fakta yang menjawab pertanyaan bersyarat (jam buka, wilayah, harga, untuk siapa, apa yang tidak dilayani) ada di halaman sebagai teks",
+        "Angka disertai tanggal",
+        "Nama, alamat, telepon, dan jam buka sama di situs Anda dan di listing luar",
+        "Anda punya serangkaian pertanyaan tetap tanpa nama Anda, diajukan berulang dalam kondisi yang sama, dengan disebut dan dikutip dicatat terpisah",
+        "Anda memantau kunjungan bertanda utm_source=chatgpt.com di analitik"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Bisakah saya membayar agar muncul di jawaban ChatGPT?",
+      "a": "Belum ada cara yang dipublikasikan untuk membayar agar dipilih sebagai sumber. ChatGPT memang menampilkan iklan, tetapi OpenAI menyatakan iklan tidak memengaruhi jawabannya."
+    },
+    {
+      "q": "Jika saya mengizinkan OAI-SearchBot, apakah saya akan muncul di ChatGPT?",
+      "a": "Belum tentu. Mengizinkannya adalah prasyarat untuk masuk hasil pencarian; ChatGPT yang memutuskan halaman mana yang dikutip dan tidak memublikasikan caranya."
+    },
+    {
+      "q": "Jika saya memblokir GPTBot, apakah saya hilang dari pencarian ChatGPT?",
+      "a": "Menurut OpenAI, pengaturan GPTBot (pelatihan) dan OAI-SearchBot (pencarian) tidak saling bergantung. Memblokir GPTBot tidak menghentikan Anda muncul di pencarian selama OAI-SearchBot diizinkan."
+    },
+    {
+      "q": "Apakah mendaftar di Bing membuat saya muncul di ChatGPT?",
+      "a": "OpenAI menyebut Bing sebagai contoh penyedia pencarian, tetapi tidak menyatakan bahwa mendaftar di Bing membuat Anda muncul di ChatGPT. Bing Webmaster Tools tetap berguna untuk mengecek apakah halaman Anda sudah diindeks."
+    },
+    {
+      "q": "Berapa lama sampai perubahan robots.txt berlaku?",
+      "a": "OpenAI menyatakan OAI-SearchBot menyesuaikan diri dengan perubahan dalam sekitar 24 jam. Apakah setelah itu Anda muncul di jawaban adalah hal terpisah tanpa jadwal pasti."
+    },
+    {
+      "q": "Bagaimana cara mengenali kunjungan dari ChatGPT?",
+      "a": "OpenAI menyatakan tautan di hasil pencarian ChatGPT membawa utm_source=chatgpt.com. Cari nilai tersebut, beserta halaman tujuannya, di GA4 atau alat analitik Anda."
+    },
+    {
+      "q": "Apakah file llms.txt membantu saya muncul di ChatGPT?",
+      "a": "Kami tidak menemukan pernyataan resmi bahwa ChatGPT menggunakan llms.txt. Jika Anda memublikasikannya, anggap sebagai peta halaman-halaman utama Anda dan ringkasan fakta Anda. Lihat [panduan llms.txt](/guide/llms-txt)."
+    }
+  ],
+  "relatedHeading": "Panduan terkait",
+  "cta": {
+    "heading": "Cek apakah ChatGPT bisa membaca situs Anda",
+    "body": "Cek gratis ini tidak perlu mendaftar. Masukkan URL untuk melihat akses crawler AI, data terstruktur, dan llms.txt. Di WordPress, plugin gratis ini mengizinkan OAI-SearchBot dan ChatGPT-User serta memublikasikan fakta bisnis Anda sebagai data terstruktur dari satu tempat.",
+    "label": "Jalankan cek kesiapan AI gratis",
+    "href": "/check",
+    "secondary": {
+      "label": "Coba plugin WordPress gratis",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT adalah merek dagang OpenAI. Bing dan Copilot adalah merek dagang Microsoft Corporation, Google dan YouTube milik Google LLC, Perplexity milik Perplexity AI, dan Ahrefs milik Ahrefs Pte. Ltd. Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit, WooCommerce, dan WordPress adalah merek dagang atau merek dagang terdaftar dari pemiliknya masing-masing. Nurevo tidak berafiliasi dengan atau didukung oleh perusahaan-perusahaan tersebut."
 }

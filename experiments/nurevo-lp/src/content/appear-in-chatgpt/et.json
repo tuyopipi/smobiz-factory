@@ -1,21 +1,423 @@
 {
-"title": "Kuidas ChatGPT-s (ja teistes TI vastustes) nähtavaks saada | Nurevo",
-"description": "Kuus sammu, et TI teie ettevõtet loeks ja sellele viitaks: andmed serverist, roomikute ligipääs, llms.txt, selged vastused, järjepidevus ja mõõtmine.",
-"h1": "Kuidas ChatGPT-s (ja teistes TI vastustes) nähtavaks saada",
-"lead": "Kui keegi küsib ChatGPT-lt, Perplexitylt või Google'i TI-lt „milline on parim X minu lähedal / Y jaoks”, nimetab TI lühikese loendi. Sellesse loendisse pääsemine on AEO eesmärk. Nii see käib, samm-sammult.",
-"sections": [
-{"heading": "1. Veenduge, et TI saab teid üldse lugeda", "paragraphs": ["TI-roomikud loevad serveris loodud HTML-i ega käivita tavaliselt JavaScripti. Kui teie põhiteave laaditakse JS-iga, ei näe TI seda kunagi. Avaldage ettevõtte andmed serveripoolsete schema.org-andmetena. [AEO WordPressis](/guide/aeo-wordpress)"]},
-{"heading": "2. Lubage TI-roomikud", "paragraphs": ["Kontrollige, et robots.txt tõesti lubab GPTBoti, OAI-SearchBoti, ChatGPT-Useri, ClaudeBoti, PerplexityBoti ja Google-Extendedi. Paljud saidid blokeerivad neid vaikimisi seda märkamata."]},
-{"heading": "3. Lisage llms.txt", "paragraphs": ["Andke TI-le lühike kaart oma saidist ja faktidest, mida soovite tsiteerituna näha. [Mis on llms.txt?](/guide/llms-txt)"]},
-{"heading": "4. Vastake küsimustele, mida inimesed TI-lt tegelikult küsivad", "paragraphs": ["Kirjutage lühikesi, faktilisi ja hästi pealkirjastatud vastuseid päris küsimustele („parim [teenus] [kohas]”, „kas olete pühapäeval avatud?”). TI võtab üle selgeid, kergesti välja võetavaid väiteid. Aitab KKK-jaotis FAQ-schemaga."]},
-{"heading": "5. Olge järjepidev ja mainitud mujal", "paragraphs": ["TI usaldab allikaid, mis on kogu veebis järjepidevad ja mida teised mainivad – kataloogid, foorumid, arvustused. Hoidke nimi, aadress ja lahtiolekuajad kõikjal ühesugused."]},
-{"heading": "6. Mõõtke", "paragraphs": ["Esitage TI-mootoritele oma sihtküsimused ja vaadake, kas ilmute – seejärel jälgige seda ajas. See enne-ja-pärast-võrdlus on tõeline tõend, et AEO töötab."]}
-],
-"faqs": [
-{"q": "Kas saan maksta, et ChatGPT vastuses ilmuda?", "a": "Ei. Orgaanilised viited teenitakse loetavuse ja usaldusega, mitte reklaamiga (praegu)."},
-{"q": "Kui kaua läheb aega, enne kui ilmun?", "a": "See sõltub mootorist ja sellest, kui sageli ta saite uuesti läbi roomab. Loetavus on eeldus."},
-{"q": "Kui olen Google'is heal kohal, kas ilmun ka TI-s?", "a": "Mitte tingimata. Need kattuvad osaliselt, kuid TI vajab ülalkirjeldatud struktuuri ja signaale. [AEO, SEO ja GEO](/guide/aeo-vs-seo-vs-geo)"}
-],
-"relatedHeading": "Seotud juhendid",
-"cta": {"heading": "Kontrollige, kas ilmute TI vastustes", "body": "Registreerumata.", "label": "Kontrolli tasuta", "href": "/check"}
+  "title": "Kuidas ChatGPT-s nähtavaks saada: otsing, roomajad, kontroll | Nurevo",
+  "description": "Kaks viisi, kuidas ChatGPT ettevõtet nimetab, OAI-SearchBot vs ChatGPT-User vs GPTBot, millised faktid lehele panna, WordPressi sammud ja kontroll.",
+  "h1": "Kuidas ChatGPT-s nähtavaks saada: kuidas selle otsing töötab, roomajad ja kontrollimine",
+  "lead": "ChatGPT nimetab ettevõtet kahel viisil: selle põhjal, mida mudel on õppinud, või reaalajas veebiotsingu põhjal. Kui soovite, et uued andmed või kohalik ettevõte nähtavale tuleksid, on oluline just otsingu tee. Töö koosneb järgmisest: (1) veenduge, et te ei blokeeri OAI-SearchBoti, ChatGPT otsingu roomajat, ega ChatGPT-Userit, mis loeb lehti siis, kui keegi küsib; (2) kirjutage küsimustele vastavad faktid oma lehtedele lihttekstina ja hoidke need kooskõlas mujal olevate kirjetega; (3) esitage korduvalt küsimusi, milles teie nime ei ole, ning pange kirja, kas teid nimetati ja kas teile viidati.",
+  "intro": [
+    "Kirjutatud 7. detsembril 2026 (JST). See asendab 2026. aasta oktoobri lühikest kuuesammulist versiooni ja on ümber kirjutatud pärast 13 kõrgelt reastatud artikli ning OpenAI enda dokumentatsiooni lugemist. Perplexityst räägib [kuidas Perplexity veebisaitidele viitab](/guide/perplexity-citations), Google'i AI Overviewsist [viidete saamine AI Overviewsis](/guide/google-ai-overviews-citations) ning Geminist ja Claude'ist [Gemini ja Claude'i viited](/guide/gemini-claude-citations).",
+    "TI vastused muutuvad olenevalt päevast, sõnastusest, sellest, kas kasutaja on sisse logitud, ja tema asukohast. Need sammud tagavad, et ChatGPT saab teie fakte lugeda ja teie kohta õigesti vastata; need ei saa tagada, et te ilmute või kus te ilmute."
+  ],
+  "sections": [
+    {
+      "heading": "Kaks viisi, kuidas ChatGPT ettevõtte kohta vastab",
+      "paragraphs": [
+        "ChatGPT vastab kas mudeli õpitu põhjal ilma otsinguta või otsib veebist ja vastab loetud lehtede põhjal. OpenAI abikeskuse järgi otsib ChatGPT automaatselt, kui küsimusele võib veebiteave kasuks tulla, ja kasutajad saavad otsingu ka ise valida ([OpenAI: ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search))."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Vastab õpitu põhjal",
+          "Vastab veebiotsingu põhjal"
+        ],
+        "rows": [
+          [
+            "Kui ajakohane",
+            "Kuni mudeli treenimise ajani; uued hinnad või kolimine puuduvad",
+            "Lehed otsingu hetkel"
+          ],
+          [
+            "Allikalingid",
+            "Puuduvad",
+            "Viited tekstis ja Sources-loend vastuse all"
+          ],
+          [
+            "Osalevad roomajad",
+            "GPTBot (treenimine)",
+            "OAI-SearchBot (otsing), ChatGPT-User (laadib päringu peale)"
+          ],
+          [
+            "Mida saate teha",
+            "Otseselt mitte midagi; hoidke oma sait ja kirjed täpsed",
+            "Ärge blokeerige roomajaid; kirjutage vastavad faktid oma lehtedele"
+          ],
+          [
+            "Tüüpilised küsimused",
+            "Tuntud ettevõtted, üldteadmised",
+            "„Laupäeviti avatud hambaarst [linnas]”, „praegune hind”, võrdlused"
+          ]
+        ]
+      },
+      "after": [
+        "Kohalikud poed ja väiksemad ettevõtted on mudeli õpitus sageli vaevu esindatud, nii et kui neid nimetatakse, juhtub see enamasti otsingu kaudu. See juhend keskendub otsingu teele."
+      ]
+    },
+    {
+      "heading": "Mida OpenAI dokumenteerib ja mida mitte",
+      "paragraphs": [
+        "Mõned tippartiklid kirjeldavad „ChatGPT reastamistegureid”, kuid OpenAI ei avalda, kuidas ta allikaid valib. See juhend käsitleb faktina ainult seda, mida ütleb OpenAI enda dokumentatsioon."
+      ],
+      "table": {
+        "head": [
+          "Teema",
+          "Dokumenteeritud?",
+          "Mida see ütleb"
+        ],
+        "rows": [
+          [
+            "Otsingu roomaja",
+            "Jah",
+            "Saite, mis keelavad robots.txt-s OAI-SearchBoti, ChatGPT otsinguvastustes ei näidata; muudatused jõustuvad umbes 24 tunniga ([OpenAI: roomajate ülevaade](https://developers.openai.com/api/docs/bots))"
+          ],
+          [
+            "Treenimine vs otsing",
+            "Jah",
+            "GPTBoti (treenimine) ja OAI-SearchBoti (otsing) seaded on sõltumatud; võite treenimisest keelduda ja siiski otsingus ilmuda"
+          ],
+          [
+            "ChatGPT-User",
+            "Jah",
+            "Laadib lehti kasutaja tegevuse peale; robots.txt reeglid ei pruugi kehtida; otsingusse kaasamise üle ei otsusta"
+          ],
+          [
+            "Otsinguteenuse pakkujad",
+            "Osaliselt",
+            "ChatGPT võib jagada isikust lahutatud otsingupäringuid kolmandatest osapooltest otsinguteenuse pakkujatega, näiteks Bingiga ([ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search)). Ei ütle, et Bing on ainus"
+          ],
+          [
+            "Asukoht",
+            "Jah",
+            "IP-aadressi järgi määratud üldist asukohta võidakse jagada otsinguteenuse pakkujatega, seega erinevad „minu lähedal” vastused kohati"
+          ],
+          [
+            "ChatGPT külastuste äratundmine",
+            "Jah",
+            "ChatGPT otsingutulemuste lingid sisaldavad utm_source=chatgpt.com ([OpenAI: KKK väljaandjatele ja arendajatele](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq))"
+          ],
+          [
+            "Reklaamid ja vastused",
+            "Jah",
+            "OpenAI sõnul ei mõjuta reklaamid ChatGPT vastuseid ([OpenAI: meie lähenemine reklaamile](https://openai.com/index/our-approach-to-advertising-and-expanding-access/))"
+          ],
+          [
+            "Kuidas allikaid valitakse, kui palju ja mis järjekorras",
+            "Ei",
+            "Avaldamata"
+          ],
+          [
+            "Kust pärinevad kaardi- ja kohaandmed",
+            "Ei leidnud",
+            "Meie loetud dokumentatsioon ei ütle, milliseid kaardi- või kohaandmeid kasutatakse"
+          ],
+          [
+            "Kas kasutatakse llms.txt-d või schema't",
+            "Ei leidnud",
+            "Me ei leidnud ametlikku teadet, et ChatGPT kasutaks neid allikate valimiseks"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Tippartiklite levinud väited ja kui tugevad on tõendid",
+      "paragraphs": [
+        "Lugesime kuut jaapani- ja seitset ingliskeelset artiklit, mis on päringule „kuidas ChatGPT-s ilmuda” ja sarnastele otsingutele hästi reastatud. Peaaegu kõik on kolmes asjas ühel meelel: vastus kõigepealt, ärge blokeerige roomajaid, koguge mainimisi mujal. Enamikul arvudest aga kas puudus lingitud allikas või pärinesid need väljaandja enda uuringust."
+      ],
+      "table": {
+        "head": [
+          "Levinud väide",
+          "Tõendid",
+          "Kuidas see juhend seda käsitleb"
+        ],
+        "rows": [
+          [
+            "„87% viidetest kattub Bingi top 20-ga”",
+            "Mitu artiklit nimetab uuringufirmat, kuid ükski ei lingi algallikat; me ei saanud seda kontrollida",
+            "Ei kasutata"
+          ],
+          [
+            "„Registreeruge Bing Webmaster Toolsis ja te ilmute”",
+            "OpenAI nimetab Bingi näitena teenusepakkujast; miski ei näita, et registreerimine viiks ilmumiseni",
+            "Soovitatav indekseerimise kontrollimiseks (kahju sellest ei ole)"
+          ],
+          [
+            "„YouTube'i mainimised on kõige olulisemad”",
+            "Ahrefsi umbes 75 000 brändi uuringus oli YouTube'i mainimistel kõige tugevam korrelatsioon ([Ahrefs](https://ahrefs.com/blog/how-to-rank-on-chatgpt)). Korrelatsioon, mitte põhjuslikkuse tõend",
+            "Käsitletakse ühe näitena väljaspool saiti tehtud mainimistest"
+          ],
+          [
+            "„Värskematele lehtedele viidatakse rohkem”",
+            "Ahrefs leidis, et TI viidatud lehed on tavaliselt uuemad kui otsingutulemused. See ei näita, et ainult kuupäeva muutmine aitaks",
+            "Uuendage teksti ja kuupäeva, kui faktid muutuvad"
+          ],
+          [
+            "„Sama küsimus annab sama vastuse”",
+            "Ahrefsi viidatud SparkToro uuring: alla 1 võimaluse 100-st saada sama brändide loend",
+            "Ärge kunagi otsustage ühe käivituse põhjal"
+          ],
+          [
+            "„Tulemused 3–6 kuuga”",
+            "Allikas puudub",
+            "Ei kasutata"
+          ],
+          [
+            "„FAQ schema suurendab viiteid”",
+            "OpenAI-lt pole sellist teadet",
+            "Käsitletakse lehel olevate küsimuste ja vastuste lisana"
+          ]
+        ]
+      },
+      "after": [
+        "Neist 13-st eristasid OAI-SearchBoti, ChatGPT-Userit ja GPTBoti vaid mõned; ükski ei maininud utm_source=chatgpt.com; ühes olid WordPressi sammud; üheski polnud samme kohalikele ettevõtetele väljaspool USA-d. Ülejäänud juhend keskendub neile lünkadele."
+      ]
+    },
+    {
+      "heading": "OpenAI roomajad: mida iga roomaja blokeerimine teeb",
+      "paragraphs": [
+        "OpenAI loetleb eri ülesannetega roomajaid. Kaks viga on levinud: otsinguroomaja blokeerimine, kuigi soovite ilmuda, ja otsingu blokeerimine koos treenimisega, kui sooviti blokeerida ainult treenimine."
+      ],
+      "table": {
+        "head": [
+          "Roomaja",
+          "Otstarve",
+          "Kui selle blokeerite"
+        ],
+        "rows": [
+          [
+            "OAI-SearchBot",
+            "Kogub lehti ChatGPT otsingutulemuste jaoks",
+            "Teid ei näidata ChatGPT otsinguvastustes"
+          ],
+          [
+            "ChatGPT-User",
+            "Loeb lehte, kui kasutaja esitab küsimuse või jagab linki",
+            "ChatGPT ei saa lehte kohapeal lugeda; robots.txt ei pruugi kehtida, seega kasutage blokeerimiseks tulemüüri reeglit"
+          ],
+          [
+            "GPTBot",
+            "Kogub lehti mudelite treenimiseks",
+            "Teie sisu ei kasutata edaspidisel treenimisel; otsingutulemusi see ei mõjuta"
+          ],
+          [
+            "OAI-AdsBot",
+            "Kontrollib reklaamidena esitatud lehti",
+            "Mõjutab ainult reklaamide ülevaatust; tavaliste vastustega pole seotud"
+          ]
+        ]
+      },
+      "code": "# Ilmuge ChatGPT otsingus, kuid hoidke sisu treenimisest väljas\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: GPTBot\nDisallow: /\n\n# Treenimise lubamiseks kustutage GPTBoti grupp või muutke see Allow: / peale.\n# Roomaja, mis leiab oma nimega grupi, eirab „User-agent: *” gruppi,\n# seega korrake reegleid nagu /wp-admin/ igas nimelises grupis.",
+      "after": [
+        "Ka korrektse robots.txt korral võib majutuse või CDN-i robotikaitse, turvapistikprogramm või riigipõhine blokeering päringu enne tagasi lükata. Täielik robots.txt juhend on lehel [robots.txt TI roomajatele](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Nimetamine ja viitamine on eri asjad",
+      "paragraphs": [
+        "ChatGPT vastuses saate ilmuda kahel viisil: teie nimi vastuse tekstis (soovitus) või teie leht vastuse allikate seas (viide). Sageli juhtub üks ilma teiseta."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Nimetatud (soovitatud)",
+          "Viidatud (allikas)"
+        ],
+        "rows": [
+          [
+            "Näide",
+            "„Laupäeviti avatud hambaarst [linnas]: A Hambaravi, B Hambaravi…”",
+            "Link teie lehele kui vastuse tõend"
+          ],
+          [
+            "Millest see toitub",
+            "Teie sait pluss see, mida teised saidid teist ütlevad: võrdlussaidid, kaardid, arvustused, artiklid",
+            "Teie enda lehe tekst"
+          ],
+          [
+            "Kus tööd teha",
+            "Muutke oma faktid kirjetes ühtseks; olge võrdlus- ja kokkuvõtteartiklites õigesti kirjas",
+            "Kirjutage vastavad faktid lehele tekstina"
+          ],
+          [
+            "Kuidas mõõta",
+            "Kas teie nimi on vastuse tekstis?",
+            "Kas teie URL on Sources-loendis? Külastused utm_source=chatgpt.com-ga"
+          ]
+        ]
+      },
+      "after": [
+        "Mujal olevate kirjete parandamisest räägib [ettevõtte kirjete parandamine](/guide/fix-business-listings-ai-search). Bingi ettevõttekirjetest räägib [Bing Places](/guide/bing-places-ai-search), kuid kuna OpenAI ei ütle, milliseid kohaandmeid ChatGPT kasutab, ei saa keegi lubada, et sealne kirje viib teid ChatGPT-sse."
+      ]
+    },
+    {
+      "heading": "Faktid, mis lehtedel peavad olema, ettevõtte tüübi järgi",
+      "paragraphs": [
+        "ChatGPT-le esitatud küsimustes on tavaliselt tingimused: „parklaga”, „laupäeval”, „ettevõtetele”, „alla X $”. Kui teie lehtedel pole fakte, mis näitavad, kas vastate tingimusele, pole vastusel millelegi toetuda."
+      ],
+      "table": {
+        "head": [
+          "Ettevõtte tüüp",
+          "Näidisküsimus",
+          "Faktid, mis lehele panna"
+        ],
+        "rows": [
+          [
+            "Kohalik ettevõte (hambaarst, salong, restoran, kliinik)",
+            "„Juuksur [peatuse] lähedal, kuhu saab pühapäevaks aja broneerida?”",
+            "Aadress ja lähim peatus, lahtiolekuajad päevade kaupa, kuidas broneerida, tüüpilised hinnad, parkimine, mida te ei tee"
+          ],
+          [
+            "Erialabüroo",
+            "„Pärimisasjadega tegelev jurist [linnas], kes võtab vastu laupäeval?”",
+            "Käsitletavad asjad, teeninduspiirkond, konsultatsioonitasu, päevad ja kellaajad, veebikohtumised"
+          ],
+          [
+            "E-pood",
+            "„[Toode] tasuta tarnega, mis jõuab kohale homme?”",
+            "Iga toote hind, laoseis, tarnekulu, tarneaeg ja tagastustingimused"
+          ],
+          [
+            "B2B ja SaaS",
+            "„Tööajaarvestuse tarkvara 50 töötajaga ettevõttele?”",
+            "Sihtsuurus ja -valdkonnad, hinnatabel, integratsioonid, juhtumiuuringud, lepingu lõpetamise tingimused"
+          ],
+          [
+            "Veebiagentuurid",
+            "„Kes teeb TI-otsingu tööd WordPressi saitidel?”",
+            "Teenused ja hinnad, teeninduspiirkond, näited, lepingutingimused"
+          ]
+        ]
+      },
+      "after": [
+        "Põhitõed: vastake pealkirja all esimeses ühes-kahes lauses, lisage arvudele kuupäev („hinnad 2026. aasta detsembri seisuga”), ärge jätke fakte ainult piltidele või PDF-idesse ja käsitlege igal lehel vaid mõnda küsimust. Samm-sammulised juhendid ettevõtte tüübi järgi leiate [juhendite registrist](/guide)."
+      ]
+    },
+    {
+      "heading": "E-poed ja reklaamid",
+      "paragraphs": [
+        "OpenAI kaupmeeste lehe järgi on ostlemine ChatGPT-s USA kasutajatele kasutusel ja tootevoogu pole vaja, kui ChatGPT teie saiti juba roomab ([ChatGPT merchants](https://chatgpt.com/merchants/)). Mida poed täna teha saavad ja milline voog välja näeb, kirjeldab [ChatGPT ostlemine ja tootevood](/guide/chatgpt-shopping-product-feed).",
+        "ChatGPT näitab nüüd mitmes riigis reklaame Free ja Go kasutajatele. OpenAI sõnul ei mõjuta reklaamid ChatGPT vastuseid ([OpenAI](https://openai.com/index/our-approach-to-advertising-and-expanding-access/)). Käsitlege reklaami ostmist ja vastustes nimetatud või viidatud olemist eraldi asjadena; erinevust selgitab [TI-otsingu reklaamid vs AEO](/guide/ai-search-ads-vs-aeo)."
+      ]
+    },
+    {
+      "heading": "Sammud WordPressis",
+      "paragraphs": [
+        "Kui saidi juurkaustas pole robots.txt faili, loob WordPress selle ise (virtuaalne robots.txt). Pistikprogrammide lisatud reeglid lähevad sellesse virtuaalsesse faili, seega serveris olev füüsiline robots.txt kirjutab need üle."
+      ],
+      "list": [
+        "Avage brauseris https://your-domain/robots.txt ja otsige ridu, mis blokeerivad OAI-SearchBoti või ChatGPT-Userit, ning rida Disallow: / User-agent: * all.",
+        "Paigaldage [Nurevo AEO (tasuta)](https://wordpress.org/plugins/nurevo-webmcp/). Selle TI-otsingu roomajate seade lisab virtuaalsesse robots.txt-sse read, mis lubavad OAI-SearchBoti ja ChatGPT-Useri (ning Claude'i ja Perplexity otsinguroomajad), korrates neis gruppides teie olemasolevaid reegleid nagu /wp-admin/. Treeningroomajad, nagu GPTBot, jäetakse vaikimisi muutmata ja neid saate halduskuval lubada või blokeerida.",
+        "Kontrollige, et turvapistikprogramm, majutuse tulemüür või CDN-i robotikaitse ei blokeeriks OpenAI roomajaid ega välismaist liiklust.",
+        "Valige Nurevo AEO seadetes saidi tüüp (kohalik ettevõte, e-pood või B2B/SaaS) ja sisestage ettevõtte andmed (nimi, aadress, telefon, lahtiolekuajad, teenused). Koos Yoast SEO, Rank Mathi, All in One SEO või Slim SEO-ga lisab see puuduvad faktid nende struktureeritud andmetesse; alates versioonist 0.9.1 töötab see ka SEO SIMPLE PACKi ja VK All in One Expansion Unitiga ilma topeltmärgenduseta.",
+        "Sisestage seadetes korduma kippuvad küsimused ja vastused ning paigutage plokk „Nurevo FAQ” lehele, kus need peavad ilmuma. FAQ struktureeritud andmed avaldatakse ainult lehel, mis küsimusi näitab.",
+        "Fail /llms.txt luuakse automaatselt. Ametlikku teadet, et ChatGPT seda kasutaks, ei ole, seega käsitlege seda kui sissepääsu oma põhilehtedele ja oma faktide kokkuvõtet.",
+        "Käivitage allolevad käsud, et kontrollida robots.txt-d, vastust ja juurdepääsulogi."
+      ],
+      "code": "# 1) Kas robots.txt-s on read OpenAI roomajate jaoks?\ncurl -s https://example.com/robots.txt | grep -i -A3 \"OAI-SearchBot\\|ChatGPT-User\\|GPTBot\"\n\n# 2) Kas päring, mis esitleb end OAI-SearchBotina, saab vastuseks 200? (kontrollib ainult nimepõhist blokeerimist)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" \\\n  -A \"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot\" \\\n  https://example.com/\n\n# 3) Kas nad on juurdepääsulogis ja kas nad saavad vigu? (logi asukoht sõltub majutusest)\ngrep -E \"OAI-SearchBot|ChatGPT-User\" access.log | awk '{print $9}' | sort | uniq -c",
+      "after": [
+        "Teine käsk näitab ainult, kas blokeerite nime järgi; IP-põhiseid reegleid see ei testi. Kolmanda sammu logi näitab, kas roomajad päriselt kohale jõuavad. Kui OAI-SearchBot saab 403 või 503, blokeerib miski seda. ChatGPT-User logis tähendab, et kellegi küsimus pani ChatGPT lehte lugema."
+      ]
+    },
+    {
+      "heading": "Kuidas kontrollida, kas te ilmute",
+      "paragraphs": [
+        "ChatGPT vastused muutuvad iga kord, seega ärge kunagi otsustage ühe käivituse põhjal. Kombineerige kolme meetodit."
+      ],
+      "table": {
+        "head": [
+          "Meetod",
+          "Mida see näitab",
+          "Piirangud"
+        ],
+        "rows": [
+          [
+            "Küsige ja märkige käsitsi üles",
+            "Küsimuste puhul ilma teie nimeta: kas teid nimetati ja kas teie URL on Sources-loendis",
+            "Korrake sama küsimust eri päevadel. Märkige üles, kas kasutati otsingut, sisselogimine, pakett ja asukoht"
+          ],
+          [
+            "Analüütika (GA4 vms)",
+            "utm_source=chatgpt.com märgisega külastused ja lehed, kuhu need jõudsid",
+            "Viited, millele keegi ei klõpsanud, ja ainult nimepidi mainimised ei paista välja"
+          ],
+          [
+            "Serveri juurdepääsulogi",
+            "Kas OAI-SearchBot ja ChatGPT-User külastavad, milliseid lehti nad loevad, võimalikud vead",
+            "Loetud olemine ei tähenda vastuses kasutamist"
+          ]
+        ]
+      },
+      "after": [
+        "Kasutage teie nime sisaldavaid küsimusi („Millal on A Hambaravi pühapäeviti avatud?”), et kontrollida, kas faktid tulevad õigesti tagasi, ja jätke need ilmumismäärast välja, sest oma nime nimetamine muudab ilmumise peaaegu kindlaks. Täielik meetod on juhendis [kuidas mõõta TI nähtavust](/guide/measure-ai-visibility).",
+        "Nurevo tasuta TI-kontroll (Free ja Standard pakett) ja Pro TI nähtavuse mõõtmine (alates 99 USD kuus, beeta) mõõdavad praegu Perplexityt. ChatGPT lisatakse, kui see on seadistatud; täna seda ei mõõdeta, seega märkige ChatGPT tulemused käsitsi üles nagu eespool. Nurevo uuringus 62 kohaliku ettevõtte kohta ei olnud seost saidi AEO-skoori ja selle vahel, kui sageli ettevõte Perplexitys ilmus ([uuringu üksikasjad](/guide/aeo-signals-ai-answers-study)). Käsitlege saidil tehtavat tööd alusena, et teid saaks lugeda ja teie kohta õigesti vastata."
+      ]
+    },
+    {
+      "heading": "Kui ChatGPT esitab teie ettevõtte kohta valeandmeid",
+      "list": [
+        "Avage vastuse Sources ja vaadake, milliselt lehelt vale väide pärineb.",
+        "Kui see on vana väide teie enda saidil (vana aadress, eelmise aasta hind), parandage tekst. Kui vana leht on endiselt üleval, suunake see praegusele ümber või märkige selgelt aegunuks.",
+        "Kui see pärineb võrdlussaidilt, kaardilt või portaalilt, parandage see selle saidi korra kohaselt.",
+        "Kui vastusel pole allikaid, võib see pärineda mudeli õpitust. Saate vaid hoida oma saidi ja kirjed täpsed; muutumiseks pole kindlat aega.",
+        "Märkige üles paranduse kuupäev ja esitage sama küsimus uuesti pärast OAI-SearchBoti umbes 24-tunnist uuendusakent."
+      ],
+      "after": [
+        "Vastust ei saa väljastpoolt muuta. Põhjuste kaupa loendi leiate ka juhendist [miks TI nähtavus langeb](/guide/ai-visibility-drop-causes)."
+      ]
+    },
+    {
+      "heading": "Kontrollnimekiri",
+      "list": [
+        "robots.txt ei blokeeri OAI-SearchBoti ega ChatGPT-Userit (sh Disallow: / User-agent: * all)",
+        "Otsustasite treenimise (GPTBot) üle otsingust eraldi",
+        "Iga nimeline grupp kordab ka reegleid nagu /wp-admin/",
+        "Ükski tulemüür, CDN ega turvapistikprogramm ei blokeeri OpenAI roomajaid",
+        "OAI-SearchBot on juurdepääsulogis ilma vigadeta",
+        "Tingimustega küsimustele vastavad faktid (lahtiolekuajad, piirkond, hind, kellele mõeldud, mida te ei tee) on lehel tekstina",
+        "Arvudel on kuupäev",
+        "Nimi, aadress, telefon ja lahtiolekuajad ühtivad teie saidil ja välistes kirjetes",
+        "Teil on kindel komplekt küsimusi ilma teie nimeta, mida esitatakse korduvalt samadel tingimustel, ning nimetamine ja viitamine märgitakse eraldi",
+        "Jälgite analüütikas utm_source=chatgpt.com märgisega külastusi"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Kas saan maksta, et ChatGPT vastustes ilmuda?",
+      "a": "Allikaks valimise eest maksmise võimalust pole avaldatud. ChatGPT näitab küll reklaame, kuid OpenAI sõnul ei mõjuta reklaamid selle vastuseid."
+    },
+    {
+      "q": "Kui luban OAI-SearchBoti, kas ilmun siis ChatGPT-s?",
+      "a": "Mitte tingimata. Lubamine on otsingutulemustesse pääsemise eeltingimus; milliseid lehti viidata, otsustab ChatGPT ega avalda, kuidas."
+    },
+    {
+      "q": "Kui blokeerin GPTBoti, kas kaon ChatGPT otsingust?",
+      "a": "OpenAI järgi on GPTBoti (treenimine) ja OAI-SearchBoti (otsing) seaded sõltumatud. GPTBoti blokeerimine ei takista otsingus ilmumist, kuni OAI-SearchBot on lubatud."
+    },
+    {
+      "q": "Kas Bingis registreerumine viib mind ChatGPT-sse?",
+      "a": "OpenAI nimetab Bingi otsinguteenuse pakkuja näitena, kuid ei ütle midagi selle kohta, et Bingis registreerumine viiks ChatGPT-sse. Bing Webmaster Tools on siiski kasulik, et kontrollida, kas teie lehed on indekseeritud."
+    },
+    {
+      "q": "Kui kaua võtab robots.txt muudatuse jõustumine aega?",
+      "a": "OpenAI sõnul kohandub OAI-SearchBot muudatustega umbes 24 tunniga. Kas te seejärel vastustes ilmute, on eraldi küsimus ilma kindla ajakavata."
+    },
+    {
+      "q": "Kuidas ChatGPT-st tulnud külastusi ära tunda?",
+      "a": "OpenAI sõnul sisaldavad ChatGPT otsingutulemuste lingid utm_source=chatgpt.com. Otsige seda väärtust ja sihtlehti GA4-st või oma analüütikatööriistast."
+    },
+    {
+      "q": "Kas llms.txt fail aitab mul ChatGPT-s ilmuda?",
+      "a": "Me ei leidnud ametlikku teadet, et ChatGPT kasutaks llms.txt-d. Kui avaldate selle, käsitlege seda oma põhilehtede kaardi ja faktide kokkuvõttena. Vt [llms.txt juhend](/guide/llms-txt)."
+    }
+  ],
+  "relatedHeading": "Seotud juhendid",
+  "cta": {
+    "heading": "Kontrollige, kas ChatGPT saab teie saiti lugeda",
+    "body": "Tasuta kontroll ei nõua registreerumist. Sisestage URL, et näha TI roomajate ligipääsu, struktureeritud andmeid ja llms.txt-d. WordPressis lubab tasuta pistikprogramm OAI-SearchBoti ja ChatGPT-Useri ning avaldab teie ettevõtte andmed struktureeritud andmetena ühest kohast.",
+    "label": "Käivitage tasuta TI-valmiduse kontroll",
+    "href": "/check",
+    "secondary": {
+      "label": "Proovige tasuta WordPressi pistikprogrammi",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT on OpenAI kaubamärk. Bing ja Copilot on Microsoft Corporationi, Google ja YouTube Google LLC, Perplexity Perplexity AI ning Ahrefs Ahrefs Pte. Ltd. kaubamärgid. Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit, WooCommerce ja WordPress on oma vastavate omanike kaubamärgid või registreeritud kaubamärgid. Nurevo ei ole seotud ühegagi neist ettevõtetest ega ole nende poolt heaks kiidetud."
 }

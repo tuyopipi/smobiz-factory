@@ -1,21 +1,423 @@
 {
-"title": "Kako se pojaviti u ChatGPT-u (i drugim AI odgovorima) | Nurevo",
-"description": "Šest koraka da AI čita i citira vaše poslovanje: podaci s poslužitelja, pristup botova, llms.txt, jasni odgovori, dosljednost i mjerenje.",
-"h1": "Kako se pojaviti u ChatGPT-u (i drugim AI odgovorima)",
-"lead": "Kad netko pita ChatGPT, Perplexity ili Googleov AI „koji je najbolji X u blizini / za Y”, AI navede kratak popis. Ući na taj popis cilj je AEO-a. Evo kako, korak po korak.",
-"sections": [
-{"heading": "1. Pobrinite se da vas AI uopće može pročitati", "paragraphs": ["AI botovi čitaju HTML koji generira poslužitelj i obično ne pokreću JavaScript. Ako se ključne informacije učitavaju putem JS-a, AI ih nikad ne vidi. Objavite podatke o poslovanju kao podatke schema.org na poslužitelju. [AEO za WordPress](/guide/aeo-wordpress)"]},
-{"heading": "2. Dopustite AI botove", "paragraphs": ["Provjerite dopušta li robots.txt stvarno GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot i Google-Extended. Mnoga ih web-mjesta zadano blokiraju a da to ne primijete."]},
-{"heading": "3. Dodajte llms.txt", "paragraphs": ["Dajte AI-ju kratku kartu svojeg web-mjesta i činjenica koje želite da citira. [Što je llms.txt?](/guide/llms-txt)"]},
-{"heading": "4. Odgovorite na pitanja koja ljudi stvarno postavljaju AI-ju", "paragraphs": ["Pišite kratke, činjenične odgovore s dobrim naslovima na stvarna pitanja („najbolji [usluga] u [mjesto]”, „radite li nedjeljom?”). AI preuzima jasne izjave koje je lako izdvojiti. Pomaže odjeljak s čestim pitanjima uz FAQ schemu."]},
-{"heading": "5. Budite dosljedni i spominjani drugdje", "paragraphs": ["AI vjeruje izvorima koji su dosljedni na cijelom webu i koje spominju drugi – imenici, forumi, recenzije. Neka naziv, adresa i radno vrijeme budu svugdje isti."]},
-{"heading": "6. Mjerite", "paragraphs": ["Postavite AI tražilicama svoja ciljna pitanja i provjerite pojavljujete li se – zatim to pratite kroz vrijeme. Usporedba prije i poslije pravi je dokaz da AEO djeluje."]}
-],
-"faqs": [
-{"q": "Mogu li platiti da se pojavim u odgovoru ChatGPT-a?", "a": "Ne. Organsko citiranje zaslužuje se čitljivošću i povjerenjem, a ne oglasima (zasad)."},
-{"q": "Koliko treba dok se ne pojavim?", "a": "Ovisi o tražilici i o tome koliko često ponovno pretražuje. Čitljivost je preduvjet."},
-{"q": "Ako sam dobro rangiran na Googleu, pojavljujem li se u AI-ju?", "a": "Ne nužno. Djelomično se preklapaju, ali AI treba gore opisanu strukturu i signale. [AEO, SEO i GEO](/guide/aeo-vs-seo-vs-geo)"}
-],
-"relatedHeading": "Povezani vodiči",
-"cta": {"heading": "Provjerite pojavljujete li se u AI odgovorima", "body": "Bez registracije.", "label": "Besplatna provjera", "href": "/check"}
+  "title": "Kako se pojaviti u ChatGPT-u: pretraga, crawleri, provjera | Nurevo",
+  "description": "Dva načina na koja ChatGPT spominje tvrtke, OAI-SearchBot vs. ChatGPT-User vs. GPTBot, koje činjenice navesti prema vrsti tvrtke, koraci za WordPress i provjera.",
+  "h1": "Kako se pojaviti u ChatGPT-u: kako radi njegova pretraga, crawleri i kako to provjeriti",
+  "lead": "ChatGPT spominje tvrtku na jedan od dva načina: iz onoga što je model naučio ili iz pretrage weba uživo. Ako želite da se pojave nove činjenice ili lokalna tvrtka, presudna je pretraga. Posao se sastoji od tri koraka: (1) provjerite da ne blokirate OAI-SearchBot, crawler za pretragu u ChatGPT-u, ni ChatGPT-User, koji čita stranice kad netko postavi pitanje; (2) činjenice koje odgovaraju na pitanja navedite kao običan tekst na svojim stranicama i uskladite ih sa svojim unosima drugdje; (3) opetovano postavljajte pitanja koja ne sadrže vaše ime i bilježite jeste li spomenuti i jeste li citirani.",
+  "intro": [
+    "Napisano 7. prosinca 2026. (JST). Ovaj tekst zamjenjuje kratku verziju u šest koraka iz listopada 2026.; prepisali smo ga nakon čitanja 13 najbolje rangiranih članaka i OpenAI-jeve vlastite dokumentacije. Perplexityju je posvećen članak [kako Perplexity citira web-stranice](/guide/perplexity-citations), Google AI Overviews članak [kako dobiti citat u AI Overviews](/guide/google-ai-overviews-citations), a Geminiju i Claudeu članak [citati u Geminiju i Claudeu](/guide/gemini-claude-citations).",
+    "Odgovori umjetne inteligencije mijenjaju se ovisno o danu, formulaciji, tome je li korisnik prijavljen i gdje se nalazi. Ovi koraci osiguravaju da ChatGPT može pročitati vaše činjenice i točno odgovarati o vama; ne mogu jamčiti da ćete se pojaviti ni na kojem mjestu."
+  ],
+  "sections": [
+    {
+      "heading": "Dva načina na koja ChatGPT odgovara o tvrtki",
+      "paragraphs": [
+        "ChatGPT ili odgovara iz onoga što je model naučio, bez pretrage, ili pretražuje web i odgovara na temelju pročitanih stranica. OpenAI-jev centar za pomoć navodi da ChatGPT automatski pretražuje kad bi pitanju mogle koristiti informacije s weba te da pretragu mogu odabrati i sami korisnici ([OpenAI: ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search))."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Odgovara iz naučenoga",
+          "Odgovara iz pretrage weba"
+        ],
+        "rows": [
+          [
+            "Ažurnost",
+            "Do trenutka treniranja modela; nove cijene ili preseljenje nedostaju",
+            "Stranice u stanju u trenutku pretrage"
+          ],
+          [
+            "Poveznice na izvore",
+            "Nema ih",
+            "Citati u tekstu i popis Izvori ispod odgovora"
+          ],
+          [
+            "Uključeni crawleri",
+            "GPTBot (treniranje)",
+            "OAI-SearchBot (pretraga), ChatGPT-User (dohvaća na zahtjev)"
+          ],
+          [
+            "Što možete učiniti",
+            "Izravno ništa; održavajte web-stranicu i unose točnima",
+            "Ne blokirajte crawlere; na stranicama navedite činjenice koje odgovaraju na pitanja"
+          ],
+          [
+            "Tipična pitanja",
+            "Poznate tvrtke, opće znanje",
+            "„Stomatolog koji radi subotom u [mjesto]“, „trenutačna cijena“, usporedbe"
+          ]
+        ]
+      },
+      "after": [
+        "Lokalnih trgovina i manjih tvrtki u onome što je model naučio često gotovo nema, pa ih spominje uglavnom putem pretrage. Ovaj se vodič usredotočuje na put kroz pretragu."
+      ]
+    },
+    {
+      "heading": "Što OpenAI dokumentira, a što ne",
+      "paragraphs": [
+        "Neki vodeći članci opisuju „faktore rangiranja ChatGPT-a“, ali OpenAI ne objavljuje kako bira izvore. Ovaj vodič činjenicom smatra samo ono što navodi OpenAI-jeva vlastita dokumentacija."
+      ],
+      "table": {
+        "head": [
+          "Tema",
+          "Dokumentirano?",
+          "Što navodi"
+        ],
+        "rows": [
+          [
+            "Crawler za pretragu",
+            "Da",
+            "Web-stranice koje u robots.txt zabranjuju OAI-SearchBot ne prikazuju se u odgovorima pretrage ChatGPT-a; promjene se primjenjuju za otprilike 24 sata ([OpenAI: pregled crawlera](https://developers.openai.com/api/docs/bots))"
+          ],
+          [
+            "Treniranje vs. pretraga",
+            "Da",
+            "Postavke za GPTBot (treniranje) i OAI-SearchBot (pretraga) neovisne su; možete odbiti treniranje i svejedno se pojavljivati u pretrazi"
+          ],
+          [
+            "ChatGPT-User",
+            "Da",
+            "Dohvaća stranice na temelju korisnikove radnje; pravila robots.txt možda se ne primjenjuju; ne koristi se za odlučivanje o uključivanju u pretragu"
+          ],
+          [
+            "Pružatelji pretrage",
+            "Djelomično",
+            "ChatGPT može anonimizirane upite dijeliti s vanjskim pružateljima pretrage kao što je Bing ([ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search)). Ne navodi da je Bing jedini"
+          ],
+          [
+            "Lokacija",
+            "Da",
+            "Približna lokacija iz IP adrese može se dijeliti s pružateljima pretrage, pa se odgovori tipa „u blizini“ razlikuju ovisno o mjestu"
+          ],
+          [
+            "Prepoznavanje posjeta iz ChatGPT-a",
+            "Da",
+            "Poveznice u rezultatima pretrage ChatGPT-a sadrže utm_source=chatgpt.com ([OpenAI: česta pitanja za izdavače i programere](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq))"
+          ],
+          [
+            "Oglasi i odgovori",
+            "Da",
+            "OpenAI navodi da oglasi ne utječu na odgovore ChatGPT-a ([OpenAI: naš pristup oglašavanju](https://openai.com/index/our-approach-to-advertising-and-expanding-access/))"
+          ],
+          [
+            "Kako se biraju izvori, koliko ih je i kojim redoslijedom",
+            "Ne",
+            "Nije objavljeno"
+          ],
+          [
+            "Odakle dolaze podaci o kartama i mjestima",
+            "Nije pronađeno",
+            "Dokumentacija koju smo pročitali ne navodi koji se podaci o kartama ili mjestima koriste"
+          ],
+          [
+            "Koriste li se llms.txt ili schema",
+            "Nije pronađeno",
+            "Nismo pronašli službenu izjavu da ih ChatGPT koristi za odabir izvora"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Uobičajene tvrdnje u vodećim člancima i koliko su dokazi čvrsti",
+      "paragraphs": [
+        "Pročitali smo šest japanskih i sedam engleskih članaka koji se rangiraju za upite poput „kako se pojaviti u ChatGPT-u“. Gotovo se svi slažu u tri stvari: odgovor na početku, ne blokirati crawlere, steći spomene drugdje. No većina brojki ili nije imala poveznicu na izvor ili je potjecala iz izdavačeva vlastitog istraživanja."
+      ],
+      "table": {
+        "head": [
+          "Uobičajena tvrdnja",
+          "Dokazi",
+          "Kako je tretira ovaj vodič"
+        ],
+        "rows": [
+          [
+            "„87 % citata podudara se s prvih 20 rezultata Binga“",
+            "Nekoliko članaka navodi istraživačku tvrtku, ali nijedan ne upućuje na izvornik; nismo to mogli provjeriti",
+            "Ne koristi se"
+          ],
+          [
+            "„Registrirajte se u Bing Webmaster Tools i pojavit ćete se“",
+            "OpenAI navodi Bing kao primjer pružatelja; ništa ne pokazuje da registracija dovodi do pojavljivanja",
+            "Preporučeno kao način provjere indeksiranja (ne škodi)"
+          ],
+          [
+            "„Najvažniji su spomeni na YouTubeu“",
+            "U Ahrefsovu istraživanju oko 75.000 brendova spomeni na YouTubeu imali su najjaču korelaciju ([Ahrefs](https://ahrefs.com/blog/how-to-rank-on-chatgpt)). Korelacija, a ne dokaz uzroka",
+            "Tretira se kao jedan primjer spomena izvan web-stranice"
+          ],
+          [
+            "„Novije stranice citiraju se češće“",
+            "Ahrefs je utvrdio da su stranice koje citira AI u pravilu novije od rezultata pretrage. Ne pokazuje da pomaže samo promjena datuma",
+            "Kad se činjenice promijene, ažurirajte tekst i datum"
+          ],
+          [
+            "„Isto pitanje daje isti odgovor“",
+            "Istraživanje SparkToro koje navodi Ahrefs: manje od 1 prema 100 šansi za isti popis brendova",
+            "Nikad ne sudite prema jednom pokušaju"
+          ],
+          [
+            "„Rezultati za 3 do 6 mjeseci“",
+            "Bez izvora",
+            "Ne koristi se"
+          ],
+          [
+            "„FAQ schema povećava broj citata“",
+            "Nema izjave OpenAI-ja",
+            "Tretira se kao dodatak pitanjima i odgovorima koji su na stranici"
+          ]
+        ]
+      },
+      "after": [
+        "Od tih 13 samo je nekoliko razlikovalo OAI-SearchBot, ChatGPT-User i GPTBot; nijedan nije spomenuo utm_source=chatgpt.com; jedan je sadržavao korake za WordPress; nijedan nije imao korake za lokalne tvrtke izvan SAD-a. Ostatak vodiča usredotočen je na te praznine."
+      ]
+    },
+    {
+      "heading": "OpenAI-jevi crawleri: što uzrokuje blokiranje svakoga od njih",
+      "paragraphs": [
+        "OpenAI navodi crawlere s različitim zadaćama. Česte su dvije pogreške: blokiranje crawlera za pretragu iako se želite pojavljivati te blokiranje pretrage zajedno s treniranjem kad se mislilo samo na treniranje."
+      ],
+      "table": {
+        "head": [
+          "Crawler",
+          "Svrha",
+          "Ako ga blokirate"
+        ],
+        "rows": [
+          [
+            "OAI-SearchBot",
+            "Prikuplja stranice za rezultate pretrage ChatGPT-a",
+            "Ne prikazujete se u odgovorima pretrage ChatGPT-a"
+          ],
+          [
+            "ChatGPT-User",
+            "Čita stranicu kad korisnik postavi pitanje ili podijeli poveznicu",
+            "ChatGPT ne može pročitati stranicu na licu mjesta; robots.txt možda se ne primjenjuje, pa za blokiranje koristite pravilo vatrozida"
+          ],
+          [
+            "GPTBot",
+            "Prikuplja stranice za treniranje modela",
+            "Vaš se sadržaj ne koristi u budućem treniranju; na rezultate pretrage to ne utječe"
+          ],
+          [
+            "OAI-AdsBot",
+            "Provjerava stranice predane kao oglasi",
+            "Utječe samo na pregled oglasa; nije povezano s uobičajenim odgovorima"
+          ]
+        ]
+      },
+      "code": "# Pojavljivanje u pretrazi ChatGPT-a, ali sadržaj ostaje izvan treniranja\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: GPTBot\nDisallow: /\n\n# Da biste dopustili i treniranje, izbrišite grupu GPTBot ili je promijenite u Allow: /.\n# Crawler koji pronađe grupu sa svojim imenom zanemaruje \"User-agent: *\",\n# pa pravila poput /wp-admin/ ponovite u svakoj imenovanoj grupi.",
+      "after": [
+        "I uz ispravan robots.txt zahtjev može prije toga odbiti zaštita od botova kod hostinga ili CDN-a, sigurnosni dodatak ili blokada država. Potpuni vodič za robots.txt nalazi se u članku [robots.txt za AI crawlere](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Biti spomenut i biti citiran nije isto",
+      "paragraphs": [
+        "U odgovoru ChatGPT-a možete se pojaviti na dva načina: vaše ime u tekstu odgovora (preporuka) ili vaša stranica među izvorima odgovora (citat). Jedno se često događa bez drugoga."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Spomenut (preporučen)",
+          "Citiran (izvor)"
+        ],
+        "rows": [
+          [
+            "Primjer",
+            "„Stomatolog koji radi subotom u [mjesto]: Stomatologija A, Stomatologija B…“",
+            "Poveznica na vašu stranicu kao dokaz za odgovor"
+          ],
+          [
+            "Iz čega proizlazi",
+            "Vaša web-stranica plus ono što o vama pišu druge stranice: usporedne stranice, karte, recenzije, članci",
+            "Tekst vaše vlastite stranice"
+          ],
+          [
+            "Gdje raditi",
+            "Uskladite činjenice u unosima; budite ispravno navedeni u usporednim i preglednim člancima",
+            "Činjenice koje odgovaraju na pitanja navedite kao tekst na svojoj stranici"
+          ],
+          [
+            "Kako mjeriti",
+            "Je li vaše ime u tekstu odgovora?",
+            "Je li vaš URL na popisu Izvori? Posjeti s utm_source=chatgpt.com"
+          ]
+        ]
+      },
+      "after": [
+        "Ispravljanje unosa drugdje obrađuje članak [ispravljanje poslovnih unosa](/guide/fix-business-listings-ai-search). Poslovne unose u Bingu opisuje članak [Bing Places](/guide/bing-places-ai-search), ali budući da OpenAI ne navodi koje podatke o mjestima ChatGPT koristi, nitko ne može obećati da će vas unos ondje dovesti u ChatGPT."
+      ]
+    },
+    {
+      "heading": "Činjenice koje treba navesti na stranicama, prema vrsti tvrtke",
+      "paragraphs": [
+        "Pitanja za ChatGPT obično sadrže uvjete: „s parkiralištem“, „u subotu“, „za tvrtke“, „ispod X USD“. Ako vaše stranice ne navode činjenice koje pokazuju ispunjavate li uvjet, odgovor nema što upotrijebiti."
+      ],
+      "table": {
+        "head": [
+          "Vrsta tvrtke",
+          "Primjer pitanja",
+          "Činjenice koje treba navesti na stranici"
+        ],
+        "rows": [
+          [
+            "Lokalna tvrtka (stomatolog, salon, restoran, klinika)",
+            "„Frizerski salon blizu [stanica] u kojem se mogu naručiti za nedjelju?“",
+            "Adresa i najbliža stanica, radno vrijeme po danima, način naručivanja, uobičajene cijene, parkiranje, što ne radite"
+          ],
+          [
+            "Stručni ured",
+            "„Odvjetnik za nasljedstvo u [mjesto] koji prima stranke subotom?“",
+            "Predmeti kojima se bavite, područje rada, cijena konzultacija, dani i sati, online sastanci"
+          ],
+          [
+            "Web-trgovina",
+            "„[Proizvod] s besplatnom dostavom koji stiže sutra?“",
+            "Za svaki proizvod cijena, dostupnost, trošak dostave, rok isporuke i uvjeti povrata"
+          ],
+          [
+            "B2B i SaaS",
+            "„Softver za evidenciju radnog vremena za tvrtku s 50 zaposlenih?“",
+            "Ciljana veličina i djelatnosti, cjenik, integracije, studije slučaja, uvjeti otkaza"
+          ],
+          [
+            "Web-agencije",
+            "„Tko radi optimizaciju za AI pretragu na WordPress stranicama?“",
+            "Usluge i cijene, područje rada, primjeri, ugovorni uvjeti"
+          ]
+        ]
+      },
+      "after": [
+        "Osnove: odgovorite u prvoj ili drugoj rečenici ispod naslova, brojkama dodajte datum („cijene od prosinca 2026.“), ne ostavljajte činjenice samo na slikama ili u PDF-ovima i na svakoj stranici obradite tek nekoliko pitanja. Vodiči korak po korak za pojedine vrste tvrtki nalaze se u [popisu vodiča](/guide)."
+      ]
+    },
+    {
+      "heading": "Web-trgovine i oglasi",
+      "paragraphs": [
+        "OpenAI-jeva stranica za trgovce navodi da je kupnja u ChatGPT-u dostupna korisnicima u SAD-u te da feed proizvoda nije potreban ako ChatGPT već pretražuje vašu web-stranicu ([ChatGPT merchants](https://chatgpt.com/merchants/)). Što trgovine mogu učiniti danas i kako feed izgleda, opisuje članak [kupnja u ChatGPT-u i feedovi proizvoda](/guide/chatgpt-shopping-product-feed).",
+        "ChatGPT sada u nizu zemalja prikazuje oglase korisnicima planova Free i Go. OpenAI navodi da oglasi ne utječu na odgovore ChatGPT-a ([OpenAI](https://openai.com/index/our-approach-to-advertising-and-expanding-access/)). Kupnju oglasa i spominjanje ili citiranje u odgovorima smatrajte zasebnim stvarima; razliku objašnjava članak [oglasi u AI pretrazi vs. AEO](/guide/ai-search-ads-vs-aeo)."
+      ]
+    },
+    {
+      "heading": "Koraci u WordPressu",
+      "paragraphs": [
+        "Ako u korijenu web-stranice nema datoteke robots.txt, WordPress je generira sam (virtualni robots.txt). Pravila koja dodaju dodaci idu u tu virtualnu datoteku, pa ih fizički robots.txt na poslužitelju nadjačava."
+      ],
+      "list": [
+        "U pregledniku otvorite https://your-domain/robots.txt i potražite retke koji blokiraju OAI-SearchBot ili ChatGPT-User te Disallow: / ispod User-agent: *.",
+        "Instalirajte [Nurevo AEO (besplatno)](https://wordpress.org/plugins/nurevo-webmcp/). Njegova postavka crawlera za AI pretragu u virtualni robots.txt dodaje retke koji dopuštaju OAI-SearchBot i ChatGPT-User (te crawlere za pretragu Claude i Perplexity) i u tim grupama ponavlja vaša postojeća pravila poput /wp-admin/. Crawlere za treniranje poput GPTBot-a prema zadanim postavkama ostavlja nepromijenjenima, a u administraciji ih možete dopustiti ili blokirati.",
+        "Provjerite da OpenAI-jeve crawlere ili promet iz inozemstva ne blokira sigurnosni dodatak, vatrozid hostinga ili zaštita od botova u vašem CDN-u.",
+        "U postavkama Nurevo AEO odaberite vrstu web-stranice (lokalna tvrtka, web-trgovina ili B2B/SaaS) i unesite podatke o tvrtki (naziv, adresa, telefon, radno vrijeme, usluge). Uz Yoast SEO, Rank Math, All in One SEO ili Slim SEO dodaje činjenice koje nedostaju u njihove strukturirane podatke; od verzije 0.9.1 radi i sa SEO SIMPLE PACK i VK All in One Expansion Unit bez dvostrukih oznaka.",
+        "U postavkama unesite česta pitanja i odgovore te blok „Nurevo FAQ“ postavite na stranicu na kojoj se trebaju prikazati. Strukturirani podaci FAQ objavljuju se samo na stranici koja prikazuje pitanja.",
+        "Datoteka /llms.txt izrađuje se automatski. Ne postoji službena izjava da je ChatGPT koristi, pa je smatrajte ulaznom točkom prema glavnim stranicama i sažetkom vaših činjenica.",
+        "Pokrenite naredbe u nastavku kako biste provjerili robots.txt, odgovor poslužitelja i zapisnik pristupa."
+      ],
+      "code": "# 1) Sadrži li robots.txt retke za OpenAI-jeve crawlere?\ncurl -s https://example.com/robots.txt | grep -i -A3 \"OAI-SearchBot\\|ChatGPT-User\\|GPTBot\"\n\n# 2) Dobiva li zahtjev koji se predstavlja kao OAI-SearchBot odgovor 200? (provjerava samo blokiranje po imenu)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" \\\n  -A \"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot\" \\\n  https://example.com/\n\n# 3) Jesu li u zapisniku pristupa i dobivaju li pogreške? (lokacija zapisnika ovisi o hostingu)\ngrep -E \"OAI-SearchBot|ChatGPT-User\" access.log | awk '{print $9}' | sort | uniq -c",
+      "after": [
+        "Druga naredba pokazuje samo blokirate li po imenu; ne testira pravila temeljena na IP adresi. Zapisnik iz trećeg koraka pokazuje dolaze li crawleri doista. Odgovor 403 ili 503 za OAI-SearchBot znači da ga nešto blokira. ChatGPT-User u zapisniku znači da je nečije pitanje navelo ChatGPT da pročita stranicu."
+      ]
+    },
+    {
+      "heading": "Kako provjeriti pojavljujete li se",
+      "paragraphs": [
+        "Odgovori ChatGPT-a mijenjaju se svaki put, stoga nikad ne sudite prema jednom pokušaju. Kombinirajte tri metode."
+      ],
+      "table": {
+        "head": [
+          "Metoda",
+          "Što pokazuje",
+          "Ograničenja"
+        ],
+        "rows": [
+          [
+            "Postavljanje pitanja i ručno bilježenje",
+            "Za pitanja bez vašeg imena: jeste li spomenuti i je li vaš URL na popisu Izvori",
+            "Ponovite isto pitanje različitih dana. Zabilježite je li korištena pretraga, prijavu, plan i lokaciju"
+          ],
+          [
+            "Analitika (GA4 ili slično)",
+            "Posjeti označeni s utm_source=chatgpt.com i stranice na koje su stigli",
+            "Citati na koje nitko nije kliknuo i spomeni samo imenom ne vide se"
+          ],
+          [
+            "Zapisnik pristupa poslužitelja",
+            "Dolaze li OAI-SearchBot i ChatGPT-User, koje stranice čitaju i eventualne pogreške",
+            "To što je stranica pročitana ne znači da je korištena u odgovoru"
+          ]
+        ]
+      },
+      "after": [
+        "Pitanja s vašim imenom („Koje je nedjeljno radno vrijeme Stomatologije A?“) koristite za provjeru vraćaju li se činjenice točno, a ne ubrajajte ih u stopu pojavljivanja jer je uz vaše ime u pitanju pojavljivanje gotovo sigurno. Cijela metoda opisana je u članku [kako mjeriti vidljivost u AI-ju](/guide/measure-ai-visibility).",
+        "Nurevova besplatna AI provjera (planovi Free i Standard) i mjerenje AI vidljivosti u planu Pro (od 99 USD mjesečno, beta) trenutačno mjere Perplexity. ChatGPT će biti dodan kad bude konfiguriran; danas se ne mjeri, pa ChatGPT bilježite ručno kako je gore opisano. U Nurevovu istraživanju 62 lokalne tvrtke nije bilo veze između AEO ocjene web-stranice i učestalosti pojavljivanja tvrtke u Perplexityju ([pojedinosti istraživanja](/guide/aeo-signals-ai-answers-study)). Rad na web-stranici smatrajte temeljem za to da bude čitljiva i da odgovori o vama budu točni."
+      ]
+    },
+    {
+      "heading": "Kad ChatGPT o vašoj tvrtki navodi pogrešne podatke",
+      "list": [
+        "Otvorite Izvore odgovora i pogledajte s koje stranice dolazi pogrešna tvrdnja.",
+        "Ako je riječ o staroj tvrdnji na vašoj web-stranici (stara adresa, prošlogodišnja cijena), ispravite tekst. Ako je stara stranica još dostupna, preusmjerite je na aktualnu ili je jasno označite kao zastarjelu.",
+        "Ako dolazi s usporedne stranice, karte ili portala, ispravite je postupkom te stranice.",
+        "Ako odgovor nema izvora, možda proizlazi iz onoga što je model naučio. Možete samo održavati web-stranicu i unose točnima; rok za promjenu nije određen.",
+        "Zabilježite datum ispravka i isto pitanje postavite ponovno nakon otprilike 24-satnog razdoblja ažuriranja OAI-SearchBota."
+      ],
+      "after": [
+        "Odgovor nije moguće urediti izvana. Popis prema pojedinim uzrocima nalazi se i u članku [zašto pada vidljivost u AI-ju](/guide/ai-visibility-drop-causes)."
+      ]
+    },
+    {
+      "heading": "Kontrolni popis",
+      "list": [
+        "robots.txt ne blokira OAI-SearchBot ni ChatGPT-User (uključujući Disallow: / ispod User-agent: *)",
+        "O treniranju (GPTBot) odlučili ste zasebno od pretrage",
+        "Svaka imenovana grupa ponavlja i pravila poput /wp-admin/",
+        "Nijedan vatrozid, CDN ni sigurnosni dodatak ne blokira OpenAI-jeve crawlere",
+        "OAI-SearchBot se pojavljuje u zapisniku pristupa bez pogrešaka",
+        "Činjenice koje odgovaraju na pitanja s uvjetima (radno vrijeme, područje, cijena, za koga je, što ne radite) nalaze se na stranici kao tekst",
+        "Brojke imaju datum",
+        "Naziv, adresa, telefon i radno vrijeme podudaraju se na web-stranici i u vanjskim unosima",
+        "Imate stalan skup pitanja bez svojeg imena koji opetovano postavljate pod istim uvjetima te zasebno bilježite spomene i citate",
+        "U analitici pratite posjete označene s utm_source=chatgpt.com"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Mogu li platiti da se pojavim u odgovorima ChatGPT-a?",
+      "a": "Nije objavljen nikakav način plaćanja za odabir kao izvor. ChatGPT doduše prikazuje oglase, ali OpenAI navodi da oglasi ne utječu na njegove odgovore."
+    },
+    {
+      "q": "Ako dopustim OAI-SearchBot, hoću li se pojaviti u ChatGPT-u?",
+      "a": "Ne nužno. Dopuštenje je preduvjet za uključivanje u rezultate pretrage; koje će stranice citirati, odlučuje ChatGPT i ne objavljuje kako."
+    },
+    {
+      "q": "Ako blokiram GPTBot, hoću li nestati iz pretrage ChatGPT-a?",
+      "a": "Prema OpenAI-ju, postavke za GPTBot (treniranje) i OAI-SearchBot (pretraga) neovisne su. Blokiranje GPTBot-a ne sprječava vaše pojavljivanje u pretrazi dok god je OAI-SearchBot dopušten."
+    },
+    {
+      "q": "Dovodi li me registracija u Bingu u ChatGPT?",
+      "a": "OpenAI navodi Bing kao primjer pružatelja pretrage, ali ne kaže ništa o tome da registracija u Bingu vodi u ChatGPT. Bing Webmaster Tools ipak je koristan za provjeru jesu li vaše stranice indeksirane."
+    },
+    {
+      "q": "Koliko treba da promjena robots.txt stupi na snagu?",
+      "a": "OpenAI navodi da se OAI-SearchBot promjenama prilagođava za otprilike 24 sata. Hoćete li se zatim pojaviti u odgovorima, zasebno je pitanje bez određenog roka."
+    },
+    {
+      "q": "Kako prepoznati posjete iz ChatGPT-a?",
+      "a": "OpenAI navodi da poveznice u rezultatima pretrage ChatGPT-a sadrže utm_source=chatgpt.com. Potražite tu vrijednost i odredišne stranice u GA4 ili svojem alatu za analitiku."
+    },
+    {
+      "q": "Pomaže li datoteka llms.txt da se pojavim u ChatGPT-u?",
+      "a": "Nismo pronašli službenu izjavu da ChatGPT koristi llms.txt. Ako je objavite, smatrajte je kartom svojih glavnih stranica i sažetkom svojih činjenica. Pogledajte [vodič za llms.txt](/guide/llms-txt)."
+    }
+  ],
+  "relatedHeading": "Povezani vodiči",
+  "cta": {
+    "heading": "Provjerite može li ChatGPT čitati vašu web-stranicu",
+    "body": "Besplatna provjera ne zahtijeva registraciju. Unesite URL i pogledajte pristup AI crawlera, strukturirane podatke i llms.txt. U WordPressu besplatni dodatak dopušta OAI-SearchBot i ChatGPT-User te na jednom mjestu objavljuje podatke o vašoj tvrtki kao strukturirane podatke.",
+    "label": "Pokrenite besplatnu provjeru spremnosti za AI",
+    "href": "/check",
+    "secondary": {
+      "label": "Isprobajte besplatni dodatak za WordPress",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT je zaštitni znak tvrtke OpenAI. Bing i Copilot zaštitni su znakovi tvrtke Microsoft Corporation, Google i YouTube tvrtke Google LLC, Perplexity tvrtke Perplexity AI, a Ahrefs tvrtke Ahrefs Pte. Ltd. Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit, WooCommerce i WordPress zaštitni su znakovi ili registrirani zaštitni znakovi svojih vlasnika. Nurevo nije povezan ni s jednom od tih tvrtki niti ga one podržavaju."
 }

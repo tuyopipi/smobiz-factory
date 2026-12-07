@@ -1,21 +1,423 @@
 {
-"title": "Így jelenhet meg a ChatGPT-ben (és más AI-válaszokban) | Nurevo",
-"description": "Hat lépés, hogy az AI olvassa és idézze vállalkozását: szerveroldali adatok, robot-hozzáférés, llms.txt, világos válaszok, következetesség és mérés.",
-"h1": "Így jelenhet meg a ChatGPT-ben (és más AI-válaszokban)",
-"lead": "Amikor valaki megkérdezi a ChatGPT-t, a Perplexityt vagy a Google AI-ját, hogy „melyik a legjobb X a közelben / Y-hoz”, az AI egy rövid listát mond. Erre a listára felkerülni az AEO célja. Íme, hogyan, lépésről lépésre.",
-"sections": [
-{"heading": "1. Gondoskodjon róla, hogy az AI egyáltalán olvashassa Önt", "paragraphs": ["Az AI-robotok a szerveroldalon előállított HTML-t olvassák, és általában nem futtatnak JavaScriptet. Ha a kulcsfontosságú adatai JS-sel töltődnek be, az AI soha nem látja őket. Adja ki vállalkozása adatait szerveroldali schema.org-adatként. [AEO WordPresshez](/guide/aeo-wordpress)"]},
-{"heading": "2. Engedélyezze az AI-robotokat", "paragraphs": ["Ellenőrizze, hogy a robots.txt valóban engedélyezi-e a GPTBotot, az OAI-SearchBotot, a ChatGPT-Usert, a ClaudeBotot, a PerplexityBotot és a Google-Extendedet. Sok webhely alapértelmezésben blokkolja őket, észrevétlenül."]},
-{"heading": "3. Adjon hozzá llms.txt-t", "paragraphs": ["Adjon az AI-nak rövid térképet webhelyéről és azokról a tényekről, amelyeket idézve szeretne látni. [Mi az llms.txt?](/guide/llms-txt)"]},
-{"heading": "4. Válaszoljon azokra a kérdésekre, amelyeket az emberek valóban feltesznek az AI-nak", "paragraphs": ["Írjon rövid, tényszerű, jól címzett válaszokat valódi kérdésekre („a legjobb [szolgáltatás] [helyen]”, „nyitva vannak vasárnap?”). Az AI a világos, könnyen kiemelhető állításokat veszi át. Segít egy GYIK-szakasz FAQ schemával."]},
-{"heading": "5. Legyen következetes, és említsék máshol is", "paragraphs": ["Az AI azokban a forrásokban bízik, amelyek az egész weben következetesek, és amelyeket mások is említenek – katalógusok, fórumok, értékelések. A név, a cím és a nyitvatartás legyen mindenhol azonos."]},
-{"heading": "6. Mérje", "paragraphs": ["Tegye fel az AI-motoroknak a célkérdéseit, és nézze meg, megjelenik-e – majd kövesse az időben. Ez az előtte–utána összevetés az igazi bizonyíték arra, hogy az AEO működik."]}
-],
-"faqs": [
-{"q": "Fizethetek azért, hogy megjelenjek a ChatGPT válaszában?", "a": "Nem. Az organikus idézést olvashatósággal és bizalommal lehet kiérdemelni, nem hirdetéssel (jelenleg)."},
-{"q": "Mennyi idő, mire megjelenek?", "a": "A motortól és attól függ, milyen gyakran járja be újra a webhelyeket. Az olvashatóság az előfeltétel."},
-{"q": "Ha jó helyen vagyok a Google-ben, az AI-ban is megjelenek?", "a": "Nem feltétlenül. Részben átfedik egymást, de az AI-nak a fenti szerkezetre és jelekre van szüksége. [AEO, SEO és GEO](/guide/aeo-vs-seo-vs-geo)"}
-],
-"relatedHeading": "Kapcsolódó útmutatók",
-"cta": {"heading": "Nézze meg, megjelenik-e az AI válaszaiban", "body": "Regisztráció nélkül.", "label": "Ingyenes ellenőrzés", "href": "/check"}
+  "title": "Megjelenés a ChatGPT-ben: keresés, crawlerek, ellenőrzés | Nurevo",
+  "description": "A ChatGPT két úton nevez meg egy céget. OAI-SearchBot vs ChatGPT-User vs GPTBot, milyen adatokat írjon ki, WordPress-lépések és ellenőrzés.",
+  "h1": "Így jelenhet meg a ChatGPT-ben: hogyan működik a keresése, a crawlerek és az ellenőrzés",
+  "lead": "A ChatGPT kétféleképpen nevez meg egy vállalkozást: abból, amit a modell megtanult, vagy élő webes keresésből. Ha azt szeretné, hogy új adatok vagy egy helyi vállalkozás megjelenjen, a keresés az az út, amely számít. A teendők: (1) győződjön meg róla, hogy nem blokkolja az OAI-SearchBotot, a ChatGPT-keresés crawlerét, sem a ChatGPT-User-t, amely akkor olvas oldalakat, amikor valaki kérdez; (2) írja ki az oldalain egyszerű szövegként a kérdésekre választ adó tényeket, és tartsa őket összhangban a máshol található adatlapjaival; (3) tegyen fel ismételten olyan kérdéseket, amelyekben nem szerepel a neve, és jegyezze fel, hogy megnevezték-e és hivatkoztak-e Önre.",
+  "intro": [
+    "Írva: 2026. december 7. (JST). Ez váltja fel a 2026. októberi rövid, hatlépéses változatot; 13 jól rangsorolt cikk és az OpenAI saját dokumentációjának elolvasása után írtuk újra. A Perplexityről [a Perplexity hivatkozásai](/guide/perplexity-citations), a Google AI Overviews-ról [a hivatkozás az AI Overviews-ban](/guide/google-ai-overviews-citations), a Geminiről és a Claude-ról pedig [a Gemini és a Claude hivatkozásai](/guide/gemini-claude-citations) című útmutató szól.",
+    "Az AI-válaszok változnak a naptól, a megfogalmazástól, attól, hogy a felhasználó be van-e jelentkezve, és hogy hol tartózkodik. Ezek a lépések biztosítják, hogy a ChatGPT el tudja olvasni az adatait, és helyesen válaszoljon Önről; azt nem tudják garantálni, hogy megjelenik-e, vagy hol."
+  ],
+  "sections": [
+    {
+      "heading": "A két mód, ahogyan a ChatGPT egy vállalkozásról válaszol",
+      "paragraphs": [
+        "A ChatGPT vagy abból válaszol, amit a modell megtanult, keresés nélkül, vagy keres a weben, és az elolvasott oldalak alapján válaszol. Az OpenAI súgója szerint a ChatGPT automatikusan keres, ha egy kérdéshez hasznos lehet a webes információ, és a felhasználók maguk is választhatják a keresést ([OpenAI: ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search))."
+      ],
+      "table": {
+        "head": [
+          "",
+          "A tanultakból válaszol",
+          "Webes keresésből válaszol"
+        ],
+        "rows": [
+          [
+            "Mennyire friss",
+            "A modell tanításának időpontjáig; az új árak vagy egy költözés hiányoznak",
+            "Az oldalak a keresés pillanatában"
+          ],
+          [
+            "Forráslinkek",
+            "Nincsenek",
+            "Szövegközi hivatkozások és egy Sources lista a válasz alatt"
+          ],
+          [
+            "Érintett crawlerek",
+            "GPTBot (tanítás)",
+            "OAI-SearchBot (keresés), ChatGPT-User (kérésre tölt le)"
+          ],
+          [
+            "Mit tehet",
+            "Közvetlenül semmit; tartsa pontosan a webhelyét és az adatlapjait",
+            "Ne blokkolja a crawlereket; írja ki az oldalain a választ adó tényeket"
+          ],
+          [
+            "Tipikus kérdések",
+            "Ismert cégek, általános tudás",
+            "„Szombaton is nyitva tartó fogorvos [városban]”, „aktuális ár”, összehasonlítások"
+          ]
+        ]
+      },
+      "after": [
+        "A helyi üzletek és kisebb cégek gyakran alig vannak jelen abban, amit egy modell megtanult, így ha megnevezik őket, az többnyire keresésen keresztül történik. Ez az útmutató a keresési útra összpontosít."
+      ]
+    },
+    {
+      "heading": "Mit dokumentál az OpenAI, és mit nem",
+      "paragraphs": [
+        "Egyes vezető cikkek „a ChatGPT rangsorolási tényezőiről” írnak, de az OpenAI nem teszi közzé, hogyan választja ki a forrásokat. Ez az útmutató csak azt kezeli tényként, amit az OpenAI saját dokumentációja kimond."
+      ],
+      "table": {
+        "head": [
+          "Téma",
+          "Dokumentált?",
+          "Mit mond"
+        ],
+        "rows": [
+          [
+            "Crawler a kereséshez",
+            "Igen",
+            "Azok a webhelyek, amelyek a robots.txt-ben letiltják az OAI-SearchBotot, nem jelennek meg a ChatGPT keresési válaszaiban; a változások nagyjából 24 óra alatt érvényesülnek ([OpenAI: a crawlerek áttekintése](https://developers.openai.com/api/docs/bots))"
+          ],
+          [
+            "Tanítás vs keresés",
+            "Igen",
+            "A GPTBot (tanítás) és az OAI-SearchBot (keresés) beállításai függetlenek; elutasíthatja a tanítást, és mégis megjelenhet a keresésben"
+          ],
+          [
+            "ChatGPT-User",
+            "Igen",
+            "Felhasználói műveletre tölt le oldalakat; a robots.txt szabályai nem feltétlenül vonatkoznak rá; nem ez dönt a keresésbe kerülésről"
+          ],
+          [
+            "Keresési szolgáltatók",
+            "Részben",
+            "A ChatGPT személytelenített keresési lekérdezéseket oszthat meg külső keresési szolgáltatókkal, például a Binggel ([ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search)). Nem állítja, hogy a Bing az egyetlen"
+          ],
+          [
+            "Hely",
+            "Igen",
+            "Az IP-címből becsült általános hely megosztható a keresési szolgáltatókkal, így a „közelemben” típusú válaszok helyenként eltérnek"
+          ],
+          [
+            "A ChatGPT-ből érkező látogatások felismerése",
+            "Igen",
+            "A ChatGPT keresési találataiban lévő linkek tartalmazzák az utm_source=chatgpt.com paramétert ([OpenAI: GYIK kiadóknak és fejlesztőknek](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq))"
+          ],
+          [
+            "Hirdetések és válaszok",
+            "Igen",
+            "Az OpenAI szerint a hirdetések nem befolyásolják a ChatGPT válaszait ([OpenAI: hogyan közelítjük meg a hirdetéseket](https://openai.com/index/our-approach-to-advertising-and-expanding-access/))"
+          ],
+          [
+            "Hogyan, hány és milyen sorrendben választja a forrásokat",
+            "Nem",
+            "Nincs közzétéve"
+          ],
+          [
+            "Honnan származnak a térkép- és helyadatok",
+            "Nem találtuk",
+            "Az általunk olvasott dokumentáció nem mondja meg, milyen térkép- vagy helyadatokat használ"
+          ],
+          [
+            "Használja-e az llms.txt-t vagy a schemát",
+            "Nem találtuk",
+            "Nem találtunk hivatalos nyilatkozatot arról, hogy a ChatGPT ezeket használná a források kiválasztásához"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Gyakori állítások a vezető cikkekben, és mennyire erősek a bizonyítékok",
+      "paragraphs": [
+        "Hat japán és hét angol cikket olvastunk el, amelyek a „hogyan jelenjek meg a ChatGPT-ben” és hasonló keresésekre rangsorolnak. Szinte mind egyetért három dologban: először a válasz, ne blokkolja a crawlereket, szerezzen említéseket máshol. A számok többségéhez azonban vagy nem volt linkelt forrás, vagy a kiadó saját kutatásából származtak."
+      ],
+      "table": {
+        "head": [
+          "Gyakori állítás",
+          "Bizonyíték",
+          "Hogyan kezeli ez az útmutató"
+        ],
+        "rows": [
+          [
+            "„A hivatkozások 87%-a egyezik a Bing top 20 találatával”",
+            "Több cikk megnevez egy kutatócéget, de egyik sem linkeli az eredetit; nem tudtuk ellenőrizni",
+            "Nem használjuk"
+          ],
+          [
+            "„Regisztráljon a Bing Webmaster Toolsban, és megjelenik”",
+            "Az OpenAI a Binget példaként említi szolgáltatóként; semmi nem mutatja, hogy a regisztráció megjelenéshez vezet",
+            "Az indexelés ellenőrzésére ajánljuk (nem árt)"
+          ],
+          [
+            "„A YouTube-említések számítanak a legtöbbet”",
+            "Az Ahrefs mintegy 75 000 márkát vizsgáló tanulmányában a YouTube-említések mutatták a legerősebb korrelációt ([Ahrefs](https://ahrefs.com/blog/how-to-rank-on-chatgpt)). Korreláció, nem ok-okozati bizonyíték",
+            "A külső említések egyik példájaként kezeljük"
+          ],
+          [
+            "„A frissebb oldalakra többször hivatkoznak”",
+            "Az Ahrefs szerint az AI által hivatkozott oldalak általában újabbak a keresési találatoknál. Azt nem mutatja, hogy pusztán a dátum módosítása segítene",
+            "Frissítse a szöveget és a dátumot, ha a tények változnak"
+          ],
+          [
+            "„Ugyanarra a kérdésre ugyanaz a válasz”",
+            "Az Ahrefs által idézett SparkToro-tanulmány: kevesebb mint 1 a 100-hoz az esély ugyanarra a márkalistára",
+            "Soha ne ítéljen egyetlen futtatás alapján"
+          ],
+          [
+            "„Eredmények 3–6 hónap alatt”",
+            "Nincs forrás",
+            "Nem használjuk"
+          ],
+          [
+            "„Az FAQ schema növeli a hivatkozásokat”",
+            "Nincs erről OpenAI-nyilatkozat",
+            "Az oldalon szereplő kérdések és válaszok kiegészítéseként kezeljük"
+          ]
+        ]
+      },
+      "after": [
+        "A 13 cikkből csak néhány különböztette meg az OAI-SearchBotot, a ChatGPT-User-t és a GPTBotot; egyik sem említette az utm_source=chatgpt.com-ot; egyben voltak WordPress-lépések; egyikben sem voltak lépések az Egyesült Államokon kívüli helyi vállalkozásoknak. Az útmutató többi része ezekre a hiányokra összpontosít."
+      ]
+    },
+    {
+      "heading": "Az OpenAI crawlerei: mit okoz az egyes crawlerek blokkolása",
+      "paragraphs": [
+        "Az OpenAI különböző feladatú crawlereket sorol fel. Két hiba gyakori: a keresési crawler blokkolása, miközben meg szeretne jelenni, és a keresés blokkolása a tanítással együtt, amikor csak a tanítást akarta kizárni."
+      ],
+      "table": {
+        "head": [
+          "Crawler",
+          "Feladat",
+          "Ha blokkolja"
+        ],
+        "rows": [
+          [
+            "OAI-SearchBot",
+            "Oldalakat gyűjt a ChatGPT keresési találataihoz",
+            "Nem jelenik meg a ChatGPT keresési válaszaiban"
+          ],
+          [
+            "ChatGPT-User",
+            "Elolvas egy oldalt, amikor a felhasználó kérdez vagy linket oszt meg",
+            "A ChatGPT nem tudja helyben elolvasni az oldalt; a robots.txt nem feltétlenül vonatkozik rá, ezért a blokkoláshoz tűzfalszabályt használjon"
+          ],
+          [
+            "GPTBot",
+            "Oldalakat gyűjt a modellek tanításához",
+            "A tartalmát nem használják a jövőbeli tanításhoz; a keresési találatokat nem érinti"
+          ],
+          [
+            "OAI-AdsBot",
+            "Ellenőrzi a hirdetésként beküldött oldalakat",
+            "Csak a hirdetések ellenőrzését érinti; a szokásos válaszokhoz nincs köze"
+          ]
+        ]
+      },
+      "code": "# Megjelenés a ChatGPT-keresésben, de a tartalom kimarad a tanításból\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: GPTBot\nDisallow: /\n\n# A tanítás engedélyezéséhez törölje a GPTBot csoportot, vagy írja át Allow: /-ra.\n# Az a crawler, amely a saját nevével talál csoportot, figyelmen kívül hagyja a „User-agent: *” részt,\n# ezért az olyan szabályokat, mint a /wp-admin/, ismételje meg minden névvel jelölt csoportban.",
+      "after": [
+        "Helyes robots.txt mellett is előfordulhat, hogy a tárhely vagy a CDN botvédelme, egy biztonsági bővítmény vagy egy országblokkolás már előtte elutasítja a kérést. A teljes robots.txt-útmutató: [robots.txt AI-crawlerekhez](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Megnevezve lenni és hivatkozva lenni nem ugyanaz",
+      "paragraphs": [
+        "Kétféleképpen jelenhet meg egy ChatGPT-válaszban: a neve a válasz szövegében (ajánlás), vagy az oldala a válasz forrásai között (hivatkozás). Gyakran az egyik a másik nélkül történik."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Megnevezve (ajánlva)",
+          "Hivatkozva (forrás)"
+        ],
+        "rows": [
+          [
+            "Példa",
+            "„Szombaton is nyitva tartó fogorvos [városban]: A Fogászat, B Fogászat…”",
+            "Link az Ön oldalára a válasz alátámasztásaként"
+          ],
+          [
+            "Mi táplálja",
+            "Az Ön webhelye, plusz amit más oldalak írnak Önről: összehasonlító oldalak, térképek, értékelések, cikkek",
+            "A saját oldala szövege"
+          ],
+          [
+            "Hol kell dolgozni",
+            "Tegye egységessé az adatait az adatlapokon; szerepeljen helyesen az összehasonlító és válogatás jellegű cikkekben",
+            "Írja ki az oldalán szövegként a választ adó tényeket"
+          ],
+          [
+            "Hogyan mérje",
+            "Szerepel a neve a válasz szövegében?",
+            "Szerepel az URL-je a Sources listában? Látogatások utm_source=chatgpt.com paraméterrel"
+          ]
+        ]
+      },
+      "after": [
+        "A máshol lévő adatlapok javításáról [a cégadatok javítása az adatlapokon](/guide/fix-business-listings-ai-search) szól. A Bing cégadatlapjairól a [Bing Places](/guide/bing-places-ai-search) útmutató szól, de mivel az OpenAI nem mondja meg, milyen helyadatokat használ a ChatGPT, senki sem ígérheti, hogy az ottani adatlap bejuttatja a ChatGPT-be."
+      ]
+    },
+    {
+      "heading": "Az oldalakon feltüntetendő tények vállalkozástípusonként",
+      "paragraphs": [
+        "A ChatGPT-nek feltett kérdések általában feltételeket tartalmaznak: „parkolóval”, „szombaton”, „cégeknek”, „X dollár alatt”. Ha az oldalain nincsenek ott azok a tények, amelyekből kiderül, hogy teljesíti-e a feltételt, a válasznak nincs mire támaszkodnia."
+      ],
+      "table": {
+        "head": [
+          "Vállalkozástípus",
+          "Példakérdés",
+          "Az oldalon feltüntetendő tények"
+        ],
+        "rows": [
+          [
+            "Helyi vállalkozás (fogorvos, szalon, étterem, rendelő)",
+            "„Fodrászat [megálló] közelében, ahová vasárnapra is lehet foglalni?”",
+            "Cím és legközelebbi megálló, nyitvatartás naponként, foglalás módja, jellemző árak, parkolás, amit nem vállal"
+          ],
+          [
+            "Szakmai iroda",
+            "„Hagyatéki ügyekkel foglalkozó ügyvéd [városban], aki szombaton is fogad?”",
+            "Vállalt ügyek, kiszolgált terület, konzultációs díj, napok és időpontok, online egyeztetés"
+          ],
+          [
+            "Webáruház",
+            "„[Termék] ingyenes szállítással, ami holnapra megérkezik?”",
+            "Ár, készlet, szállítási díj, szállítási idő és visszaküldési feltételek termékenként"
+          ],
+          [
+            "B2B és SaaS",
+            "„Munkaidő-nyilvántartó szoftver 50 fős cégnek?”",
+            "Célzott cégméret és iparágak, ártáblázat, integrációk, esettanulmányok, felmondási feltételek"
+          ],
+          [
+            "Webügynökségek",
+            "„Ki vállal AI-keresési munkát WordPress-oldalakon?”",
+            "Szolgáltatások és árak, kiszolgált terület, referenciák, szerződési feltételek"
+          ]
+        ]
+      },
+      "after": [
+        "Az alapok: egy címsor alatt az első egy-két mondatban válaszoljon, lássa el dátummal a számokat („2026. decemberi árak”), ne hagyjon tényeket csak képeken vagy PDF-ekben, és egy oldalon csak néhány kérdéssel foglalkozzon. Vállalkozástípusonkénti lépésről lépésre útmutatók az [útmutatók listájában](/guide) találhatók."
+      ]
+    },
+    {
+      "heading": "Webáruházak és hirdetések",
+      "paragraphs": [
+        "Az OpenAI kereskedőknek szóló oldala szerint a ChatGPT-n belüli vásárlás az amerikai felhasználók számára elérhető, és termékfeedre nincs szükség, ha a ChatGPT már feltérképezi a webhelyét ([ChatGPT merchants](https://chatgpt.com/merchants/)). Hogy a webáruházak ma mit tehetnek, és hogyan néz ki a feed, azt a [ChatGPT-vásárlás és termékfeedek](/guide/chatgpt-shopping-product-feed) útmutató írja le.",
+        "A ChatGPT már több országban mutat hirdetéseket a Free és Go felhasználóknak. Az OpenAI szerint a hirdetések nem befolyásolják a ChatGPT válaszait ([OpenAI](https://openai.com/index/our-approach-to-advertising-and-expanding-access/)). Kezelje külön a hirdetésvásárlást és azt, hogy a válaszokban megnevezik-e vagy hivatkoznak-e Önre; a különbségről [az AI-keresési hirdetések és az AEO](/guide/ai-search-ads-vs-aeo) szól."
+      ]
+    },
+    {
+      "heading": "Lépések WordPressen",
+      "paragraphs": [
+        "Ha a webhely gyökerében nincs robots.txt fájl, a WordPress maga generál egyet (virtuális robots.txt). A bővítmények által hozzáadott szabályok ebbe a virtuális fájlba kerülnek, így a szerveren lévő fizikai robots.txt felülírja őket."
+      ],
+      "list": [
+        "Nyissa meg a https://your-domain/robots.txt címet böngészőben, és keressen olyan sorokat, amelyek blokkolják az OAI-SearchBotot vagy a ChatGPT-User-t, valamint Disallow: / sort a User-agent: * alatt.",
+        "Telepítse a [Nurevo AEO-t (ingyenes)](https://wordpress.org/plugins/nurevo-webmcp/). Az AI-keresési crawlerek beállítása olyan sorokat ad a virtuális robots.txt-hez, amelyek engedélyezik az OAI-SearchBotot és a ChatGPT-User-t (valamint a Claude és a Perplexity keresési crawlereit), és ezekben a csoportokban megismétli a meglévő szabályokat, például a /wp-admin/-t. A tanító crawlereket, például a GPTBotot alapértelmezés szerint érintetlenül hagyja, ezeket az adminfelületen engedélyezheti vagy blokkolhatja.",
+        "Ellenőrizze, hogy egy biztonsági bővítmény, a tárhely tűzfala vagy a CDN botvédelme nem blokkolja-e az OpenAI crawlereit vagy a külföldi forgalmat.",
+        "A Nurevo AEO beállításaiban válassza ki a webhely típusát (helyi vállalkozás, webáruház vagy B2B/SaaS), és adja meg a cégadatokat (név, cím, telefon, nyitvatartás, szolgáltatások). A Yoast SEO, a Rank Math, az All in One SEO vagy a Slim SEO mellett a hiányzó tényeket hozzáadja azok strukturált adataihoz; a 0.9.1-es verziótól a SEO SIMPLE PACK-kel és a VK All in One Expansion Unittal is működik, duplikált jelölés nélkül.",
+        "Adja meg a beállításokban a gyakori kérdéseket és válaszokat, és helyezze el a „Nurevo FAQ” blokkot azon az oldalon, ahol meg kell jelenniük. Az FAQ strukturált adatok csak azon az oldalon jelennek meg, amely a kérdéseket mutatja.",
+        "Egy /llms.txt fájl automatikusan elkészül. Nincs hivatalos nyilatkozat arról, hogy a ChatGPT használja, ezért tekintse a fő oldalai belépési pontjának és a tényei összefoglalójának.",
+        "Futtassa az alábbi parancsokat a robots.txt, a válasz és a hozzáférési napló ellenőrzéséhez."
+      ],
+      "code": "# 1) Vannak-e a robots.txt-ben sorok az OpenAI crawlereihez?\ncurl -s https://example.com/robots.txt | grep -i -A3 \"OAI-SearchBot\\|ChatGPT-User\\|GPTBot\"\n\n# 2) 200-at kap-e egy OAI-SearchBotnak mondott kérés? (csak a név szerinti blokkolást ellenőrzi)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" \\\n  -A \"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot\" \\\n  https://example.com/\n\n# 3) Szerepelnek-e a hozzáférési naplóban, és kapnak-e hibát? (a napló helye a tárhelytől függ)\ngrep -E \"OAI-SearchBot|ChatGPT-User\" access.log | awk '{print $9}' | sort | uniq -c",
+      "after": [
+        "A második parancs csak azt mutatja meg, hogy név alapján blokkol-e; IP-alapú szabályokat nem tesztel. A harmadik lépés naplója mutatja meg, hogy a crawlerek valóban megérkeznek-e. Ha az OAI-SearchBot 403-at vagy 503-at kap, valami blokkolja. Ha a naplóban ChatGPT-User szerepel, valakinek a kérdése miatt olvasta el a ChatGPT az oldalt."
+      ]
+    },
+    {
+      "heading": "Hogyan ellenőrizze, hogy megjelenik-e",
+      "paragraphs": [
+        "A ChatGPT válaszai minden alkalommal változnak, ezért soha ne ítéljen egyetlen futtatás alapján. Kombináljon három módszert."
+      ],
+      "table": {
+        "head": [
+          "Módszer",
+          "Mit mutat",
+          "Korlátok"
+        ],
+        "rows": [
+          [
+            "Kérdezés és kézi rögzítés",
+            "A neve nélküli kérdéseknél: megnevezték-e, és szerepel-e az URL-je a Sources listában",
+            "Ugyanazt a kérdést különböző napokon ismételje meg. Jegyezze fel, volt-e keresés, a bejelentkezést, az előfizetést és a helyet"
+          ],
+          [
+            "Analitika (GA4 vagy hasonló)",
+            "Az utm_source=chatgpt.com jelölésű látogatások és az érkezési oldalak",
+            "A kattintás nélküli hivatkozások és a csak névvel történő említések nem látszanak"
+          ],
+          [
+            "Szerver hozzáférési naplója",
+            "Látogat-e az OAI-SearchBot és a ChatGPT-User, mely oldalakat olvassák, vannak-e hibák",
+            "Az, hogy elolvassák, nem jelenti azt, hogy egy válaszban fel is használják"
+          ]
+        ]
+      },
+      "after": [
+        "A nevét tartalmazó kérdésekkel („Mikor van nyitva vasárnap az A Fogászat?”) azt ellenőrizze, hogy helyesen jönnek-e vissza a tények, de hagyja ki őket a megjelenési arányból, mert a saját neve megadásával a megjelenés szinte biztos. A teljes módszer: [az AI-láthatóság mérése](/guide/measure-ai-visibility).",
+        "A Nurevo ingyenes AI-ellenőrzése (Free és Standard csomag) és a Pro AI-láthatósági mérése (havi 99 USD-től, béta) jelenleg a Perplexityt méri. A ChatGPT a beállítása után kerül be; ma még nem mérjük, ezért a ChatGPT-t a fentiek szerint kézzel rögzítse. A Nurevo 62 helyi vállalkozást vizsgáló tanulmányában nem volt összefüggés a webhely AEO-pontszáma és aközött, hogy egy vállalkozás milyen gyakran jelent meg a Perplexityben ([a tanulmány részletei](/guide/aeo-signals-ai-answers-study)). A webhelyen végzett munkát tekintse annak alapjának, hogy olvasható legyen, és helyes válaszok szülessenek Önről."
+      ]
+    },
+    {
+      "heading": "Ha a ChatGPT téves adatokat közöl a vállalkozásáról",
+      "list": [
+        "Nyissa meg a válasz Sources részét, és nézze meg, melyik oldalról származik a téves állítás.",
+        "Ha a saját webhelyén lévő régi állítás (a régi cím, a tavalyi ár), javítsa a szöveget. Ha egy régi oldal még elérhető, irányítsa át a jelenlegire, vagy jelölje egyértelműen elavultnak.",
+        "Ha egy összehasonlító oldalról, térképről vagy portálról származik, javíttassa az adott oldal eljárásán keresztül.",
+        "Ha a válasznak nincsenek forrásai, a modell tanult tudásából származhat. Ilyenkor csak annyit tehet, hogy pontosan tartja a webhelyét és az adatlapjait; nincs meghatározott idő, amíg ez megváltozik.",
+        "Jegyezze fel a javítás dátumát, és tegye fel újra ugyanazt a kérdést az OAI-SearchBot nagyjából 24 órás frissítési ideje után."
+      ],
+      "after": [
+        "Kívülről nem lehet egy választ szerkeszteni. Okonkénti listáért lásd még: [miért csökken az AI-láthatóság](/guide/ai-visibility-drop-causes)."
+      ]
+    },
+    {
+      "heading": "Ellenőrzőlista",
+      "list": [
+        "A robots.txt nem blokkolja az OAI-SearchBotot és a ChatGPT-User-t (beleértve a Disallow: / sort a User-agent: * alatt)",
+        "A tanításról (GPTBot) a kereséstől külön döntött",
+        "Minden névvel jelölt csoport megismétli az olyan szabályokat is, mint a /wp-admin/",
+        "Semmilyen tűzfal, CDN vagy biztonsági bővítmény nem blokkolja az OpenAI crawlereit",
+        "Az OAI-SearchBot hibák nélkül szerepel a hozzáférési naplóban",
+        "A feltételes kérdésekre választ adó tények (nyitvatartás, terület, ár, kinek szól, mit nem vállal) szövegként szerepelnek az oldalon",
+        "A számok mellett dátum áll",
+        "A név, cím, telefonszám és nyitvatartás egyezik a webhelyén és a külső adatlapokon",
+        "Van egy rögzített, a nevét nem tartalmazó kérdéssora, amelyet azonos feltételek mellett ismételten feltesz, a megnevezést és a hivatkozást külön rögzítve",
+        "Figyeli az analitikában az utm_source=chatgpt.com jelölésű látogatásokat"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Fizethetek azért, hogy megjelenjek a ChatGPT válaszaiban?",
+      "a": "Nem tettek közzé olyan módot, amellyel fizetni lehetne azért, hogy forrásként válasszák. A ChatGPT mutat hirdetéseket, de az OpenAI szerint a hirdetések nem befolyásolják a válaszait."
+    },
+    {
+      "q": "Ha engedélyezem az OAI-SearchBotot, megjelenek a ChatGPT-ben?",
+      "a": "Nem feltétlenül. Az engedélyezés előfeltétele annak, hogy a keresési találatok között legyen; hogy mely oldalakra hivatkozik, azt a ChatGPT dönti el, és nem teszi közzé, hogyan."
+    },
+    {
+      "q": "Ha blokkolom a GPTBotot, eltűnök a ChatGPT-keresésből?",
+      "a": "Az OpenAI szerint a GPTBot (tanítás) és az OAI-SearchBot (keresés) beállításai függetlenek. A GPTBot blokkolása nem akadályozza meg a keresésben való megjelenést, amíg az OAI-SearchBot engedélyezett."
+    },
+    {
+      "q": "Ha regisztrálok a Bingnél, bekerülök a ChatGPT-be?",
+      "a": "Az OpenAI a Binget a keresési szolgáltatók példájaként említi, de semmit nem mond arról, hogy a Bing-regisztráció a ChatGPT-be vezetne. A Bing Webmaster Tools ettől még hasznos annak ellenőrzésére, hogy az oldalai indexelve vannak-e."
+    },
+    {
+      "q": "Mennyi idő alatt érvényesül egy robots.txt-módosítás?",
+      "a": "Az OpenAI szerint az OAI-SearchBot nagyjából 24 óra alatt igazodik a változásokhoz. Hogy ezután megjelenik-e a válaszokban, az külön kérdés, meghatározott határidő nélkül."
+    },
+    {
+      "q": "Hogyan ismerem fel a ChatGPT-ből érkező látogatásokat?",
+      "a": "Az OpenAI szerint a ChatGPT keresési találataiban lévő linkek tartalmazzák az utm_source=chatgpt.com paramétert. Keresse ezt az értéket és az érkezési oldalakat a GA4-ben vagy az analitikai eszközében."
+    },
+    {
+      "q": "Segít egy llms.txt fájl abban, hogy megjelenjek a ChatGPT-ben?",
+      "a": "Nem találtunk hivatalos nyilatkozatot arról, hogy a ChatGPT használná az llms.txt-t. Ha közzétesz egyet, tekintse a fő oldalai térképének és a tényei összefoglalójának. Lásd az [llms.txt útmutatót](/guide/llms-txt)."
+    }
+  ],
+  "relatedHeading": "Kapcsolódó útmutatók",
+  "cta": {
+    "heading": "Ellenőrizze, hogy a ChatGPT el tudja-e olvasni a webhelyét",
+    "body": "Az ingyenes ellenőrzéshez nem kell regisztrálni. Adjon meg egy URL-t, és megnézheti az AI-crawlerek hozzáférését, a strukturált adatokat és az llms.txt-t. WordPressen az ingyenes bővítmény engedélyezi az OAI-SearchBotot és a ChatGPT-User-t, és egy helyről teszi közzé a cégadatait strukturált adatként.",
+    "label": "Ingyenes AI-készenléti ellenőrzés indítása",
+    "href": "/check",
+    "secondary": {
+      "label": "Próbálja ki az ingyenes WordPress-bővítményt",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "A ChatGPT az OpenAI védjegye. A Bing és a Copilot a Microsoft Corporation, a Google és a YouTube a Google LLC, a Perplexity a Perplexity AI, az Ahrefs pedig az Ahrefs Pte. Ltd. védjegye. A Yoast SEO, a Rank Math, az All in One SEO, a Slim SEO, a SEO SIMPLE PACK, a VK All in One Expansion Unit, a WooCommerce és a WordPress a megfelelő tulajdonosaik védjegyei vagy bejegyzett védjegyei. A Nurevo nem áll kapcsolatban ezekkel a cégekkel, és egyikük sem támogatja."
 }

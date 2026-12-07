@@ -1,21 +1,423 @@
 {
-"title": "Com aparèixer a ChatGPT (i altres respostes d’IA) | Nurevo",
-"description": "Sis passos perquè la IA llegeixi i citi el vostre negoci: dades al servidor, accés de rastrejadors, llms.txt, respostes clares, coherència i mesura.",
-"h1": "Com aparèixer a ChatGPT (i altres respostes d’IA)",
-"lead": "Quan algú pregunta a ChatGPT, Perplexity o la IA de Google «quin és el millor X a prop meu / per a Y», la IA esmenta una llista curta. Entrar-hi és l’objectiu de l’AEO. Així es fa, pas a pas.",
-"sections": [
-{"heading": "1. Assegureu-vos que la IA us pot llegir", "paragraphs": ["Els rastrejadors d’IA llegeixen HTML generat pel servidor i normalment no executen JavaScript. Si la informació clau es carrega per JS, la IA no la veu mai. Publiqueu les dades del negoci com a dades schema.org al servidor. [AEO per a WordPress](/guide/aeo-wordpress)"]},
-{"heading": "2. Permeteu els rastrejadors d’IA", "paragraphs": ["Comproveu que el robots.txt permet de debò GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot i Google-Extended. Molts llocs els bloquegen per defecte sense adonar-se’n."]},
-{"heading": "3. Afegiu un llms.txt", "paragraphs": ["Doneu a la IA un mapa breu del lloc i de les dades que voleu que citi. [Què és llms.txt?](/guide/llms-txt)"]},
-{"heading": "4. Responeu les preguntes que la gent fa de debò a la IA", "paragraphs": ["Escriviu respostes breus, factuals i ben titulades a preguntes reals («millor [servei] a [lloc]», «obriu els diumenges?»). La IA reprèn afirmacions clares i fàcils d’extreure. Una secció de preguntes freqüents amb schema FAQ ajuda."]},
-{"heading": "5. Sigueu coherents i esmentats en altres llocs", "paragraphs": ["La IA confia en fonts coherents a tot el web i esmentades per altres: directoris, fòrums, ressenyes. Mantingueu el nom, l’adreça i l’horari idèntics a tot arreu."]},
-{"heading": "6. Mesureu-ho", "paragraphs": ["Feu les vostres preguntes objectiu als motors d’IA i mireu si hi apareixeu; després, seguiu-ne l’evolució. Aquest abans i després és la prova real que l’AEO funciona."]}
-],
-"faqs": [
-{"q": "Puc pagar per aparèixer a la resposta de ChatGPT?", "a": "No. La citació orgànica es guanya amb llegibilitat i confiança, no amb anuncis (de moment)."},
-{"q": "Quant trigaré a aparèixer?", "a": "Depèn del motor i de la freqüència amb què torna a rastrejar. Ser llegible és el requisit previ."},
-{"q": "Si estic ben posicionat a Google, apareixeré a la IA?", "a": "No necessàriament. Se solapen, però la IA necessita l’estructura i els senyals d’abans. [AEO, SEO i GEO](/guide/aeo-vs-seo-vs-geo)"}
-],
-"relatedHeading": "Guies relacionades",
-"cta": {"heading": "Comproveu si apareixeu a les respostes de la IA", "body": "Sense registre.", "label": "Comprovació gratuïta", "href": "/check"}
+  "title": "Com aparèixer a ChatGPT: cerca, rastrejadors i proves | Nurevo",
+  "description": "Les dues maneres com ChatGPT anomena un negoci, OAI-SearchBot, ChatGPT-User i GPTBot, quines dades indicar per tipus de negoci, passos a WordPress i com comprovar-ho.",
+  "h1": "Com aparèixer a ChatGPT: com funciona la cerca, els rastrejadors i com comprovar-ho",
+  "lead": "ChatGPT anomena un negoci d'una de dues maneres: a partir del que ha après el model o a partir d'una cerca web en directe. Si voleu que hi apareguin dades noves o un negoci local, la via que compta és la cerca. La feina és: (1) assegureu-vos que no bloquegeu OAI-SearchBot, el rastrejador de la cerca de ChatGPT, ni ChatGPT-User, que llegeix pàgines quan algú fa una pregunta; (2) indiqueu com a text pla a les vostres pàgines les dades que responen preguntes i manteniu-les coherents amb les vostres fitxes en altres llocs; (3) feu repetidament preguntes que no incloguin el vostre nom i anoteu si us han anomenat i si us han citat.",
+  "intro": [
+    "Escrit el 7 de desembre de 2026 (JST). Substitueix la versió breu de sis passos d'octubre de 2026 i s'ha reescrit després de llegir 13 articles ben posicionats i la documentació d'OpenAI. Perplexity es tracta a [com cita Perplexity els llocs web](/guide/perplexity-citations), els AI Overviews de Google a [aconseguir citacions a AI Overviews](/guide/google-ai-overviews-citations), i Gemini i Claude a [citacions de Gemini i Claude](/guide/gemini-claude-citations).",
+    "Les respostes de la IA canvien segons el dia, la formulació, si l'usuari té la sessió iniciada i on és. Aquests passos garanteixen que ChatGPT pugui llegir les vostres dades i respondre correctament sobre vosaltres; no poden garantir que hi aparegueu ni en quina posició."
+  ],
+  "sections": [
+    {
+      "heading": "Les dues maneres com ChatGPT respon sobre un negoci",
+      "paragraphs": [
+        "ChatGPT respon a partir del que ha après el model, sense cercar, o bé cerca al web i respon a partir de les pàgines que ha llegit. El centre d'ajuda d'OpenAI diu que ChatGPT cerca automàticament quan una pregunta es pot beneficiar d'informació del web, i que els usuaris també poden triar de cercar ([OpenAI: ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search))."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Respon amb el que ha après",
+          "Respon amb una cerca web"
+        ],
+        "rows": [
+          [
+            "Actualitat",
+            "Fins al moment de l'entrenament del model; hi falten preus nous o un trasllat",
+            "Les pàgines tal com eren en el moment de la cerca"
+          ],
+          [
+            "Enllaços a les fonts",
+            "Cap",
+            "Citacions dins del text i una llista de Fonts sota la resposta"
+          ],
+          [
+            "Rastrejadors implicats",
+            "GPTBot (entrenament)",
+            "OAI-SearchBot (cerca), ChatGPT-User (obté pàgines a petició)"
+          ],
+          [
+            "Què hi podeu fer",
+            "Res directament; mantingueu el lloc web i les fitxes al dia",
+            "No bloquegeu els rastrejadors; indiqueu a les pàgines les dades que responen"
+          ],
+          [
+            "Preguntes típiques",
+            "Empreses conegudes, coneixement general",
+            "\"Dentista obert els dissabtes a [població]\", \"preu actual\", comparatives"
+          ]
+        ]
+      },
+      "after": [
+        "Les botigues locals i les empreses petites sovint gairebé no apareixen en el que ha après un model, de manera que quan se les anomena és sobretot a través de la cerca. Aquesta guia se centra en la via de la cerca."
+      ]
+    },
+    {
+      "heading": "Què documenta OpenAI i què no",
+      "paragraphs": [
+        "Alguns articles ben posicionats parlen dels \"factors de rànquing de ChatGPT\", però OpenAI no publica com tria les fonts. Aquesta guia només considera fets el que diu la documentació d'OpenAI."
+      ],
+      "table": {
+        "head": [
+          "Tema",
+          "Documentat?",
+          "Què diu"
+        ],
+        "rows": [
+          [
+            "Rastrejador de la cerca",
+            "Sí",
+            "Els llocs que bloquegen OAI-SearchBot al robots.txt no es mostren a les respostes de la cerca de ChatGPT; els canvis triguen unes 24 hores ([OpenAI: overview of crawlers](https://developers.openai.com/api/docs/bots))"
+          ],
+          [
+            "Entrenament i cerca",
+            "Sí",
+            "La configuració de GPTBot (entrenament) i la d'OAI-SearchBot (cerca) són independents; podeu rebutjar l'entrenament i continuar apareixent a la cerca"
+          ],
+          [
+            "ChatGPT-User",
+            "Sí",
+            "Obté pàgines en resposta a una acció d'un usuari; és possible que no s'hi apliquin les regles del robots.txt; no s'utilitza per decidir la inclusió a la cerca"
+          ],
+          [
+            "Proveïdors de cerca",
+            "En part",
+            "ChatGPT pot compartir consultes de cerca desvinculades de l'usuari amb proveïdors de cerca externs com Bing ([ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search)). No diu que Bing sigui l'únic"
+          ],
+          [
+            "Ubicació",
+            "Sí",
+            "La ubicació aproximada derivada de l'adreça IP es pot compartir amb els proveïdors de cerca, de manera que les respostes \"a prop meu\" varien segons el lloc"
+          ],
+          [
+            "Identificar les visites de ChatGPT",
+            "Sí",
+            "Els enllaços dels resultats de la cerca de ChatGPT porten utm_source=chatgpt.com ([OpenAI: publishers and developers FAQ](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq))"
+          ],
+          [
+            "Anuncis i respostes",
+            "Sí",
+            "OpenAI diu que els anuncis no influeixen en les respostes de ChatGPT ([OpenAI: our approach to advertising](https://openai.com/index/our-approach-to-advertising-and-expanding-access/))"
+          ],
+          [
+            "Com es trien les fonts, quantes i en quin ordre",
+            "No",
+            "No publicat"
+          ],
+          [
+            "D'on provenen les dades de mapes i llocs",
+            "No trobat",
+            "La documentació que hem llegit no diu quines dades de mapes o de llocs s'utilitzen"
+          ],
+          [
+            "Si s'utilitza llms.txt o schema",
+            "No trobat",
+            "No hem trobat cap declaració oficial que ChatGPT els faci servir per triar fonts"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Afirmacions habituals als articles més ben posicionats i quina evidència tenen",
+      "paragraphs": [
+        "Hem llegit sis articles en japonès i set en anglès que es posicionen per a \"com aparèixer a ChatGPT\" i cerques similars. Gairebé tots coincideixen en tres coses: respondre primer, no bloquejar els rastrejadors i aconseguir mencions en altres llocs. Ara bé, la majoria de les xifres o no tenien cap font enllaçada o provenien de recerca pròpia de l'editor."
+      ],
+      "table": {
+        "head": [
+          "Afirmació habitual",
+          "Evidència",
+          "Com la tracta aquesta guia"
+        ],
+        "rows": [
+          [
+            "\"El 87% de les citacions coincideixen amb el top 20 de Bing\"",
+            "Diversos articles esmenten una empresa de recerca, però cap no enllaça l'original; no ho hem pogut verificar",
+            "No s'utilitza"
+          ],
+          [
+            "\"Registreu-vos a Bing Webmaster Tools i hi apareixereu\"",
+            "OpenAI esmenta Bing com a exemple de proveïdor; res no indica que registrar-s'hi faci aparèixer",
+            "Recomanat com a manera de comprovar la indexació (no fa cap mal)"
+          ],
+          [
+            "\"Les mencions a YouTube són el que més compta\"",
+            "A l'estudi d'Ahrefs sobre unes 75.000 marques, les mencions a YouTube tenien la correlació més forta ([Ahrefs](https://ahrefs.com/blog/how-to-rank-on-chatgpt)). Correlació, no prova de causalitat",
+            "Es tracta com un exemple de mencions fora del lloc web"
+          ],
+          [
+            "\"Les pàgines més recents es citen més\"",
+            "Ahrefs va trobar que les pàgines citades per la IA solen ser més noves que els resultats de cerca. No demostra que canviar només la data ajudi",
+            "Actualitzeu el text i la data quan canviïn les dades"
+          ],
+          [
+            "\"La mateixa pregunta dona la mateixa resposta\"",
+            "Un estudi de SparkToro citat per Ahrefs: menys d'1 entre 100 probabilitats d'obtenir la mateixa llista de marques",
+            "No jutgeu mai a partir d'una sola prova"
+          ],
+          [
+            "\"Resultats en 3 a 6 mesos\"",
+            "Sense font",
+            "No s'utilitza"
+          ],
+          [
+            "\"L'schema FAQ augmenta les citacions\"",
+            "Cap declaració d'OpenAI",
+            "Es tracta com un complement de les preguntes i respostes que hi ha a la pàgina"
+          ]
+        ]
+      },
+      "after": [
+        "Dels 13, només uns quants distingien OAI-SearchBot, ChatGPT-User i GPTBot; cap no esmentava utm_source=chatgpt.com; un tenia passos per a WordPress; cap no tenia passos per a negocis locals fora dels EUA. La resta d'aquesta guia se centra en aquests buits."
+      ]
+    },
+    {
+      "heading": "Els rastrejadors d'OpenAI: què passa si bloquegeu cadascun",
+      "paragraphs": [
+        "OpenAI enumera rastrejadors amb funcions diferents. Hi ha dos errors habituals: bloquejar el rastrejador de la cerca quan es vol aparèixer, i bloquejar la cerca juntament amb l'entrenament quan només es volia bloquejar l'entrenament."
+      ],
+      "table": {
+        "head": [
+          "Rastrejador",
+          "Finalitat",
+          "Si el bloquegeu"
+        ],
+        "rows": [
+          [
+            "OAI-SearchBot",
+            "Recull pàgines per als resultats de la cerca de ChatGPT",
+            "No us mostra a les respostes de la cerca de ChatGPT"
+          ],
+          [
+            "ChatGPT-User",
+            "Llegeix una pàgina quan un usuari fa una pregunta o comparteix un enllaç",
+            "ChatGPT no pot llegir la pàgina en aquell moment; és possible que el robots.txt no s'hi apliqui, així que feu servir una regla de tallafocs per bloquejar-lo"
+          ],
+          [
+            "GPTBot",
+            "Recull pàgines per entrenar models",
+            "El vostre contingut no s'utilitza en entrenaments futurs; els resultats de cerca no se'n veuen afectats"
+          ],
+          [
+            "OAI-AdsBot",
+            "Revisa les pàgines enviades com a anuncis",
+            "Només afecta la revisió d'anuncis; no té relació amb les respostes normals"
+          ]
+        ]
+      },
+      "code": "# Aparèixer a la cerca de ChatGPT, però deixar el contingut fora de l'entrenament\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /wp-admin/\n\nUser-agent: GPTBot\nDisallow: /\n\n# Per permetre també l'entrenament, elimineu el grup de GPTBot o canvieu-lo a Allow: /.\n# Un rastrejador que troba un grup amb el seu nom ignora \"User-agent: *\",\n# així que repetiu regles com /wp-admin/ dins de cada grup amb nom.",
+      "after": [
+        "Fins i tot amb un robots.txt correcte, la protecció contra bots del vostre allotjament o CDN, un connector de seguretat o un bloqueig per país poden rebutjar la sol·licitud abans. La guia completa del robots.txt és a [robots.txt per a rastrejadors d'IA](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Ser anomenat i ser citat són coses diferents",
+      "paragraphs": [
+        "Podeu aparèixer en una resposta de ChatGPT de dues maneres: el vostre nom al text de la resposta (una recomanació) o la vostra pàgina a les fonts de la resposta (una citació). Sovint passa l'una sense l'altra."
+      ],
+      "table": {
+        "head": [
+          "",
+          "Anomenat (recomanat)",
+          "Citat (font)"
+        ],
+        "rows": [
+          [
+            "Exemple",
+            "\"Per a un dentista obert els dissabtes a [població]: Clínica Dental A, Clínica Dental B…\"",
+            "Un enllaç a la vostra pàgina com a base de la resposta"
+          ],
+          [
+            "D'on s'alimenta",
+            "El vostre lloc web més el que diuen de vosaltres altres llocs: comparadors, mapes, ressenyes, articles",
+            "El text de la vostra pròpia pàgina"
+          ],
+          [
+            "On treballar-hi",
+            "Feu coherents les vostres dades a les fitxes; aparegueu correctament als comparadors i articles recopilatoris",
+            "Indiqueu com a text a la vostra pàgina les dades que responen"
+          ],
+          [
+            "Com mesurar-ho",
+            "El vostre nom apareix al text de la resposta?",
+            "La vostra URL és a la llista de Fonts? Visites amb utm_source=chatgpt.com"
+          ]
+        ]
+      },
+      "after": [
+        "Com corregir les fitxes en altres llocs s'explica a [corregir les fitxes del vostre negoci](/guide/fix-business-listings-ai-search). Les fitxes de negoci de Bing es tracten a [Bing Places](/guide/bing-places-ai-search), però com que OpenAI no diu quines dades de llocs fa servir ChatGPT, ningú no pot prometre que tenir-hi una fitxa us faci aparèixer a ChatGPT."
+      ]
+    },
+    {
+      "heading": "Les dades que heu d'indicar a les pàgines, per tipus de negoci",
+      "paragraphs": [
+        "Les preguntes que es fan a ChatGPT solen portar condicions: \"amb aparcament\", \"el dissabte\", \"per a empreses\", \"per menys de X $\". Si les vostres pàgines no indiquen les dades que mostren si compliu la condició, la resposta no té res a utilitzar."
+      ],
+      "table": {
+        "head": [
+          "Tipus de negoci",
+          "Pregunta d'exemple",
+          "Dades a indicar a la pàgina"
+        ],
+        "rows": [
+          [
+            "Negoci local (dentista, perruqueria, restaurant, clínica)",
+            "\"Perruqueria a prop de [estació] on pugui reservar diumenge?\"",
+            "Adreça i estació més propera, horari per dies, com reservar, preus habituals, aparcament, què no feu"
+          ],
+          [
+            "Despatx professional",
+            "\"Advocat d'herències a [població] que atengui els dissabtes?\"",
+            "Assumptes que porteu, zona d'atenció, preu de la consulta, dies i horaris, reunions en línia"
+          ],
+          [
+            "Botiga en línia",
+            "\"[Producte] amb enviament gratuït que arribi demà?\"",
+            "Preu, estoc, cost d'enviament, termini de lliurament i condicions de devolució de cada producte"
+          ],
+          [
+            "B2B i SaaS",
+            "\"Programari de control horari per a una empresa de 50 persones?\"",
+            "Mida i sectors als quals us adreceu, taula de preus, integracions, casos d'èxit, condicions de cancel·lació"
+          ],
+          [
+            "Agències web",
+            "\"Qui pot treballar la cerca amb IA en llocs WordPress?\"",
+            "Serveis i preus, zona d'atenció, exemples, condicions del contracte"
+          ]
+        ]
+      },
+      "after": [
+        "Els principis bàsics: responeu a les primeres una o dues frases sota un encapçalament, poseu data a les xifres (\"preus de desembre de 2026\"), no deixeu les dades només en imatges o PDF i limiteu cada pàgina a unes quantes preguntes. Les guies pas a pas per tipus de negoci són a l'[índex de guies](/guide)."
+      ]
+    },
+    {
+      "heading": "Botigues en línia i anuncis",
+      "paragraphs": [
+        "La pàgina de comerciants d'OpenAI diu que les compres a ChatGPT estan disponibles per als usuaris dels EUA i que no cal un feed de productes si ChatGPT ja rastreja el vostre lloc ([ChatGPT merchants](https://chatgpt.com/merchants/)). Què poden fer avui les botigues i com és el feed s'explica a [compres a ChatGPT i feeds de productes](/guide/chatgpt-shopping-product-feed).",
+        "ChatGPT ara mostra anuncis als usuaris de Free i Go en diversos països. OpenAI diu que els anuncis no influeixen en les respostes de ChatGPT ([OpenAI](https://openai.com/index/our-approach-to-advertising-and-expanding-access/)). Considereu comprar anuncis i ser anomenat o citat a les respostes com a coses separades; la diferència s'explica a [anuncis de cerca amb IA i AEO](/guide/ai-search-ads-vs-aeo)."
+      ]
+    },
+    {
+      "heading": "Passos a WordPress",
+      "paragraphs": [
+        "Si no hi ha cap fitxer robots.txt a l'arrel del vostre lloc, WordPress en genera un (un robots.txt virtual). Les regles que afegeixen els connectors van a aquest fitxer virtual, de manera que un robots.txt físic al servidor les anul·la."
+      ],
+      "list": [
+        "Obriu https://your-domain/robots.txt al navegador i busqueu línies que bloquegin OAI-SearchBot o ChatGPT-User, i també Disallow: / sota User-agent: *.",
+        "Instal·leu [Nurevo AEO (gratuït)](https://wordpress.org/plugins/nurevo-webmcp/). La seva opció de rastrejadors de cerca amb IA afegeix al robots.txt virtual línies que permeten OAI-SearchBot i ChatGPT-User (i els rastrejadors de cerca de Claude i Perplexity), i repeteix en aquests grups les regles que ja teniu, com /wp-admin/. Els rastrejadors d'entrenament com GPTBot es deixen tal com estan per defecte, i els podeu permetre o bloquejar des de la pantalla d'administració.",
+        "Comproveu que cap connector de seguretat, el tallafocs del vostre allotjament ni la protecció contra bots del vostre CDN no bloquegin els rastrejadors d'OpenAI ni el trànsit de l'estranger.",
+        "A la configuració de Nurevo AEO, trieu el tipus de lloc (negoci local, botiga en línia o B2B/SaaS) i introduïu les dades del negoci (nom, adreça, telèfon, horari, serveis). Amb Yoast SEO, Rank Math, All in One SEO o Slim SEO, afegeix les dades que falten a les seves dades estructurades; des de la 0.9.1 també funciona amb SEO SIMPLE PACK i VK All in One Expansion Unit sense marcatge duplicat.",
+        "Introduïu les preguntes freqüents i les respostes a la configuració i col·loqueu el bloc \"Nurevo FAQ\" a la pàgina on han d'aparèixer. Les dades estructurades FAQ només es publiquen a la pàgina que mostra les preguntes.",
+        "Es genera automàticament un fitxer /llms.txt. No hi ha cap declaració oficial que ChatGPT el faci servir, així que considereu-lo un punt d'entrada a les pàgines principals i un resum de les vostres dades.",
+        "Executeu les ordres següents per comprovar el robots.txt, la resposta del servidor i el registre d'accessos."
+      ],
+      "code": "# 1) El robots.txt té línies per als rastrejadors d'OpenAI?\ncurl -s https://example.com/robots.txt | grep -i -A3 \"OAI-SearchBot\\|ChatGPT-User\\|GPTBot\"\n\n# 2) Una sol·licitud que diu ser OAI-SearchBot rep un 200? (només comprova el bloqueig per nom)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" \\\n  -A \"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot\" \\\n  https://example.com/\n\n# 3) Apareixen al registre d'accessos i reben errors? (la ubicació del registre depèn de l'allotjament)\ngrep -E \"OAI-SearchBot|ChatGPT-User\" access.log | awk '{print $9}' | sort | uniq -c",
+      "after": [
+        "La segona ordre només mostra si bloquegeu per nom; no prova les regles basades en IP. El registre del tercer pas mostra si els rastrejadors arriben de debò. Un 403 o 503 per a OAI-SearchBot vol dir que alguna cosa el bloqueja. Si al registre hi apareix ChatGPT-User, vol dir que la pregunta d'algú ha fet que ChatGPT llegís la pàgina."
+      ]
+    },
+    {
+      "heading": "Com comprovar si hi apareixeu",
+      "paragraphs": [
+        "Les respostes de ChatGPT canvien cada vegada, així que no jutgeu mai a partir d'una sola prova. Combineu tres mètodes."
+      ],
+      "table": {
+        "head": [
+          "Mètode",
+          "Què mostra",
+          "Advertiments"
+        ],
+        "rows": [
+          [
+            "Preguntar i anotar a mà",
+            "Per a preguntes sense el vostre nom: si us han anomenat i si la vostra URL és a la llista de Fonts",
+            "Repetiu la mateixa pregunta en dies diferents. Anoteu si s'ha fet servir la cerca, la sessió, el pla i la ubicació"
+          ],
+          [
+            "Analítica (GA4 o similar)",
+            "Visites etiquetades amb utm_source=chatgpt.com i les pàgines on arriben",
+            "Les citacions on ningú no ha fet clic i les mencions només del nom no hi surten"
+          ],
+          [
+            "Registre d'accessos del servidor",
+            "Si OAI-SearchBot i ChatGPT-User us visiten, quines pàgines llegeixen i si hi ha errors",
+            "Ser llegit no és el mateix que ser utilitzat en una resposta"
+          ]
+        ]
+      },
+      "after": [
+        "Feu servir preguntes que incloguin el vostre nom (\"Quin horari té la Clínica Dental A els diumenges?\") per comprovar que les dades surten correctes, i deixeu-les fora de la taxa d'aparició, perquè dir el vostre nom fa que aparèixer sigui gairebé segur. El mètode complet és a [com mesurar la visibilitat a la IA](/guide/measure-ai-visibility).",
+        "La comprovació d'IA gratuïta de Nurevo (plans Free i Standard) i la mesura de visibilitat a la IA de Pro (des de 99 USD al mes, beta) mesuren actualment Perplexity. ChatGPT s'hi afegirà quan estigui configurat; avui no es mesura, així que registreu ChatGPT a mà com s'ha explicat. A l'estudi de Nurevo sobre 62 negocis locals, no hi havia relació entre la puntuació AEO del lloc web i la freqüència amb què un negoci apareixia a Perplexity ([detalls de l'estudi](/guide/aeo-signals-ai-answers-study)). Considereu la feina al lloc web com la base per ser llegible i rebre respostes correctes."
+      ]
+    },
+    {
+      "heading": "Quan ChatGPT s'equivoca sobre el vostre negoci",
+      "list": [
+        "Obriu les Fonts de la resposta i mireu de quina pàgina prové l'afirmació errònia.",
+        "Si és una afirmació antiga del vostre propi lloc (l'adreça antiga, el preu de l'any passat), corregiu el text. Si una pàgina antiga encara és en línia, redirigiu-la a l'actual o indiqueu clarament que està desactualitzada.",
+        "Si prové d'un comparador, un mapa o un portal, corregiu-la pel procediment d'aquell lloc.",
+        "Si la resposta no té fonts, pot provenir del que ha après el model. L'únic que podeu fer és mantenir el lloc web i les fitxes al dia; no hi ha un termini fix perquè canviï.",
+        "Anoteu la data de la correcció i torneu a fer la mateixa pregunta després del període d'actualització d'unes 24 hores d'OAI-SearchBot."
+      ],
+      "after": [
+        "No hi ha manera d'editar una resposta des de fora. Per a una llista per causes, vegeu també [per què cau la visibilitat a la IA](/guide/ai-visibility-drop-causes)."
+      ]
+    },
+    {
+      "heading": "Llista de comprovació",
+      "list": [
+        "El robots.txt no bloqueja OAI-SearchBot ni ChatGPT-User (inclòs Disallow: / sota User-agent: *)",
+        "Heu decidit sobre l'entrenament (GPTBot) per separat de la cerca",
+        "Cada grup amb nom també repeteix regles com /wp-admin/",
+        "Cap tallafocs, CDN ni connector de seguretat no bloqueja els rastrejadors d'OpenAI",
+        "OAI-SearchBot apareix al registre d'accessos sense errors",
+        "Les dades que responen preguntes amb condicions (horari, zona, preu, a qui s'adreça, què no feu) són a la pàgina com a text",
+        "Les xifres porten data",
+        "El nom, l'adreça, el telèfon i l'horari coincideixen al vostre lloc i a les fitxes externes",
+        "Teniu un conjunt fix de preguntes sense el vostre nom, fetes repetidament en les mateixes condicions, i anoteu per separat si us anomenen i si us citen",
+        "Seguiu a l'analítica les visites etiquetades amb utm_source=chatgpt.com"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Puc pagar per aparèixer a les respostes de ChatGPT?",
+      "a": "No s'ha publicat cap manera de pagar per ser triat com a font. ChatGPT sí que mostra anuncis, però OpenAI diu que els anuncis no influeixen en les seves respostes."
+    },
+    {
+      "q": "Si permeto OAI-SearchBot, apareixeré a ChatGPT?",
+      "a": "No necessàriament. Permetre'l és una condició prèvia per ser als resultats de cerca; ChatGPT decideix quines pàgines cita i no publica com ho fa."
+    },
+    {
+      "q": "Si bloquejo GPTBot, desapareixeré de la cerca de ChatGPT?",
+      "a": "Segons OpenAI, la configuració de GPTBot (entrenament) i la d'OAI-SearchBot (cerca) són independents. Bloquejar GPTBot no impedeix que aparegueu a la cerca mentre OAI-SearchBot estigui permès."
+    },
+    {
+      "q": "Registrar-me a Bing em fa aparèixer a ChatGPT?",
+      "a": "OpenAI esmenta Bing com a exemple de proveïdor de cerca, però no diu res que el registre a Bing porti a ChatGPT. Tot i així, Bing Webmaster Tools és útil per comprovar que les vostres pàgines estan indexades."
+    },
+    {
+      "q": "Quant triga a tenir efecte un canvi al robots.txt?",
+      "a": "OpenAI diu que OAI-SearchBot s'adapta als canvis en unes 24 hores. Que després aparegueu a les respostes és una qüestió a part, sense un termini fix."
+    },
+    {
+      "q": "Com reconec les visites de ChatGPT?",
+      "a": "OpenAI diu que els enllaços dels resultats de la cerca de ChatGPT porten utm_source=chatgpt.com. Busqueu aquest valor, i les pàgines d'arribada, a GA4 o a la vostra eina d'analítica."
+    },
+    {
+      "q": "Un fitxer llms.txt m'ajuda a aparèixer a ChatGPT?",
+      "a": "No hem trobat cap declaració oficial que ChatGPT faci servir llms.txt. Si en publiqueu un, considereu-lo un mapa de les pàgines principals i un resum de les vostres dades. Vegeu la [guia de llms.txt](/guide/llms-txt)."
+    }
+  ],
+  "relatedHeading": "Guies relacionades",
+  "cta": {
+    "heading": "Comproveu si ChatGPT pot llegir el vostre lloc web",
+    "body": "La comprovació gratuïta no requereix registre. Introduïu una URL per veure l'accés dels rastrejadors d'IA, les dades estructurades i el llms.txt. A WordPress, el connector gratuït permet OAI-SearchBot i ChatGPT-User i publica les dades del vostre negoci com a dades estructurades des d'un sol lloc.",
+    "label": "Feu la comprovació gratuïta de preparació per a la IA",
+    "href": "/check",
+    "secondary": {
+      "label": "Proveu el connector gratuït per a WordPress",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT és una marca comercial d'OpenAI. Bing i Copilot són marques comercials de Microsoft Corporation; Google i YouTube, de Google LLC; Perplexity, de Perplexity AI, i Ahrefs, d'Ahrefs Pte. Ltd. Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit, WooCommerce i WordPress són marques comercials o marques registrades dels seus respectius titulars. Nurevo no està afiliat a cap d'aquestes empreses ni té el seu aval."
 }
