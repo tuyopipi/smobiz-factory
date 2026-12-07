@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIエージェントが操作できるサイトの作り方：フォームとボタン | Nurevo AIO</title>
+<meta name="description" content="AIブラウザやエージェントが予約・問い合わせ・購入を代わりに行うときに止まる原因と直し方。ボタンとラベル、重なる表示、ボット対策、WordPressでの確認、試し方の記録表までまとめました。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://nurevo.jp/ja/guide/ai-agent-ready-website/">
+<link rel="alternate" hreflang="ja" href="https://nurevo.jp/ja/guide/ai-agent-ready-website/">
+<link rel="alternate" hreflang="en" href="https://nurevo.jp/guide/ai-agent-ready-website/">
+<link rel="alternate" hreflang="en-GB" href="https://nurevo.jp/guide/ai-agent-ready-website/">
+<link rel="alternate" hreflang="en-AU" href="https://nurevo.jp/guide/ai-agent-ready-website/">
+<link rel="alternate" hreflang="en-CA" href="https://nurevo.jp/guide/ai-agent-ready-website/">
+<link rel="alternate" hreflang="en-NZ" href="https://nurevo.jp/guide/ai-agent-ready-website/">
+<link rel="alternate" hreflang="en-ZA" href="https://nurevo.jp/guide/ai-agent-ready-website/">
+<link rel="alternate" hreflang="x-default" href="https://nurevo.jp/ja/guide/ai-agent-ready-website/">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6f4df6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nurevo AIO">
+<meta property="og:title" content="AIエージェントが操作できるサイトの作り方：フォームとボタン | Nurevo AIO">
+<meta property="og:description" content="AIブラウザやエージェントが予約・問い合わせ・購入を代わりに行うときに止まる原因と直し方。ボタンとラベル、重なる表示、ボット対策、WordPressでの確認、試し方の記録表までまとめました。">
+<meta property="og:url" content="https://nurevo.jp/ja/guide/ai-agent-ready-website/">
+<meta property="og:image" content="https://nurevo.jp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIエージェントが操作できるサイトの作り方：フォームとボタン | Nurevo AIO">
+<meta name="twitter:description" content="AIブラウザやエージェントが予約・問い合わせ・購入を代わりに行うときに止まる原因と直し方。ボタンとラベル、重なる表示、ボット対策、WordPressでの確認、試し方の記録表までまとめました。">
+<meta name="twitter:image" content="https://nurevo.jp/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap"></noscript>
+<style>:root{color-scheme:light;--ink:#171423;--muted:#5c5768;--line:#eee6ef;--purple:#6f4df6;--purple-d:#4b31c6;--wash:#f2edff;--bg:#fff9f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP",ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--purple-d)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:clamp(20px,5vw,32px)}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;border:1px solid var(--purple);color:var(--purple-d);background:#fff}
+.btn.primary{background:var(--purple-d);border-color:var(--purple-d);color:#fff}
+.btn.lg{padding:14px 22px;font-size:16px}
+.crumbs{font-size:13px;color:var(--muted);margin:26px 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.18;letter-spacing:-.02em;margin:8px 0 14px}
+h2{font-size:clamp(20px,3.4vw,24px);line-height:1.3;margin:0 0 10px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+.qa p{margin:0 0 12px}.qa p:last-child{margin-bottom:0}
+.cta{background:var(--wash);border-radius:18px;padding:28px;margin:34px 0;text-align:center}
+.cta p{margin:0 0 18px;color:var(--muted)}
+.related{margin:0 0 44px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}
+.foot{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted);text-align:center}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.6}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.table-wrap thead th{background:var(--wash)}
+.table-wrap caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--muted);padding-top:8px}
+.cta .btn+.btn{margin:8px 0 0 10px}
+.foot .note{margin:0 0 10px;font-size:12px}
+.qa pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;margin:0 0 12px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}.qa pre.code code{font:inherit;color:inherit;background:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nurevo.jp/#organization","name":"Nurevo AIO","legalName":"Bestie.合同会社","alternateName":"Bestie.合同会社","brand":{"@type":"Brand","name":"Nurevo AIO"},"url":"https://nurevo.jp/","logo":{"@type":"ImageObject","url":"https://nurevo.jp/assets/logo.png","width":128,"height":128},"email":"info@nurevo.jp","foundingDate":"2025-05","founder":{"@type":"Person","name":"橋本 剛"},"address":{"@type":"PostalAddress","streetAddress":"神田三崎町3-2-6","addressLocality":"千代田区","addressRegion":"東京都","addressCountry":"JP"},"sameAs":["https://wordpress.org/plugins/nurevo-webmcp/"]},{"@type":"WebSite","@id":"https://nurevo.jp/#website","name":"Nurevo AIO","url":"https://nurevo.jp/","publisher":{"@id":"https://nurevo.jp/#organization"},"inLanguage":["ja","en","ar","bg","ca","cs","da","de","el","es","et","fa","fi","fr","fy","gl","gu","he","hi","hr","hu","id","it","ko","lo","nb","nl","pl","pt-BR","pt-PT","ro","ru","sk","sl","sr","sv","tr","uk","vi","zh-Hans","zh-Hant"]},{"@type":"WebPage","@id":"https://nurevo.jp/ja/guide/ai-agent-ready-website/#webpage","url":"https://nurevo.jp/ja/guide/ai-agent-ready-website/","name":"AIエージェントが操作できるサイトの作り方：フォームとボタン | Nurevo AIO","description":"AIブラウザやエージェントが予約・問い合わせ・購入を代わりに行うときに止まる原因と直し方。ボタンとラベル、重なる表示、ボット対策、WordPressでの確認、試し方の記録表までまとめました。","inLanguage":"ja","isPartOf":{"@id":"https://nurevo.jp/#website"},"publisher":{"@id":"https://nurevo.jp/#organization"},"breadcrumb":{"@id":"https://nurevo.jp/ja/guide/ai-agent-ready-website/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nurevo.jp/ogp.png","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://nurevo.jp/ja/guide/ai-agent-ready-website/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nurevo.jp/"},{"@type":"ListItem","position":2,"name":"AEOガイド","item":"https://nurevo.jp/ja/guide/"},{"@type":"ListItem","position":3,"name":"AIエージェントが操作できるサイトにする手順：フォーム・ボタン・ボット対策・試し方","item":"https://nurevo.jp/ja/guide/ai-agent-ready-website/"}]},{"@type":"FAQPage","@id":"https://nurevo.jp/ja/guide/ai-agent-ready-website/#faq","mainEntity":[{"@type":"Question","name":"AIエージェントに対応すると、AI検索に出やすくなりますか？","acceptedAnswer":{"@type":"Answer","text":"そう示す公式の説明は見当たりません。AI検索は本文や構造化データを読んで答えを作り、エージェントは画面の部品を操作します。別の対策として考え、AI検索の対策は事実を本文と構造化データに書くことから始めてください。"}},{"@type":"Question","name":"小さなお店でも対応が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"予約・問い合わせ・注文をサイトで受けているなら、その通り道だけ確かめる価値があります。直す内容（本物のボタン、ラベル、重ならない表示）は人にとっての使いやすさとも同じです。紹介だけのサイトなら、急ぐ必要はありません。"}},{"@type":"Question","name":"robots.txt でエージェントを止められますか？","acceptedAnswer":{"@type":"Answer","text":"止められない場合があります。OpenAI は、人の操作で動く ChatGPT-User には robots.txt のルールが当てはまらない場合があると説明しています。止めたい・通したいときは、ボット対策のサービスの設定で決めます。"}},{"@type":"Question","name":"画像認証は外したほうがいいですか？","acceptedAnswer":{"@type":"Answer","text":"外す必要はありません。迷惑な送信を防ぐ役割があるので、送信の直前だけに置き、手前の入力まではエージェントが進めるようにします。最後は人が確認する前提です。"}},{"@type":"Question","name":"予約システムが外部のサービスでも、できることはありますか？","acceptedAnswer":{"@type":"Answer","text":"あります。外部の画面は直せませんが、そこへ行くボタンの名前・位置、予約の方法と受付時間を自社のページに文字で書くことはできます。外部のサービスの画面で止まる場合は、提供元に伝えます。"}},{"@type":"Question","name":"どのくらいの頻度で試せばいいですか？","acceptedAnswer":{"@type":"Answer","text":"サイトの変更の後と、月に1回が目安です。エージェントの動きは変わるので、同じ作業を同じ言い方で頼み、結果を記録して比べます。"}}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="28" height="28">Nurevo AIO</a>
+  <a class="btn primary" href="/check">無料でAI可読性をチェック</a>
+</div></header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト"><a href="/">ホーム</a> <span aria-hidden="true">›</span> <a href="/ja/guide/">AEOガイド</a> <span aria-hidden="true">›</span> <span>AIエージェントが操作できるサイトにする手順：フォーム・ボタン・ボット対策・試し方</span></nav>
+  <article>
+    <h1>AIエージェントが操作できるサイトにする手順：フォーム・ボタン・ボット対策・試し方</h1>
+    <p class="lead">AIエージェントに「このお店に予約して」「この会社に問い合わせて」と頼まれたとき、エージェントはサイトの画面・HTML・アクセシビリティツリー（画面の部品と名前の一覧）を読んで操作します。止まる原因の多くは、名前のないボタン、ラベルのない入力欄、ボタンに重なるバナー、読み込み後に動くレイアウト、エージェントを締め出すボット対策の5つです。まず自分のサイトで頼まれそうな作業を3〜5個決め、その作業の通り道だけを直し、実際に頼んで試す——この順で進めるのが近道です。</p>
+<p>作成日：2026年12月7日（JST）。対象は、予約・問い合わせ・資料請求・ネットショップの購入など、訪問者に何かをしてもらうページを持つ事業者と、そのサイトを作る制作会社です。仕様やツールは2026年12月7日に公式のページで確かめた時点のもので、まだ変わり続けています。</p>
+<p>この記事は「AIに読まれて引用される」こと（AI検索の対策）ではなく、「AIがあなたのサイトで操作をする」ことを扱います。2つは別の層で、操作できるようにしてもAI検索に出やすくなるという公式の説明は見当たりません。AIの回答や動作は日や聞き方で変わり、この手順で必ずエージェントが成功することも約束できません。</p>
+<p>WordPressの管理画面をMCPでAIにつなぐ話は「<a href="/ja/guide/wordpress-mcp-abilities-webmcp/">WordPressをAIエージェントにつなぐ</a>」、予約ページに書く事実は「<a href="/ja/guide/booking-page-ai-search/">予約ページをAIに正しく読ませる書き方</a>」で説明しています。</p>
+<section class="qa"><h2>まず結論：「読む」AIと「操作する」AIは別に考える</h2><p>Cloudflare は、HTMLページへのリクエストのうち人によるものは半分を下回ったと書いています（[Cloudflare ブログ](https://blog.cloudflare.com/ja-jp/aeo/、2026年8月10日）。人以外の訪問には、ページを読むだけのクローラーも、人に頼まれて操作するエージェントも含まれます。サイトで起きることは、次の2つに分けて考えると整理しやすくなります。</p><div class="table-wrap"><table><caption>2つは重なる部分（本文がHTMLにあること、ボットを締め出さないこと）もあります。読むAIの対策は「AIクローラーとrobots.txt」の記事で扱っています。</caption><thead><tr><th scope="col"></th><th scope="col">読むAI（AI検索）</th><th scope="col">操作するAI（エージェント・AIブラウザ）</th></tr></thead><tbody><tr><th scope="row">何をするか</th><td>ページを読み、回答の中で引用・紹介する</td><td>人に頼まれて、ボタンを押す・入力する・予約や購入を進める</td></tr><tr><th scope="row">来るもの</th><td>OAI-SearchBot、PerplexityBot、Claude-SearchBot などのクローラー</td><td>ChatGPT のエージェント、ブラウザに入ったAIなど。人の頼みを受けて動く</td></tr><tr><th scope="row">見るもの</th><td>本文・構造化データ・llms.txt</td><td>画面のスクリーンショット・HTML・アクセシビリティツリー</td></tr><tr><th scope="row">止まる原因</th><td>クローラーの拒否、JavaScriptでしか出ない本文、事実の不足</td><td>名前のないボタン、ラベルのない入力欄、重なる表示、動くレイアウト、ボット対策</td></tr><tr><th scope="row">先にやること</th><td>事実を本文と構造化データに書く</td><td>頼まれそうな作業の通り道を直して試す</td></tr></tbody></table></div></section>
+<section class="qa"><h2>上位の記事で分かったこと・足りなかったこと</h2><p>「AIエージェント 対応 サイト」「make website ready for AI agents」などで上位に出た記事のうち、<a href="https://web.dev/articles/ai-agent-site-ux?hl=ja">web.dev</a>、<a href="https://developer.chrome.com/blog/agent-ready-toolkit?hl=ja">Chrome for Developers</a>、<a href="https://atmarkit.itmedia.co.jp/ait/articles/2606/03/news057.html">@IT</a>、<a href="https://blog.cloudflare.com/ja-jp/aeo/">Cloudflare ブログ</a>、<a href="https://www.searchenginejournal.com/how-ai-agents-see-your-website-and-how-to-build-for-them/570443/">Search Engine Journal</a>、<a href="https://www.wix.com/studio/ai-search-lab/agentic-web-website-optimizations">Wix</a>、<a href="https://elementor.com/blog/what-agent-ready-means/">Elementor</a>、<a href="https://cookieyes.com/blog/agent-readiness-websites">CookieYes</a>、<a href="https://dev.to/richardecholsai/how-to-make-your-website-ai-agent-compatible-in-2026-2c7p">DEV Community</a> の9本を読みました（2026年12月7日）。仕組みの説明（エージェントは画面・HTML・アクセシビリティツリーを読む）と、セマンティックなHTMLを使うという方向はほぼ共通です。一方で、次の点はどの記事にもないか、ごく一部でした。</p><div class="table-wrap"><table><caption>個別の記事の評価ではなく、事業者が自分のサイトで進めるときに抜けやすい点を挙げています。</caption><thead><tr><th scope="col">足りなかった点</th><th scope="col">なぜ困るか</th></tr></thead><tbody><tr><th scope="row">どの作業を直すかの決め方</th><td>「サイト全体をエージェント対応に」と書く記事が多く、小さな事業者がどこから手を付けるかが分からない</td></tr><tr><th scope="row">日本のサイトに多い作りへの言及</th><td>問い合わせフォームの画像認証、電話だけの予約、ボタンに重なるCookieのバナーやチャットの窓など、よく止まる場所の話がない</td></tr><tr><th scope="row">ボット対策との関係</th><td>エージェントを止めるのが自社のボット対策だった、という場合の確かめ方と、署名で名乗るエージェントの話が分かれている</td></tr><tr><th scope="row">WordPressでの確認</th><td>WordPress のテーマ・ページビルダー・フォームのプラグインでどこを見るかを書いた記事は見当たらない</td></tr><tr><th scope="row">試し方と記録</th><td>ツールの名前は出ても、作業ごとに頼んで、どこで止まったかを記録して直す手順はない</td></tr></tbody></table></div></section>
+<section class="qa"><h2>エージェントはページをどう見ているか</h2><p>web.dev の記事は、エージェントがページを知る方法として、スクリーンショット、HTML、アクセシビリティツリー、WebMCP の道具を挙げ、いまのエージェントはこれらを組み合わせると説明しています。スクリーンショットは時間とトークン（処理の量）がかかるため、補助として使うのが向いている、とも書いています（<a href="https://web.dev/articles/ai-agent-site-ux?hl=ja">web.dev</a>）。</p>
+<p>OpenAI の発行者向けFAQは、サイトをアクセシブルにすると ChatGPT の Atlas のエージェントがサイトを理解しやすくなり、エージェントは ARIA でページの構造と操作できる部品を読み取る、と説明しています（<a href="https://help.openai.com/en/articles/12627856-publishers-and-developers-faq">OpenAI のFAQ</a>。私たちは OpenAI のページを直接読めず、<a href="https://adrianroselli.com/2025/10/openai-aria-and-seo-making-the-web-worse.html">Adrian Roselli 氏の記事</a>の引用によります）。</p>
+<p>操作のしにくさが結果に出ることを示す研究もあります。Search Engine Journal の記事が紹介する UC Berkeley と University of Michigan の研究（CHI 2026）では、Claude Sonnet 4.5 に60個のWeb上の作業をさせたところ、成功率は通常の条件で78.33%、キーボードだけの条件で41.67%、画面を拡大した条件で28.33%でした（<a href="https://www.searchenginejournal.com/how-ai-agents-see-your-website-and-how-to-build-for-them/570443/">Search Engine Journal</a>）。人にとって使いにくい条件は、エージェントにとっても使いにくいということです。</p></section>
+<section class="qa"><h2>手順1：頼まれそうな作業を3〜5個決める</h2><p>全部のページを直す必要はありません。訪問者がAIに頼みそうな作業を決め、その通り道（入口のページから完了の画面まで）だけを見ます。</p><div class="table-wrap"><table><caption>予約や決済が外部のサービスにある場合、その画面は自社では直せません。自社で直せるのは、そこまでの道とボタンの名前です。</caption><thead><tr><th scope="col">業種の例</th><th scope="col">頼まれそうな作業</th><th scope="col">通り道</th></tr></thead><tbody><tr><th scope="row">美容室・整体・クリニック</th><td>空いている日時を調べて予約する</td><td>メニュー → 予約ボタン → 予約システム → 確認画面</td></tr><tr><th scope="row">飲食店</th><td>人数と時間を指定して予約する。テイクアウトを注文する</td><td>トップ → 予約・注文 → 外部の予約サイト</td></tr><tr><th scope="row">士業・BtoB・制作会社</th><td>問い合わせる。資料を請求する</td><td>サービスのページ → 問い合わせフォーム → 送信完了</td></tr><tr><th scope="row">ネットショップ</th><td>条件に合う商品を探して、カートに入れる</td><td>検索・絞り込み → 商品ページ → カート</td></tr><tr><th scope="row">教室・スクール</th><td>体験レッスンに申し込む</td><td>コースのページ → 申込フォーム</td></tr></tbody></table></div></section>
+<section class="qa"><h2>手順2：通り道の10項目を確かめて直す</h2><pre class="code" dir="ltr"><code>&lt;!-- 悪い例：見た目だけのボタンと、ラベルのない入力欄 --&gt;
+&lt;div class="btn" onclick="send()"&gt;送信&lt;/div&gt;
+&lt;input type="text" placeholder="お名前"&gt;
+
+&lt;!-- 良い例：本物のボタンと、for で結びついたラベル --&gt;
+&lt;label for="contact-name"&gt;お名前（必須）&lt;/label&gt;
+&lt;input id="contact-name" name="name" type="text" required&gt;
+&lt;button type="submit"&gt;内容を確認する&lt;/button&gt;</code></pre><div class="table-wrap"><table><caption>上の3行と「重なる表示」「レイアウトの動き」「大きさ」は web.dev と Chrome for Developers の推奨に沿っています。残りは事業者のサイトでよく止まる場所として私たちが加えたものです。</caption><thead><tr><th scope="col">項目</th><th scope="col">止まる例</th><th scope="col">直し方</th></tr></thead><tbody><tr><th scope="row">ボタンが本物か</th><td>div や span に色を付けただけの「送信」</td><td>button 要素かリンク（a 要素）にする。できないときは role="button" と tabindex を付ける</td></tr><tr><th scope="row">ボタンの名前</th><td>アイコンだけの「→」「＋」、どれも「こちら」</td><td>「予約に進む」「カートに入れる」のように、押すと何が起きるかを文字で書く。アイコンだけなら aria-label を付ける</td></tr><tr><th scope="row">入力欄のラベル</th><td>placeholder だけで、ラベルがない</td><td>label 要素を for で入力欄の id に結びつける</td></tr><tr><th scope="row">必須とエラーの書き方</th><td>必須が赤い＊だけ。エラーが色だけで出る</td><td>「必須」を文字で書き、エラーは何をどう直すかを入力欄の近くに文字で出す</td></tr><tr><th scope="row">重なる表示</th><td>Cookie のバナー、チャットの窓、キャンペーンのポップアップがボタンを覆う</td><td>通り道のページでは小さくするか、閉じるボタンに名前を付ける。透明な重なりを作らない</td></tr><tr><th scope="row">レイアウトの動き</th><td>画像や広告の読み込みでボタンの位置がずれる</td><td>画像に width と height を書き、後から差し込む要素の場所を先に確保する</td></tr><tr><th scope="row">ボタンの大きさと見え方</th><td>小さすぎる、ホバーしないと出ない</td><td>作業に必要な部品は常に見えるようにし、十分な大きさにする</td></tr><tr><th scope="row">電話だけの手続き</th><td>「ご予約はお電話で」だけ</td><td>電話しか受けない場合は、そう明記し、受付時間と番号を文字で書く（エージェントは電話をかけられない場合が多い）</td></tr><tr><th scope="row">画像認証</th><td>問い合わせフォームに画像を選ばせる認証</td><td>送信の前に置く場合は、人の確認が要ることを前提にする（下の「ボット対策」）</td></tr><tr><th scope="row">完了の表示</th><td>送信後に何も変わらない、画面の色だけ変わる</td><td>「送信しました。2営業日以内に返信します」のように完了を文字で出す</td></tr></tbody></table></div><p>web.dev は、ほかにも、押せる部品に CSS の cursor: pointer を付けること、作業に必要な部品を見える状態で8平方ピクセルより大きくすることを挙げ、「エージェントのためにすることは人にとってもサイトを良くする」としています（<a href="https://web.dev/articles/ai-agent-site-ux?hl=ja">web.dev</a>）。</p></section>
+<section class="qa"><h2>手順3：ボット対策がエージェントを止めていないか</h2><p>エージェントが入口で止まる場合、原因が自社のボット対策（WAF、セキュリティのプラグイン、CDN のボット管理、画像認証）であることがあります。ここは「全部通す」「全部止める」ではなく、何を通すかを決める場面です。</p>
+<p>ChatGPT のエージェントは、Cloudflare Radar のボットの一覧で「確認済み」とされ、Web Bot Auth という仕組みで、リクエストに署名を付けて名乗ります。署名を確かめる鍵の置き場所は https://chatgpt.com/.well-known/http-message-signatures-directory です（<a href="https://radar.cloudflare.com/bots/directory/chatgpt-agent">Cloudflare Radar</a>）。ボット対策のサービスがこの仕組みに対応していれば、名乗ったエージェントを見分けて扱いを決められます。</p>
+<p>robots.txt は、エージェントには効かない場合があります。OpenAI は、人の操作で動く ChatGPT-User には robots.txt のルールが当てはまらない場合があると説明しています（<a href="https://developers.openai.com/api/docs/bots">OpenAI のクローラーの説明</a>、2026年12月4日に確認）。エージェントを止めたいときも通したいときも、robots.txt だけでは決まらないと考えてください。</p><ol><li>サーバーやCDNのログで、通り道のページへのアクセスが 403 や画像認証で止まっていないかを見る。</li><li>ボット対策のサービスに「確認済みのボット」「署名を確かめる」設定があれば、その中でエージェントをどう扱うかを決める。</li><li>画像認証は、送信の直前だけに置く。エージェントは人に確認を頼んで止まることがある前提で、手前の入力までは進められるようにする。</li><li>決済とログインは、エージェントに任せず人が行う前提にし、その手前の画面までを分かりやすくする。</li></ol></section>
+<section class="qa"><h2>WordPressでの確かめ方</h2><ol><li>テーマ・ページビルダーのボタン：通り道のページで右クリック →「検証」を開き、ボタンが a 要素か button 要素かを見る。div に onclick が付いている場合は、ビルダーのボタン部品か WordPress のボタンブロックに置き換える。</li><li>フォームのプラグイン：出力された HTML で、label の for と入力欄の id が対応しているか、必須とエラーが文字で出るかを見る。対応していなければ、プラグインの設定でラベルを表示するか、別のフォームの書き方を検討する。</li><li>Cookie のバナー・チャット・ポップアップのプラグイン：スマホの幅でも、予約や送信のボタンを覆っていないかを見る。</li><li>セキュリティのプラグイン・WAF：ブロックの記録に、通り道のページへのアクセスが出ていないかを見る。</li><li>画像の大きさ：メディアから入れた画像に width と height が出ているかを見る（後からずれる原因になるため）。</li></ol><p>Chrome のデベロッパーツールでは、「要素」パネルのユーザー補助（アクセシビリティ）の欄で、選んだボタンや入力欄に名前が付いているかを確かめられます。</p></section>
+<section class="qa"><h2>手順4：ツールで点検し、実際に頼んで試す</h2><p>Chrome for Developers は、Lighthouse に「Agentic browsing」の分類を M150 から追加したと書いています。操作できる部品にプログラムから読める名前があるか（アクセシビリティ）、部品が予期せず動かないか（CLS による安定性）、WebMCP の道具が登録されているか、の3つを決まった基準で点検します。点数は参考の扱いで、順位付けではありません（<a href="https://developer.chrome.com/blog/agent-ready-toolkit?hl=ja">Chrome for Developers</a>、2026年6月22日）。</p>
+<p>Cloudflare の Agent Readiness（<a href="https://isitagentready.com/">isitagentready.com</a>）は、URLを入れると、見つけやすさ（robots.txt・サイトマップ）、コンテンツ（Markdownの配信、llms.txt）、ボットの扱い（Web Bot Auth など）、機能（WebMCP・API カタログなど）を点数にします。上位20万ドメインの調査では、robots.txt があるのは78%、Markdown を返すのは3.9%、MCP のサーバーカードと API カタログの両方を持つのは15サイト未満でした（<a href="https://atmarkit.itmedia.co.jp/ait/articles/2606/03/news057.html">@IT</a>、2026年6月3日）。この点数は大きなサイト向けの項目も多いので、小さな事業者は「ボットの扱い」と「見つけやすさ」を中心に見れば十分です。</p>
+<p>ツールの点検とは別に、実際にAIブラウザやエージェントに作業を頼んで試します。結果は回によって変わるので、同じ作業を2〜3回頼み、止まった場所を記録します。</p><div class="table-wrap"><table><caption>記入例です。送信や決済の直前で止めるよう頼み、本当に予約や注文を確定させないでください。</caption><thead><tr><th scope="col">日付</th><th scope="col">使ったAI</th><th scope="col">頼んだ作業</th><th scope="col">結果</th><th scope="col">止まった場所</th><th scope="col">直したこと</th></tr></thead><tbody><tr><th scope="row">12/7</th><td>ブラウザのエージェント</td><td>「来週土曜の午前に予約して」</td><td>途中で停止</td><td>予約ボタンがアイコンだけで見つからない</td><td>ボタンに「予約に進む」と書いた</td></tr><tr><th scope="row">12/14</th><td>同じ</td><td>同じ</td><td>確認画面まで進んだ</td><td>—</td><td>—</td></tr></tbody></table></div></section>
+<section class="qa"><h2>WebMCP は入れるべきか</h2><p>WebMCP は、サイトがエージェントに「この操作はこう呼んでください」と道具を渡すための提案中の仕組みで、Chrome ではオリジントライアルで試せます。購入のような大事な操作では、利用者に確認を求めることもできます（<a href="https://developer.chrome.com/docs/ai/webmcp/?hl=ja">Chrome for Developers</a>）。ただし仕様はまだ変わっており、web.dev も変わる可能性があると注意しています。</p>
+<p>予約・在庫検索・問い合わせを自社のサイトの中で完結させていて、開発の手がある場合は、テスト環境で試す価値があります。それ以外の事業者は、上の手順2・3でHTMLの部品を直す方が、エージェント・人・AI検索のどれにも効きます。仕組みの違いは「WordPressをAIエージェントにつなぐ」の記事にまとめています。</p></section>
+<section class="qa"><h2>Nurevo でできること・できないこと</h2><p>Nurevo のプラグイン（<a href="https://wordpress.org/plugins/nurevo-webmcp/">WordPress.org</a>、無料）は「読むAI」の側を整えます。事業者の情報を構造化データとしてサーバー側でHTMLに出し、llms.txt を作り、AI検索のクローラー（OAI-SearchBot、ChatGPT-User、Claude-SearchBot、Claude-User、PerplexityBot、Perplexity-User）が読めるよう robots.txt を整えます。WordPress 6.9 以降では、MCP Adapter でつないだAIアシスタントが状態と事業者情報を読める、読むだけの能力も出します。</p>
+<p>テーマのボタンやフォームの HTML を書き換える機能はありません。手順2の直しは、テーマ・ビルダー・フォームの設定で行ってください。</p>
+<p>設定画面には、初期値ではオフの「ブラウザタグ」があります。オンにすると、公開ページのフォームの構造（項目の名前・種類・ラベルなど）と送信の結果を、入力された値を送らない形で報告します。ラベルのない入力欄を見つける助けにはなりますが、AI検索の対策には必要ありません。</p>
+<p>料金は、無料プランが0円、最新の判定基準を受け取る Standard が月3,000円、AIの回答での登場率を測る Pro が月14,800円からです（Pro の計測はベータ版で、現在は Perplexity が対象です）。</p></section>
+<section class="qa"><h2>公開前のチェックリスト</h2><ol><li>頼まれそうな作業を3〜5個決め、それぞれの通り道を書き出した。</li><li>通り道のボタンが a 要素か button 要素で、押すと何が起きるかが文字で分かる。</li><li>入力欄に label が for で結びついていて、必須とエラーが文字で出る。</li><li>Cookie のバナー・チャット・ポップアップがボタンを覆っていない（スマホの幅でも）。</li><li>画像に width と height があり、読み込み後にボタンがずれない。</li><li>電話だけで受ける手続きは、そう明記し、受付時間と番号を文字で書いた。</li><li>ボット対策の記録で、通り道へのアクセスが止められていないことを確かめ、エージェントの扱いを決めた。</li><li>決済・ログインは人が行う前提にした。</li><li>Lighthouse や Agent Readiness で点検し、実際に頼んで試した結果を記録した。</li><li>月に1回、同じ作業を頼み直して記録を続ける。</li></ol></section>
+    <section class="qa"><h2>よくある質問</h2><h3>AIエージェントに対応すると、AI検索に出やすくなりますか？</h3><p>そう示す公式の説明は見当たりません。AI検索は本文や構造化データを読んで答えを作り、エージェントは画面の部品を操作します。別の対策として考え、AI検索の対策は事実を本文と構造化データに書くことから始めてください。</p>
+<h3>小さなお店でも対応が必要ですか？</h3><p>予約・問い合わせ・注文をサイトで受けているなら、その通り道だけ確かめる価値があります。直す内容（本物のボタン、ラベル、重ならない表示）は人にとっての使いやすさとも同じです。紹介だけのサイトなら、急ぐ必要はありません。</p>
+<h3>robots.txt でエージェントを止められますか？</h3><p>止められない場合があります。OpenAI は、人の操作で動く ChatGPT-User には robots.txt のルールが当てはまらない場合があると説明しています。止めたい・通したいときは、ボット対策のサービスの設定で決めます。</p>
+<h3>画像認証は外したほうがいいですか？</h3><p>外す必要はありません。迷惑な送信を防ぐ役割があるので、送信の直前だけに置き、手前の入力まではエージェントが進めるようにします。最後は人が確認する前提です。</p>
+<h3>予約システムが外部のサービスでも、できることはありますか？</h3><p>あります。外部の画面は直せませんが、そこへ行くボタンの名前・位置、予約の方法と受付時間を自社のページに文字で書くことはできます。外部のサービスの画面で止まる場合は、提供元に伝えます。</p>
+<h3>どのくらいの頻度で試せばいいですか？</h3><p>サイトの変更の後と、月に1回が目安です。エージェントの動きは変わるので、同じ作業を同じ言い方で頼み、結果を記録して比べます。</p></section>
+  </article>
+  <aside class="cta">
+    <h2>エージェントの前に、AIがサイトを読めるかを確かめる</h2>
+    <p>無料のAI可読性チェックは登録不要です。URLを入れると、構造化データ・llms.txt・AIクローラーの許可を確認できます。</p>
+    <a class="btn primary lg" href="/check">無料でAI可読性をチェック</a>
+    <a class="btn lg" href="https://wordpress.org/plugins/nurevo-webmcp/">プラグインを無料で入れてみる</a>
+  </aside>
+  <nav class="related" aria-label="関連するガイド"><h2>関連するガイド</h2><ul><li><a href="/ja/guide/wordpress-mcp-abilities-webmcp/">WordPressをAIエージェントにつなぐ：Abilities API・MCP Adapter・WebMCPの違いと、公開してよい範囲</a></li><li><a href="/ja/guide/agency-web-accessibility-ai-search/">アクセシビリティ対応とAI検索対策を一緒に提案する方法：重なる作業、重ならない作業、約束しないこと（制作会社向け）</a></li><li><a href="/ja/guide/booking-page-ai-search/">予約ページをAIに正しく読ませる書き方：予約方法・受付期限・キャンセル規定と、AIの中で予約できる仕組み</a></li><li><a href="/ja/guide/robots-txt-ai-crawlers/">AIの学習は止めて、AI検索には出るrobots.txtの書き方：クローラー別の一覧と例</a></li><li><a href="/ja/guide/ai-crawlers-javascript-rendering/">AIのクローラーはJavaScriptを読むのか：ChatGPTやPerplexityに見えている中身の確かめ方</a></li></ul></nav>
+  <nav class="langs" aria-label="他の言語"><h2>他の言語</h2><ul><li><a href="/guide/ai-agent-ready-website/" hreflang="en" lang="en">English</a></li></ul></nav>
+</main>
+<footer class="foot"><div class="wrap"><p class="note">ChatGPT、Atlas、OpenAI、Claude、Anthropic、Perplexity、Chrome、Lighthouse、Google、Cloudflare、Wix、Elementor、CookieYes、WordPress は各社の商標です。Nurevo はこれらの会社と提携・推奨の関係にありません。</p><a href="/">Nurevo AIO</a> ・ <a href="/terms">利用規約</a> ・ <a href="/privacy">プライバシーポリシー</a></div></footer>
+<script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

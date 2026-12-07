@@ -1062,3 +1062,12 @@
 3. 生前整理・身元保証など終活サービスのAI検索対策【業種別】
 4. 制作会社向け：建設・解体のクライアントの許可番号・有効期間の更新漏れを保守で見つける月次チェック【制作会社向け】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-07 20時 | ai-agent-ready-website | AIエージェント・AIブラウザが操作できるサイトにする手順：フォーム・ボタン・ボット対策・試し方（全業種。AI検索の「読む」側と分け、「操作する」側に絞る。wordpress-mcp-abilities-webmcp〔管理画面をMCPでつなぐ仕組み〕・agency-wordpress-ai-agent-access〔制作会社の契約〕・agency-web-accessibility-ai-search〔制作会社のサービス〕・booking-page-ai-search〔予約ページに書く事実〕と役割を分ける）。上位9本（web.dev、Chrome for Developers、@IT、Cloudflare ブログ、SEJ、Wix、Elementor、CookieYes、DEV）と比べ、作業の選び方、日本のサイトで止まる場所（画像認証・電話だけ・バナーやチャットの重なり）、ボット対策と署名（Web Bot Auth）、WordPressでの確認、試し方の記録表を加えた | ja/en |
+メモ：2026-12-07 20時の回は、OpenAI のエージェントの許可リストのページ（help 11845367 → developers.openai.com/commerce/agent-access へ転送）、Cloudflare の agent-readiness の英語記事、web.dev の ai-agents の記事が取得の許可待ちで読めなかった。Agent Readiness の数字は @IT（2026-06-03）、ChatGPT のエージェントの署名は Cloudflare Radar のボットの一覧、ChatGPT-User と robots.txt は 12-04 の robots-txt-ai-crawlers で確かめた内容による。WebMCP の Safari・Firefox の対応状況（Elementor の記事のみ）は書いていない。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に ai-agent-ready-website を追加、ja/en のみ。次は administrative-scrivener-office-ai-search、その次に manufacturer-product-spec-pages-ai-search）
+次の候補：
+1. 確定申告の時期の受付・締切ページのAI検索対策（士業・相談窓口の受付に絞る。未マージ #196 と重ならないように）【全業種】
+2. 補助金の申請支援をする会社・士業のAI検索対策（公募回ごとの期限・対象・成功報酬の書き方。未マージ #198 とは分ける）【業種別】
+3. 生前整理・身元保証など終活サービスのAI検索対策【業種別】
+4. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業（今回の記事の制作会社版）【制作会社向け】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
