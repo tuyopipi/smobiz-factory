@@ -1044,3 +1044,12 @@
 3. 補助金の申請支援をする会社・士業のAI検索対策（公募回ごとの期限・対象・成功報酬の書き方）【業種別】
 4. 解体工事会社のAI検索対策（許可・登録の区分、費用の内訳、滅失登記の案内。今回の調査士の記事と分け、工事側に絞る）【業種別】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-07 14時 | agency-wordpress-ai-agent-access | お客様のWordPressをAIエージェントにつなぐ仕事を受けるとき：範囲・権限・責任の決め方（制作会社向け。wordpress-mcp-abilities-webmcp〔仕組みの説明・事業者向け〕・agency-aeo-monthly-service・agency-aeo-client-handover・agency-aeo-estimate-work-hours とは分け、お客様のサイトで接続を仕事として受ける側に絞る：引き受ける前に決める7項目の表、作業の3段階〔診断だけ／読むだけの接続／書く作業を含む運用〕、役割ごとの判断表〔本体 schema.php：編集者の unfiltered_html・寄稿者は公開とアップロード不可、DISALLOW_UNFILTERED_HTML〕と既定のサーバーは read 権限で3つの道具＋能力ごとの権限確認、アプリケーションパスワードの仕様と運用の表〔5.6から・REST API と XML-RPC だけ・HTTPS かローカル・有効期限なし・名前つき・最後に使った日時（1日1回更新）と IP・ユーザーの権限をすべて持つ・無効化のフィルター〕、記録〔既定のサーバーは NullMcpObservabilityHandler でリクエストの記録なし→ mcp_adapter_default_server_config で ErrorLogMcpObservabilityHandler にする mu-plugin、ゴミ箱は既定30日〕、プロンプトインジェクションと書く作業、契約に書く10項目、毎月の作業の表、終了・交代の6手順〔mcp_adapter_create_default_server〕、事故の5手順、Nurevo の4能力は STDIO 推奨・紹介型パートナー制度、確認表10、FAQ 7問。上位記事13本を選び12本を読んだ〔Kinsta ja（2026-08-24）・miniOrange 接続ガイド（12-02更新）・miniOrange 製品ページ（09-21更新）・Seahawk（06-15）／WP Engine（11-05、11-10更新）・WP Umbrella（07-10）・MainWP（07-21）・WordPress VIP 文書（07-08更新）・Pressable ブログ（05-27）・Pressable 制作会社向けガイド（07-24）・miniOrange ブログ（11-27）。WPBeginner は robots.txt で拒否され読めず〕。ja/en のみ） | 制作会社向け | content/daily-20261207-14 |
+メモ：2026-12-07 14時の回は、WordPress の公式ページ・MCP の公式サイト・OWASP・個人情報保護委員会のページが取得の許可待ち／接続拒否で読めなかったため、WordPress 本体（wordpress-develop trunk の class-wp-application-passwords.php・user.php・schema.php・capabilities.php・default-constants.php）と WordPress/mcp-adapter（README・default-server.md・observability.md・transport-permissions.md）、modelcontextprotocol リポジトリの Security Best Practices（draft のチュートリアル）を raw.githubusercontent.com から読んで確かめた。リンクは GitHub のソースと WordPress.org の役割の説明（未取得）。この作業の相場、制作会社のAI利用の統計（WP Umbrella が引くベンダー調査）、個人情報保護法の具体的な扱い、OWASP の文言は書いていない。今日は8時が書き直し、11時が業種別、14時が制作会社向け。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に agency-wordpress-ai-agent-access を追加、ja/en のみ。次は administrative-scrivener-office-ai-search、その次に manufacturer-product-spec-pages-ai-search）
+次の候補：
+1. 確定申告の時期の受付・締切ページのAI検索対策（士業・相談窓口の受付に絞る。未マージ #196 と重ならないように）【全業種】
+2. 補助金の申請支援をする会社・士業のAI検索対策（公募回ごとの期限・対象・成功報酬の書き方。未マージ #198 の制作会社向けとは分ける）【業種別】
+3. 解体工事会社のAI検索対策（許可・登録の区分、費用の内訳、滅失登記の案内）【業種別】
+4. 葬儀以外の終活サービス（遺品整理以外：生前整理・身元保証）のAI検索対策【業種別】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
