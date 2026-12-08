@@ -1109,3 +1109,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-08 20時 | choose-ai-search-optimization-provider | AI検索対策（LLMO・AEO・GEO）の会社の選び方：契約前に聞く10の質問と、断るべき約束（頼む側＝店舗・医院・事務所・中小BtoB向け。aeo-tools-comparison〔ツール〕・agency-aeo-estimate-work-hours〔制作会社の見積もり〕・agency-aeo-first-audit-proposal〔制作会社の提案〕・agency-ai-search-manipulation-risks〔制作会社が断る側〕・measure-ai-visibility〔計測全般〕とは分け、依頼主の側に絞る）：依頼先の4つの形の表、料金の表5行（AI検索ドック 公開料金95件：月額27件 中央値27.5万円・最安1万・最高70万、診断17件 中央値15万、計測ツール10件 中央値39,900円、最低契約期間 記載なし13/27・6か月10／PRIZMA 418人 半数以上が月30〜50万／HubSpot 米国の目安）、Googleの「SEO の専門家が必要かどうか」「第三者のSEOツール・サービス」「生成AI向けの最適化」（2026-11-15/11-18に確認した内容）、10の質問（安心できる答え・注意したい答え）、断るべき6つ（スパムポリシーが生成AIの回答にも＝SER 2026-05-15）、見積書・契約書の8項目、Nurevo 規約3・5・6条、自分で確かめる5手順、WordPressの権限の渡し方、外注する・しないの表、チェックリスト10、FAQ 7問。上位記事12本を読んだ〔fyve（2026-11-23）・uravation（07-13）・ソウゾウ（08-12）・ITトレンド（11-20）・仁頼 おすすめ／費用（12-07更新）・renue（11-24）／WebFX（10-19更新）・SEO.com（10-07）・Stacker（WebFXの転載）・Digitaloft（08-21）・AlchemyLeads（12-03）〕。stock-sun は取得できず。ja/en のみ | 全業種（依頼主向け） | content/daily-20261208-20 |
+メモ：2026-12-08 20時の回は、Google の do-i-need-seo・third-party-seo が取得の許可待ちで読めず、2026-11-15（agency-aeo-first-audit-proposal）に確かめた内容を確認日つきで使った。国民生活センターの3件を読んだが、MEO・SEOの勧誘や事業者間契約のクーリング・オフに触れたページはなく、法的な扱いは書いていない。料金の「相場」を独自に示すこと、特定の会社名の推薦はしていない。今日は8時・11時が業種別、14時が制作会社向け、17時・20時が全業種。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に choose-ai-search-optimization-provider を追加、ja/en のみ。次は manufacturer-product-spec-pages-ai-search、その次に land-surveyor-office-ai-search）
+次の候補：
+1. 訪問介護・居宅介護支援事業所のAI検索対策（介護サービス情報公表システムとサイトの事実をそろえる）【業種別】
+2. 確定申告の時期の受付・締切ページのAI検索対策（士業・相談窓口の受付に絞る。未マージ #196 と重ならないように）【全業種】
+3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
+4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
