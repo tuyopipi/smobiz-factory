@@ -1100,3 +1100,12 @@
 3. 成年後見・任意後見の相談を受ける事務所のAI検索対策【業種別】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順（今回の制作会社向けと分け、Shopify の店主に絞る）【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-08 17時 | sitemap-lastmod-indexnow-ai-search | サイトの更新をAI検索に早く届ける方法：サイトマップのlastmod・IndexNow・WordPressでの手順（全業種・計測寄り。agency-content-refresh-service〔どの記事を直すか・売り方〕・bing-webmaster-ai-performance〔引用レポートの見方〕・robots-txt-ai-crawlers〔止め方〕とは分け、「更新を届ける通り道」に絞る）：AIごとの読む仕組み×知らせる手段×確認場所の表5行（ChatGPT・Perplexityには公開の通知手段なし、「ChatGPTはBingの索引」は OpenAI の文書で確かめられず前提にしない）、データ〔Ahrefs 2025：1,700万URL・25.7%・「初めて見つけた日」で引用増ではない／Seer 2026：4ブランド・7,683ページ・75%が1年以内に更新・Gemini 78%/ChatGPT 73%/Perplexity 65%〕、lastmod〔Google 2023-06-26：ping 終了・本文/構造化データ/リンクは意味のある変更、サイドバー/フッターは違う・changefreq/priority 不使用／Bing 2025-07-31：ISO 8601 日時・生成時刻を入れない・5万URL・すぐ取得→少なくとも1日1回／Bing 2023：84%・79%・18%・全URL同日が最多の誤り〕と良い例・悪い例の表、WordPress本体のサイトマップ〔post_modified_gmt・トップは最新投稿の最新更新・タクソノミー/ユーザーは lastmod なし・2,000件・blog_public=0 で404・仮想 robots.txt に Sitemap〕と保存のたびに更新日時が動く注意、IndexNow〔キー8〜128文字・10,000URL・200/202/400/403/422/429・共有・Google は載っていない・変わったURLだけ・404/410も可・10分（Yandex）・AIOSEO は有料プラン〕、料金改定の9手順、確かめ方の表とログの grep 例、やってはいけない6つ、Nurevo〔dateModified・診断「一貫性・鮮度」・llms.txt 最新30件で保存時に作り直し・サイトマップとIndexNowは出さない・nurevo.jp は公開後に IndexNow〕、チェックリスト10、FAQ 7問。上位記事13本を読んだ〔uravation（2026-08-30更新）・Ahrefs フレッシュコンテンツ（02-23更新）・Kinsta（2023-09-12更新）・AIOSEO・Ahrefs IndexNow・Ahrefs 調査 ja／Ahrefs 調査 en（2025-07-28）・Seer（2026-07-24）・Discovered Labs（01-26）・MarTech（2025-11-24）・PPC Land（2025-08-09）・SEJ（2025-07-31）・Martech Zone（2026-10-23更新）〕。ja/en のみ | 計測・全業種 | content/daily-20261208-17 |
+メモ：2026-12-08 17時の回は、Google の build-sitemap・ask-google-to-recrawl・byline dates の最新版、indexnow.org の英語ページの一部、Bing の IndexNow 開始ページが取得の許可待ちで読めなかった。Google の ping 廃止の記事（英語版）と indexnow.org の documentation/faq（保存された写し）、Yandex のリファレンスで確かめた。URL検査のリクエストの上限・回数、クロールにかかる日数、ChatGPT が Bing の索引を使うか、WordPress本体のサイトマップに lastmod が入った版は書いていない。今日は8時・11時が業種別、14時が制作会社向け、17時が全業種。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に sitemap-lastmod-indexnow-ai-search を追加、ja/en のみ。次は manufacturer-product-spec-pages-ai-search、その次に land-surveyor-office-ai-search）
+次の候補：
+1. 確定申告の時期の受付・締切ページのAI検索対策（士業・相談窓口の受付に絞る。未マージ #196 と重ならないように）【全業種】
+2. 訪問介護・居宅介護支援事業所のAI検索対策（介護サービス情報公表システムとサイトの事実をそろえる）【業種別】
+3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
+4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
