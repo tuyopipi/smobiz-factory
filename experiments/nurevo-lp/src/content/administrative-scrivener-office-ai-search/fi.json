@@ -1,0 +1,261 @@
+{
+ "title": "Tekoälyhaku lupatoimistoille: palkkio ja maksut | Nurevo",
+ "description": "AEO lupahakemuksia asiakkaille tekeville toimistoille: erota palkkio viranomaismaksuista, näytä kokonaishinta, käsittelyaika, hylkäysehdot ja rekisteröity henkilöstö.",
+ "h1": "Tekoälyhaku lupia ja lisenssejä hakeville toimistoille: näin tekoäly lukee palkkionne, viranomaismaksut, palvelun laajuuden ja rekisteröidyn henkilöstön oikein",
+ "lead": "Tekoälyhakuoptimointi (AEO) toimistolle, joka laatii ja jättää lupa- ja lisenssihakemuksia, tiivistyy yhteen tapaan: erottakaa jokaisen luvan sivulla oma palkkionne viranomaiselle maksettavista maksuista ja veroista, ja kertokaa sitten kokonaishinta, mitä teette, kauanko se kestää ja mitä tapahtuu, jos hakemus hylätään. Kun joku kysyy tekoälyltä \"Paljonko maksaa yhteensä, jos toimisto hankkii minulle rakennusalan luvan?\", hän haluaa kokonaissumman, ei pelkkää palkkiotanne. Sivu, joka sekoittaa nämä tai kertoo vain \"alkaen X\", saa tekoälyn laskemaan kokonaissumman väärin. Julkaiskaa samat tiedot rakenteisena datana ja llms.txt-tiedostossa, niin tekoäly lukee ne epätodennäköisemmin väärin.",
+ "intro": [
+  "Kirjoitettu 5. joulukuuta 2026 (JST). Nurevo toimii Japanissa, joten esimerkit koskevat Japanin valtuutettuja hallintoasiakirjojen laatijoita (gyoseishoshi), jotka laativat ja jättävät lupa- ja lisenssihakemuksia yrityksille ja yksityishenkilöille, sekä heitä koskevaa lakia, jota muutettiin 1. tammikuuta 2026 alkaen. Lakimuutos, kansallisen liiton palkkiokysely, maa-, infrastruktuuri-, liikenne- ja matkailuministeriön maksusivu ja tässä lainatut kärkisijoilla olevat artikkelit tarkistettiin 5. joulukuuta 2026. Sivurakenne sopii lupa-asiamiehille, lisenssikonsulteille ja viisumipalveluille missä tahansa; tarkistakaa oman lainkäyttöalueenne säännöt.",
+  "Tekoälyn vastaukset muuttuvat päivästä toiseen ja sen mukaan, miten kysymys muotoillaan. Tämän oppaan vaiheet tekevät tiedoistanne tekoälylle luettavia. Ne eivät takaa, että tekoäly mainitsee teidät tai nostaa teidät tietylle sijalle. Tämä opas ei ole oikeudellista neuvontaa."
+ ],
+ "sections": [
+  {
+   "heading": "Mitä hakijat kysyvät tekoälyltä ennen toimiston valintaa: kuusi tietoa",
+   "paragraphs": [
+    "Toisin kuin jatkuvat vero- tai palkkahallinnon toimeksiannot, lupa-asiat ovat useimmiten kertaluonteisia: \"Tarvitsen tämän luvan kerran.\" Siksi tekoälylle esitetyt kysymykset ovat alusta asti tarkkoja: \"Mikä toimisto Esimerkkikaupungissa osaa rakennusalan luvat?\", \"Paljonko käytetyn tavaran kauppaluvan hankkiminen maksaa yhteensä?\", \"Mikä ero on, jos teen sen itse?\". Tässä kysymystyypit ja tiedot, joita tekoäly tarvitsee vastatakseen."
+   ],
+   "table": {
+    "head": [
+     "Kysymystyyppi",
+     "Esimerkkikysymys",
+     "Tiedot, joita tekoäly tarvitsee"
+    ],
+    "rows": [
+     [
+      "Kokonaiskustannus",
+      "\"Paljonko rakennusalan lupa maksaa yhteensä viranomaismaksuineen, jos käytän toimistoa?\"",
+      "Palkkionne, viranomaismaksu tai -vero, todistukset ja muut kulut, kukin summana eriteltynä"
+     ],
+     [
+      "Edellytykset",
+      "\"Voinko saada rakennusalan luvan X vuoden johtamiskokemuksella?\"",
+      "Miten tarkistatte edellytykset, mitä tarkistus maksaa, voitteko neuvoa jättämään hakemuksen tekemättä"
+     ],
+     [
+      "Aikataulu",
+      "\"Kauanko ravintolalupa kestää?\"",
+      "Oma valmisteluaikanne ja viranomaisen käsittelyaika erikseen; pikapalvelun mahdollisuus"
+     ],
+     [
+      "Mitä teette",
+      "\"Hankitteko asiakirjat? Pitääkö minun käydä virastossa?\"",
+      "Mitä teette, mitä asiakkaan on toimitettava, jätättekö hakemuksen asiakkaan puolesta, pitääkö asiakkaan olla paikalla"
+     ],
+     [
+      "Muut ammattikunnat",
+      "\"Voiko sama toimisto rekisteröidä myös yhtiöni?\"",
+      "Tehtävät, joita ette ota (rekisteröinti, veroilmoitukset), ja kenelle ohjaatte"
+     ],
+     [
+      "Kuka työn tekee",
+      "\"Onko toimiston asiantuntija rekisteröity?\"",
+      "Asiantuntijoiden nimet, rekisterinumerot ja yhdistys; mahdolliset lisävaltuutukset"
+     ]
+    ],
+    "caption": "Esimerkkikysymykset havainnollistavat tätä opasta. Emme ole mitanneet, kuinka usein niitä kysytään."
+   }
+  },
+  {
+   "heading": "Mitä kärkisijoilla olevat oppaat jättävät pois",
+   "paragraphs": [
+    "Valitsimme 5. joulukuuta 2026 kaksitoista kärkisijoilla olevaa japanin- ja englanninkielistä artikkelia hauille kuten \"gyoseishoshi tekoälyhaku\", \"maahanmuuttojuristi tekoälyhaku\" ja \"asianajotoimisto GEO\" ja luimme niistä kymmenen (yhtä ei saatu haettua, yksi on maksumuurin takana). Lähin japaninkielinen artikkeli, [Uravationin opas oikeus- ja hallintoasiakirjojen laatijoille](https://uravation.com/llmo/shiho-gyoseishoshi-llmo-taisaku/) (3. elokuuta 2026), erottaa hyvin palkkiot kuluista, vastaa kysymykseen \"Voinko tehdä sen itse?\" ja pysyy ammatin rajoissa. Siinä ei kuitenkaan ole palkkiomuotoiluja, joiden luvuilla olisi perusta, ei rakenteisen datan koodia, ei WordPress-ohjeita eikä mainintaa tammikuun 2026 lakimuutoksesta. [Saman julkaisijan AIO-opas asiantuntijatoimistoille](https://uravation.com/llmo/shigyo-aio-taisaku/) (päivitetty 5. syyskuuta 2026) suosittelee palkkiotaulukoita mutta käyttää paikkamerkkisummia. [GMO:n AIO-opas pienyrityksille](https://www.koukoku.jp/service/suketto/marketer/?p=33462) (päivitetty 27. marraskuuta 2026) ja [Money Forwardin opas](https://biz.moneyforward.com/ai/basic/7039/) (21. elokuuta 2026) käsittelevät mittaamista mutta eivät ammatin palkkioita tai lainsäädäntöä.",
+    "Englanniksi [Best Lawyersin artikkeli asianajotoimistojen schema-merkinnöistä](https://www.bestlawyers.com/article/schema-markup-for-law-firms/8639) (24. marraskuuta 2026) antaa LegalService-esimerkin JSON-LD-muodossa ja validointivaiheet, mutta ei mitään palkkiomuotoiluista tai WordPressistä. [Nifty Marketing](https://niftymarketing.com/ai-seo-for-immigration-lawyers/) (31. maaliskuuta 2026), [Contently](https://contently.com/2026/04/06/geo-for-legal/) (6. huhtikuuta 2026) ja [Rankings.io](https://rankings.io/blog/geo-for-law-firms/) (päivitetty 4. maaliskuuta 2026) suosittelevat sivujen uudelleenkirjoittamista ja usein kysyttyjen kysymysten lisäämistä ilman konkreettista menetelmää palkkioille, pätevyyden tarkistamiselle tai mittaamiselle. [Texta](https://www.texta.ai/how-to-rank-business-on-ai/professional-services/immigration-law) päivitettiin viimeksi maaliskuussa 2025, ja se antaa arvostelumäärätavoitteita ilman lähdettä. Tämä opas lisää kokonaishintataulukon palkkiosta ja viranomaismaksusta (virallisen maksusivun kera sekä ohjeen liiton kyselyn lukemiseen), jokaisen lupasivun kohdat, palvelun laajuutta koskevat muotoilut vuoden 2026 lakimuutoksen mukaisesti, JSON-LD:n, WordPress-vaiheet ja tavan tarkistaa tulokset."
+   ]
+  },
+  {
+   "heading": "Palkkiot: erottakaa palkkionne viranomaiselle maksettavasta ja näyttäkää kokonaissumma",
+   "paragraphs": [
+    "Asiakkaan maksama summa jakautuu palkkioonne, viranomaisen maksuihin tai veroihin sekä kuluihin kuten todistuksiin. Esimerkiksi Japanissa uuden rakennusalan elinkeinoluvan prefektuuriluvasta peritään 90 000 jenin hakemusmaksu (usein maksetaan prefektuurin leimamerkeillä tai käteisellä) ja kansallisesta luvasta 150 000 jenin rekisteröinti- ja lupavero, molemmat toimiston palkkion lisäksi ([MLIT: rakennusalan lupien maksut](https://www.mlit.go.jp/totikensangyo/const/1_6_bt_000086.html), japaniksi). Sivu, jolla lukee vain \"Rakennusalan lupa: 165 000 jeniä\", houkuttelee tekoälyn vastaamaan \"Maksa toimistolle 165 000 jeniä, niin saat luvan\".",
+    "Japanin gyoseishoshi-liitto julkaisee [kyselyn jäsentensä palkkioista](https://www.gyosei.or.jp/sites/default/files/1786077606/%E4%BB%A4%E5%92%8C%EF%BC%97%E5%B9%B4%E5%BA%A6%E5%A0%B1%E9%85%AC%E9%A1%8D%E7%B5%B1%E8%A8%88%E8%AA%BF%E6%9F%BB%E3%81%AE%E7%B5%90%E6%9E%9C.pdf) (japaniksi). Tilikauden 2025 kyselyssä (toteutettu tammikuussa 2026) yhtiön uuden prefektuuritason rakennusalan luvan keskimääräinen palkkio oli 151 341 jeniä ja yleisin summa 165 000 jeniä (512 vastaajaa); käytetyn tavaran kauppaluvan keskiarvo oli 53 688 jeniä ja yleisin 55 000 jeniä (261 vastaajaa). Summat sisältävät kulutusveron mutta eivät kuluja, joten viranomaismaksut eivät sisälly niihin. Kysely ei määrää palkkiotanne: kertokaa sivullanne oma summanne ja mitä se kattaa."
+   ],
+   "table": {
+    "head": [
+     "Erä",
+     "Mitä kirjoitetaan",
+     "Esimerkkimuotoilu (rakennusalan lupa, uusi, yhtiö)"
+    ],
+    "rows": [
+     [
+      "Palkkionne",
+      "Summa ja mitä se kattaa",
+      "1 100 USD. Sisältää edellytysten tarkistuksen, asiakirjojen laatimisen, hakemuksen jättämisen ja korjausten hoitamisen"
+     ],
+     [
+      "Viranomaismaksu",
+      "Laji, summa ja maksutapa",
+      "Valtiolle maksettava hakemusmaksu palkkiomme lisäksi, asiakkaan maksettavaksi"
+     ],
+     [
+      "Kulut",
+      "Todistukset, postikulut, matkat",
+      "Yhtiö- ja verotodistukset omakustannushintaan, noin X USD"
+     ],
+     [
+      "Esimerkki kokonaissummasta",
+      "Kokonaissumma tavalliselle tapaukselle",
+      "Palkkiomme + viranomaismaksu + kulut = noin X USD"
+     ],
+     [
+      "Lisämaksut",
+      "Milloin hinta nousee",
+      "Lisäksi X USD, jos johtamiskokemuksen osoittaminen vaatii paljon vanhoja asiakirjoja (tarjous annetaan ensin)"
+     ],
+     [
+      "Hylkäys tai peruutus",
+      "Mitä veloitatte, jos hakemus ei mene läpi",
+      "Jos haemme edellytysten tarkistuksen jälkeen ja hakemus hylätään, palautamme X % palkkiostamme / ei palautusta"
+     ]
+    ],
+    "caption": "Palkkiot, kulut, lisämaksut ja palautusehdot ovat esimerkkimuotoiluja, eivät markkinahintoja. Viranomaismaksut vaihtelevat viranomaisen ja ajan mukaan; tarkistakaa virallinen sivu."
+   },
+   "after": [
+    "Älkää kopioiko kyselyn keskiarvoa sivullenne \"yleisenä hintana\". Keskiarvo tasoittaa eroja toimistojen välillä, jotka tekevät eri määrän työtä, ja tekoäly voi luulla sitä teidän hinnaksenne. Hinnastosivuista yleisesti, katso [tekoälyhaku hinnastosivuille](/guide/pricing-page-ai-search/)."
+   ]
+  },
+  {
+   "heading": "Oma sivu jokaiselle luvalle: edellytykset, aikataulu, mitä asiakas toimittaa",
+   "paragraphs": [
+    "Tällaiset toimistot hoitavat monenlaisia lupia, eikä etusivu, jolla luetellaan \"rakentaminen, jätehuolto, käytetty tavara, ravintola, viisumit, yrityksen perustaminen…\", kerro tekoälylle, kuinka pitkälle menette kunkin kanssa. Antakaa jokaiselle usein hoitamallenne luvalle oma sivu, jolla on seuraavat kohdat."
+   ],
+   "list": [
+    "Edellytysten tarkistus: mitä tarkistatte (johtamiskokemus, pätevä henkilöstö, toimitilat, pääoma) ja mitä pelkkä tarkistus maksaa; että voitte neuvoa jättämään hakemuksen tekemättä.",
+    "Aikataulu: oma valmisteluaikanne ja viranomaisen käsittelyaika erikseen. Viitatkaa viranomaisen julkaisemaan käsittelyaika-arvioon ja välttäkää ilmausta \"jopa samana päivänä\".",
+    "Mitä asiakas toimittaa: asiakirjat, jotka vain asiakas voi hankkia, leimat tai allekirjoitukset, tapaamisten määrä ja pitääkö asiakkaan asioida viranomaisessa.",
+    "Miten hakemus jätetään: paperilla vai sähköisesti, ja jätättekö sen asiakkaan puolesta.",
+    "Myöntämisen jälkeen: uusimispäivät, muutosilmoitukset, vuosiraportit ja niistä perimänne palkkio.",
+    "Alue: mille viranomaisille jätätte hakemuksia ja työskentelettekö myös etänä."
+   ],
+   "after": [
+    "Jos hoidatte viisumi- tai oleskelulupahakemuksia, kertokaa, oletteko rekisteröityneet jättämään hakemuksia asiakkaiden puolesta, mitä henkilön tai työnantajan on toimitettava ja mitä heidän on tehtävä odotusaikana. Tarkistakaa ehdot maahanmuuttoviranomaiselta ennen kuin kirjoitatte ne."
+   ]
+  },
+  {
+   "heading": "Laajuus: mitä teette ja mitä ette tee vuoden 2026 lakimuutoksen jälkeen",
+   "paragraphs": [
+    "Japanissa hallintoasiakirjojen laatijoita koskevan lain muutos (laki nro 65 vuodelta 2025) tuli voimaan 1. tammikuuta 2026. Sisäasiain- ja viestintäministeriön mukaan se lisäsi tehtävää ja velvollisuuksia koskevan säännöksen (1 ja 1-2 artikla; velvollisuuksiin kuuluu pyrkiä kehittämään toimintaa digitalisaation huomioiden), laajensi hallinnollisia muutoksenhakuja, joita erityisvaltuutettu gyoseishoshi saa hoitaa, luvista, jotka koskevat gyoseishoshin \"laatimia\" asiakirjoja, lupiin, jotka koskevat asiakirjoja, joita gyoseishoshi \"saa laatia\" (1-4 artikla), täsmensi toiminnan rajoituksen tarkoitusta (19 artiklan 1 kohta) ja lisäsi seuraamukset organisaatioille ([MIC: gyoseishoshi-järjestelmä](https://www.soumu.go.jp/main_sosiki/jichi_gyousei/gyouseishoshi/index.html); [alahuoneen tiivistelmä lakiesityksestä](https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/youkou/g21705036.htm), molemmat japaniksi).",
+    "Uudistettu 19 artiklan 1 kohta tekee selväksi, että kukaan, joka ei ole gyoseishoshi tai gyoseishoshi-yhtiö, ei saa tehdä tätä työtä toisille \"korvausta vastaan millä tahansa nimellä\". Ministeriö selittää, että \"maksuksi\" tai \"konsultointipalkkioksi\" nimetyn maksun vastaanottaminen viranomaisille jätettävien asiakirjojen laatimisesta voi olla rikkomus. Seuraamuksena on enintään vuoden vankeus tai enintään miljoonan jenin sakko, ja myös organisaatioille voidaan määrätä enintään miljoonan jenin sakko (21 artikla ym., ministeriön sivun mukaan).",
+    "Tekoäly voi vastata erottamatta \"konsultointia, johon sisältyy paperityö\" valtuutetusta hakemustyöstä. Kertokaa sivuillanne, että rekisteröidyt asiantuntijat laativat ja jättävät asiakirjat, hoitaako erityisvaltuutettu asiantuntija hallinnollisia muutoksenhakuja ja mitä ette ota hoitaaksenne. Japanissa yhtiön rekisteröinti kuuluu oikeusasiakirjojen laatijoille, veroilmoitukset veroneuvojille, työ- ja sosiaalivakuutusilmoitukset sharoushi-asiantuntijoille ja riita-asiat asianajajille. Kirjoittakaa siis, kuka tekee mitä: \"Laadimme yhtiöjärjestyksen; yhteistyökumppanina toimiva oikeusasiakirjojen laatija hoitaa rekisteröinnin.\""
+   ],
+   "table": {
+    "head": [
+     "Vältettävä muotoilu",
+     "Tekoälylle ja laille sopiva muotoilu"
+    ],
+    "rows": [
+     [
+      "\"100 %:n hyväksymisaste\"",
+      "\"Vuonna 2026 jättämistämme X rakennusalan lupahakemuksesta Y hyväksyttiin (marraskuun 2026 tilanne)\" (kerrottuna miten ja milloin laskettu, ja todisteet säilytettyinä)"
+     ],
+     [
+      "\"Täysi hyvitys hylkäyksestä\" ilman muuta selitystä",
+      "\"Jos haemme edellytysten tarkistuksen jälkeen ja hakemus hylätään, palautamme X % palkkiostamme. Viranomaismaksuja ei palauteta\""
+     ],
+     [
+      "\"Yrityksen perustaminen yhdeltä luukulta\"",
+      "\"Laadimme yhtiöjärjestyksen; yhteistyökumppanina toimiva oikeusasiakirjojen laatija rekisteröi yhtiön; yhteistyökumppanina toimiva veroneuvoja tekee verotusta koskevat ilmoitukset\""
+     ],
+     [
+      "\"Lupa jopa samana päivänä\"",
+      "\"X arkipäivää täydellisistä asiakirjoista hakemuksen jättämiseen. Käsittelyaika riippuu viranomaisesta (noin X päivää)\""
+     ]
+    ],
+    "caption": "Esimerkkejä uudelleenmuotoiluista. Määrät, osuudet ja päivät ovat esimerkkejä; tarkistakaa ne ammattijärjestönne sääntöjä vasten."
+   }
+  },
+  {
+   "heading": "Kuka työn tekee: tehkää rekisteröinnistä tarkistettavissa oleva",
+   "paragraphs": [
+    "Toimiakseen gyoseishoshina on rekisteröidyttävä Japanin gyoseishoshi-yhdistysten liittoon oman prefektuurin yhdistyksen kautta (6 artikla; [MIC](https://www.soumu.go.jp/main_sosiki/jichi_gyousei/gyouseishoshi/index.html); [laki e-Gov-palvelussa](https://laws.e-gov.go.jp/law/326AC1000000004), japaniksi). Jotta tekoäly ja asiakkaat voivat tarkistaa sen, ilmoittakaa jokaisen asiantuntijan nimi, rekisterinumero ja yhdistys, onko hän erityisvaltuutettu gyoseishoshi, sekä toimiston virallinen nimi, jos se on yhtiö. Jos avustajat auttavat asiakirjojen laatimisessa, kuvatkaa heidän roolinsa erikseen.",
+    "Jos kerrotte tapausmääriä luvista, jotka tunnette hyvin, kertokaa miten ja milloin ne laskettiin, älkääkä koskaan julkaisko tapauksia, joista asiakas voidaan tunnistaa. Henkilöprofiilisivuista katso [tekoälyhaku henkilöprofiilisivuille](/guide/person-profile-page-ai-search/)."
+   ]
+  },
+  {
+   "heading": "Rakenteinen data: LegalService ja jokainen lupa omana Service-kohteenaan",
+   "paragraphs": [
+    "schema.org-sanastossa ei ole lupatoimistoille tehtyä tyyppiä. [LegalService](https://schema.org/LegalService) kuvaa \"oikeudellisesti suuntautuneita palveluja, neuvontaa ja edustusta\", ja [ProfessionalService](https://schema.org/ProfessionalService) on \"asiantuntijapalvelujen tarjoaja\", ja siinä on huomautus, että tyyppi on poistettu käytöstä paikallisena yritystyyppinä, koska se sekoitettiin Service-tyyppiin (tarkistettu schema-dts 2.1.0:ssa). Kumpikin välittää merkityksen; olennaista on sisältö. Julkaiskaa toimisto LegalService-tyyppinä (tai ProfessionalService- tai LocalBusiness-tyyppinä) ja jokainen lupa Service-kohteena, jolla on Offer, sivun taulukoiden mukaisesti.",
+    "Laittakaa Offer-hintaan vain oma palkkionne ja kertokaa kuvauksessa, että viranomaismaksut ja kulut tulevat lisäksi. Jos laitatte price-kenttään kokonaissumman, tekoäly tai asiakkaat eivät voi tietää, onko kyse palkkiosta vai kokonaissummasta.",
+    "Googlen mukaan näkymiseen AI Overviews -yhteenvedoissa tai AI Mode -tilassa ei tarvita erityistä rakenteista dataa, ja se pyytää, että rakenteinen data vastaa näkyvää tekstiä ([Google: tekoälyominaisuudet ja verkkosivustosi](https://developers.google.com/search/docs/appearance/ai-features)). Älkää laittako rakenteiseen dataan summia tai määriä, joita sivulla ei ole."
+   ],
+   "code": "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"LegalService\",\n      \"@id\": \"https://example.com/#organization\",\n      \"name\": \"Example Permit & Licensing Office\",\n      \"description\": \"Licensed permit and application filing office in Example City. Two registered practitioners, one accredited to represent clients in administrative appeals. Construction business licences, waste transport permits and second-hand dealer licences, plus incorporation paperwork. Meetings at the office or online. For company registration and tax returns we refer clients to partner professionals.\",\n      \"url\": \"https://example.com/\",\n      \"telephone\": \"+1-000-000-0000\",\n      \"openingHours\": \"Mo-Fr 09:00-18:00\",\n      \"areaServed\": \"Example State\",\n      \"address\": {\n        \"@type\": \"PostalAddress\",\n        \"addressRegion\": \"Example State\",\n        \"addressLocality\": \"Example City\",\n        \"streetAddress\": \"1 Example Road\"\n      }\n    },\n    {\n      \"@type\": \"Service\",\n      \"name\": \"Construction business licence application (state, new, company)\",\n      \"serviceType\": \"Construction licence application\",\n      \"provider\": { \"@id\": \"https://example.com/#organization\" },\n      \"areaServed\": \"Example State\",\n      \"offers\": {\n        \"@type\": \"Offer\",\n        \"price\": \"1100\",\n        \"priceCurrency\": \"USD\",\n        \"description\": \"Our fee. The government application fee and the cost of certificates are paid on top, at cost. After checking eligibility we may advise you not to apply.\"\n      }\n    },\n    {\n      \"@type\": \"Service\",\n      \"name\": \"Second-hand dealer licence application\",\n      \"serviceType\": \"Second-hand dealer licence\",\n      \"provider\": { \"@id\": \"https://example.com/#organization\" },\n      \"offers\": {\n        \"@type\": \"Offer\",\n        \"price\": \"380\",\n        \"priceCurrency\": \"USD\",\n        \"description\": \"Our fee. The application fee paid to the police and certificate costs are separate. We check the premises requirements before taking the work.\"\n      }\n    }\n  ]\n}"
+  },
+  {
+   "heading": "Käyttöönotto lupatoimiston WordPress-sivustolla",
+   "list": [
+    "Asentakaa ja ottakaa käyttöön Nurevo AEO (maksuton) [WordPress.orgista](https://wordpress.org/plugins/nurevo-webmcp/). Yoast SEO, Rank Math, All in One SEO, SEO SIMPLE PACK ja VK All in One Expansion Unit toimivat edelleen (versiosta 0.9.1 alkaen rakenteinen data ei myöskään mene päällekkäin SEO SIMPLE PACKin tai VK All in One Expansion Unitin kanssa).",
+    "Valitkaa ohjatussa käyttöönotossa \"Professional services\". Yritystyypiksi tulee ProfessionalService. Jos haluatte käyttää LegalService-tyyppiä, muuttakaa asetuksista kenttää \"Business type (schema.org type)\"; se julkaistaan sellaisena kuin se on kirjoitettu.",
+    "Syöttäkää nimi, osoite, puhelinnumero ja aukioloajat täsmälleen kuten Google Business Profile -profiilissanne. Kertokaa kuvauksessa yhdellä tai kahdella lauseella, montako rekisteröityä asiantuntijaa teillä on ja mihin yhdistykseen he kuuluvat, onko joukossa erityisvaltuutettu asiantuntija, mitä lupia pääasiassa hoidatte ja mitä ohjaatte muualle.",
+    "Lisätkää usein hoitamanne luvat Services-kohteiksi (enintään 20) nimen, hinnan (palkkionne), URL-osoitteen ja kuvauksen kera: viranomaismaksut ja kulut tulevat lisäksi, milloin lisämaksuja peritään ja mitä tapahtuu hylkäyksen sattuessa. Services näkyvät myös llms.txt-tiedostossa.",
+    "Lisätkää usein kysyttyihin kysymyksiin vastaukset esimerkiksi kysymyksiin \"Sisältyykö viranomaismaksu hintaan?\", \"Pitääkö minun käydä virastossa?\", \"Mitä maksan, jos hakemus hylätään?\" ja \"Voitteko rekisteröidä myös yhtiön?\", ja sijoittakaa Nurevon FAQ-lohko (tai lyhytkoodi [nurevo_faq]) jokaiselle lupasivulle.",
+    "Jos haluatte ryhmitellä lupasivut, laajuussivun ja henkilöstösivun llms.txt-tiedostossa, lisätkää otsikko alla olevalla webmcp_canary_llms_txt_lines-suodattimella.",
+    "Avatkaa /llms.txt tarkistaaksenne sen, ajakaa sitten diagnoosi AEO-pisteet-näkymässä ja täydentäkää puuttuvat tiedot."
+   ],
+   "code": "// Add to your theme's functions.php or a code snippets plugin.\n// Lists the per-permit fee pages under one heading in llms.txt.\nadd_filter('webmcp_canary_llms_txt_lines', function (array $lines) {\n    $lines[] = '## Fees and totals by permit';\n    $lines[] = '';\n    $lines[] = '- [Construction licence: our fee, government fee, timing, if refused](https://example.com/construction/)';\n    $lines[] = '- [Second-hand dealer licence: fees and premises requirements](https://example.com/secondhand/)';\n    $lines[] = '- [Work we do not take, and who we refer you to](https://example.com/scope/)';\n    $lines[] = '- [Our registered practitioners](https://example.com/staff/)';\n    return $lines;\n});",
+   "after": [
+    "Samat tarkistukset koskevat myös sivustoja, jotka eivät käytä WordPressiä. Syöttäkää URL-osoitteenne [maksuttomaan tarkistukseen](/check) (ei rekisteröitymistä) nähdäksenne rakenteisen datan, llms.txt-tiedoston ja tekoälyindeksoijien pääsyn."
+   ]
+  },
+  {
+   "heading": "Tarkistuslista ennen julkaisua",
+   "list": [
+    "Jokainen lupasivu näyttää palkkionne, viranomaismaksun tai -veron ja muut kulut erikseen.",
+    "Sivulla on kokonaissumma tavalliselle tapaukselle ja luettelo lisämaksujen perusteista.",
+    "Sivulla kerrotaan, miten tarkistatte edellytykset, mitä se maksaa ja että voitte neuvoa jättämään hakemuksen tekemättä.",
+    "Aikataulu erottaa oman valmistelunne viranomaisen käsittelystä, ja käsittelyaika-arviolle on lähde.",
+    "Sivulla kerrotaan, mitä veloitatte, jos hakemus hylätään tai perutaan, ja että viranomaismaksuja ei palauteta.",
+    "Ei perusteettomia väitteitä kuten \"100 % hyväksyntä\" tai \"samana päivänä\". Kaikista määristä kerrotaan, miten ja milloin ne on laskettu.",
+    "Tehtävät, joita ette ota (rekisteröinti, veroilmoitukset, työ- ja sosiaalivakuutusilmoitukset, riita-asiat), ja kenelle ohjaatte, on kerrottu.",
+    "Asiantuntijoiden nimet, rekisterinumerot, yhdistykset ja valtuutukset sekä toimiston virallinen nimi on lueteltu, ja avustajien roolit on pidetty erillään.",
+    "Nimi, osoite, puhelinnumero ja aukioloajat vastaavat Google Business Profile -profiilia, ja rakenteinen data (LegalService + Service) vastaa sivua niin, että Offer-hinnassa on vain palkkionne. [Mikä on llms.txt](/guide/llms-txt/)",
+    "Olette tarkistaneet muotoilut ammattijärjestönne voimassa olevia sääntöjä vasten."
+   ]
+  },
+  {
+   "heading": "Tarkistakaa, mainitseeko tekoäly teidät ja onko tieto oikein",
+   "paragraphs": [
+    "Kun sivut ovat valmiina, kysykää tekoälyltä samoja kysymyksiä kuin hakijat: \"rakennusalan lupa toimisto Esimerkkikaupunki hinta\", \"käytetyn tavaran kauppalupa kokonaiskustannus toimiston kautta\", \"yrityksen perustaminen toimisto Esimerkkikaupunki rekisteröinti sisältyy\". Tarkistakaa, näkyykö toimistonne ja jos näkyy, pitääkö tekoäly palkkionne ja viranomaismaksun erillään eikä väitä teidän hoitavan tehtäviä, jotka ohjaatte muualle. Jos se laskee summat väärin tai lainaa vanhaa summaa, etsikää sen aiheuttanut sivu ja korjatkaa se.",
+    "Tekoälyn vastaukset vaihtelevat ajokerrasta toiseen, joten toistakaa samat kysymykset ajan mittaan ja pitäkää kirjaa. Nurevo AEO:ssa jopa Free- ja Standard-tilaukset lähettävät Perplexitylle kolme kysymystä kuukaudessa, jotka muodostetaan toimialanne ja alueenne perusteella (ei koskaan nimenne), ja kirjaavat, esiintyykö nimenne tai sivustonne. Pro-tilaus (alkaen 99 USD kuukaudessa) lisää beetavaiheessa olevan tekoälynäkyvyyden mittauksen vertailuineen ja trendeineen (tällä hetkellä Perplexityssä). Kumpikin tarkastelee otosta vastauksista; kumpikaan ei näe kaikkia vastauksia. Katso [miten tekoälynäkyvyyttä mitataan](/guide/measure-ai-visibility/), ja muista ammateista [veroneuvojat](/guide/tax-accountant-office-ai-search/) sekä [henkilöstö- ja palkkahallintotoimistot](/guide/labor-social-security-attorney-ai-search/)."
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Mistä lupatoimiston kannattaa aloittaa tekoälyhaun kanssa?",
+   "a": "Tehkää jokaiselle usein hoitamallenne luvalle oma sivu, jolla palkkionne sekä viranomaismaksut ja kulut näkyvät erikseen, kokonaissumma tavalliselle tapaukselle, aikataulu ja mitä tapahtuu hylkäyksen sattuessa. Julkaiskaa sitten samat tiedot rakenteisena datana (LegalService + Service) ja llms.txt-tiedostossa."
+  },
+  {
+   "q": "Pitäisikö hintaamme sisältyä viranomaismaksu?",
+   "a": "Näyttäkää ne erikseen ja antakaa sitten kokonaissumma tavalliselle tapaukselle. Jopa Japanin kansallinen palkkiokysely ilmoittaa palkkiot kulutusveroineen mutta ilman kuluja. Jos palkkionne ja viranomaismaksut sekoittuvat, tekoäly laskee kokonaissumman väärin."
+  },
+  {
+   "q": "Voimmeko ilmoittaa kansallisen palkkiokyselyn keskiarvon yleisenä hintana?",
+   "a": "Voitte lainata sitä lähteen kera, mutta se ei korvaa omaa hintaanne. Keskiarvo tasoittaa eroja toimistojen välillä, jotka tekevät eri määrän työtä, joten kertokaa oma summanne ja mitä se kattaa."
+  },
+  {
+   "q": "Mikä muuttui Japanin hallintoasiakirjojen laatijoita koskevassa laissa tammikuussa 2026?",
+   "a": "Sisäasiain- ja viestintäministeriön mukaan: tehtävää ja velvollisuuksia koskeva säännös, erityisvaltuutettujen gyoseishoshien laajempi hallinnollisten muutoksenhakujen hoitaminen, täsmennetty 19 artiklan 1 kohta (kukaan muu ei saa tehdä työtä korvausta vastaan millä tahansa nimellä) ja seuraamukset organisaatioille. Muutos tuli voimaan 1. tammikuuta 2026."
+  },
+  {
+   "q": "Mitä schema.org-tyyppiä lupatoimiston pitäisi käyttää?",
+   "a": "Täsmälleen sopivaa tyyppiä ei ole. Käyttäkää toimistolle LegalService-, ProfessionalService- tai LocalBusiness-tyyppiä ja jokaiselle luvalle Service-tyyppiä, jolla on Offer. Laittakaa Offer-hintaan vain palkkionne ja kertokaa kuvauksessa, että viranomaismaksut tulevat lisäksi."
+  },
+  {
+   "q": "Onko Nurevo AEO maksuton?",
+   "a": "Kyllä. Rakenteinen data toimialallenne, osoitteellenne, aukioloajoillenne, palveluillenne ja usein kysytyille kysymyksille sekä llms.txt, tekoälyindeksoijien asetukset, AEO-pisteet ja maksuton kuukausittainen tekoälytarkistus sisältyvät maksuttomaan tilaukseen. Maksulliset tilaukset lisäävät aina ajan tasalla olevat säännöt (Standard, 20 USD kuukaudessa) ja beetavaiheessa olevan tekoälynäkyvyyden mittauksen (Pro, alkaen 99 USD kuukaudessa). [Nurevo AEO WordPress.orgissa](https://wordpress.org/plugins/nurevo-webmcp/)"
+  },
+  {
+   "q": "Takaako tämä, että ChatGPT suosittelee toimistoamme?",
+   "a": "Ei. Tekoälyn vastaukset muuttuvat, eikä mikään työkalu tai menetelmä voi taata näkymistä tai sijoitusta. Voitte kuitenkin julkaista palkkionne, viranomaismaksut, palvelun laajuuden ja rekisteröidyt asiantuntijanne muodossa, jota tekoäly pystyy lukemaan, ja tarkistaa jatkuvasti, näyttekö vastauksissa ja ovatko vastaukset oikein."
+  }
+ ],
+ "relatedHeading": "Aiheeseen liittyvät oppaat",
+ "cta": {
+  "heading": "Katsokaa ensin, miten tekoäly lukee toimistonne sivustoa",
+  "body": "Maksuton tarkistus näyttää rakenteisen datan, llms.txt-tiedoston ja tekoälyindeksoijien pääsyn ilman rekisteröitymistä. WordPressissä Nurevo AEO julkaisee lupapalvelunne ja usein kysytyt kysymykset maksutta.",
+  "label": "Tarkista sivustosi maksutta",
+  "href": "/check",
+  "secondary": {
+   "label": "Asenna maksutta WordPress.orgista",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT on OpenAI:n tavaramerkki, Perplexity Perplexity AI:n, ja Google ja Gemini Google LLC:n tavaramerkkejä. Yoast SEO, Rank Math, All in One SEO, SEO SIMPLE PACK ja VK All in One Expansion Unit ovat omistajiensa tavaramerkkejä. Nurevo ei ole sidoksissa niihin."
+}
