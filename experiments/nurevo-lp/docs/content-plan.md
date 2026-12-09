@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-09 14時 | agency-ai-search-competitor-analysis | AI検索の競合分析のやり方：お客様の競合がAIに選ばれている理由を調べ、報告書と作業計画にする手順（制作会社向け。measure-ai-visibility〔自社の登場率の測り方〕・agency-aeo-first-audit-proposal〔提案全般〕・agency-aeo-monthly-service〔月額と月次レポート〕・comparison-pages-ai-search〔比較ページの書き方〕・aeo-tools-comparison〔ツール〕とは分け、競合との比較の調査に絞る）：上位記事の抜け5行、調べる3つ（名前・出典・説明）、競合の決め方（お客様の3〜5社＋AIに出た会社、ポータル・口コミは別の列）、質問の型5行×地域/BtoBの例（15〜20問、指名は比較から外す）、回数と条件〔SparkToro×Gumshoe：60〜100回/プラットフォーム・同じ一覧<1/100・同じ順<0.1%・査読なし（SEJ 2026-01-30）、SEL、arXiv 2604.07585（2026-04-08）、上位記事の勧め 2〜3/3/7回以上→提案前は3回〕、記録表7列、集計3つ（名前の割合・出典の割合・引用シェア、順位は使わない）、出典ページの読み方の表6行、Google（最適化ガイド「still SEO」・インデックス＋スニペット、Search Console のウェブ・生成AIレポート、競合は見られない）、してはいけない5つ（スパムポリシー・景表法の比較広告3要件）、報告書の型6項目、WordPress 6手順、チェックリスト10、FAQ 7問。上位記事11本を選び10本を読んだ〔GMO AIかんたん集客（2026-11-27更新）・Ahrefs ja（06-05更新）・Meltwater（09-15更新）・仁頼（12-07更新）／HubSpot（09更新）・Siteimprove（07-15更新）・Similarweb（09-15更新）・Moburst（11-17更新）・Frase（07-17）・Ahrefs en（06-28更新）。Web担 2026-09-01 は取得できず〕。ja/en のみ | 制作会社向け | content/daily-20261209-14 |
+メモ：2026-12-09 14時の回は、消費者庁の比較広告のページ、Google のスパムポリシー・ai-features のページが取得の許可待ちで読めず、comparison-pages-ai-search（12-01）・choose-ai-search-optimization-provider（SER 2026-05-15）・measure-ai-visibility（2025-12-31更新版）で確かめた内容を使った。Google の最適化ガイドは逐語で読めた部分（still SEO、インデックスとスニペット）だけを使い、llms.txt の扱い（要約のみ）は書いていない。GMO の記事が引く ChatGPT 0.59%・Perplexity 13.05% の数字、仁頼の標準誤差の数字、ツールの価格、作業時間は書いていない。今日は8時・11時が業種別、14時が制作会社向け。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に agency-ai-search-competitor-analysis を追加、ja/en のみ。次は land-surveyor-office-ai-search、その次に subsidy-application-support-ai-search）
+次の候補：
+1. 確定申告の時期の受付・締切ページのAI検索対策（士業・相談窓口の受付に絞る。未マージ #196 と重ならないように）【全業種】
+2. 成年後見・任意後見の相談を受ける事務所のAI検索対策【業種別】
+3. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
+4. 自動車教習所以外の資格スクール・専門学校のAI検索対策（募集要項・学費・給付金の対象講座）【業種別】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
