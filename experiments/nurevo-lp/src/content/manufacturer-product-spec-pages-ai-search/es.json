@@ -1,0 +1,378 @@
+{
+ "title": "Fichas de producto industrial y búsqueda con IA | Nurevo",
+ "description": "La IA busca por condiciones: motorreductor de 24 V, menos de 60 mm de ancho, IP65. Dé a cada modelo una página con specs en texto, normas, CAD y fin de vida.",
+ "h1": "Páginas de producto de fabricantes y búsqueda con IA: que se lean bien referencias, especificaciones, normas y fin de vida",
+ "lead": "Que los productos de un fabricante aparezcan en las respuestas de la IA depende sobre todo de una cosa: ¿tiene cada modelo una página con sus especificaciones en una tabla de texto, con unidades y condiciones? ChatGPT y Perplexity responden a preguntas con condiciones, como «un motorreductor de 24 V de menos de 60 mm de ancho con IP65», a partir de texto que pueden leer; un producto cuyas especificaciones solo están en un catálogo PDF o en la imagen de una tabla nunca llega a ser candidato. Esta guía trata qué datos poner en cada página de modelo, cómo redactar la tabla de especificaciones y las normas, los catálogos PDF y el CAD, los modelos descatalogados y sus sucesores, los datos estructurados para productos sin precio público y los pasos en WordPress. Las respuestas de la IA cambian de un día para otro, así que nada garantiza una cita, pero sí puede eliminar la razón más básica por la que nunca le citan: la IA simplemente no puede leer sus especificaciones.",
+ "intro": [
+  "Redactado el 6 de diciembre de 2026 (JST). Los tipos y propiedades de schema.org se comprobaron en [schema-dts 2.1.0](https://www.npmjs.com/package/schema-dts) y el sistema japonés de la marca JIS en la página del Ministerio de Economía, Comercio e Industria (actualizada el 4 de marzo de 2026), ambos el 6 de diciembre de 2026. Todas las referencias (como GM-40A) y valores técnicos de esta guía son ejemplos.",
+  "Esta guía está pensada para fabricantes de componentes, maquinaria y materiales que quieren mejorar las páginas de producto de su propio sitio. Para variantes de color y talla en una tienda online, consulte [la guía de variantes de producto](/guide/ec-product-variants-specs-ai-search). Para saber qué publicar antes de un formulario, consulte [la guía de contenido tras formulario](/guide/gated-content-whitepaper-ai-search). Para convertir PDF existentes, consulte [la guía de PDF a HTML](/guide/agency-pdf-to-html-ai-search)."
+ ],
+ "sections": [
+  {
+   "heading": "En la industria, las preguntas llegan con condiciones",
+   "paragraphs": [
+    "Los ingenieros y compradores rara vez preguntan a la IA «¿Qué motor es bueno?». Preguntan indicando dimensiones, tensión, entorno y normas. La búsqueda lleva tiempo siendo una vía principal para encontrar proveedores: MONOist recoge una encuesta de Technoport realizada en Japón en mayo de 2024, en la que el 54,1 % de los encuestados usaba buscadores para encontrar empresas subcontratistas ([MONOist](https://monoist.itmedia.co.jp/mn/articles/2506/12/news004_2.html), en japonés). Cuando esa búsqueda pasa a la IA, las condiciones van directamente en la pregunta, y la respuesta necesita datos que muestren si un producto las cumple."
+   ],
+   "table": {
+    "head": [
+     "Pregunta de ejemplo",
+     "Datos que necesita la respuesta",
+     "Lo que suele faltar"
+    ],
+    "rows": [
+     [
+      "«¿Un motorreductor de 24 V de menos de 60 mm de ancho con IP65?»",
+      "Tensión de alimentación, dimensiones e índice IP en cifras",
+      "Dimensiones solo en un plano PDF"
+     ],
+     [
+      "«¿Qué modelo sustituyó al GM-30?»",
+      "Cuándo se descatalogó, el modelo sucesor, las diferencias",
+      "La página del modelo antiguo se borró"
+     ],
+     [
+      "«¿Esta pieza cumple RoHS?»",
+      "El alcance del cumplimiento y el documento que lo acredita",
+      "Solo «respetuoso con el medio ambiente»"
+     ],
+     [
+      "«¿Correa de repuesto para el modelo X?»",
+      "La lista de equipos principales compatibles",
+      "La tabla de compatibilidad es una imagen"
+     ],
+     [
+      "«¿Un sensor que funcione a −20 °C?»",
+      "El rango de temperatura de funcionamiento y sus condiciones",
+      "Solo «apto para climas fríos»"
+     ],
+     [
+      "«¿Hay CAD de este producto?»",
+      "Formatos de archivo y cómo obtenerlos",
+      "Nada sobre lo que hay detrás del inicio de sesión"
+     ]
+    ]
+   },
+   "after": [
+    "Todas estas respuestas se reducen a «sí o no» más «qué modelo». La IA construye sus respuestas a partir de páginas donde cifras y referencias están escritas en texto, así que los datos que se pueden contrastar con condiciones deben ir antes que los textos sobre lo bueno que es el producto."
+   ]
+  },
+  {
+   "heading": "Lo que dejan fuera los artículos mejor posicionados",
+   "paragraphs": [
+    "Antes de escribir esta guía, seleccionamos 13 artículos bien posicionados en inglés y japonés para búsquedas como «manufacturer product page AI search», «industrial spec sheet GEO» y sus equivalentes en japonés, y leímos 10 (tres redirigían a otros sitios o no tenían contenido). [El artículo de eSEOspace](https://eseospace.com/blog/geo-for-manufacturers/) es el más completo en inglés sobre PDF, identificadores y declaraciones de origen, con fuentes primarias; [New Perspective](https://www.npws.net/blog/ai-search-manufacturing) enumera diez tipos de página que reescribir; [Weidert](https://www.weidert.com/blog/aeo-website-optimization) propone una prueba útil con el modo lectura. En japonés, [Uravation](https://uravation.com/llmo/seizogyo-btob-llmo-taisaku/) trata bien PDF frente a HTML y [Surmado](https://www.surmado.com/ja/blog/industry-b2b-industrial) muestra un diseño de página que antepone las especificaciones. Las carencias comunes eran:"
+   ],
+   "list": [
+    "«Añada una tabla de especificaciones» sin ejemplos de cómo escribir unidades, condiciones de ensayo, tolerancias y rangos",
+    "Ningún ejemplo de JSON-LD para un producto sin precio público; la mayoría solo enumera nombres de propiedades",
+    "Poco sobre cómo formular las normas (certificado, conforme, ensayado según) o sobre no marcar certificaciones que no se tienen",
+    "Los modelos descatalogados y sus sucesores ocupan una línea en una lista de errores, o nada",
+    "Ningún paso en WordPress para páginas de modelo, ni para publicar como datos estructurados especificaciones guardadas en campos personalizados",
+    "Muchas cifras son datos de proveedores o no tienen fuente (la encuesta del [artículo de OneIMS](https://oneims.com/blog/why-industrial-product-pages-stay-invisible-to-ai-and-5-fixes-you-can-make-this-week) es propia), y no hay forma de medirlo uno mismo"
+   ]
+  },
+  {
+   "heading": "Una página por modelo: ocho datos que poner primero",
+   "paragraphs": [
+    "Si una página de serie agrupa diez modelos, la IA, al preguntarle por «GM-40A», puede asignar un valor al modelo equivocado. Dé a cada modelo principal su propia URL y enlácela desde la página de serie. Para piezas con cientos de variantes, ponga una tabla comparativa modelo a modelo en la página de serie y cree páginas individuales empezando por los modelos más consultados."
+   ],
+   "table": {
+    "head": [
+     "Elemento",
+     "Ejemplo",
+     "Error habitual"
+    ],
+    "rows": [
+     [
+      "Referencia y nombre",
+      "Motorreductor compacto GM-40A (enlace a cómo leer los códigos de modelo)",
+      "El encabezado solo dice «Motor de alto rendimiento»"
+     ],
+     [
+      "Descripción en una frase",
+      "Motorreductor compacto de 24 V CC y 40 W para accionamiento de cintas transportadoras",
+      "Solo adjetivos como «líder del sector»"
+     ],
+     [
+      "Especificaciones clave (5–8)",
+      "Potencia, tensión, par, dimensiones, masa, temperatura de funcionamiento, índice IP",
+      "Todas las especificaciones solo en un PDF"
+     ],
+     [
+      "Usos, y dónde no usarlo",
+      "Para transportadores en interior; no apto para contacto directo con alimentos",
+      "Solo fotos de aplicación"
+     ],
+     [
+      "Normas y certificaciones",
+      "Marcado CE (autodeclarado), conforme RoHS (declaración disponible)",
+      "Solo imágenes de logotipos"
+     ],
+     [
+      "Lanzamiento y estado",
+      "Lanzado en abril de 2024, modelo actual",
+      "La página no cambia cuando se descataloga"
+     ],
+     [
+      "Cómo comprarlo",
+      "Venta directa o a través de distribuidores, plazo de entrega habitual, pedido mínimo (si lo hay)",
+      "Solo «Contáctenos»"
+     ],
+     [
+      "Documentos",
+      "Ficha técnica PDF, CAD 2D/3D (STEP, DXF), manual, con edición y fecha",
+      "Nada sobre qué formatos existen"
+     ]
+    ]
+   },
+   "after": [
+    "No tiene por qué publicar precios. Si no lo hace, explique cómo se fijan y dónde pedirlos: «Precio bajo presupuesto; varía según cantidad y opciones; respondemos en N días laborables». Así la IA podrá decir correctamente que el precio es a consultar."
+   ]
+  },
+  {
+   "heading": "La tabla de especificaciones: separe valor, unidad y condiciones",
+   "paragraphs": [
+    "Escriba la tabla de especificaciones como tabla HTML, no como imagen ni PDF. La IA extrae los valores fila a fila, así que valor, unidad y condiciones en columnas separadas se leen con más fiabilidad que una celda que mezcla los tres."
+   ],
+   "list": [
+    "Indique siempre las unidades. En sectores con dos sistemas (mm y pulgadas, N·m y lbf·in), use el principal y añada el otro entre paréntesis",
+    "Indique las condiciones: relación de reducción para el par, carga y temperatura para la vida útil, método de medida para la precisión. Una cifra sin condiciones no se puede comparar",
+    "Separe rangos y tolerancias: «0–40 °C» (rango de funcionamiento) y «±0,01 mm» (variación) significan cosas distintas",
+    "Distinga entre valores máximo, típico y nominal. Si solo da el máximo, la IA puede citarlo como valor normal",
+    "En las tablas comparativas de serie, una fila por modelo y una columna por elemento, con cada valor escrito completo (evite «ídem» y guiones)",
+    "Ponga la fecha de revisión sobre la tabla. Cuando cambie una especificación, actualice la página, el PDF y los datos que envía a los distribuidores el mismo día"
+   ],
+   "code": "<!-- Write the spec table as an HTML table, not an image. Value, unit and conditions in separate columns -->\n<table>\n  <caption>GM-40A key specifications (revised November 2026)</caption>\n  <thead>\n    <tr><th>Item</th><th>Value</th><th>Unit</th><th>Conditions / notes</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Rated output</td><td>40</td><td>W</td><td>Continuous rating</td></tr>\n    <tr><td>Supply voltage</td><td>24</td><td>V DC</td><td>Tolerance ±10%</td></tr>\n    <tr><td>Rated torque</td><td>1.2</td><td>N·m</td><td>At 1:10 reduction ratio</td></tr>\n    <tr><td>Dimensions (W × H × D)</td><td>56 × 56 × 118</td><td>mm</td><td>Excluding shaft</td></tr>\n    <tr><td>Ambient operating temperature</td><td>0–40</td><td>°C</td><td>Non-condensing</td></tr>\n    <tr><td>Ingress protection</td><td>IP65</td><td>—</td><td>Including cable exit</td></tr>\n  </tbody>\n</table>"
+  },
+  {
+   "heading": "Normas y certificaciones: solo las que tiene, con alcance y documentos",
+   "paragraphs": [
+    "Las normas y certificaciones son la forma en que la IA decide si un producto cumple una condición, y una afirmación inexacta se repite en las respuestas tal como está escrita. En Japón, por ejemplo, la marca JIS solo puede mostrarse tras la certificación de un organismo tercero registrado ante el Gobierno ([METI: sistema de la marca JIS](https://www.meti.go.jp/policy/economy/hyojun/jismarkseido.html), en japonés). «Medido con un método de ensayo JIS» y «certificado con la marca JIS» son afirmaciones distintas, y la misma distinción se aplica a otros sistemas nacionales e internacionales."
+   ],
+   "table": {
+    "head": [
+     "Formulación",
+     "Qué significa",
+     "Qué añadir en la página"
+    ],
+    "rows": [
+     [
+      "Certificado según X",
+      "Un organismo tercero lo ha certificado",
+      "Organismo certificador, número de certificado, modelos cubiertos"
+     ],
+     [
+      "Conforme a X (autodeclarado)",
+      "Lo ha comprobado y declarado usted mismo",
+      "Si hay una declaración de conformidad disponible y cómo obtenerla"
+     ],
+     [
+      "Ensayado según X",
+      "Usa la norma como método de ensayo",
+      "Condiciones y resultados del ensayo"
+     ],
+     [
+      "Equivalente a X",
+      "Su propio juicio de equivalencia",
+      "Qué ha comparado; elimínela si puede inducir a error"
+     ]
+    ]
+   },
+   "after": [
+    "Las certificaciones cubren modelos concretos y caducan. Si solo algunos modelos de una serie están certificados, indíquelo únicamente en las páginas de esos modelos. Las certificaciones de sistemas de gestión de la empresa, como ISO 9001, no son certificaciones de producto; póngalas en su página de empresa o de calidad y evite formulaciones que hagan parecer certificado un producto."
+   ]
+  },
+  {
+   "heading": "Catálogos PDF, CAD y manuales",
+   "paragraphs": [
+    "No hace falta borrar los catálogos PDF ni las fichas técnicas: se imprimen y circulan para su aprobación. Lo importante es que los datos con los que quiere que responda la IA (especificaciones clave, normas, usos) estén también en el texto de la página de producto, no solo en el PDF. No es necesario convertir todo el PDF a HTML: lo esencial en la página y todo el detalle en el PDF es un buen reparto."
+   ],
+   "list": [
+    "Rotule los enlaces a PDF con el nombre del documento, la edición, la fecha y el número de páginas (p. ej., ficha técnica GM-40A, 3.ª edición, noviembre de 2026, PDF, 4 páginas)",
+    "Incluya el modelo y la edición en el nombre del archivo (gm-40a-spec-v3.pdf). Si sobrescribe una edición antigua en la misma URL, actualice la edición en la página el mismo día",
+    "Aunque el CAD esté tras un inicio de sesión o registro, indique en la página qué formatos existen («2D: DXF, PDF / 3D: STEP, IGES»), para que la IA pueda responder «¿hay CAD?»",
+    "Convierta a HTML al menos las partes más consultadas de los manuales y listas de repuestos (condiciones de instalación, intervalos de sustitución)",
+    "Si las dimensiones están en la imagen de un plano, escriba también las principales en el texto. La IA puede no leer cifras dentro de imágenes"
+   ],
+   "after": [
+    "Para decidir qué se queda tras un formulario, consulte [la guía de contenido tras formulario](/guide/gated-content-whitepaper-ai-search). Para saber qué hacer con el PDF antiguo después de convertirlo, consulte [la guía de PDF a HTML](/guide/agency-pdf-to-html-ai-search)."
+   ]
+  },
+  {
+   "heading": "Modelos descatalogados y sucesores: cambie la página, no la borre",
+   "paragraphs": [
+    "Los productos industriales siguen en servicio durante años, así que la gente busca modelos descatalogados. Si borra la página del modelo antiguo, la IA responderá con información desfasada de otros lugares (otros sitios, anuncios de segunda mano) o dirá que no tiene datos. Conserve la página y cambie su estado."
+   ],
+   "table": {
+    "head": [
+     "Fase",
+     "Qué cambia en la página"
+    ],
+    "rows": [
+     [
+      "Aviso de fin de vida",
+      "Arriba: «Fin de producción en marzo de 2027. Sucesor: GM-40B», con enlace al sucesor"
+     ],
+     [
+      "Tras la descatalogación",
+      "Añada «Descatalogado» al encabezado; conserve la última tabla de especificaciones y los documentos"
+     ],
+     [
+      "Periodo de soporte",
+      "Indique la fecha límite para repuestos y reparaciones (si está decidida)"
+     ],
+     [
+      "Diferencias con el sucesor",
+      "Una tabla de cotas de montaje, especificaciones eléctricas y prestaciones; indique si es sustitución directa"
+     ],
+     [
+      "La página del sucesor",
+      "Indique «Sucesor del GM-40A» y qué tener en cuenta al sustituirlo"
+     ]
+    ]
+   },
+   "after": [
+    "Redirigir (301) la página del modelo antiguo al sucesor impide que personas e IA encuentren las especificaciones antiguas. Redirija solo cuando no haya nada que conservar, por ejemplo cuando el producto simplemente cambió de nombre. El tipo Product de schema.org no tiene una propiedad para el sucesor, así que muestre esa relación en el texto y con enlaces."
+   ]
+  },
+  {
+   "heading": "Haga coincidir las cifras con distribuidores y sitios de catálogo",
+   "paragraphs": [
+    "Los productos industriales suelen tener más páginas en sitios de distribuidores, empresas comerciales y catálogos de piezas que en la web del propio fabricante. La IA también las lee y, cuando los valores no coinciden, usará uno de ellos."
+   ],
+   "list": [
+    "Mantenga los datos de producto que envía a los distribuidores (modelos, especificaciones, imágenes, URL de documentos) en una sola hoja, y envíe esa misma hoja en cada revisión",
+    "Enumere sus distribuidores en la página de producto con enlaces a sus páginas (ayuda a la IA a responder «¿dónde lo compro?»)",
+    "Cuando la página de un distribuidor muestre aún especificaciones antiguas, pida la corrección indicando la fecha de revisión",
+    "Si un modelo aún circula con un antiguo nombre de empresa o marca, mencione el nombre anterior en una línea en la página de producto"
+   ]
+  },
+  {
+   "heading": "Datos estructurados: un Product sin precio público",
+   "paragraphs": [
+    "Google indica que no se necesitan datos estructurados especiales para aparecer en las funciones de IA ([Google: las funciones de IA y tu sitio web](https://developers.google.com/search/docs/appearance/ai-features)). Los datos estructurados solo ayudan a las máquinas a leer correctamente los datos de su texto. Incluso sin precio público, puede describir un modelo y sus especificaciones con [Product](https://schema.org/Product). Que sea apto para los resultados enriquecidos de Google depende de las propias reglas de Google sobre datos estructurados de producto, que esta guía no trata. El objetivo aquí es publicar los mismos valores que su tabla de especificaciones de una forma que no se pueda malinterpretar."
+   ],
+   "list": [
+    "[mpn](https://schema.org/mpn): el Manufacturer Part Number. Use su propia referencia de modelo o de pieza",
+    "model: el identificador del modelo. schema.org recomienda dar también identificadores fuertes como mpn o GTIN",
+    "additionalProperty: un [PropertyValue](https://schema.org/PropertyValue) por especificación. Ponga el código UN/CEFACT de tres caracteres en unitCode (WTT para vatios, MMT para milímetros), o la unidad en unitText cuando no haya código estándar",
+    "[hasCertification](https://schema.org/hasCertification): certificaciones, con el organismo emisor (issuedBy) y el número de certificado (certificationIdentification). Solo las que realmente tenga",
+    "[isAccessoryOrSparePartFor](https://schema.org/isAccessoryOrSparePartFor): para repuestos y accesorios, apunte al producto principal",
+    "offers: omítalo si no publica precio. No cree una oferta sin precio"
+   ],
+   "after": [
+    "Con el tipo de sitio configurado como «B2B / SaaS», Nurevo publica su empresa como Organization y los servicios que introduzca en Ajustes (nombre, descripción de una frase, URL de la página) como nodos Service. No crea nodos Product en las páginas de producto de sitios sin WooCommerce, así que añada el Product con el filtro siguiente o con su plugin de SEO. Un Product añadido así apunta al nodo de empresa de Nurevo (@id) como fabricante, de modo que empresa y producto quedan vinculados en la misma página."
+   ],
+   "code": "// Add to your theme's functions.php or a code snippets plugin (Nurevo 0.9.2).\n// Adds a Product with no price to product pages (post type product_model).\n// Values come from custom fields (ACF or similar); publish only values that\n// also appear in the page's spec table.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_singular('product_model')) {\n        return $bundle;\n    }\n    $id = get_queried_object_id();\n    $node = array(\n        '@type'        => 'Product',\n        '@id'          => get_permalink($id) . '#product',\n        'name'         => get_the_title($id),\n        'url'          => get_permalink($id),\n        'description'  => wp_strip_all_tags(get_the_excerpt($id)),\n        'model'        => get_post_meta($id, 'model_number', true),\n        'mpn'          => get_post_meta($id, 'model_number', true),\n        'manufacturer' => array('@id' => $bundle['org_id']),\n        'brand'        => array('@id' => $bundle['org_id']),\n    );\n    // Specs: one \"item|value|UN/CEFACT unit code\" per line in spec_rows\n    $rows = array_filter(array_map('trim', explode(\"\\n\", (string) get_post_meta($id, 'spec_rows', true))));\n    foreach ($rows as $row) {\n        $parts = array_map('trim', explode('|', $row));\n        if (count($parts) < 2) {\n            continue;\n        }\n        $prop = array('@type' => 'PropertyValue', 'name' => $parts[0], 'value' => $parts[1]);\n        if (!empty($parts[2])) {\n            $prop['unitCode'] = $parts[2];\n        }\n        $node['additionalProperty'][] = $prop;\n    }\n    $bundle['extra'][] = $node;\n    return $bundle;\n});"
+  },
+  {
+   "heading": "Pasos en WordPress",
+   "list": [
+    "1. Cree un tipo de entrada para productos (p. ej., product_model), una página por modelo (sirve un plugin como Custom Post Type UI)",
+    "2. Añada campos personalizados para la referencia, las filas de especificaciones, el estado (actual, fin de vida anunciado, descatalogado), el sucesor y las URL de documentos",
+    "3. En la plantilla, muestre arriba la referencia, la descripción de una frase, la tabla de especificaciones clave, las normas, el estado y cómo comprar (genere la tabla HTML a partir de los campos personalizados)",
+    "4. Escriba un extracto de una o dos frases que diga qué es el producto y sus especificaciones clave (se usa como description en el filtro anterior y como resumen en llms.txt)",
+    "5. Añada el Product con el filtro anterior y compruebe en el código fuente de la página que los valores de application/ld+json coinciden con la tabla",
+    "6. En los ajustes de Nurevo, elija el tipo de sitio «B2B / SaaS» e introduzca sus series de productos (o categorías) como servicios con la URL de su página",
+    "7. El llms.txt de Nurevo incluye hasta 30 páginas y entradas publicadas, las modificadas más recientemente primero, y excluye los tipos de entrada personalizados. Para incluir páginas de producto, añada sus páginas de serie o modelos principales con el filtro webmcp_canary_llms_txt_lines (el mismo patrón que el filtro de [la guía de contenido tras formulario](/guide/gated-content-whitepaper-ai-search))"
+   ],
+   "after": [
+    "Incluya las preguntas habituales sobre productos (plazo de entrega habitual, pedido mínimo, fabricación a medida, periodo de soporte) en el panel por página de Nurevo como preguntas y respuestas propias de esa página, y muéstrelas con el bloque FAQ de Nurevo, para que solo las preguntas visibles se conviertan en FAQPage. Compruebe también que robots.txt no bloquea OAI-SearchBot ni PerplexityBot ([OpenAI: descripción de los rastreadores](https://developers.openai.com/api/docs/bots), [guía de robots.txt](/guide/robots-txt-ai-crawlers))."
+   ]
+  },
+  {
+   "heading": "Medición: pregunte por modelo y por condición, y lleve un registro",
+   "paragraphs": [
+    "Los ciclos de venta industriales son largos, y alguien que investigó con IA puede volver semanas después por teléfono o a través de un distribuidor. No mida solo las visitas: compare estos cuatro indicadores cada mes."
+   ],
+   "table": {
+    "head": [
+     "Indicador",
+     "Dónde",
+     "Cómo interpretarlo"
+    ],
+    "rows": [
+     [
+      "Respuestas de la IA a preguntas fijas",
+      "Haga 5–10 preguntas al mes (por modelo, por condición, sobre sucesores); registre las respuestas y las URL citadas",
+      "¿Se cita su página de producto y los valores son correctos?"
+     ],
+     [
+      "Visitas desde la IA",
+      "Referencias en GA4 (chatgpt.com, perplexity.ai y otras)",
+      "Las visitas desde la búsqueda de ChatGPT llevan utm_source=chatgpt.com ([OpenAI: preguntas frecuentes para editores](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq))"
+     ],
+     [
+      "Descargas de documentos y CAD",
+      "Eventos de GA4, su portal de CAD",
+      "Compare antes y después de mejorar las páginas de modelo"
+     ],
+     [
+      "«¿Cómo nos conoció?»",
+      "Añada «IA (ChatGPT, etc.)» como opción en su formulario de contacto",
+      "Recoge el conocimiento de marca que nunca pasó por su sitio"
+     ]
+    ]
+   },
+   "after": [
+    "Las respuestas de la IA cambian de un día para otro, así que juzgue por la tendencia de su registro, no por una sola comprobación. El plan Pro de Nurevo (desde 99 USD/mes) mide con qué frecuencia aparece en Perplexity para las preguntas que elija (ChatGPT, una vez configurado). Consulte [cómo medir la visibilidad en IA](/guide/measure-ai-visibility) para el método completo."
+   ]
+  },
+  {
+   "heading": "Lista de comprobación",
+   "list": [
+    "Cada modelo principal tiene su propia URL",
+    "Cada página de modelo empieza con una descripción de una frase y una tabla de especificaciones clave",
+    "La tabla es una tabla HTML con valor, unidad y condiciones separados",
+    "Se distinguen valores máximos, típicos y nominales, así como rangos y tolerancias",
+    "Solo figuran las normas y certificaciones que se tienen, con alcance y documentos (número de certificado, declaración)",
+    "Los enlaces a PDF y CAD indican en texto el nombre del documento, la edición, la fecha y el formato",
+    "Los modelos descatalogados conservan su página, con el sucesor y las diferencias",
+    "Los datos enviados a los distribuidores coinciden con la página",
+    "Los valores de los datos estructurados coinciden con la tabla, y no hay offers sin precio",
+    "Las respuestas de la IA a preguntas por modelo y por condición se registran cada mes"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "¿Ignorará la IA nuestros productos si no publicamos precios?",
+   "a": "No. Sin precios, la referencia, las especificaciones, los usos y las normas del texto de su página siguen sirviendo para responder qué producto se ajusta a una necesidad. Si no publica precios, indique que son bajo presupuesto, de qué dependen y en cuánto tiempo responde, para que la IA pueda decir correctamente que el precio es a consultar."
+  },
+  {
+   "q": "¿Deberíamos borrar los catálogos PDF y quedarnos solo con HTML?",
+   "a": "No hace falta. Los PDF se imprimen y se usan en revisiones internas. Ponga las especificaciones clave, las normas y los usos en el texto de la página de producto y mantenga el contenido completo en el PDF. Indique la edición y la fecha en los enlaces a PDF."
+  },
+  {
+   "q": "Tenemos cientos de referencias. ¿Necesita cada una su propia página?",
+   "a": "Al principio, no. Ponga una tabla comparativa modelo a modelo en la página de serie y cree páginas individuales para los modelos más consultados o más vendidos. En la tabla, dé a cada modelo su propia fila y escriba todos los valores, para que la IA no confunda modelos y valores."
+  },
+  {
+   "q": "¿Necesita la IA leer nuestros archivos CAD?",
+   "a": "No. Indique en la página qué formatos existen (DXF en 2D, STEP en 3D, etc.) y cómo obtenerlos, y la IA podrá responder «¿hay CAD de este producto?»."
+  },
+  {
+   "q": "¿Podemos borrar las páginas de productos descatalogados?",
+   "a": "Recomendamos conservarlas. Mucha gente busca modelos antiguos y, sin página, la IA responde con información desfasada de otros lugares. Añada la fecha de descatalogación, el sucesor, las diferencias y el periodo de soporte."
+  },
+  {
+   "q": "¿Está bien escribir «equivalente a la norma X»?",
+   "a": "Evítelo salvo que pueda decir qué comparó. La IA puede resumir «equivalente» como «conforme». Deje claro si el producto está certificado, autodeclarado conforme o ensayado con el método de la norma."
+  },
+  {
+   "q": "¿Entra Nurevo en conflicto con el plugin de SEO que ya usamos?",
+   "a": "Nurevo funciona junto a Yoast SEO, Rank Math y AIOSEO, y desde la 0.9.1 también con SEO SIMPLE PACK y VK All in One Expansion Unit, sin duplicar datos estructurados. Si añade su propio Product, revise application/ld+json en el código fuente de la página para asegurarse de que solo se publica un Product."
+  }
+ ],
+ "relatedHeading": "Guías relacionadas",
+ "cta": {
+  "heading": "Compruebe si la IA puede leer sus páginas de producto",
+  "body": "La comprobación gratuita no requiere registro. Introduzca una URL para ver el estado de sus datos estructurados, su llms.txt y el acceso de los rastreadores de IA. En WordPress, el plugin gratuito convierte los datos de su empresa, sus servicios y sus preguntas frecuentes en datos estructurados y publica llms.txt.",
+  "label": "Compruebe gratis su preparación para la IA",
+  "href": "/check",
+  "secondary": {
+   "label": "Pruebe el plugin gratuito para WordPress",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT es una marca de OpenAI, Perplexity de Perplexity AI, y Google y Google Search de Google LLC. WordPress es una marca de la WordPress Foundation. Los demás nombres de empresas se usan solo para describir lo que dicen sus artículos. Nurevo no está afiliado a estas empresas u organizaciones ni respaldado por ellas. Todas las referencias y valores técnicos de esta guía son ejemplos."
+}

@@ -1,0 +1,378 @@
+{
+ "title": "Productspecificaties van fabrikanten voor AI-zoeken | Nurevo",
+ "description": "AI zoekt producten op voorwaarden, zoals een 24V-tandwielmotor smaller dan 60 mm met IP65. Geef elk model een pagina met specificatietabel, normen, CAD en status.",
+ "h1": "Productpagina's van fabrikanten en AI-zoeken: typenummers, specificaties, normen en uitfasering correct laten lezen",
+ "lead": "Of de producten van een fabrikant in AI-antwoorden verschijnen, hangt grotendeels af van één ding: heeft elk model een eigen pagina met de specificaties als teksttabel, met eenheden en voorwaarden? ChatGPT en Perplexity beantwoorden vragen met voorwaarden, zoals \"een 24V-tandwielmotor smaller dan 60 mm met IP65\", op basis van tekst die ze kunnen lezen. Een product waarvan de specificaties alleen in een catalogus-pdf of in een afbeelding van een tabel staan, wordt dus nooit een kandidaat. Deze gids behandelt welke feiten op elke modelpagina horen, hoe u de specificatietabel en normen schrijft, wat u doet met catalogus-pdf's en CAD, hoe u omgaat met uitgefaseerde modellen en opvolgers, welke gestructureerde gegevens passen bij producten zonder openbare prijs, en de stappen in WordPress. AI-antwoorden veranderen van dag tot dag, dus niets garandeert een vermelding. Maar u kunt de meest elementaire reden wegnemen waarom u nooit wordt geciteerd: AI kan uw specificaties simpelweg niet lezen.",
+ "intro": [
+  "Geschreven op 6 december 2026 (JST). De typen en eigenschappen van schema.org zijn op 6 december 2026 gecontroleerd in [schema-dts 2.1.0](https://www.npmjs.com/package/schema-dts), en het Japanse JIS-keurmerksysteem op de pagina van het Japanse ministerie van Economie, Handel en Industrie (METI, bijgewerkt op 4 maart 2026). Alle typenummers (zoals GM-40A) en specificatiewaarden in deze gids zijn voorbeelden.",
+  "Deze gids is bedoeld voor makers van onderdelen, machines en materialen die de productpagina's op hun eigen website willen verbeteren. Voor kleur- en maatvarianten in een webwinkel, zie [de gids over productvarianten](/guide/ec-product-variants-specs-ai-search). Voor wat u vóór een aanvraagformulier publiceert, zie [de gids over afgeschermde content](/guide/gated-content-whitepaper-ai-search). Voor het omzetten van bestaande pdf's, zie [de gids van pdf naar HTML](/guide/agency-pdf-to-html-ai-search)."
+ ],
+ "sections": [
+  {
+   "heading": "Vragen uit de maakindustrie komen met voorwaarden",
+   "paragraphs": [
+    "Engineers en inkopers vragen AI zelden \"Wat is een goede motor?\". Ze vragen met afmetingen, spanning, omgeving en normen erbij. Zoeken is al lang een belangrijke manier om leveranciers te vinden: MONOist meldt een Japans onderzoek van Technoport uit mei 2024 waarin 54,1% van de respondenten zoekmachines gebruikte om toeleveranciers te vinden ([MONOist](https://monoist.itmedia.co.jp/mn/articles/2506/12/news004_2.html), Japans). Wanneer dat onderzoek naar AI verschuift, gaan de voorwaarden rechtstreeks in de vraag, en het antwoord heeft feiten nodig die laten zien of een product eraan voldoet."
+   ],
+   "table": {
+    "head": [
+     "Voorbeeldvraag",
+     "Feiten die het antwoord nodig heeft",
+     "Wat vaak ontbreekt"
+    ],
+    "rows": [
+     [
+      "\"Een 24V-tandwielmotor smaller dan 60 mm met IP65?\"",
+      "Voedingsspanning, afmetingen en IP-klasse als getallen",
+      "Afmetingen alleen in een pdf-tekening"
+     ],
+     [
+      "\"Wat is de opvolger van de GM-30?\"",
+      "Wanneer hij is uitgefaseerd, het opvolgende model, de verschillen",
+      "De pagina van het oude model is verwijderd"
+     ],
+     [
+      "\"Is dit onderdeel RoHS-conform?\"",
+      "De reikwijdte van de conformiteit en het document dat die bewijst",
+      "Alleen \"milieuvriendelijk\""
+     ],
+     [
+      "\"Vervangende riem voor model X?\"",
+      "De lijst met compatibele hoofdapparaten",
+      "De compatibiliteitstabel is een afbeelding"
+     ],
+     [
+      "\"Een sensor die werkt bij −20 °C?\"",
+      "Het bedrijfstemperatuurbereik en de voorwaarden",
+      "Alleen \"geschikt voor koude klimaten\""
+     ],
+     [
+      "\"Is er CAD voor dit product?\"",
+      "Bestandsformaten en hoe u ze krijgt",
+      "Geen woord over wat er achter de login staat"
+     ]
+    ]
+   },
+   "after": [
+    "Elk van deze antwoorden is \"ja of nee\" plus \"welk model\". AI bouwt antwoorden op uit pagina's waar getallen en typenummers als tekst staan. Feiten die tegen voorwaarden kunnen worden getoetst, horen dus vóór wervende tekst over waarom het product geweldig is."
+   ]
+  },
+  {
+   "heading": "Wat de best scorende artikelen weglaten",
+   "paragraphs": [
+    "Voordat we dit schreven, kozen we 13 best scorende artikelen in het Engels en Japans voor zoekopdrachten als \"manufacturer product page AI search\", \"industrial spec sheet GEO\" en hun Japanse equivalenten, en lazen er 10 (drie stuurden door naar andere sites of hadden geen inhoud). [Het artikel van eSEOspace](https://eseospace.com/blog/geo-for-manufacturers/) is in het Engels het grondigst over pdf's, identificatoren en herkomstclaims, met primaire bronnen; [New Perspective](https://www.npws.net/blog/ai-search-manufacturing) noemt tien paginatypen om te herschrijven; [Weidert](https://www.weidert.com/blog/aeo-website-optimization) biedt een nuttige test met de leesmodus. In het Japans behandelt [Uravation](https://uravation.com/llmo/seizogyo-btob-llmo-taisaku/) pdf versus HTML goed en laat [Surmado](https://www.surmado.com/ja/blog/industry-b2b-industrial) een paginaopbouw zien die met de specificaties begint. De gemeenschappelijke hiaten waren:"
+   ],
+   "list": [
+    "\"Voeg een specificatietabel toe\" zonder voorbeelden van hoe u eenheden, testcondities, toleranties en bereiken noteert",
+    "Geen JSON-LD-voorbeeld voor een product zonder openbare prijs; de meeste noemen alleen namen van eigenschappen",
+    "Weinig over de formulering van normclaims (gecertificeerd, conform, getest volgens) of over het niet markeren van certificeringen die u niet hebt",
+    "Uitgefaseerde modellen en opvolgers krijgen één regel in een lijst met fouten, of helemaal niets",
+    "Geen WordPress-stappen voor modelpagina's, of voor het uitvoeren van specificaties uit aangepaste velden als gestructureerde gegevens",
+    "Veel cijfers zijn leveranciersdata of zonder bron (het onderzoek in [het artikel van OneIMS](https://oneims.com/blog/why-industrial-product-pages-stay-invisible-to-ai-and-5-fixes-you-can-make-this-week) is eigen onderzoek), en er is geen manier om zelf te meten"
+   ]
+  },
+  {
+   "heading": "Eén pagina per model: acht feiten die vooraan staan",
+   "paragraphs": [
+    "Als een seriepagina tien modellen samen toont, kan AI bij een vraag over \"GM-40A\" een waarde aan het verkeerde model koppelen. Geef elk hoofdmodel een eigen URL en link ernaar vanaf de seriepagina. Voor onderdelen met honderden varianten zet u een vergelijkingstabel per model op de seriepagina en maakt u eerst afzonderlijke pagina's voor de modellen waarnaar het meest wordt gevraagd."
+   ],
+   "table": {
+    "head": [
+     "Onderdeel",
+     "Voorbeeld",
+     "Veelgemaakte fout"
+    ],
+    "rows": [
+     [
+      "Typenummer en naam",
+      "Compacte tandwielmotor GM-40A (met link naar uitleg over de typecodes)",
+      "De kop zegt alleen \"Krachtige motor\""
+     ],
+     [
+      "Beschrijving in één zin",
+      "Een compacte tandwielmotor van 24 V DC en 40 W voor transportbandaandrijvingen",
+      "Alleen bijvoeglijke naamwoorden als \"toonaangevend\""
+     ],
+     [
+      "Belangrijkste specificaties (5–8 items)",
+      "Vermogen, spanning, koppel, afmetingen, massa, bedrijfstemperatuur, IP-klasse",
+      "Alle specificaties alleen in een pdf"
+     ],
+     [
+      "Toepassingen, en waar niet te gebruiken",
+      "Voor transportbanden binnen; niet voor direct contact met voedsel",
+      "Alleen toepassingsfoto's"
+     ],
+     [
+      "Normen en certificeringen",
+      "CE-markering (eigen verklaring), RoHS-conform (verklaring beschikbaar)",
+      "Alleen logo-afbeeldingen"
+     ],
+     [
+      "Introductie en status",
+      "Geïntroduceerd in april 2024, actueel model",
+      "De pagina verandert niet bij uitfasering"
+     ],
+     [
+      "Hoe te kopen",
+      "Direct of via distributeurs, gangbare levertijd, minimale bestelhoeveelheid (indien vastgesteld)",
+      "Alleen \"Neem contact op\""
+     ],
+     [
+      "Documenten",
+      "Specificatieblad als pdf, 2D/3D-CAD (STEP, DXF), handleiding, met editie en datum",
+      "Geen woord over welke formaten er zijn"
+     ]
+    ]
+   },
+   "after": [
+    "U hoeft geen prijzen te publiceren. Doet u dat niet, leg dan uit hoe de prijs tot stand komt en waar men kan vragen: \"Prijs op offerte; afhankelijk van aantal en opties; we antwoorden binnen N werkdagen.\" Dan kan AI correct zeggen dat de prijs op aanvraag is."
+   ]
+  },
+  {
+   "heading": "De specificatietabel schrijven: waarde, eenheid en voorwaarden gescheiden",
+   "paragraphs": [
+    "Schrijf de specificatietabel als HTML-tabel, niet als afbeelding of pdf. AI haalt waarden uit tabelrijen, dus waarde, eenheid en voorwaarden in aparte kolommen worden betrouwbaarder gelezen dan één cel met alle drie."
+   ],
+   "list": [
+    "Vermeld altijd eenheden. In sectoren met twee eenhedenstelsels (mm en inch, N·m en lbf·in) gebruikt u uw hoofdstelsel en zet u het andere tussen haakjes",
+    "Noem de voorwaarden: de overbrengingsverhouding bij koppel, belasting en temperatuur bij levensduur, de meetmethode bij nauwkeurigheid. Een getal zonder voorwaarden is niet te vergelijken",
+    "Houd bereiken en toleranties uit elkaar: \"0–40 °C\" (werkbereik) en \"±0,01 mm\" (afwijking) betekenen iets anders",
+    "Onderscheid maximale, typische en nominale waarden. Als u alleen het maximum geeft, kan AI dat als normale waarde noemen",
+    "Gebruik in vergelijkingstabellen van een serie een rij per model en een kolom per kenmerk, en schrijf elke waarde voluit (vermijd \"idem\" en streepjes)",
+    "Zet de revisiedatum boven de tabel. Wijzigt een specificatie, werk dan de pagina, de pdf en de gegevens voor distributeurs op dezelfde dag bij"
+   ],
+   "code": "<!-- Schrijf de specificatietabel als HTML-tabel, niet als afbeelding. Waarde, eenheid en voorwaarden in aparte kolommen -->\n<table>\n  <caption>GM-40A belangrijkste specificaties (herzien november 2026)</caption>\n  <thead>\n    <tr><th>Kenmerk</th><th>Waarde</th><th>Eenheid</th><th>Voorwaarden / opmerkingen</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Nominaal vermogen</td><td>40</td><td>W</td><td>Continu bedrijf</td></tr>\n    <tr><td>Voedingsspanning</td><td>24</td><td>V DC</td><td>Tolerantie ±10%</td></tr>\n    <tr><td>Nominaal koppel</td><td>1.2</td><td>N·m</td><td>Bij overbrenging 1:10</td></tr>\n    <tr><td>Afmetingen (B × H × D)</td><td>56 × 56 × 118</td><td>mm</td><td>Zonder as</td></tr>\n    <tr><td>Omgevingstemperatuur in bedrijf</td><td>0–40</td><td>°C</td><td>Niet-condenserend</td></tr>\n    <tr><td>Beschermingsgraad</td><td>IP65</td><td>—</td><td>Inclusief kabeluitgang</td></tr>\n  </tbody>\n</table>"
+  },
+  {
+   "heading": "Normen en certificeringen: alleen wat u hebt, met reikwijdte en documenten",
+   "paragraphs": [
+    "Normen en certificeringen zijn voor AI de manier om te bepalen of een product aan een voorwaarde voldoet, en een onjuiste claim wordt in antwoorden precies zo herhaald als hij er staat. In Japan mag het JIS-keurmerk bijvoorbeeld pas worden gebruikt na certificering door een bij de overheid geregistreerde onafhankelijke instelling ([METI: JIS-keurmerksysteem](https://www.meti.go.jp/policy/economy/hyojun/jismarkseido.html), Japans). \"Gemeten met een JIS-testmethode\" en \"gecertificeerd met JIS-keurmerk\" zijn verschillende claims, en hetzelfde onderscheid geldt voor andere nationale en internationale systemen."
+   ],
+   "table": {
+    "head": [
+     "Formulering",
+     "Wat het betekent",
+     "Wat u op de pagina toevoegt"
+    ],
+    "rows": [
+     [
+      "Gecertificeerd volgens X",
+      "Een onafhankelijke instelling heeft het gecertificeerd",
+      "Certificerende instelling, certificaatnummer, betrokken modellen"
+     ],
+     [
+      "Conform X (eigen verklaring)",
+      "U hebt het zelf gecontroleerd en verklaard",
+      "Of een conformiteitsverklaring beschikbaar is en hoe u die krijgt"
+     ],
+     [
+      "Getest volgens X",
+      "U gebruikt de norm als testmethode",
+      "Testcondities en resultaten"
+     ],
+     [
+      "Gelijkwaardig aan X",
+      "Uw eigen oordeel over gelijkwaardigheid",
+      "Wat u hebt vergeleken; schrappen als het kan misleiden"
+     ]
+    ]
+   },
+   "after": [
+    "Certificeringen gelden voor specifieke modellen en verlopen. Zijn slechts enkele modellen in een serie gecertificeerd, vermeld het dan alleen op die modelpagina's. Certificeringen van managementsystemen op bedrijfsniveau, zoals ISO 9001, zijn geen productcertificeringen; zet ze op uw bedrijfs- of kwaliteitspagina en vermijd formuleringen die een product gecertificeerd laten lijken."
+   ]
+  },
+  {
+   "heading": "Catalogus-pdf's, CAD en handleidingen",
+   "paragraphs": [
+    "U hoeft catalogus-pdf's of specificatiebladen niet te verwijderen; ze worden geprint en doorgegeven voor goedkeuring. Waar het om gaat, is dat de feiten waarmee AI moet antwoorden (belangrijkste specificaties, normen, toepassingen) ook in de tekst van de productpagina staan, niet alleen in de pdf. U hoeft niet de hele pdf om te zetten naar HTML: de belangrijkste punten op de pagina, alles in de pdf, is een prima verdeling."
+   ],
+   "list": [
+    "Label pdf-links met documentnaam, editie, datum en aantal pagina's (bijv. specificatieblad GM-40A, 3e editie, november 2026, pdf, 4 pagina's)",
+    "Zet model en editie in de bestandsnaam (gm-40a-spec-v3.pdf). Overschrijft u een oude editie op dezelfde URL, werk dan de editie op de pagina op dezelfde dag bij",
+    "Ook als CAD achter een login of registratie zit, vermeld op de pagina welke formaten er zijn (\"2D: DXF, PDF / 3D: STEP, IGES\"), zodat AI \"is er CAD?\" kan beantwoorden",
+    "Zet ten minste de meest gevraagde delen van handleidingen en onderdelenlijsten (installatievoorwaarden, vervangingsintervallen) om naar HTML",
+    "Staan afmetingen in een afbeelding van een tekening, schrijf de belangrijkste dan ook in de tekst. AI leest getallen in afbeeldingen mogelijk niet"
+   ],
+   "after": [
+    "Voor de keuze wat achter een formulier blijft, zie [de gids over afgeschermde content](/guide/gated-content-whitepaper-ai-search). Voor wat u met de oude pdf doet na het omzetten, zie [de gids van pdf naar HTML](/guide/agency-pdf-to-html-ai-search)."
+   ]
+  },
+  {
+   "heading": "Uitgefaseerde modellen en opvolgers: pas de pagina aan, verwijder haar niet",
+   "paragraphs": [
+    "Industriële producten blijven jarenlang in gebruik, dus mensen zoeken naar uitgefaseerde modellen. Verwijdert u de pagina van het oude model, dan antwoordt AI met verouderde informatie van elders (andere sites, tweedehandsaanbiedingen) of zegt ze niets te hebben. Houd de pagina en wijzig de status."
+   ],
+   "table": {
+    "head": [
+     "Fase",
+     "Wat er op de pagina verandert"
+    ],
+    "rows": [
+     [
+      "Aankondiging van uitfasering",
+      "Bovenaan: \"Productie stopt in maart 2027. Opvolger: GM-40B\", met een link naar de opvolger"
+     ],
+     [
+      "Na de uitfasering",
+      "\"Uitgefaseerd\" toevoegen aan de kop; de laatste specificatietabel en documenten blijven staan"
+     ],
+     [
+      "Ondersteuningsperiode",
+      "De laatste datum voor reserveonderdelen en reparaties vermelden (indien vastgesteld)"
+     ],
+     [
+      "Verschillen met de opvolger",
+      "Een tabel met montagematen, elektrische specificaties en prestaties; vermelden of het een directe vervanger is"
+     ],
+     [
+      "De pagina van de opvolger",
+      "\"Opvolger van GM-40A\" vermelden en aangeven waarop te letten bij vervanging"
+     ]
+    ]
+   },
+   "after": [
+    "Een doorverwijzing (301) van de pagina van het oude model naar de opvolger zorgt ervoor dat mensen en AI de oude specificaties niet meer vinden. Verwijs alleen door als er niets te bewaren valt, bijvoorbeeld als het product alleen een nieuwe naam kreeg. Product van schema.org heeft geen eigenschap voor een opvolger, dus toon die relatie in de tekst en met links."
+   ]
+  },
+  {
+   "heading": "Stem de cijfers af met distributeurs en catalogussites",
+   "paragraphs": [
+    "Industriële producten hebben vaak meer pagina's op sites van distributeurs, handelshuizen en onderdelencatalogi dan op de site van de fabrikant zelf. AI leest die ook, en waar waarden verschillen, gebruikt ze er één van."
+   ],
+   "list": [
+    "Houd de productgegevens voor distributeurs (modellen, specificaties, afbeeldingen, document-URL's) bij in één sheet en stuur bij elke revisie dezelfde sheet",
+    "Noem uw distributeurs op de productpagina met links naar hun pagina's (dat helpt AI bij \"waar kan ik het kopen?\")",
+    "Toont een distributeurspagina nog oude specificaties, vraag dan om een correctie en geef de revisiedatum door",
+    "Circuleert een model nog onder een vroegere bedrijfs- of merknaam, vermeld de oude naam dan in één regel op de productpagina"
+   ]
+  },
+  {
+   "heading": "Gestructureerde gegevens: een Product zonder openbare prijs",
+   "paragraphs": [
+    "Google zegt dat er geen speciale gestructureerde gegevens nodig zijn om in AI-functies te verschijnen ([Google: AI-functies en uw website](https://developers.google.com/search/docs/appearance/ai-features)). Gestructureerde gegevens helpen machines alleen om de feiten in uw tekst correct te lezen. Ook zonder openbare prijs kunt u een model en zijn specificaties beschrijven met [Product](https://schema.org/Product). Of het in aanmerking komt voor rich results van Google, hangt af van Googles eigen regels voor gestructureerde productgegevens, die deze gids niet behandelt. Het doel hier is dezelfde waarden als in uw specificatietabel te publiceren in een vorm die niet verkeerd kan worden gelezen."
+   ],
+   "list": [
+    "[mpn](https://schema.org/mpn): het onderdeelnummer van de fabrikant (Manufacturer Part Number). Gebruik uw eigen type- of onderdeelnummer",
+    "model: de modelaanduiding. schema.org raadt aan daarnaast sterke identificatoren te geven, zoals mpn of GTIN",
+    "additionalProperty: één [PropertyValue](https://schema.org/PropertyValue) per specificatie. Zet de UN/CEFACT-code van drie tekens in unitCode (WTT voor watt, MMT voor millimeter), of de eenheid in unitText als er geen standaardcode is",
+    "[hasCertification](https://schema.org/hasCertification): certificeringen, met de uitgevende instelling (issuedBy) en het certificaatnummer (certificationIdentification). Alleen certificeringen die u echt hebt",
+    "[isAccessoryOrSparePartFor](https://schema.org/isAccessoryOrSparePartFor): verwijs bij reserveonderdelen en accessoires naar het hoofdproduct",
+    "offers: laat weg als u geen prijs publiceert. Maak geen aanbieding zonder prijs"
+   ],
+   "after": [
+    "Met het sitetype ingesteld op \"B2B / SaaS\" publiceert Nurevo uw bedrijf als Organization en de diensten die u in de instellingen invoert (naam, beschrijving in één zin, pagina-URL) als Service-nodes. Op productpagina's van sites zonder WooCommerce maakt het geen Product-nodes aan, dus voeg het Product toe met het filter hieronder of met uw SEO-plugin. Een op deze manier toegevoegd Product verwijst als fabrikant naar de bedrijfsnode (@id) van Nurevo, zodat bedrijf en product op dezelfde pagina aan elkaar gekoppeld zijn."
+   ],
+   "code": "// Add to your theme's functions.php or a code snippets plugin (Nurevo 0.9.2).\n// Adds a Product with no price to product pages (post type product_model).\n// Values come from custom fields (ACF or similar); publish only values that\n// also appear in the page's spec table.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_singular('product_model')) {\n        return $bundle;\n    }\n    $id = get_queried_object_id();\n    $node = array(\n        '@type'        => 'Product',\n        '@id'          => get_permalink($id) . '#product',\n        'name'         => get_the_title($id),\n        'url'          => get_permalink($id),\n        'description'  => wp_strip_all_tags(get_the_excerpt($id)),\n        'model'        => get_post_meta($id, 'model_number', true),\n        'mpn'          => get_post_meta($id, 'model_number', true),\n        'manufacturer' => array('@id' => $bundle['org_id']),\n        'brand'        => array('@id' => $bundle['org_id']),\n    );\n    // Specs: one \"item|value|UN/CEFACT unit code\" per line in spec_rows\n    $rows = array_filter(array_map('trim', explode(\"\\n\", (string) get_post_meta($id, 'spec_rows', true))));\n    foreach ($rows as $row) {\n        $parts = array_map('trim', explode('|', $row));\n        if (count($parts) < 2) {\n            continue;\n        }\n        $prop = array('@type' => 'PropertyValue', 'name' => $parts[0], 'value' => $parts[1]);\n        if (!empty($parts[2])) {\n            $prop['unitCode'] = $parts[2];\n        }\n        $node['additionalProperty'][] = $prop;\n    }\n    $bundle['extra'][] = $node;\n    return $bundle;\n});"
+  },
+  {
+   "heading": "Stappen in WordPress",
+   "list": [
+    "1. Maak een berichttype voor producten (bijv. product_model), één pagina per model (een plugin als Custom Post Type UI volstaat)",
+    "2. Geef het aangepaste velden voor typenummer, specificatieregels, status (actueel, uitfasering aangekondigd, uitgefaseerd), opvolger en document-URL's",
+    "3. Toon in de template bovenaan het typenummer, de beschrijving in één zin, de tabel met belangrijkste specificaties, normen, status en hoe te kopen (genereer de specificatietabel uit de aangepaste velden als HTML-tabel)",
+    "4. Schrijf een samenvatting van één of twee zinnen over wat het product is en de belangrijkste specificaties (gebruikt als description in het filter hierboven en als samenvatting in llms.txt)",
+    "5. Voeg het Product toe met het filter hierboven en controleer in de paginabron of de waarden in application/ld+json overeenkomen met de tabel",
+    "6. Stel in de instellingen van Nurevo het sitetype in op \"B2B / SaaS\" en voer uw productseries (of categorieën) in als diensten met hun pagina-URL's",
+    "7. De llms.txt van Nurevo toont maximaal 30 gepubliceerde pagina's en berichten, de laatst gewijzigde eerst, en laat aangepaste berichttypen weg. Om productpagina's op te nemen, voegt u seriepagina's of hoofdmodellen toe met het filter webmcp_canary_llms_txt_lines (volgens hetzelfde patroon als het filter in [de gids over afgeschermde content](/guide/gated-content-whitepaper-ai-search))"
+   ],
+   "after": [
+    "Zet veelgestelde productvragen (gangbare levertijd, minimale bestelhoeveelheid, maatwerk, ondersteuningsperiode) in het paginapaneel van Nurevo als eigen vragen en antwoorden van die pagina en toon ze met het FAQ-blok van Nurevo, zodat alleen zichtbare vragen FAQPage worden. Controleer ook of robots.txt OAI-SearchBot en PerplexityBot niet blokkeert ([OpenAI: overzicht van crawlers](https://developers.openai.com/api/docs/bots), [gids over robots.txt](/guide/robots-txt-ai-crawlers))."
+   ]
+  },
+  {
+   "heading": "Meten: vraag per model en per voorwaarde, en houd een logboek bij",
+   "paragraphs": [
+    "Verkoopcycli in de industrie zijn lang, en iemand die met AI onderzoek deed, komt misschien weken later terug via de telefoon of een distributeur. Volg meer dan bezoeken; zet deze vier elke maand naast elkaar."
+   ],
+   "table": {
+    "head": [
+     "Meetwaarde",
+     "Waar",
+     "Hoe te lezen"
+    ],
+    "rows": [
+     [
+      "AI-antwoorden op vaste vragen",
+      "Stel maandelijks 5–10 vragen (per model, per voorwaarde, over opvolgers); log antwoorden en geciteerde URL's",
+      "Wordt uw productpagina geciteerd, en kloppen de waarden?"
+     ],
+     [
+      "Bezoeken vanuit AI",
+      "Verwijzers in GA4 (chatgpt.com, perplexity.ai en andere)",
+      "Bezoeken vanuit ChatGPT search hebben utm_source=chatgpt.com ([OpenAI: FAQ voor uitgevers](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq))"
+     ],
+     [
+      "Downloads van documenten en CAD",
+      "Gebeurtenissen in GA4, uw CAD-portaal",
+      "Vergelijk vóór en na het verbeteren van de modelpagina's"
+     ],
+     [
+      "\"Hoe hebt u ons gevonden?\"",
+      "Voeg \"AI (ChatGPT enz.)\" toe als optie in uw aanvraagformulier",
+      "Vangt bekendheid op die nooit via uw site liep"
+     ]
+    ]
+   },
+   "after": [
+    "AI-antwoorden veranderen van dag tot dag, dus beoordeel de trend in uw logboek, niet één enkele controle. Het Pro-abonnement van Nurevo (vanaf 99 USD/maand) meet hoe vaak u in Perplexity verschijnt bij de vragen die u kiest (ChatGPT zodra ingesteld). Zie [AI-zichtbaarheid meten](/guide/measure-ai-visibility) voor de volledige methode."
+   ]
+  },
+  {
+   "heading": "Checklist",
+   "list": [
+    "Elk hoofdmodel heeft een eigen URL",
+    "Elke modelpagina begint met een beschrijving in één zin en een tabel met de belangrijkste specificaties",
+    "De specificatietabel is een HTML-tabel met waarde, eenheid en voorwaarden gescheiden",
+    "Maximale, typische en nominale waarden, en bereiken en toleranties, zijn uit elkaar gehouden",
+    "Alleen normen en certificeringen die u hebt staan erop, met reikwijdte en documenten (certificaatnummer, verklaring)",
+    "Pdf- en CAD-links vermelden documentnaam, editie, datum en formaat in tekst",
+    "Uitgefaseerde modellen behouden hun pagina's, met opvolger en verschillen",
+    "De gegevens voor distributeurs komen overeen met de pagina",
+    "De waarden in de gestructureerde gegevens komen overeen met de specificatietabel, en er zijn geen offers zonder prijs",
+    "AI-antwoorden op vragen per model en per voorwaarde worden maandelijks gelogd"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Negeert AI onze producten als we geen prijzen publiceren?",
+   "a": "Nee. Ook zonder prijzen zijn het typenummer, de specificaties, toepassingen en normen in uw paginatekst materiaal voor antwoorden over welk product bij een behoefte past. Publiceert u geen prijzen, vermeld dan dat prijzen op offerte zijn, waarvan ze afhangen en hoe snel u antwoordt, zodat AI correct kan zeggen dat de prijs op aanvraag is."
+  },
+  {
+   "q": "Moeten we catalogus-pdf's verwijderen en alleen HTML houden?",
+   "a": "Dat is niet nodig. Pdf's worden geprint en gebruikt bij interne beoordelingen. Zet de belangrijkste specificaties, normen en toepassingen in de tekst van de productpagina en houd de volledige inhoud in de pdf. Label pdf-links met editie en datum."
+  },
+  {
+   "q": "We hebben honderden onderdeelnummers. Heeft elk een eigen pagina nodig?",
+   "a": "In het begin niet. Zet een vergelijkingstabel per model op de seriepagina en maak afzonderlijke pagina's voor de modellen waarnaar het meest wordt gevraagd of die het meest worden gekocht. Geef in de tabel elk model een eigen rij en schrijf elke waarde voluit, zodat AI modellen en waarden niet door elkaar haalt."
+  },
+  {
+   "q": "Moet AI onze CAD-bestanden kunnen lezen?",
+   "a": "Nee. Vermeld op de pagina welke formaten er zijn (2D DXF, 3D STEP enzovoort) en hoe u ze krijgt, dan kan AI \"is er CAD voor dit product?\" beantwoorden."
+  },
+  {
+   "q": "Mogen we pagina's van uitgefaseerde producten verwijderen?",
+   "a": "We raden aan ze te houden. Veel mensen zoeken naar oude modellen, en zonder pagina antwoordt AI met verouderde informatie van elders. Voeg de datum van uitfasering, de opvolger, de verschillen en de ondersteuningsperiode toe."
+  },
+  {
+   "q": "Is \"gelijkwaardig aan norm X\" een goede formulering?",
+   "a": "Vermijd het, tenzij u kunt zeggen wat u hebt vergeleken. AI kan \"gelijkwaardig\" samenvatten als \"conform\". Maak duidelijk of het product gecertificeerd is, met een eigen verklaring conform is, of getest is volgens de methode van de norm."
+  },
+  {
+   "q": "Botst Nurevo met de SEO-plugin die we al gebruiken?",
+   "a": "Nurevo werkt samen met Yoast SEO, Rank Math en AIOSEO, en sinds 0.9.1 ook met SEO SIMPLE PACK en VK All in One Expansion Unit, zonder gestructureerde gegevens dubbel uit te voeren. Voegt u een eigen Product toe, controleer dan application/ld+json in de paginabron zodat er maar één Product wordt gepubliceerd."
+  }
+ ],
+ "relatedHeading": "Gerelateerde gidsen",
+ "cta": {
+  "heading": "Controleer of AI uw productpagina's kan lezen",
+  "body": "De gratis controle vraagt geen registratie. Voer een URL in en zie de stand van uw gestructureerde gegevens, llms.txt en toegang voor AI-crawlers. Op WordPress zet de gratis plugin uw bedrijfsgegevens, diensten en FAQ om in gestructureerde gegevens en publiceert hij llms.txt.",
+  "label": "Controleer gratis uw AI-gereedheid",
+  "href": "/check",
+  "secondary": {
+   "label": "Probeer de gratis WordPress-plugin",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT is een handelsmerk van OpenAI, Perplexity van Perplexity AI, en Google en Google Search van Google LLC. WordPress is een handelsmerk van de WordPress Foundation. Andere bedrijfsnamen worden alleen gebruikt om te beschrijven wat hun artikelen zeggen. Nurevo is niet verbonden aan of goedgekeurd door deze bedrijven of organisaties. Alle typenummers en specificatiewaarden in deze gids zijn voorbeelden."
+}

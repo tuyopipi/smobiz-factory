@@ -1,0 +1,378 @@
+{
+ "title": "Strani s specifikacijami proizvajalcev za iskanje z UI | Nurevo",
+ "description": "UI išče izdelke po pogojih, npr. gonilni motor 24 V, ožji od 60 mm, z IP65. Vsakemu modelu dajte stran s tabelo, standardi, CAD-om in statusom.",
+ "h1": "Strani izdelkov proizvajalca in iskanje z UI: kako doseči, da se modeli, specifikacije, standardi in ukinitev proizvodnje pravilno preberejo",
+ "lead": "Ali se izdelki proizvajalca pojavijo v odgovorih UI, je v veliki meri odvisno od enega: ali ima vsak model stran, na kateri so specifikacije zapisane kot besedilna tabela z enotami in pogoji? ChatGPT in Perplexity odgovarjata na vprašanja s pogoji, kot je „gonilni motor 24 V, ožji od 60 mm, z IP65“, na podlagi besedila, ki ga lahko prebereta, zato izdelek, katerega specifikacije so le v PDF katalogu ali na sliki tabele, nikoli ne postane kandidat. Ta vodnik pojasnjuje, katera dejstva postaviti na stran vsakega modela, kako napisati tabelo specifikacij in standarde, PDF kataloge in CAD, ukinjene modele in njihove naslednike, strukturirane podatke za izdelke brez javne cene ter korake v WordPressu. Odgovori UI se spreminjajo iz dneva v dan, zato nič ne zagotavlja navedbe, lahko pa odpravite najosnovnejši razlog, zakaj vas nikoli ne navedejo: UI vaših specifikacij preprosto ne more prebrati.",
+ "intro": [
+  "Napisano 6. decembra 2026 (JST). Tipi in lastnosti schema.org so bili preverjeni v [schema-dts 2.1.0](https://www.npmjs.com/package/schema-dts), japonski sistem oznake JIS pa na strani japonskega Ministrstva za gospodarstvo, trgovino in industrijo (posodobljeno 4. marca 2026), oboje 6. decembra 2026. Vse oznake modelov (npr. GM-40A) in vrednosti specifikacij v tem vodniku so primeri.",
+  "Vodnik je namenjen proizvajalcem delov, strojev in materialov, ki želijo urediti strani izdelkov na lastni spletni strani. Za barvne in velikostne različice v spletni trgovini si oglejte [vodnik o različicah izdelkov](/guide/ec-product-variants-specs-ai-search). Kaj objaviti pred obrazcem za povpraševanje, pojasnjuje [vodnik o vsebini za obrazcem](/guide/gated-content-whitepaper-ai-search). Za pretvorbo obstoječih PDF-jev si oglejte [vodnik iz PDF v HTML](/guide/agency-pdf-to-html-ai-search)."
+ ],
+ "sections": [
+  {
+   "heading": "Vprašanja v proizvodnji prihajajo s pogoji",
+   "paragraphs": [
+    "Inženirji in nabavniki UI redko vprašajo „Kateri motor je dober?“. Sprašujejo z merami, napetostjo, okoljem in standardi. Iskanje je že dolgo eden glavnih načinov iskanja dobaviteljev: MONOist navaja anketo podjetja Technoport na Japonskem iz maja 2024, v kateri je 54,1 % vprašanih za iskanje zunanjih izvajalcev uporabljalo iskalnike ([MONOist](https://monoist.itmedia.co.jp/mn/articles/2506/12/news004_2.html), v japonščini). Ko se to raziskovanje preseli k UI, gredo pogoji neposredno v vprašanje, odgovor pa potrebuje dejstva, ki pokažejo, ali izdelek pogoje izpolnjuje."
+   ],
+   "table": {
+    "head": [
+     "Primer vprašanja",
+     "Dejstva, ki jih odgovor potrebuje",
+     "Kaj pogosto manjka"
+    ],
+    "rows": [
+     [
+      "„Gonilni motor 24 V, ožji od 60 mm, z IP65?“",
+      "Napajalna napetost, mere in stopnja IP kot števila",
+      "Mere so le na PDF risbi"
+     ],
+     [
+      "„Kaj je nadomestilo GM-30?“",
+      "Kdaj je bil ukinjen, model naslednik, razlike",
+      "Stran starega modela je bila izbrisana"
+     ],
+     [
+      "„Je ta del skladen z RoHS?“",
+      "Obseg skladnosti in dokument, ki jo dokazuje",
+      "Le „okolju prijazno“"
+     ],
+     [
+      "„Nadomestni jermen za model X?“",
+      "Seznam združljivih glavnih enot",
+      "Tabela združljivosti je slika"
+     ],
+     [
+      "„Senzor, ki deluje pri −20 °C?“",
+      "Območje delovne temperature in pogoji",
+      "Le „primerno za hladno podnebje“"
+     ],
+     [
+      "„Obstaja CAD za to?“",
+      "Formati datotek in kako jih dobiti",
+      "Niti besede o tem, kaj je za prijavo"
+     ]
+    ]
+   },
+   "after": [
+    "Vsak od teh odgovorov je „da ali ne“ plus „kateri model“. UI sestavlja odgovore iz strani, kjer so števila in oznake modelov zapisani kot besedilo, zato morajo dejstva, ki jih je mogoče preveriti glede na pogoje, priti pred oglaševalskim besedilom o tem, zakaj je izdelek odličen."
+   ]
+  },
+  {
+   "heading": "Kaj najbolje uvrščeni članki izpuščajo",
+   "paragraphs": [
+    "Pred pisanjem smo izbrali 13 najbolje uvrščenih člankov v angleščini in japonščini za poizvedbe, kot so „manufacturer product page AI search“, „industrial spec sheet GEO“ in njihove japonske ustreznice, ter jih prebrali 10 (trije so preusmerjali na druge strani ali niso imeli vsebine). [Članek eSEOspace](https://eseospace.com/blog/geo-for-manufacturers/) je v angleščini najtemeljitejši o PDF-jih, identifikatorjih in trditvah o poreklu ter se sklicuje na primarne vire; [New Perspective](https://www.npws.net/blog/ai-search-manufacturing) našteje deset vrst strani za predelavo; [Weidert](https://www.weidert.com/blog/aeo-website-optimization) ponuja uporaben test v bralnem načinu. V japonščini [Uravation](https://uravation.com/llmo/seizogyo-btob-llmo-taisaku/) dobro obravnava PDF v primerjavi s HTML, [Surmado](https://www.surmado.com/ja/blog/industry-b2b-industrial) pa prikazuje postavitev strani s specifikacijami na prvem mestu. Skupne vrzeli so bile:"
+   ],
+   "list": [
+    "„Dodajte tabelo specifikacij“ brez primerov, kako zapisati enote, preskusne pogoje, tolerance in območja",
+    "Ni primera JSON-LD za izdelek brez javne cene; večina navaja le imena lastnosti",
+    "Malo o besedilu trditev o standardih (certificirano, skladno, preskušeno po) ali o tem, da ne označujete certifikatov, ki jih nimate",
+    "Ukinjeni modeli in nasledniki dobijo eno vrstico na seznamu napak ali nič",
+    "Ni korakov v WordPressu za strani modelov ali za izpis specifikacij iz polj po meri kot strukturiranih podatkov",
+    "Veliko številk je podatkov samih ponudnikov ali brez vira (anketa v [članku OneIMS](https://oneims.com/blog/why-industrial-product-pages-stay-invisible-to-ai-and-5-fixes-you-can-make-this-week) je njihova lastna), in ni načina, da bi sami merili"
+   ]
+  },
+  {
+   "heading": "Ena stran na model: osem dejstev, ki gredo na vrh",
+   "paragraphs": [
+    "Če stran serije navaja deset modelov skupaj, lahko UI, ki jo vprašajo o „GM-40A“, vrednost pripiše napačnemu modelu. Vsakemu glavnemu modelu dajte lasten URL in nanj povežite s strani serije. Pri delih s stotinami različic na stran serije postavite primerjalno tabelo po modelih in ustvarjajte posamezne strani, začenši z modeli, o katerih najpogosteje sprašujejo."
+   ],
+   "table": {
+    "head": [
+     "Postavka",
+     "Primer",
+     "Pogosta napaka"
+    ],
+    "rows": [
+     [
+      "Oznaka in ime modela",
+      "Kompaktni gonilni motor GM-40A (povezava na razlago oznak modelov)",
+      "Naslov se glasi le „Zmogljiv motor“"
+     ],
+     [
+      "Opis v enem stavku",
+      "Kompaktni gonilni motor 24 V DC, 40 W, za pogon tekočih trakov",
+      "Le pridevniki, kot je „vodilni v panogi“"
+     ],
+     [
+      "Ključne specifikacije (5–8 postavk)",
+      "Moč, napetost, navor, mere, masa, delovna temperatura, stopnja IP",
+      "Vse specifikacije le v PDF-ju"
+     ],
+     [
+      "Uporaba in kje ga ne uporabljati",
+      "Za notranje tekoče trakove; ne za neposreden stik z živili",
+      "Le fotografije uporabe"
+     ],
+     [
+      "Standardi in certifikati",
+      "Oznaka CE (lastna izjava), skladnost z RoHS (izjava na voljo)",
+      "Le slike logotipov"
+     ],
+     [
+      "Uvedba in status",
+      "Uveden aprila 2024, aktualni model",
+      "Stran se ob ukinitvi ne spremeni"
+     ],
+     [
+      "Kako kupiti",
+      "Neposredno ali prek distributerjev, običajen dobavni rok, najmanjše naročilo (če je določeno)",
+      "Le „Kontaktirajte nas“"
+     ],
+     [
+      "Dokumenti",
+      "Specifikacija v PDF, 2D/3D CAD (STEP, DXF), priročnik, z izdajo in datumom",
+      "Niti besede o tem, kateri formati obstajajo"
+     ]
+    ]
+   },
+   "after": [
+    "Cen vam ni treba objaviti. Če jih ne objavite, pojasnite, kako se cena oblikuje in kje vprašati: „Cena po ponudbi; odvisna od količine in možnosti; odgovorimo v N delovnih dneh.“ Tako lahko UI pravilno pove, da je cena na povpraševanje."
+   ]
+  },
+  {
+   "heading": "Pisanje tabele specifikacij: vrednost, enota in pogoji ločeno",
+   "paragraphs": [
+    "Tabelo specifikacij napišite kot tabelo HTML, ne kot sliko ali PDF. UI izlušči vrednosti iz vrstic tabele, zato se vrednost, enota in pogoji v ločenih stolpcih preberejo zanesljiveje kot ena celica, v katero je stlačeno vse troje."
+   ],
+   "list": [
+    "Vedno navedite enote. V panogah z dvema sistemoma enot (mm in palci, N·m in lbf·in) uporabite svojega glavnega in drugega dodajte v oklepaju",
+    "Navedite pogoje: prestavno razmerje za navor, obremenitev in temperaturo za življenjsko dobo, merilno metodo za natančnost. Števila brez pogojev ni mogoče primerjati",
+    "Ločite območja in tolerance: „0–40 °C“ (delovno območje) in „±0,01 mm“ (odstopanje) pomenita različni stvari",
+    "Razlikujte največjo, tipično in nazivno vrednost. Če navedete le največjo, jo lahko UI navede kot običajno vrednost",
+    "V primerjalnih tabelah serije uporabite vrstico na model in stolpec na postavko ter izpišite vrednosti vsakega modela (izogibajte se „enako kot zgoraj“ in pomišljajem)",
+    "Datum revizije postavite nad tabelo. Ko se specifikacija spremeni, isti dan posodobite stran, PDF in podatke za distributerje"
+   ],
+   "code": "<!-- Tabelo specifikacij napišite kot tabelo HTML, ne kot sliko. Vrednost, enota in pogoji v ločenih stolpcih -->\n<table>\n  <caption>GM-40A: ključne specifikacije (revizija november 2026)</caption>\n  <thead>\n    <tr><th>Postavka</th><th>Vrednost</th><th>Enota</th><th>Pogoji / opombe</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Nazivna moč</td><td>40</td><td>W</td><td>Trajno obratovanje</td></tr>\n    <tr><td>Napajalna napetost</td><td>24</td><td>V DC</td><td>Toleranca ±10%</td></tr>\n    <tr><td>Nazivni navor</td><td>1.2</td><td>N·m</td><td>Pri prestavnem razmerju 1:10</td></tr>\n    <tr><td>Mere (Š × V × G)</td><td>56 × 56 × 118</td><td>mm</td><td>Brez gredi</td></tr>\n    <tr><td>Delovna temperatura okolice</td><td>0–40</td><td>°C</td><td>Brez kondenzacije</td></tr>\n    <tr><td>Stopnja zaščite</td><td>IP65</td><td>—</td><td>Vključno z izhodom kabla</td></tr>\n  </tbody>\n</table>"
+  },
+  {
+   "heading": "Standardi in certifikati: le tisto, kar imate, z obsegom in dokumenti",
+   "paragraphs": [
+    "Na podlagi standardov in certifikatov UI presodi, ali izdelek izpolnjuje pogoj, netočna trditev pa se v odgovorih ponovi točno tako, kot je zapisana. Na Japonskem se na primer oznaka JIS sme prikazati šele po certificiranju s strani neodvisnega organa, ki ga je registrirala država ([METI: sistem oznake JIS](https://www.meti.go.jp/policy/economy/hyojun/jismarkseido.html), v japonščini). „Izmerjeno s preskusno metodo JIS“ in „certificirano z oznako JIS“ sta različni trditvi, enako razlikovanje pa velja tudi za druge nacionalne in mednarodne sisteme."
+   ],
+   "table": {
+    "head": [
+     "Besedilo",
+     "Kaj pomeni",
+     "Kaj dodati na stran"
+    ],
+    "rows": [
+     [
+      "Certificirano po X",
+      "Neodvisni organ ga je certificiral",
+      "Certifikacijski organ, številka certifikata, zajeti modeli"
+     ],
+     [
+      "Skladno z X (lastna izjava)",
+      "Sami ste preverili in izjavili",
+      "Ali je izjava o skladnosti na voljo in kako jo dobiti"
+     ],
+     [
+      "Preskušeno po X",
+      "Standard uporabljate kot preskusno metodo",
+      "Preskusni pogoji in rezultati"
+     ],
+     [
+      "Enakovredno X",
+      "Vaša lastna presoja enakovrednosti",
+      "Kaj ste primerjali; odstranite, če bi lahko zavajalo"
+     ]
+    ]
+   },
+   "after": [
+    "Certifikati veljajo za določene modele in potečejo. Če so certificirani le nekateri modeli v seriji, to navedite le na straneh teh modelov. Certifikati sistemov vodenja na ravni podjetja, kot je ISO 9001, niso certifikati izdelkov; postavite jih na stran o podjetju ali kakovosti in se izogibajte besedilu, zaradi katerega bi bil izdelek videti certificiran."
+   ]
+  },
+  {
+   "heading": "PDF katalogi, CAD in priročniki",
+   "paragraphs": [
+    "PDF katalogov in specifikacij vam ni treba brisati; ljudje jih natisnejo in posredujejo v odobritev. Pomembno je, da so dejstva, s katerimi želite, da UI odgovarja (ključne specifikacije, standardi, uporaba), tudi v besedilu strani izdelka, ne le v PDF-ju. Celotnega PDF-ja vam ni treba pretvoriti v HTML: ključne postavke na strani, vse ostalo v PDF-ju — to je povsem dobra delitev."
+   ],
+   "list": [
+    "Povezave na PDF označite z imenom dokumenta, izdajo, datumom in številom strani (npr. „Specifikacija GM-40A, 3. izdaja, november 2026, PDF, 4 strani“)",
+    "Model in izdajo vključite v ime datoteke (gm-40a-spec-v3.pdf). Če staro izdajo prepišete na istem URL-ju, isti dan posodobite izdajo na strani",
+    "Tudi če je CAD za prijavo ali registracijo, na strani navedite, kateri formati obstajajo („2D: DXF, PDF / 3D: STEP, IGES“), da lahko UI odgovori na „ali obstaja CAD?“",
+    "V HTML pretvorite vsaj najbolj iskane dele priročnikov in seznamov rezervnih delov (pogoji vgradnje, intervali menjave)",
+    "Če so mere na sliki risbe, glavne zapišite tudi v besedilu. UI morda ne prebere števil v slikah"
+   ],
+   "after": [
+    "Kako se odločiti, kaj ostane za obrazcem, preberite v [vodniku o vsebini za obrazcem](/guide/gated-content-whitepaper-ai-search). Kaj storiti s starim PDF-jem po pretvorbi, preberite v [vodniku iz PDF v HTML](/guide/agency-pdf-to-html-ai-search)."
+   ]
+  },
+  {
+   "heading": "Ukinjeni modeli in nasledniki: spremenite status strani, ne brišite je",
+   "paragraphs": [
+    "Industrijski izdelki ostanejo v uporabi več let, zato ljudje iščejo ukinjene modele. Če stran starega modela izbrišete, bo UI bodisi odgovorila na podlagi zastarelih podatkov od drugod (tuje strani, oglasi za rabljeno) bodisi rekla, da nima informacij. Stran ohranite in ji spremenite status."
+   ],
+   "table": {
+    "head": [
+     "Faza",
+     "Kaj se spremeni na strani"
+    ],
+    "rows": [
+     [
+      "Obvestilo o ukinitvi",
+      "Na vrhu: „Proizvodnja se konča marca 2027. Naslednik: GM-40B“, s povezavo na naslednika"
+     ],
+     [
+      "Po ukinitvi",
+      "V naslov dodajte „Ukinjeno“; ohranite zadnjo tabelo specifikacij in dokumente"
+     ],
+     [
+      "Obdobje podpore",
+      "Navedite zadnji datum za rezervne dele in popravila (če je določen)"
+     ],
+     [
+      "Razlike od naslednika",
+      "Tabela montažnih mer, električnih specifikacij in zmogljivosti; navedite, ali je neposredna zamenjava"
+     ],
+     [
+      "Stran naslednika",
+      "Napišite „Naslednik modela GM-40A“ in navedite, na kaj paziti pri zamenjavi"
+     ]
+    ]
+   },
+   "after": [
+    "Preusmeritev (301) strani starega modela na naslednika ljudem in UI prepreči, da bi našli stare specifikacije. Preusmerite le, kadar ni ničesar vrednega ohranitve, na primer če je bil izdelek le preimenovan. Product v schema.org nima lastnosti za naslednika, zato to povezavo prikažite v besedilu in s povezavami."
+   ]
+  },
+  {
+   "heading": "Uskladite številke z distributerji in kataloškimi stranmi",
+   "paragraphs": [
+    "Industrijski izdelki imajo pogosto več strani na straneh distributerjev, trgovskih podjetij in katalogov delov kot na strani samega proizvajalca. UI bere tudi te, in kjer se vrednosti razlikujejo, bo uporabila eno od njih."
+   ],
+   "list": [
+    "Podatke o izdelkih, ki jih pošiljate distributerjem (modeli, specifikacije, slike, URL-ji dokumentov), vodite v eni tabeli in ob vsaki reviziji pošljite isto tabelo",
+    "Na strani izdelka navedite svoje distributerje s povezavami na njihove strani (UI pomaga odgovoriti na „kje ga lahko kupim?“)",
+    "Ko stran distributerja še vedno prikazuje stare specifikacije, zaprosite za popravek in navedite datum revizije",
+    "Če model še vedno kroži pod nekdanjim imenom podjetja ali blagovne znamke, staro ime omenite v eni vrstici na strani izdelka"
+   ]
+  },
+  {
+   "heading": "Strukturirani podatki: Product brez javne cene",
+   "paragraphs": [
+    "Google navaja, da za prikaz v funkcijah UI niso potrebni posebni strukturirani podatki ([Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)). Strukturirani podatki le pomagajo strojem pravilno prebrati dejstva v vašem besedilu. Tudi brez javne cene lahko model in njegove specifikacije opišete s [Product](https://schema.org/Product). Ali to izpolnjuje pogoje za Googlove obogatene rezultate, je odvisno od Googlovih lastnih pravil za strukturirane podatke o izdelkih, ki jih ta vodnik ne obravnava. Cilj je objaviti iste vrednosti kot v tabeli specifikacij, v obliki, ki je ni mogoče napačno razumeti."
+   ],
+   "list": [
+    "[mpn](https://schema.org/mpn): Manufacturer Part Number (kataloška številka proizvajalca). Uporabite lastno oznako modela ali dela",
+    "model: identifikator modela. schema.org priporoča, da navedete tudi močne identifikatorje, kot sta mpn ali GTIN",
+    "additionalProperty: en [PropertyValue](https://schema.org/PropertyValue) na specifikacijo. V unitCode vpišite tromestno kodo UN/CEFACT (WTT za vate, MMT za milimetre) ali enoto v unitText, kadar standardne kode ni",
+    "[hasCertification](https://schema.org/hasCertification): certifikati z izdajateljem (issuedBy) in številko certifikata (certificationIdentification). Le tisti, ki jih res imate",
+    "[isAccessoryOrSparePartFor](https://schema.org/isAccessoryOrSparePartFor): pri rezervnih delih in dodatkih pokažite na glavni izdelek",
+    "offers: izpustite, če cene ne objavljate. Ne ustvarjajte ponudbe brez cene"
+   ],
+   "after": [
+    "Ko je vrsta spletne strani nastavljena na „B2B / SaaS“, Nurevo objavi vaše podjetje kot Organization, storitve, ki jih vnesete v nastavitvah (ime, opis v enem stavku, URL strani), pa kot vozlišča Service. Na straneh izdelkov spletnih strani brez WooCommerce ne ustvarja vozlišč Product, zato Product dodajte s spodnjim filtrom ali s svojim vtičnikom SEO. Tako dodan Product kot proizvajalca kaže na Nurevovo vozlišče podjetja (@id), zato sta podjetje in izdelek povezana na isti strani."
+   ],
+   "code": "// Dodajte v functions.php teme ali v vtičnik za odlomke kode (Nurevo 0.9.2).\n// Doda Product brez cene na strani izdelkov (vrsta prispevka product_model).\n// Vrednosti prihajajo iz polj po meri (ACF ali podobno); objavite le vrednosti,\n// ki so tudi v tabeli specifikacij na strani.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_singular('product_model')) {\n        return $bundle;\n    }\n    $id = get_queried_object_id();\n    $node = array(\n        '@type'        => 'Product',\n        '@id'          => get_permalink($id) . '#product',\n        'name'         => get_the_title($id),\n        'url'          => get_permalink($id),\n        'description'  => wp_strip_all_tags(get_the_excerpt($id)),\n        'model'        => get_post_meta($id, 'model_number', true),\n        'mpn'          => get_post_meta($id, 'model_number', true),\n        'manufacturer' => array('@id' => $bundle['org_id']),\n        'brand'        => array('@id' => $bundle['org_id']),\n    );\n    // Specifikacije: ena vrstica „postavka|vrednost|koda enote UN/CEFACT“ v spec_rows\n    $rows = array_filter(array_map('trim', explode(\"\\n\", (string) get_post_meta($id, 'spec_rows', true))));\n    foreach ($rows as $row) {\n        $parts = array_map('trim', explode('|', $row));\n        if (count($parts) < 2) {\n            continue;\n        }\n        $prop = array('@type' => 'PropertyValue', 'name' => $parts[0], 'value' => $parts[1]);\n        if (!empty($parts[2])) {\n            $prop['unitCode'] = $parts[2];\n        }\n        $node['additionalProperty'][] = $prop;\n    }\n    $bundle['extra'][] = $node;\n    return $bundle;\n});"
+  },
+  {
+   "heading": "Koraki v WordPressu",
+   "list": [
+    "1. Ustvarite vrsto prispevka za izdelke (npr. product_model), ena stran na model (zadošča vtičnik, kot je Custom Post Type UI)",
+    "2. Dodajte polja po meri za oznako modela, vrstice specifikacij, status (aktualen, napovedana ukinitev, ukinjen), naslednika in URL-je dokumentov",
+    "3. V predlogi na vrhu prikažite oznako modela, opis v enem stavku, tabelo ključnih specifikacij, standarde, status in način nakupa (tabelo specifikacij ustvarite iz polj po meri kot tabelo HTML)",
+    "4. Napišite izvleček v enem ali dveh stavkih o tem, kaj izdelek je in katere so njegove ključne specifikacije (uporablja se kot description v zgornjem filtru in kot povzetek v llms.txt)",
+    "5. Dodajte Product z zgornjim filtrom in v izvorni kodi strani preverite, da se vrednosti v application/ld+json ujemajo s tabelo",
+    "6. V nastavitvah Nurevo nastavite vrsto spletne strani na „B2B / SaaS“ in svoje serije izdelkov (ali kategorije) vnesite kot storitve z URL-ji njihovih strani",
+    "7. Nurevov llms.txt navede do 30 objavljenih strani in prispevkov, začenši z nazadnje spremenjenimi, in izpusti vrste prispevkov po meri. Če želite vključiti strani izdelkov, dodajte strani serij ali glavnih modelov s filtrom webmcp_canary_llms_txt_lines (po enakem vzorcu kot filter v [vodniku o vsebini za obrazcem](/guide/gated-content-whitepaper-ai-search))"
+   ],
+   "after": [
+    "Pogosta vprašanja o izdelkih (običajen dobavni rok, najmanjše naročilo, izdelava po meri, obdobje podpore) vnesite v Nurevov panel za posamezno stran kot lastna vprašanja in odgovore te strani ter jih prikažite z blokom Nurevo FAQ, tako da v FAQPage pridejo le vidna vprašanja. Preverite tudi, da robots.txt ne blokira OAI-SearchBot ali PerplexityBot ([OpenAI: overview of crawlers](https://developers.openai.com/api/docs/bots), [vodnik za robots.txt](/guide/robots-txt-ai-crawlers))."
+   ]
+  },
+  {
+   "heading": "Merjenje: sprašujte po modelu in po pogoju ter vodite dnevnik",
+   "paragraphs": [
+    "Prodajni cikli v industriji so dolgi in kdor je raziskoval z UI, se lahko vrne čez nekaj tednov po telefonu ali prek distributerja. Spremljajte več kot obiske; vsak mesec postavite te štiri kazalnike drug ob drugega."
+   ],
+   "table": {
+    "head": [
+     "Kazalnik",
+     "Kje",
+     "Kako ga brati"
+    ],
+    "rows": [
+     [
+      "Odgovori UI na stalna vprašanja",
+      "Vsak mesec postavite 5–10 vprašanj (po modelu, po pogoju, o naslednikih); beležite odgovore in navedene URL-je",
+      "Ali je navedena stran vašega izdelka in ali so vrednosti pravilne?"
+     ],
+     [
+      "Obiski iz UI",
+      "Viri napotitev v GA4 (chatgpt.com, perplexity.ai in drugi)",
+      "Obiski iz iskanja ChatGPT nosijo utm_source=chatgpt.com ([OpenAI: publishers FAQ](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq))"
+     ],
+     [
+      "Prenosi dokumentov in CAD",
+      "Dogodki GA4, vaš portal CAD",
+      "Primerjajte pred ureditvijo strani modelov in po njej"
+     ],
+     [
+      "„Kako ste izvedeli za nas?“",
+      "V obrazec za povpraševanje dodajte možnost „UI (ChatGPT ipd.)“",
+      "Zajame prepoznavnost, ki nikoli ni šla skozi vašo spletno stran"
+     ]
+    ]
+   },
+   "after": [
+    "Odgovori UI se spreminjajo iz dneva v dan, zato presojajte po trendu v dnevniku, ne po enem preverjanju. Nurevov paket Pro (od $99 na mesec) meri, kako pogosto se pojavljate v Perplexity pri vprašanjih, ki jih izberete (ChatGPT, ko bo nastavljen). Celotno metodo si oglejte v vodniku [o merjenju vidnosti v UI](/guide/measure-ai-visibility)."
+   ]
+  },
+  {
+   "heading": "Kontrolni seznam",
+   "list": [
+    "Vsak glavni model ima lasten URL",
+    "Vsaka stran modela se začne z opisom v enem stavku in tabelo ključnih specifikacij",
+    "Tabela specifikacij je tabela HTML, v kateri so vrednost, enota in pogoji ločeni",
+    "Največje, tipične in nazivne vrednosti ter območja in tolerance so ločeni",
+    "Navedeni so le standardi in certifikati, ki jih imate, z obsegom in dokumenti (številka certifikata, izjava)",
+    "Povezave na PDF in CAD v besedilu navajajo ime dokumenta, izdajo, datum in format",
+    "Ukinjeni modeli ohranijo svoje strani, z naslednikom in razlikami",
+    "Podatki, poslani distributerjem, se ujemajo s stranjo",
+    "Vrednosti strukturiranih podatkov se ujemajo s tabelo specifikacij in ni offers brez cene",
+    "Odgovori UI na vprašanja po modelu in po pogoju se beležijo vsak mesec"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Ali bo UI prezrla naše izdelke, če ne objavljamo cen?",
+   "a": "Ne. Tudi brez cen so oznaka modela, specifikacije, uporaba in standardi v besedilu strani gradivo za odgovore o tem, kateri izdelek ustreza določeni potrebi. Če cen ne objavljate, navedite, da so cene po ponudbi, od česa so odvisne in kako hitro odgovorite, da lahko UI pravilno pove, da je cena na povpraševanje."
+  },
+  {
+   "q": "Ali naj izbrišemo PDF kataloge in obdržimo le HTML?",
+   "a": "Ni potrebe. PDF-je tiskajo in uporabljajo pri notranjih pregledih. Ključne specifikacije, standarde in uporabo postavite v besedilo strani izdelka, celotno vsebino pa obdržite v PDF-ju. Povezave na PDF označite z izdajo in datumom."
+  },
+  {
+   "q": "Imamo na stotine kataloških številk. Ali potrebuje vsaka svojo stran?",
+   "a": "Na začetku ne. Na stran serije postavite primerjalno tabelo po modelih in ustvarite posamezne strani za modele, o katerih najpogosteje sprašujejo ali jih najpogosteje kupujejo. V tabeli dajte vsakemu modelu svojo vrstico in izpišite vsako vrednost, da UI ne zameša modelov in vrednosti."
+  },
+  {
+   "q": "Ali mora UI brati naše datoteke CAD?",
+   "a": "Ne. Na strani navedite, kateri formati obstajajo (2D DXF, 3D STEP ipd.) in kako jih dobiti, pa bo UI lahko odgovorila na „ali obstaja CAD za to?“."
+  },
+  {
+   "q": "Ali lahko izbrišemo strani ukinjenih izdelkov?",
+   "a": "Priporočamo, da jih ohranite. Veliko ljudi išče stare modele in brez strani UI odgovarja na podlagi zastarelih podatkov od drugod. Dodajte datum ukinitve, naslednika, razlike in obdobje podpore."
+  },
+  {
+   "q": "Ali je v redu napisati „enakovredno standardu X“?",
+   "a": "Izogibajte se temu, razen če lahko poveste, kaj ste primerjali. UI lahko „enakovredno“ povzame kot „skladno“. Jasno navedite, ali je izdelek certificiran, ali je skladnost lastno izjavljena ali pa je bil preskušen po metodi iz standarda."
+  },
+  {
+   "q": "Ali je Nurevo v sporu z vtičnikom SEO, ki ga že uporabljamo?",
+   "a": "Nurevo deluje skupaj z Yoast SEO, Rank Math in AIOSEO, od različice 0.9.1 pa tudi s SEO SIMPLE PACK in VK All in One Expansion Unit, brez podvajanja strukturiranih podatkov. Če dodajate lasten Product, v izvorni kodi strani preverite application/ld+json, da se prepričate, da je objavljen le en Product."
+  }
+ ],
+ "relatedHeading": "Sorodni vodniki",
+ "cta": {
+  "heading": "Preverite, ali UI lahko prebere strani vaših izdelkov",
+  "body": "Brezplačno preverjanje ne zahteva registracije. Vnesite URL in si oglejte stanje strukturiranih podatkov, llms.txt in dostopa pajkov UI. V WordPressu brezplačni vtičnik podatke o podjetju, storitve in FAQ pretvori v strukturirane podatke in objavi llms.txt.",
+  "label": "Brezplačno preverite pripravljenost na UI",
+  "href": "/check",
+  "secondary": {
+   "label": "Preizkusite brezplačni vtičnik za WordPress",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT je blagovna znamka družbe OpenAI, Perplexity družbe Perplexity AI, Google in Google Search pa družbe Google LLC. WordPress je blagovna znamka WordPress Foundation. Imena drugih podjetij so uporabljena le za opis vsebine njihovih člankov. Nurevo ni povezan s temi podjetji ali organizacijami in ga ta ne podpirajo. Vse oznake modelov in vrednosti specifikacij v tem vodniku so primeri."
+}
