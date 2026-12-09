@@ -1,0 +1,378 @@
+{
+ "title": "Halaman spesifikasi produsen untuk pencarian AI | Nurevo",
+ "description": "AI mencari produk dengan syarat, seperti motor gigi 24 V, di bawah 60 mm, IP65. Beri tiap model halaman berisi tabel spesifikasi teks, standar, CAD, dan status produksi.",
+ "h1": "Halaman produk produsen dan pencarian AI: agar nomor model, spesifikasi, standar, dan status berhenti produksi terbaca dengan benar",
+ "lead": "Apakah produk sebuah produsen muncul dalam jawaban AI sangat bergantung pada satu hal: apakah setiap model punya halaman yang menuliskan spesifikasinya sebagai tabel teks, lengkap dengan satuan dan kondisinya? ChatGPT dan Perplexity menjawab pertanyaan bersyarat seperti \"motor gigi 24 V dengan lebar di bawah 60 mm dan IP65\" dari teks yang bisa mereka baca, sehingga produk yang spesifikasinya hanya ada di PDF katalog atau gambar tabel tidak pernah menjadi kandidat. Panduan ini membahas fakta yang perlu dicantumkan di setiap halaman model, cara menulis tabel spesifikasi dan standar, PDF katalog dan CAD, model yang sudah berhenti produksi beserta penggantinya, data terstruktur untuk produk tanpa harga publik, serta langkah-langkahnya di WordPress. Jawaban AI berubah dari hari ke hari, jadi tidak ada yang menjamin kutipan, tetapi Anda bisa menghilangkan alasan paling mendasar mengapa Anda tidak pernah dikutip: AI memang tidak bisa membaca spesifikasi Anda.",
+ "intro": [
+  "Ditulis 6 Desember 2026 (JST). Tipe dan properti schema.org diperiksa di [schema-dts 2.1.0](https://www.npmjs.com/package/schema-dts), dan skema tanda JIS Jepang di halaman Kementerian Ekonomi, Perdagangan, dan Industri (diperbarui 4 Maret 2026), keduanya pada 6 Desember 2026. Semua nomor model (seperti GM-40A) dan nilai spesifikasi dalam panduan ini adalah contoh.",
+  "Panduan ini ditujukan bagi produsen komponen, mesin, dan material yang ingin memperbaiki halaman produk di situs mereka sendiri. Untuk varian warna dan ukuran di toko online, lihat [panduan varian produk](/guide/ec-product-variants-specs-ai-search). Untuk apa yang perlu dipublikasikan di atas formulir permintaan, lihat [panduan konten di balik formulir](/guide/gated-content-whitepaper-ai-search). Untuk mengonversi PDF yang sudah ada, lihat [panduan PDF ke HTML](/guide/agency-pdf-to-html-ai-search)."
+ ],
+ "sections": [
+  {
+   "heading": "Pertanyaan di dunia manufaktur selalu disertai syarat",
+   "paragraphs": [
+    "Insinyur dan pembeli jarang bertanya ke AI \"Motor apa yang bagus?\". Mereka bertanya dengan menyertakan dimensi, tegangan, lingkungan kerja, dan standar. Pencarian sudah lama menjadi cara utama menemukan pemasok: MONOist melaporkan survei Technoport di Jepang pada Mei 2024, di mana 54,1% responden menggunakan mesin pencari untuk menemukan mitra alih daya ([MONOist](https://monoist.itmedia.co.jp/mn/articles/2506/12/news004_2.html), bahasa Jepang). Ketika riset itu berpindah ke AI, syarat-syarat tersebut langsung masuk ke dalam pertanyaan, dan jawabannya membutuhkan fakta yang menunjukkan apakah suatu produk memenuhinya."
+   ],
+   "table": {
+    "head": [
+     "Contoh pertanyaan",
+     "Fakta yang dibutuhkan jawaban",
+     "Yang sering tidak ada"
+    ],
+    "rows": [
+     [
+      "\"Motor gigi 24 V dengan lebar di bawah 60 mm dan IP65?\"",
+      "Tegangan suplai, dimensi, dan peringkat IP dalam angka",
+      "Dimensi hanya ada di gambar teknik PDF"
+     ],
+     [
+      "\"Apa pengganti GM-30?\"",
+      "Kapan dihentikan, model pengganti, perbedaannya",
+      "Halaman model lama sudah dihapus"
+     ],
+     [
+      "\"Apakah komponen ini sesuai RoHS?\"",
+      "Cakupan kesesuaian dan dokumen yang membuktikannya",
+      "Hanya \"ramah lingkungan\""
+     ],
+     [
+      "\"Sabuk pengganti untuk model X?\"",
+      "Daftar unit utama yang kompatibel",
+      "Tabel kompatibilitas berupa gambar"
+     ],
+     [
+      "\"Sensor yang bekerja pada −20 °C?\"",
+      "Rentang suhu operasi dan kondisinya",
+      "Hanya \"cocok untuk iklim dingin\""
+     ],
+     [
+      "\"Apakah ada CAD-nya?\"",
+      "Format file dan cara mendapatkannya",
+      "Tidak ada keterangan tentang apa yang ada di balik login"
+     ]
+    ]
+   },
+   "after": [
+    "Setiap jawaban ini berbentuk \"ya atau tidak\" ditambah \"model yang mana\". AI menyusun jawaban dari halaman yang menuliskan angka dan nomor model sebagai teks, jadi fakta yang bisa dicocokkan dengan syarat harus didahulukan sebelum teks promosi tentang betapa hebatnya produk tersebut."
+   ]
+  },
+  {
+   "heading": "Apa yang terlewat dari artikel peringkat teratas",
+   "paragraphs": [
+    "Sebelum menulis ini, kami memilih 13 artikel peringkat teratas dalam bahasa Inggris dan Jepang untuk kueri seperti \"manufacturer product page AI search\", \"industrial spec sheet GEO\", dan padanannya dalam bahasa Jepang, lalu membaca 10 di antaranya (tiga dialihkan ke situs lain atau tidak memiliki isi). [Artikel eSEOspace](https://eseospace.com/blog/geo-for-manufacturers/) adalah yang paling lengkap dalam bahasa Inggris soal PDF, pengenal, dan klaim asal, dengan rujukan ke sumber primer; [New Perspective](https://www.npws.net/blog/ai-search-manufacturing) mendaftar sepuluh jenis halaman yang perlu ditulis ulang; [Weidert](https://www.weidert.com/blog/aeo-website-optimization) menawarkan uji mode pembaca yang berguna. Dalam bahasa Jepang, [Uravation](https://uravation.com/llmo/seizogyo-btob-llmo-taisaku/) membahas PDF versus HTML dengan baik dan [Surmado](https://www.surmado.com/ja/blog/industry-b2b-industrial) menunjukkan tata letak halaman yang mendahulukan spesifikasi. Kekurangan yang umum adalah:"
+   ],
+   "list": [
+    "\"Tambahkan tabel spesifikasi\" tanpa contoh cara menulis satuan, kondisi pengujian, toleransi, dan rentang",
+    "Tidak ada contoh JSON-LD untuk produk tanpa harga publik; kebanyakan hanya mendaftar nama properti",
+    "Sedikit pembahasan tentang cara menyatakan klaim standar (tersertifikasi, sesuai, diuji menurut) atau tentang tidak menandai sertifikasi yang tidak Anda miliki",
+    "Model yang berhenti produksi dan penggantinya hanya mendapat satu baris di daftar kesalahan, atau tidak sama sekali",
+    "Tidak ada langkah WordPress untuk halaman model, atau untuk mengeluarkan spesifikasi dari bidang kustom sebagai data terstruktur",
+    "Banyak angka berasal dari data vendor atau tanpa sumber (survei dalam [artikel OneIMS](https://oneims.com/blog/why-industrial-product-pages-stay-invisible-to-ai-and-5-fixes-you-can-make-this-week) adalah milik mereka sendiri), dan tidak ada cara untuk mengukur sendiri"
+   ]
+  },
+  {
+   "heading": "Satu halaman per model: delapan fakta yang didahulukan",
+   "paragraphs": [
+    "Jika halaman seri mencantumkan sepuluh model sekaligus, AI yang ditanya tentang \"GM-40A\" bisa melekatkan suatu nilai ke model yang salah. Beri setiap model utama URL sendiri dan tautkan dari halaman seri. Untuk komponen dengan ratusan varian, pasang tabel perbandingan per model di halaman seri dan buat halaman tersendiri mulai dari model yang paling sering ditanyakan."
+   ],
+   "table": {
+    "head": [
+     "Butir",
+     "Contoh",
+     "Kesalahan umum"
+    ],
+    "rows": [
+     [
+      "Nomor dan nama model",
+      "Motor gigi ringkas GM-40A (tautan ke cara membaca kode model)",
+      "Judul hanya berbunyi \"Motor berperforma tinggi\""
+     ],
+     [
+      "Deskripsi satu kalimat",
+      "Motor gigi ringkas 24 V DC, 40 W untuk penggerak konveyor",
+      "Hanya kata sifat seperti \"terdepan di industri\""
+     ],
+     [
+      "Spesifikasi utama (5–8 butir)",
+      "Daya, tegangan, torsi, dimensi, massa, suhu operasi, peringkat IP",
+      "Semua spesifikasi hanya di PDF"
+     ],
+     [
+      "Kegunaan, dan di mana tidak boleh dipakai",
+      "Untuk konveyor dalam ruangan; tidak untuk kontak langsung dengan makanan",
+      "Hanya foto aplikasi"
+     ],
+     [
+      "Standar dan sertifikasi",
+      "Penandaan CE (deklarasi mandiri), sesuai RoHS (deklarasi tersedia)",
+      "Hanya gambar logo"
+     ],
+     [
+      "Peluncuran dan status",
+      "Diluncurkan April 2024, model aktif",
+      "Halaman tidak berubah saat produksi dihentikan"
+     ],
+     [
+      "Cara membeli",
+      "Langsung atau melalui distributor, waktu tunggu umum, pesanan minimum (jika ada)",
+      "Hanya \"Hubungi kami\""
+     ],
+     [
+      "Dokumen",
+      "PDF lembar spesifikasi, CAD 2D/3D (STEP, DXF), manual, dengan edisi dan tanggal",
+      "Tidak ada keterangan format apa saja yang tersedia"
+     ]
+    ]
+   },
+   "after": [
+    "Anda tidak harus mempublikasikan harga. Jika tidak, jelaskan cara penentuan harga dan ke mana bertanya: \"Harga berdasarkan penawaran; bervariasi menurut jumlah dan opsi; kami membalas dalam N hari kerja.\" Dengan begitu AI bisa menyatakan dengan benar bahwa harga tersedia atas permintaan."
+   ]
+  },
+  {
+   "heading": "Menulis tabel spesifikasi: pisahkan nilai, satuan, dan kondisi",
+   "paragraphs": [
+    "Tulis tabel spesifikasi sebagai tabel HTML, bukan gambar atau PDF. AI mengambil nilai dari baris tabel, sehingga nilai, satuan, dan kondisi di kolom terpisah terbaca lebih andal daripada satu sel yang memuat ketiganya."
+   ],
+   "list": [
+    "Selalu cantumkan satuan. Di industri dengan dua sistem satuan (mm dan inci, N·m dan lbf·in), gunakan sistem utama Anda dan tambahkan yang lain dalam kurung",
+    "Nyatakan kondisinya: rasio reduksi untuk torsi, beban dan suhu untuk umur pakai, metode pengukuran untuk akurasi. Angka tanpa kondisi tidak bisa dibandingkan",
+    "Pisahkan rentang dan toleransi: \"0–40 °C\" (rentang operasi) dan \"±0,01 mm\" (variasi) berarti hal yang berbeda",
+    "Bedakan nilai maksimum, tipikal, dan nominal. Jika Anda hanya memberi nilai maksimum, AI bisa mengutipnya sebagai nilai normal",
+    "Di tabel perbandingan seri, gunakan satu baris per model dan satu kolom per butir, dan tulis lengkap nilai setiap model (hindari \"sama seperti di atas\" dan tanda pisah)",
+    "Taruh tanggal revisi di atas tabel. Saat spesifikasi berubah, perbarui halaman, PDF, dan data yang Anda kirim ke distributor pada hari yang sama"
+   ],
+   "code": "<!-- Write the spec table as an HTML table, not an image. Value, unit and conditions in separate columns -->\n<table>\n  <caption>GM-40A key specifications (revised November 2026)</caption>\n  <thead>\n    <tr><th>Item</th><th>Value</th><th>Unit</th><th>Conditions / notes</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Rated output</td><td>40</td><td>W</td><td>Continuous rating</td></tr>\n    <tr><td>Supply voltage</td><td>24</td><td>V DC</td><td>Tolerance ±10%</td></tr>\n    <tr><td>Rated torque</td><td>1.2</td><td>N·m</td><td>At 1:10 reduction ratio</td></tr>\n    <tr><td>Dimensions (W × H × D)</td><td>56 × 56 × 118</td><td>mm</td><td>Excluding shaft</td></tr>\n    <tr><td>Ambient operating temperature</td><td>0–40</td><td>°C</td><td>Non-condensing</td></tr>\n    <tr><td>Ingress protection</td><td>IP65</td><td>—</td><td>Including cable exit</td></tr>\n  </tbody>\n</table>"
+  },
+  {
+   "heading": "Standar dan sertifikasi: hanya yang Anda miliki, dengan cakupan dan dokumen",
+   "paragraphs": [
+    "Standar dan sertifikasi adalah cara AI memutuskan apakah suatu produk memenuhi syarat, dan klaim yang tidak akurat akan diulang dalam jawaban persis seperti yang tertulis. Di Jepang, misalnya, tanda JIS hanya boleh ditampilkan setelah sertifikasi oleh lembaga pihak ketiga yang terdaftar di pemerintah ([METI: skema tanda JIS](https://www.meti.go.jp/policy/economy/hyojun/jismarkseido.html), bahasa Jepang). \"Diukur dengan metode uji JIS\" dan \"bersertifikat tanda JIS\" adalah klaim yang berbeda, dan perbedaan yang sama berlaku untuk skema nasional dan internasional lainnya."
+   ],
+   "table": {
+    "head": [
+     "Rumusan",
+     "Artinya",
+     "Yang perlu ditambahkan di halaman"
+    ],
+    "rows": [
+     [
+      "Tersertifikasi X",
+      "Lembaga pihak ketiga telah menyertifikasinya",
+      "Lembaga sertifikasi, nomor sertifikat, model yang dicakup"
+     ],
+     [
+      "Sesuai X (deklarasi mandiri)",
+      "Anda sendiri yang memeriksa dan menyatakannya",
+      "Apakah deklarasi kesesuaian tersedia, dan cara memperolehnya"
+     ],
+     [
+      "Diuji menurut X",
+      "Anda memakai standar itu sebagai metode uji",
+      "Kondisi dan hasil uji"
+     ],
+     [
+      "Setara dengan X",
+      "Penilaian kesetaraan versi Anda sendiri",
+      "Apa yang Anda bandingkan; hapus jika bisa menyesatkan"
+     ]
+    ]
+   },
+   "after": [
+    "Sertifikasi mencakup model tertentu dan memiliki masa berlaku. Jika hanya sebagian model dalam satu seri yang tersertifikasi, sebutkan itu hanya di halaman model-model tersebut. Sertifikasi sistem manajemen tingkat perusahaan seperti ISO 9001 bukan sertifikasi produk; taruh di halaman perusahaan atau kualitas Anda dan hindari rumusan yang membuat produk tampak tersertifikasi."
+   ]
+  },
+  {
+   "heading": "PDF katalog, CAD, dan manual",
+   "paragraphs": [
+    "Anda tidak perlu menghapus PDF katalog atau lembar spesifikasi; orang mencetak dan mengedarkannya untuk persetujuan. Yang penting, fakta yang Anda ingin dijadikan jawaban oleh AI (spesifikasi utama, standar, kegunaan) juga ada di teks halaman produk, bukan hanya di PDF. Anda tidak perlu mengubah seluruh PDF menjadi HTML: butir utama di halaman, semuanya di PDF, adalah pembagian yang wajar."
+   ],
+   "list": [
+    "Beri label tautan PDF dengan nama dokumen, edisi, tanggal, dan jumlah halaman (mis. lembar spesifikasi GM-40A, edisi ke-3, November 2026, PDF, 4 halaman)",
+    "Cantumkan model dan edisi di nama file (gm-40a-spec-v3.pdf). Jika Anda menimpa edisi lama di URL yang sama, perbarui edisi di halaman pada hari yang sama",
+    "Meskipun CAD berada di balik login atau pendaftaran, tuliskan di halaman format apa saja yang ada (\"2D: DXF, PDF / 3D: STEP, IGES\"), agar AI bisa menjawab \"apakah ada CAD?\"",
+    "Ubah setidaknya bagian manual dan daftar suku cadang yang paling sering ditanyakan (kondisi pemasangan, interval penggantian) menjadi HTML",
+    "Jika dimensi ada di gambar teknik, tulis juga dimensi utamanya di teks. AI mungkin tidak membaca angka di dalam gambar"
+   ],
+   "after": [
+    "Untuk menentukan apa yang tetap di balik formulir, lihat [panduan konten di balik formulir](/guide/gated-content-whitepaper-ai-search). Untuk apa yang dilakukan dengan PDF lama setelah dikonversi, lihat [panduan PDF ke HTML](/guide/agency-pdf-to-html-ai-search)."
+   ]
+  },
+  {
+   "heading": "Model yang berhenti produksi dan penggantinya: ubah halamannya, jangan dihapus",
+   "paragraphs": [
+    "Produk industri dipakai bertahun-tahun, sehingga orang masih mencari model yang sudah berhenti produksi. Jika halaman model lama dihapus, AI akan menjawab dari informasi usang di tempat lain (situs lain, iklan barang bekas) atau mengatakan tidak punya informasi. Pertahankan halamannya dan ubah statusnya."
+   ],
+   "table": {
+    "head": [
+     "Tahap",
+     "Apa yang berubah di halaman"
+    ],
+    "rows": [
+     [
+      "Pemberitahuan akhir produksi",
+      "Di bagian atas: \"Produksi berakhir Maret 2027. Pengganti: GM-40B\", dengan tautan ke model pengganti"
+     ],
+     [
+      "Setelah berhenti produksi",
+      "Tambahkan \"Berhenti produksi\" pada judul; pertahankan tabel spesifikasi terakhir dan dokumennya"
+     ],
+     [
+      "Masa dukungan",
+      "Cantumkan tanggal terakhir untuk suku cadang dan perbaikan (jika sudah ditetapkan)"
+     ],
+     [
+      "Perbedaan dengan pengganti",
+      "Tabel dimensi pemasangan, spesifikasi listrik, dan kinerja; sebutkan apakah bisa langsung menggantikan"
+     ],
+     [
+      "Halaman model pengganti",
+      "Tulis \"Pengganti GM-40A\" dan catat hal yang perlu diperhatikan saat penggantian"
+     ]
+    ]
+   },
+   "after": [
+    "Mengalihkan (301) halaman model lama ke penggantinya membuat orang dan AI tidak bisa menemukan spesifikasi lama. Alihkan hanya jika tidak ada yang layak dipertahankan, misalnya ketika produk hanya berganti nama. Product di schema.org tidak punya properti untuk model pengganti, jadi tunjukkan hubungan itu dalam teks dan dengan tautan."
+   ]
+  },
+  {
+   "heading": "Samakan angka dengan distributor dan situs katalog",
+   "paragraphs": [
+    "Produk industri sering kali punya lebih banyak halaman di situs distributor, perusahaan dagang, dan katalog komponen daripada di situs produsennya sendiri. AI juga membaca halaman-halaman itu, dan jika nilainya berbeda, AI akan memakai salah satunya."
+   ],
+   "list": [
+    "Simpan data produk yang Anda kirim ke distributor (model, spesifikasi, gambar, URL dokumen) dalam satu lembar, dan kirim lembar yang sama di setiap revisi",
+    "Cantumkan distributor Anda di halaman produk dengan tautan ke halaman mereka (membantu AI menjawab \"di mana bisa membelinya?\")",
+    "Jika halaman distributor masih menampilkan spesifikasi lama, minta koreksi dan sertakan tanggal revisinya",
+    "Jika suatu model masih beredar dengan nama perusahaan atau merek lama, sebutkan nama lama itu dalam satu baris di halaman produk"
+   ]
+  },
+  {
+   "heading": "Data terstruktur: Product tanpa harga publik",
+   "paragraphs": [
+    "Google menyatakan tidak diperlukan data terstruktur khusus untuk muncul di fitur AI ([Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)). Data terstruktur hanya membantu mesin membaca fakta dalam teks Anda dengan benar. Bahkan tanpa harga publik, Anda bisa mendeskripsikan suatu model dan spesifikasinya dengan [Product](https://schema.org/Product). Apakah ini memenuhi syarat untuk hasil kaya Google bergantung pada aturan data terstruktur produk milik Google sendiri, yang tidak dibahas dalam panduan ini. Tujuannya di sini adalah mempublikasikan nilai yang sama dengan tabel spesifikasi Anda dalam bentuk yang tidak bisa salah dibaca."
+   ],
+   "list": [
+    "[mpn](https://schema.org/mpn): Manufacturer Part Number (nomor komponen produsen). Gunakan nomor model atau nomor komponen Anda sendiri",
+    "model: pengenal model. schema.org menyarankan untuk juga mencantumkan pengenal kuat seperti mpn atau GTIN",
+    "additionalProperty: satu [PropertyValue](https://schema.org/PropertyValue) per spesifikasi. Isi unitCode dengan kode UN/CEFACT tiga karakter (WTT untuk watt, MMT untuk milimeter), atau satuan di unitText bila tidak ada kode standar",
+    "[hasCertification](https://schema.org/hasCertification): sertifikasi, dengan lembaga penerbit (issuedBy) dan nomor sertifikat (certificationIdentification). Hanya yang benar-benar Anda miliki",
+    "[isAccessoryOrSparePartFor](https://schema.org/isAccessoryOrSparePartFor): untuk suku cadang dan aksesori, rujuk ke produk utamanya",
+    "offers: jangan dicantumkan jika Anda tidak mempublikasikan harga. Jangan membuat offer tanpa harga"
+   ],
+   "after": [
+    "Dengan jenis situs diatur ke \"B2B / SaaS\", Nurevo mempublikasikan perusahaan Anda sebagai Organization dan layanan yang Anda masukkan di Pengaturan (nama, deskripsi satu kalimat, URL halaman) sebagai node Service. Nurevo tidak membuat node Product di halaman produk situs tanpa WooCommerce, jadi tambahkan Product dengan filter di bawah ini atau dengan plugin SEO Anda. Product yang ditambahkan dengan cara ini merujuk node perusahaan Nurevo (@id) sebagai produsennya, sehingga perusahaan dan produk terhubung di halaman yang sama."
+   ],
+   "code": "// Add to your theme's functions.php or a code snippets plugin (Nurevo 0.9.2).\n// Adds a Product with no price to product pages (post type product_model).\n// Values come from custom fields (ACF or similar); publish only values that\n// also appear in the page's spec table.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_singular('product_model')) {\n        return $bundle;\n    }\n    $id = get_queried_object_id();\n    $node = array(\n        '@type'        => 'Product',\n        '@id'          => get_permalink($id) . '#product',\n        'name'         => get_the_title($id),\n        'url'          => get_permalink($id),\n        'description'  => wp_strip_all_tags(get_the_excerpt($id)),\n        'model'        => get_post_meta($id, 'model_number', true),\n        'mpn'          => get_post_meta($id, 'model_number', true),\n        'manufacturer' => array('@id' => $bundle['org_id']),\n        'brand'        => array('@id' => $bundle['org_id']),\n    );\n    // Specs: one \"item|value|UN/CEFACT unit code\" per line in spec_rows\n    $rows = array_filter(array_map('trim', explode(\"\\n\", (string) get_post_meta($id, 'spec_rows', true))));\n    foreach ($rows as $row) {\n        $parts = array_map('trim', explode('|', $row));\n        if (count($parts) < 2) {\n            continue;\n        }\n        $prop = array('@type' => 'PropertyValue', 'name' => $parts[0], 'value' => $parts[1]);\n        if (!empty($parts[2])) {\n            $prop['unitCode'] = $parts[2];\n        }\n        $node['additionalProperty'][] = $prop;\n    }\n    $bundle['extra'][] = $node;\n    return $bundle;\n});"
+  },
+  {
+   "heading": "Langkah-langkah di WordPress",
+   "list": [
+    "1. Buat jenis pos untuk produk (mis. product_model), satu halaman per model (plugin seperti Custom Post Type UI sudah cukup)",
+    "2. Beri bidang kustom untuk nomor model, baris spesifikasi, status (aktif, akhir produksi diumumkan, berhenti produksi), model pengganti, dan URL dokumen",
+    "3. Di templat, tampilkan di bagian atas nomor model, deskripsi satu kalimat, tabel spesifikasi utama, standar, status, dan cara membeli (render tabel spesifikasi dari bidang kustom sebagai tabel HTML)",
+    "4. Tulis ringkasan (excerpt) satu atau dua kalimat tentang apa produk itu dan spesifikasi utamanya (dipakai sebagai description di filter di atas dan sebagai ringkasan llms.txt)",
+    "5. Tambahkan Product dengan filter di atas, dan periksa di sumber halaman bahwa nilai application/ld+json cocok dengan tabel",
+    "6. Di pengaturan Nurevo, atur jenis situs ke \"B2B / SaaS\" dan masukkan seri produk (atau kategori) Anda sebagai layanan beserta URL halamannya",
+    "7. llms.txt Nurevo mencantumkan hingga 30 halaman dan pos yang telah dipublikasikan, dimulai dari yang terakhir diubah, dan tidak menyertakan jenis pos kustom. Untuk memasukkan halaman produk, tambahkan halaman seri atau model utama Anda dengan filter webmcp_canary_llms_txt_lines (pola yang sama dengan filter di [panduan konten di balik formulir](/guide/gated-content-whitepaper-ai-search))"
+   ],
+   "after": [
+    "Masukkan pertanyaan umum tentang produk (waktu tunggu umum, pesanan minimum, pembuatan khusus, masa dukungan) ke panel per halaman Nurevo sebagai tanya jawab milik halaman itu dan tampilkan dengan blok Nurevo FAQ, sehingga hanya pertanyaan yang terlihat yang menjadi FAQPage. Periksa juga bahwa robots.txt tidak memblokir OAI-SearchBot atau PerplexityBot ([OpenAI: ikhtisar crawler](https://developers.openai.com/api/docs/bots), [panduan robots.txt](/guide/robots-txt-ai-crawlers))."
+   ]
+  },
+  {
+   "heading": "Mengukurnya: tanyakan per model dan per syarat, lalu catat",
+   "paragraphs": [
+    "Siklus penjualan industri panjang, dan orang yang meriset dengan AI bisa kembali berminggu-minggu kemudian lewat telepon atau melalui distributor. Pantau lebih dari sekadar kunjungan; bandingkan keempat hal ini berdampingan setiap bulan."
+   ],
+   "table": {
+    "head": [
+     "Metrik",
+     "Di mana",
+     "Cara membacanya"
+    ],
+    "rows": [
+     [
+      "Jawaban AI untuk pertanyaan tetap",
+      "Ajukan 5–10 pertanyaan setiap bulan (per model, per syarat, tentang model pengganti); catat jawaban dan URL yang dikutip",
+      "Apakah halaman produk Anda dikutip, dan apakah nilainya benar?"
+     ],
+     [
+      "Kunjungan dari AI",
+      "Perujuk di GA4 (chatgpt.com, perplexity.ai, dan lainnya)",
+      "Kunjungan dari pencarian ChatGPT membawa utm_source=chatgpt.com ([OpenAI: FAQ penerbit](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq))"
+     ],
+     [
+      "Unduhan dokumen dan CAD",
+      "Event GA4, portal CAD Anda",
+      "Bandingkan sebelum dan sesudah memperbaiki halaman model"
+     ],
+     [
+      "\"Dari mana Anda mengetahui kami?\"",
+      "Tambahkan opsi \"AI (ChatGPT dll.)\" di formulir pertanyaan Anda",
+      "Menangkap kesadaran yang tidak pernah melewati situs Anda"
+     ]
+    ]
+   },
+   "after": [
+    "Jawaban AI berubah dari hari ke hari, jadi nilailah dari tren di catatan Anda, bukan dari satu kali pengecekan. Paket Pro Nurevo (mulai $99/bulan) mengukur seberapa sering Anda muncul di Perplexity untuk pertanyaan yang Anda pilih (ChatGPT setelah dikonfigurasi). Lihat [mengukur visibilitas di AI](/guide/measure-ai-visibility) untuk metode lengkapnya."
+   ]
+  },
+  {
+   "heading": "Daftar periksa",
+   "list": [
+    "Setiap model utama punya URL sendiri",
+    "Setiap halaman model dibuka dengan deskripsi satu kalimat dan tabel spesifikasi utama",
+    "Tabel spesifikasi berupa tabel HTML dengan nilai, satuan, dan kondisi yang dipisahkan",
+    "Nilai maksimum, tipikal, dan nominal, serta rentang dan toleransi, dibedakan",
+    "Hanya standar dan sertifikasi yang Anda miliki yang dicantumkan, dengan cakupan dan dokumen (nomor sertifikat, deklarasi)",
+    "Tautan PDF dan CAD menyebutkan nama dokumen, edisi, tanggal, dan format dalam teks",
+    "Model yang berhenti produksi tetap punya halaman, dengan model pengganti dan perbedaannya",
+    "Data yang dikirim ke distributor cocok dengan halaman",
+    "Nilai data terstruktur cocok dengan tabel spesifikasi, dan tidak ada offers tanpa harga",
+    "Jawaban AI untuk pertanyaan per model dan per syarat dicatat setiap bulan"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Apakah AI akan mengabaikan produk kami jika kami tidak mempublikasikan harga?",
+   "a": "Tidak. Tanpa harga pun, nomor model, spesifikasi, kegunaan, dan standar di teks halaman tetap menjadi bahan jawaban tentang produk mana yang sesuai kebutuhan. Jika Anda tidak mempublikasikan harga, tulis bahwa harga diberikan lewat penawaran, apa yang memengaruhinya, dan seberapa cepat Anda membalas, sehingga AI bisa menyatakan dengan benar bahwa harga tersedia atas permintaan."
+  },
+  {
+   "q": "Haruskah kami menghapus PDF katalog dan hanya menyimpan HTML?",
+   "a": "Tidak perlu. PDF dicetak dan dipakai untuk peninjauan internal. Taruh spesifikasi utama, standar, dan kegunaan di teks halaman produk dan simpan isi lengkapnya di PDF. Beri label tautan PDF dengan edisi dan tanggal."
+  },
+  {
+   "q": "Kami punya ratusan nomor komponen. Apakah masing-masing butuh halaman sendiri?",
+   "a": "Tidak di awal. Pasang tabel perbandingan per model di halaman seri dan buat halaman tersendiri untuk model yang paling sering ditanyakan atau dibeli. Di tabel, beri setiap model barisnya sendiri dan tulis lengkap semua nilainya, agar AI tidak mencampuradukkan model dan nilai."
+  },
+  {
+   "q": "Apakah AI perlu membaca file CAD kami?",
+   "a": "Tidak. Tuliskan di halaman format apa saja yang tersedia (2D DXF, 3D STEP, dan seterusnya) dan cara mendapatkannya, maka AI bisa menjawab \"apakah ada CAD-nya?\"."
+  },
+  {
+   "q": "Bolehkah kami menghapus halaman produk yang sudah berhenti produksi?",
+   "a": "Kami sarankan untuk mempertahankannya. Banyak orang mencari model lama, dan tanpa halaman AI akan menjawab dari informasi usang di tempat lain. Tambahkan tanggal berhenti produksi, model pengganti, perbedaannya, dan masa dukungan."
+  },
+  {
+   "q": "Bolehkah menulis \"setara dengan standar X\"?",
+   "a": "Hindari, kecuali Anda bisa menjelaskan apa yang dibandingkan. AI bisa meringkas \"setara\" menjadi \"sesuai\". Perjelas apakah produk tersertifikasi, dinyatakan sesuai secara mandiri, atau diuji dengan metode standar tersebut."
+  },
+  {
+   "q": "Apakah Nurevo bentrok dengan plugin SEO yang sudah kami pakai?",
+   "a": "Nurevo bekerja berdampingan dengan Yoast SEO, Rank Math, dan AIOSEO, dan sejak 0.9.1 juga dengan SEO SIMPLE PACK dan VK All in One Expansion Unit, tanpa menduplikasi data terstruktur. Jika Anda menambahkan Product sendiri, periksa application/ld+json di sumber halaman untuk memastikan hanya satu Product yang dipublikasikan."
+  }
+ ],
+ "relatedHeading": "Panduan terkait",
+ "cta": {
+  "heading": "Periksa apakah AI bisa membaca halaman produk Anda",
+  "body": "Pemeriksaan gratis tanpa pendaftaran. Masukkan URL untuk melihat kondisi data terstruktur, llms.txt, dan akses crawler AI Anda. Di WordPress, plugin gratis mengubah detail perusahaan, layanan, dan FAQ Anda menjadi data terstruktur serta mempublikasikan llms.txt.",
+  "label": "Periksa kesiapan AI Anda secara gratis",
+  "href": "/check",
+  "secondary": {
+   "label": "Coba plugin WordPress gratis",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT adalah merek dagang OpenAI, Perplexity merek dagang Perplexity AI, serta Google dan Google Search merek dagang Google LLC. WordPress adalah merek dagang WordPress Foundation. Nama perusahaan lain hanya digunakan untuk menjelaskan isi artikel mereka. Nurevo tidak berafiliasi dengan atau didukung oleh perusahaan atau organisasi tersebut. Semua nomor model dan nilai spesifikasi dalam panduan ini adalah contoh."
+}

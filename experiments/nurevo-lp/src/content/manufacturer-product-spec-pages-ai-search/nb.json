@@ -1,0 +1,378 @@
+{
+ "title": "Produsenters produktspesifikasjoner og AI-søk | Nurevo",
+ "description": "AI finner produkter ut fra krav, f.eks. en 24 V girmotor under 60 mm bred med IP65. Gi hver modell en side med spesifikasjonstabell, standarder, CAD og status.",
+ "h1": "Produsenters produktsider og AI-søk: få modellnumre, spesifikasjoner, standarder og utfasing lest riktig",
+ "lead": "Om en produsents produkter dukker opp i AI-svar, avhenger i stor grad av én ting: Har hver modell en side der spesifikasjonene står som en teksttabell med enheter og betingelser? ChatGPT og Perplexity svarer på spørsmål med krav, som «en 24 V girmotor under 60 mm bred med IP65», ut fra tekst de kan lese. Et produkt der spesifikasjonene bare finnes i en katalog-PDF eller som et bilde av en tabell, blir derfor aldri en kandidat. Denne guiden går gjennom hvilke fakta som skal stå på hver modellside, hvordan du skriver spesifikasjonstabellen og standardene, hva du gjør med katalog-PDF-er og CAD, utgåtte modeller og etterfølgere, strukturerte data for produkter uten offentlig pris og stegene i WordPress. AI-svar endrer seg fra dag til dag, så ingenting garanterer en kildehenvisning, men du kan fjerne den mest grunnleggende grunnen til at du aldri blir sitert: at AI rett og slett ikke kan lese spesifikasjonene dine.",
+ "intro": [
+  "Skrevet 6. desember 2026 (JST). Typer og egenskaper i schema.org ble kontrollert i [schema-dts 2.1.0](https://www.npmjs.com/package/schema-dts) og Japans JIS-merkeordning på siden til Japans departement for økonomi, handel og industri (METI, oppdatert 4. mars 2026), begge 6. desember 2026. Alle modellnumre (som GM-40A) og spesifikasjonsverdier i denne guiden er eksempler.",
+  "Denne guiden er for produsenter av komponenter, maskiner og materialer som vil forbedre produktsidene på sitt eget nettsted. For farge- og størrelsesvarianter i en nettbutikk, se [guiden om produktvarianter](/guide/ec-product-variants-specs-ai-search). For hva du publiserer før et henvendelsesskjema, se [guiden om låst innhold](/guide/gated-content-whitepaper-ai-search). For å konvertere eksisterende PDF-er, se [guiden fra PDF til HTML](/guide/agency-pdf-to-html-ai-search)."
+ ],
+ "sections": [
+  {
+   "heading": "Spørsmål fra industrien kommer med krav",
+   "paragraphs": [
+    "Ingeniører og innkjøpere spør sjelden AI «Hva er en god motor?». De spør med mål, spenning, miljø og standarder. Søk har lenge vært en viktig måte å finne leverandører på: MONOist omtaler en japansk undersøkelse fra Technoport i mai 2024 der 54,1 % av de spurte brukte søkemotorer for å finne underleverandører ([MONOist](https://monoist.itmedia.co.jp/mn/articles/2506/12/news004_2.html), japansk). Når den researchen flytter til AI, går kravene rett inn i spørsmålet, og svaret trenger fakta som viser om et produkt oppfyller dem."
+   ],
+   "table": {
+    "head": [
+     "Eksempel på spørsmål",
+     "Fakta svaret trenger",
+     "Det som ofte mangler"
+    ],
+    "rows": [
+     [
+      "«En 24 V girmotor under 60 mm bred med IP65?»",
+      "Forsyningsspenning, mål og IP-klasse som tall",
+      "Målene står bare i en PDF-tegning"
+     ],
+     [
+      "«Hva erstattet GM-30?»",
+      "Når den gikk ut, etterfølgermodellen, forskjellene",
+      "Siden for den gamle modellen er slettet"
+     ],
+     [
+      "«Er denne delen RoHS-samsvarende?»",
+      "Omfanget av samsvaret og dokumentet som beviser det",
+      "Bare «miljøvennlig»"
+     ],
+     [
+      "«Reservereim til modell X?»",
+      "Listen over kompatible hovedenheter",
+      "Kompatibilitetsoversikten er et bilde"
+     ],
+     [
+      "«En sensor som fungerer ved −20 °C?»",
+      "Driftstemperaturområde og betingelser",
+      "Bare «egnet for kaldt klima»"
+     ],
+     [
+      "«Finnes det CAD til den?»",
+      "Filformater og hvordan man får dem",
+      "Ingenting om hva som ligger bak innloggingen"
+     ]
+    ]
+   },
+   "after": [
+    "Hvert av disse svarene er «ja eller nei» pluss «hvilken modell». AI bygger svar fra sider der tall og modellnumre står som tekst, så fakta som kan sjekkes mot krav, bør komme før salgstekst om hvorfor produktet er fantastisk."
+   ]
+  },
+  {
+   "heading": "Det de best rangerte artiklene utelater",
+   "paragraphs": [
+    "Før vi skrev dette, valgte vi ut 13 høyt rangerte artikler på engelsk og japansk for søk som «manufacturer product page AI search», «industrial spec sheet GEO» og de japanske motstykkene, og leste 10 (tre videresendte til andre nettsteder eller hadde ikke innhold). [Artikkelen fra eSEOspace](https://eseospace.com/blog/geo-for-manufacturers/) er den grundigste på engelsk om PDF-er, identifikatorer og opprinnelsesangivelser, med primærkilder; [New Perspective](https://www.npws.net/blog/ai-search-manufacturing) lister ti sidetyper som bør skrives om; [Weidert](https://www.weidert.com/blog/aeo-website-optimization) gir en nyttig test med lesemodus. På japansk dekker [Uravation](https://uravation.com/llmo/seizogyo-btob-llmo-taisaku/) PDF mot HTML godt, og [Surmado](https://www.surmado.com/ja/blog/industry-b2b-industrial) viser et sideoppsett som begynner med spesifikasjonene. De felles hullene var:"
+   ],
+   "list": [
+    "«Legg til en spesifikasjonstabell» uten eksempler på hvordan man skriver enheter, testbetingelser, toleranser og intervaller",
+    "Ingen JSON-LD-eksempel for et produkt uten offentlig pris; de fleste lister bare navn på egenskaper",
+    "Lite om hvordan man formulerer påstander om standarder (sertifisert, samsvarer, testet etter) eller om å ikke merke opp sertifiseringer man ikke har",
+    "Utgåtte modeller og etterfølgere får én linje i en liste over feil, eller ingenting",
+    "Ingen WordPress-steg for modellsider, eller for å skrive ut spesifikasjoner fra egendefinerte felt som strukturerte data",
+    "Mange tall er leverandørdata eller uten kilde (undersøkelsen i [artikkelen fra OneIMS](https://oneims.com/blog/why-industrial-product-pages-stay-invisible-to-ai-and-5-fixes-you-can-make-this-week) er deres egen), og det finnes ingen måte å måle selv på"
+   ]
+  },
+  {
+   "heading": "Én side per modell: åtte fakta som skal stå først",
+   "paragraphs": [
+    "Hvis en serieside lister ti modeller samlet, kan AI som får spørsmål om «GM-40A», knytte en verdi til feil modell. Gi hver hovedmodell sin egen URL, og lenk til den fra seriesiden. For deler med hundrevis av varianter legger du en sammenligningstabell modell for modell på seriesiden og lager egne sider først for de modellene folk spør mest om."
+   ],
+   "table": {
+    "head": [
+     "Punkt",
+     "Eksempel",
+     "Vanlig feil"
+    ],
+    "rows": [
+     [
+      "Modellnummer og navn",
+      "Kompakt girmotor GM-40A (med lenke til hvordan modellkodene leses)",
+      "Overskriften sier bare «Høytytende motor»"
+     ],
+     [
+      "Beskrivelse i én setning",
+      "En kompakt girmotor på 24 V DC og 40 W for transportbånddrift",
+      "Bare adjektiver som «bransjeledende»"
+     ],
+     [
+      "Viktigste spesifikasjoner (5–8 punkter)",
+      "Effekt, spenning, dreiemoment, mål, vekt, driftstemperatur, IP-klasse",
+      "Alle spesifikasjoner bare i en PDF"
+     ],
+     [
+      "Bruksområder, og hvor den ikke skal brukes",
+      "For innendørs transportbånd; ikke for direkte kontakt med næringsmidler",
+      "Bare bilder av bruksområder"
+     ],
+     [
+      "Standarder og sertifiseringer",
+      "CE-merking (egenerklæring), RoHS-samsvar (erklæring tilgjengelig)",
+      "Bare logobilder"
+     ],
+     [
+      "Lansering og status",
+      "Lansert april 2024, gjeldende modell",
+      "Siden endres ikke når modellen går ut"
+     ],
+     [
+      "Hvordan kjøpe",
+      "Direkte eller via forhandlere, vanlig leveringstid, minste bestilling (hvis fastsatt)",
+      "Bare «Kontakt oss»"
+     ],
+     [
+      "Dokumenter",
+      "Datablad som PDF, 2D/3D-CAD (STEP, DXF), brukerhåndbok, med utgave og dato",
+      "Ingenting om hvilke formater som finnes"
+     ]
+    ]
+   },
+   "after": [
+    "Du trenger ikke publisere priser. Gjør du ikke det, forklar hvordan prisen fastsettes og hvor man spør: «Pris etter tilbud; avhenger av antall og tilvalg; vi svarer innen N virkedager.» Da kan AI korrekt si at prisen gis på forespørsel."
+   ]
+  },
+  {
+   "heading": "Skrive spesifikasjonstabellen: hold verdi, enhet og betingelser adskilt",
+   "paragraphs": [
+    "Skriv spesifikasjonstabellen som en HTML-tabell, ikke som et bilde eller en PDF. AI henter verdier ut av tabellrader, så verdi, enhet og betingelser i hver sin kolonne leses mer pålitelig enn én celle med alle tre."
+   ],
+   "list": [
+    "Oppgi alltid enheter. I bransjer med to enhetssystemer (mm og tommer, N·m og lbf·in) bruker du hovedsystemet ditt og legger det andre i parentes",
+    "Oppgi betingelser: utveksling for dreiemoment, last og temperatur for levetid, målemetode for nøyaktighet. Et tall uten betingelser kan ikke sammenlignes",
+    "Hold intervaller og toleranser adskilt: «0–40 °C» (driftsområde) og «±0,01 mm» (avvik) betyr forskjellige ting",
+    "Skill mellom maksimal-, typiske og merkeverdier. Oppgir du bare maksimum, kan AI gjengi det som normalverdien",
+    "I sammenligningstabeller for en serie bruker du én rad per modell og én kolonne per egenskap, og skriver ut hver verdi (unngå «som over» og streker)",
+    "Sett revisjonsdatoen over tabellen. Når en spesifikasjon endres, oppdaterer du siden, PDF-en og dataene til forhandlere samme dag"
+   ],
+   "code": "<!-- Skriv spesifikasjonstabellen som en HTML-tabell, ikke et bilde. Verdi, enhet og betingelser i hver sin kolonne -->\n<table>\n  <caption>GM-40A viktigste spesifikasjoner (revidert november 2026)</caption>\n  <thead>\n    <tr><th>Egenskap</th><th>Verdi</th><th>Enhet</th><th>Betingelser / merknader</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Merkeeffekt</td><td>40</td><td>W</td><td>Kontinuerlig drift</td></tr>\n    <tr><td>Forsyningsspenning</td><td>24</td><td>V DC</td><td>Toleranse ±10%</td></tr>\n    <tr><td>Merkedreiemoment</td><td>1.2</td><td>N·m</td><td>Ved utveksling 1:10</td></tr>\n    <tr><td>Mål (B × H × D)</td><td>56 × 56 × 118</td><td>mm</td><td>Uten aksel</td></tr>\n    <tr><td>Omgivelsestemperatur ved drift</td><td>0–40</td><td>°C</td><td>Ikke-kondenserende</td></tr>\n    <tr><td>Kapslingsgrad</td><td>IP65</td><td>—</td><td>Inkludert kabelutgang</td></tr>\n  </tbody>\n</table>"
+  },
+  {
+   "heading": "Standarder og sertifiseringer: bare det dere har, med omfang og dokumenter",
+   "paragraphs": [
+    "Standarder og sertifiseringer er det AI bruker for å avgjøre om et produkt oppfyller et krav, og en unøyaktig påstand gjentas i svar akkurat slik den står. I Japan kan JIS-merket for eksempel bare vises etter sertifisering fra et uavhengig organ registrert hos myndighetene ([METI: JIS-merkeordningen](https://www.meti.go.jp/policy/economy/hyojun/jismarkseido.html), japansk). «Målt med en JIS-testmetode» og «sertifisert med JIS-merket» er ulike påstander, og samme skille gjelder for andre nasjonale og internasjonale ordninger."
+   ],
+   "table": {
+    "head": [
+     "Formulering",
+     "Hva den betyr",
+     "Hva som skal stå på siden"
+    ],
+    "rows": [
+     [
+      "Sertifisert etter X",
+      "Et uavhengig organ har sertifisert den",
+      "Sertifiseringsorgan, sertifikatnummer, modeller som omfattes"
+     ],
+     [
+      "Samsvarer med X (egenerklæring)",
+      "Dere har selv kontrollert og erklært det",
+      "Om en samsvarserklæring er tilgjengelig, og hvordan man får den"
+     ],
+     [
+      "Testet etter X",
+      "Dere bruker standarden som testmetode",
+      "Testbetingelser og resultater"
+     ],
+     [
+      "Tilsvarer X",
+      "Deres egen vurdering av likeverdighet",
+      "Hva dere har sammenlignet; stryk det hvis det kan villede"
+     ]
+    ]
+   },
+   "after": [
+    "Sertifiseringer gjelder bestemte modeller og utløper. Hvis bare noen modeller i en serie er sertifisert, oppgi det bare på de modellenes sider. Sertifiseringer av styringssystemer på selskapsnivå, som ISO 9001, er ikke produktsertifiseringer; legg dem på selskaps- eller kvalitetssiden og unngå formuleringer som får et produkt til å se sertifisert ut."
+   ]
+  },
+  {
+   "heading": "Katalog-PDF-er, CAD og brukerhåndbøker",
+   "paragraphs": [
+    "Du trenger ikke slette katalog-PDF-er eller datablad; de skrives ut og sendes rundt for godkjenning. Det viktige er at faktaene du vil at AI skal svare med (viktigste spesifikasjoner, standarder, bruksområder), også står i produktsidens tekst, ikke bare i PDF-en. Du trenger ikke gjøre hele PDF-en om til HTML: de viktigste punktene på siden og alt i PDF-en er en fin fordeling."
+   ],
+   "list": [
+    "Merk PDF-lenker med dokumentnavn, utgave, dato og antall sider (f.eks. GM-40A datablad, 3. utgave, november 2026, PDF, 4 sider)",
+    "Ta med modell og utgave i filnavnet (gm-40a-spec-v3.pdf). Overskriver du en gammel utgave på samme URL, oppdater utgaven på siden samme dag",
+    "Selv om CAD ligger bak innlogging eller registrering, oppgi på siden hvilke formater som finnes («2D: DXF, PDF / 3D: STEP, IGES»), slik at AI kan svare på «finnes det CAD?»",
+    "Gjør i det minste de mest etterspurte delene av brukerhåndbøker og reservedelslister (installasjonsbetingelser, utskiftingsintervaller) om til HTML",
+    "Står målene i et bilde av en tegning, skriv de viktigste i teksten også. AI leser kanskje ikke tall i bilder"
+   ],
+   "after": [
+    "For å avgjøre hva som skal ligge bak et skjema, se [guiden om låst innhold](/guide/gated-content-whitepaper-ai-search). For hva du gjør med den gamle PDF-en etter konverteringen, se [guiden fra PDF til HTML](/guide/agency-pdf-to-html-ai-search)."
+   ]
+  },
+  {
+   "heading": "Utgåtte modeller og etterfølgere: legg om siden, ikke slett den",
+   "paragraphs": [
+    "Industriprodukter er i bruk i mange år, så folk slår opp utgåtte modeller. Sletter du siden til den gamle modellen, svarer AI enten ut fra utdatert informasjon andre steder (andre nettsteder, bruktannonser) eller sier at den ikke har noe. Behold siden og endre statusen."
+   ],
+   "table": {
+    "head": [
+     "Fase",
+     "Hva som endres på siden"
+    ],
+    "rows": [
+     [
+      "Varsel om utfasing",
+      "Øverst: «Produksjonen opphører mars 2027. Etterfølger: GM-40B», med lenke til etterfølgeren"
+     ],
+     [
+      "Etter utfasingen",
+      "Legg til «Utgått» i overskriften; behold den siste spesifikasjonstabellen og dokumentene"
+     ],
+     [
+      "Støtteperiode",
+      "Oppgi siste dato for reservedeler og reparasjoner (hvis bestemt)"
+     ],
+     [
+      "Forskjeller fra etterfølgeren",
+      "En tabell over monteringsmål, elektriske spesifikasjoner og ytelse; oppgi om den er en direkte erstatning"
+     ],
+     [
+      "Etterfølgerens side",
+      "Skriv «Etterfølger til GM-40A» og nevn hva man bør passe på ved utskifting"
+     ]
+    ]
+   },
+   "after": [
+    "En videresending (301) fra siden til den gamle modellen til etterfølgeren gjør at folk og AI ikke lenger finner de gamle spesifikasjonene. Videresend bare når det ikke er noe verdt å beholde, for eksempel når produktet bare har fått nytt navn. Product i schema.org har ingen egenskap for en etterfølger, så vis den sammenhengen i teksten og med lenker."
+   ]
+  },
+  {
+   "heading": "Avstem tallene med forhandlere og katalognettsteder",
+   "paragraphs": [
+    "Industriprodukter har ofte flere sider på nettstedene til forhandlere, handelshus og delekataloger enn på produsentens eget. AI leser også disse, og der verdiene er ulike, bruker den én av dem."
+   ],
+   "list": [
+    "Hold produktdataene du sender forhandlere (modeller, spesifikasjoner, bilder, dokument-URL-er) i ett ark, og send det samme arket ved hver revisjon",
+    "List opp forhandlerne dine på produktsiden med lenker til sidene deres (det hjelper AI å svare på «hvor kan jeg kjøpe den?»)",
+    "Når en forhandlerside fortsatt viser gamle spesifikasjoner, be om en rettelse og oppgi revisjonsdatoen",
+    "Hvis en modell fortsatt sirkulerer under et tidligere firma- eller merkenavn, nevn det gamle navnet på én linje på produktsiden"
+   ]
+  },
+  {
+   "heading": "Strukturerte data: et Product uten offentlig pris",
+   "paragraphs": [
+    "Google sier at det ikke trengs spesielle strukturerte data for å vises i AI-funksjoner ([Google: AI-funksjoner og nettstedet ditt](https://developers.google.com/search/docs/appearance/ai-features)). Strukturerte data hjelper bare maskiner å lese faktaene i teksten din riktig. Selv uten offentlig pris kan du beskrive en modell og spesifikasjonene med [Product](https://schema.org/Product). Om det kvalifiserer for Googles utvidede resultater, avhenger av Googles egne regler for strukturerte produktdata, som denne guiden ikke dekker. Målet her er å publisere de samme verdiene som i spesifikasjonstabellen i en form som ikke kan leses feil."
+   ],
+   "list": [
+    "[mpn](https://schema.org/mpn): produsentens delenummer (Manufacturer Part Number). Bruk ditt eget modell- eller delenummer",
+    "model: modellbetegnelsen. schema.org anbefaler å også oppgi sterke identifikatorer som mpn eller GTIN",
+    "additionalProperty: én [PropertyValue](https://schema.org/PropertyValue) per spesifikasjon. Sett den tretegns UN/CEFACT-koden i unitCode (WTT for watt, MMT for millimeter), eller enheten i unitText når det ikke finnes noen standardkode",
+    "[hasCertification](https://schema.org/hasCertification): sertifiseringer med utstedende organ (issuedBy) og sertifikatnummer (certificationIdentification). Bare de dere faktisk har",
+    "[isAccessoryOrSparePartFor](https://schema.org/isAccessoryOrSparePartFor): for reservedeler og tilbehør peker du på hovedproduktet",
+    "offers: utelat det hvis du ikke publiserer en pris. Ikke lag et tilbud uten pris"
+   ],
+   "after": [
+    "Med nettstedstypen satt til «B2B / SaaS» publiserer Nurevo selskapet ditt som Organization og tjenestene du legger inn i innstillingene (navn, beskrivelse i én setning, side-URL), som Service-noder. Den lager ikke Product-noder på produktsider på nettsteder uten WooCommerce, så legg til Product med filteret nedenfor eller med SEO-utvidelsen din. Et Product som legges til på denne måten, peker på Nurevos selskapsnode (@id) som produsent, slik at selskapet og produktet er koblet på samme side."
+   ],
+   "code": "// Add to your theme's functions.php or a code snippets plugin (Nurevo 0.9.2).\n// Adds a Product with no price to product pages (post type product_model).\n// Values come from custom fields (ACF or similar); publish only values that\n// also appear in the page's spec table.\nadd_filter('webmcp_canary_schema_graph', function (array $bundle) {\n    if (!is_singular('product_model')) {\n        return $bundle;\n    }\n    $id = get_queried_object_id();\n    $node = array(\n        '@type'        => 'Product',\n        '@id'          => get_permalink($id) . '#product',\n        'name'         => get_the_title($id),\n        'url'          => get_permalink($id),\n        'description'  => wp_strip_all_tags(get_the_excerpt($id)),\n        'model'        => get_post_meta($id, 'model_number', true),\n        'mpn'          => get_post_meta($id, 'model_number', true),\n        'manufacturer' => array('@id' => $bundle['org_id']),\n        'brand'        => array('@id' => $bundle['org_id']),\n    );\n    // Specs: one \"item|value|UN/CEFACT unit code\" per line in spec_rows\n    $rows = array_filter(array_map('trim', explode(\"\\n\", (string) get_post_meta($id, 'spec_rows', true))));\n    foreach ($rows as $row) {\n        $parts = array_map('trim', explode('|', $row));\n        if (count($parts) < 2) {\n            continue;\n        }\n        $prop = array('@type' => 'PropertyValue', 'name' => $parts[0], 'value' => $parts[1]);\n        if (!empty($parts[2])) {\n            $prop['unitCode'] = $parts[2];\n        }\n        $node['additionalProperty'][] = $prop;\n    }\n    $bundle['extra'][] = $node;\n    return $bundle;\n});"
+  },
+  {
+   "heading": "Steg i WordPress",
+   "list": [
+    "1. Opprett en innleggstype for produkter (f.eks. product_model), én side per modell (en utvidelse som Custom Post Type UI fungerer)",
+    "2. Gi den egendefinerte felt for modellnummer, spesifikasjonsrader, status (gjeldende, utfasing varslet, utgått), etterfølger og dokument-URL-er",
+    "3. Vis øverst i malen modellnummer, beskrivelse i én setning, tabell med viktigste spesifikasjoner, standarder, status og hvordan man kjøper (generer spesifikasjonstabellen fra de egendefinerte feltene som en HTML-tabell)",
+    "4. Skriv et utdrag på én eller to setninger om hva produktet er og de viktigste spesifikasjonene (brukes som description i filteret over og som sammendrag i llms.txt)",
+    "5. Legg til Product med filteret over, og kontroller i sidens kildekode at verdiene i application/ld+json stemmer med tabellen",
+    "6. Sett nettstedstypen til «B2B / SaaS» i Nurevos innstillinger, og legg inn produktseriene (eller kategoriene) dine som tjenester med side-URL-ene deres",
+    "7. Nurevos llms.txt lister opp til 30 publiserte sider og innlegg, sist endrede først, og utelater egendefinerte innleggstyper. For å ta med produktsider legger du til seriesider eller hovedmodeller med filteret webmcp_canary_llms_txt_lines (etter samme mønster som filteret i [guiden om låst innhold](/guide/gated-content-whitepaper-ai-search))"
+   ],
+   "after": [
+    "Legg vanlige produktspørsmål (vanlig leveringstid, minste bestilling, spesialtilpasninger, støtteperiode) inn i Nurevos sidepanel som sidens egne spørsmål og svar, og vis dem med Nurevos FAQ-blokk, slik at bare synlige spørsmål blir FAQPage. Kontroller også at robots.txt ikke blokkerer OAI-SearchBot eller PerplexityBot ([OpenAI: oversikt over crawlere](https://developers.openai.com/api/docs/bots), [guide til robots.txt](/guide/robots-txt-ai-crawlers))."
+   ]
+  },
+  {
+   "heading": "Måling: spør etter modell og etter krav, og før logg",
+   "paragraphs": [
+    "Salgssykluser i industrien er lange, og en som har gjort research med AI, tar kanskje kontakt uker senere på telefon eller via en forhandler. Følg med på mer enn besøk; sett disse fire side om side hver måned."
+   ],
+   "table": {
+    "head": [
+     "Måltall",
+     "Hvor",
+     "Hvordan det leses"
+    ],
+    "rows": [
+     [
+      "AI-svar på faste spørsmål",
+      "Still 5–10 spørsmål hver måned (etter modell, etter krav, om etterfølgere); logg svar og siterte URL-er",
+      "Blir produktsiden din sitert, og er verdiene riktige?"
+     ],
+     [
+      "Besøk fra AI",
+      "Henvisningskilder i GA4 (chatgpt.com, perplexity.ai med flere)",
+      "Besøk fra ChatGPT search har utm_source=chatgpt.com ([OpenAI: FAQ for utgivere](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq))"
+     ],
+     [
+      "Nedlastinger av dokumenter og CAD",
+      "Hendelser i GA4, CAD-portalen din",
+      "Sammenlign før og etter at modellsidene er forbedret"
+     ],
+     [
+      "«Hvordan hørte du om oss?»",
+      "Legg til «AI (ChatGPT o.l.)» som valg i henvendelsesskjemaet",
+      "Fanger opp kjennskap som aldri gikk via nettstedet ditt"
+     ]
+    ]
+   },
+   "after": [
+    "AI-svar endrer seg fra dag til dag, så vurder trenden i loggen, ikke én enkelt kontroll. Nurevos Pro-plan (fra 99 USD/måned) måler hvor ofte du vises i Perplexity for spørsmålene du velger (ChatGPT når det er satt opp). Se [måling av AI-synlighet](/guide/measure-ai-visibility) for hele metoden."
+   ]
+  },
+  {
+   "heading": "Sjekkliste",
+   "list": [
+    "Hver hovedmodell har sin egen URL",
+    "Hver modellside begynner med en beskrivelse i én setning og en tabell med de viktigste spesifikasjonene",
+    "Spesifikasjonstabellen er en HTML-tabell med verdi, enhet og betingelser adskilt",
+    "Maksimal-, typiske og merkeverdier, samt intervaller og toleranser, holdes adskilt",
+    "Bare standarder og sertifiseringer dere har, er oppført, med omfang og dokumenter (sertifikatnummer, erklæring)",
+    "PDF- og CAD-lenker oppgir dokumentnavn, utgave, dato og format i tekst",
+    "Utgåtte modeller beholder sidene sine, med etterfølger og forskjeller",
+    "Dataene som sendes til forhandlere, stemmer med siden",
+    "Verdiene i de strukturerte dataene stemmer med spesifikasjonstabellen, og det finnes ingen offers uten pris",
+    "AI-svar på spørsmål etter modell og krav logges hver måned"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Ignorerer AI produktene våre hvis vi ikke publiserer priser?",
+   "a": "Nei. Selv uten priser er modellnummer, spesifikasjoner, bruksområder og standarder i sideteksten grunnlag for svar om hvilket produkt som passer et behov. Publiserer dere ikke priser, skriv at prisene gis etter tilbud, hva de avhenger av og hvor raskt dere svarer, slik at AI korrekt kan si at prisen gis på forespørsel."
+  },
+  {
+   "q": "Bør vi slette katalog-PDF-er og bare beholde HTML?",
+   "a": "Det trengs ikke. PDF-er skrives ut og brukes i interne gjennomganger. Legg de viktigste spesifikasjonene, standardene og bruksområdene i produktsidens tekst, og behold hele innholdet i PDF-en. Merk PDF-lenker med utgave og dato."
+  },
+  {
+   "q": "Vi har hundrevis av delenumre. Trenger hvert sin egen side?",
+   "a": "Ikke til å begynne med. Legg en sammenligningstabell modell for modell på seriesiden, og lag egne sider for modellene folk spør mest om eller kjøper mest. Gi hver modell sin egen rad i tabellen og skriv ut hver verdi, slik at AI ikke blander modeller og verdier."
+  },
+  {
+   "q": "Må AI kunne lese CAD-filene våre?",
+   "a": "Nei. Oppgi på siden hvilke formater som finnes (2D DXF, 3D STEP og så videre) og hvordan man får dem, så kan AI svare på «finnes det CAD til den?»."
+  },
+  {
+   "q": "Kan vi slette sider for utgåtte produkter?",
+   "a": "Vi anbefaler å beholde dem. Mange slår opp gamle modeller, og uten en side svarer AI ut fra utdatert informasjon andre steder. Legg til dato for utfasing, etterfølger, forskjeller og støtteperiode."
+  },
+  {
+   "q": "Er det greit å skrive «tilsvarer standard X»?",
+   "a": "Unngå det med mindre du kan si hva du har sammenlignet. AI kan oppsummere «tilsvarer» som «samsvarer». Gjør det klart om produktet er sertifisert, har egenerklæring om samsvar eller er testet etter standardens metode."
+  },
+  {
+   "q": "Kolliderer Nurevo med SEO-utvidelsen vi allerede bruker?",
+   "a": "Nurevo fungerer sammen med Yoast SEO, Rank Math og AIOSEO, og siden 0.9.1 også med SEO SIMPLE PACK og VK All in One Expansion Unit, uten å duplisere strukturerte data. Hvis du legger til ditt eget Product, kontroller application/ld+json i sidens kildekode slik at bare ett Product publiseres."
+  }
+ ],
+ "relatedHeading": "Relaterte guider",
+ "cta": {
+  "heading": "Sjekk om AI kan lese produktsidene dine",
+  "body": "Den gratis sjekken krever ingen registrering. Skriv inn en URL og se statusen for strukturerte data, llms.txt og tilgang for AI-crawlere. På WordPress gjør den gratis utvidelsen selskapsopplysningene, tjenestene og FAQ-en din om til strukturerte data og publiserer llms.txt.",
+  "label": "Sjekk AI-beredskapen din gratis",
+  "href": "/check",
+  "secondary": {
+   "label": "Prøv den gratis WordPress-utvidelsen",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT er et varemerke som tilhører OpenAI, Perplexity tilhører Perplexity AI, og Google og Google Search tilhører Google LLC. WordPress er et varemerke som tilhører WordPress Foundation. Andre firmanavn brukes bare for å beskrive hva artiklene deres sier. Nurevo er ikke tilknyttet eller godkjent av disse selskapene eller organisasjonene. Alle modellnumre og spesifikasjonsverdier i denne guiden er eksempler."
+}

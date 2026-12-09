@@ -1,0 +1,276 @@
+{
+ "title": "방문요양 기관의 AI 검색 대책: 지역·빈자리·인력 | Nurevo",
+ "description": "방문요양 기관과 재가 케어매니지먼트 사업소를 위한 AEO: 서비스 지역은 동네 단위로, 빈자리는 요일·시간대별로 날짜와 함께, 인력과 비급여 서비스도 공개하세요.",
+ "h1": "방문요양 기관과 케어매니지먼트 사업소의 AI 검색 대책: 서비스 지역, 빈자리, 인력 배치를 AI가 정확히 읽게 하기",
+ "lead": "방문요양 기관이나 케어매니지먼트 사업소의 AI 검색 최적화(AEO)는 결국 페이지 본문에 어느 동네를 담당하는지, 어느 요일 어느 시간대에 신규 이용자를 받을 수 있는지, 무엇을 할 수 있고 무엇을 할 수 없는지를 각각 날짜와 함께 적는 일입니다. 가족, 병원의 퇴원 지원 담당자, 케어매니저는 \"북구에서 일요일 아침에 와 줄 수 있는 방문요양\"이나 \"신규 이용자를 받는 케어매니지먼트 사업소\"처럼 조건이 붙은 질문을 AI에 던집니다. 페이지에 \"편하게 문의하세요\"라고만 쓰여 있으면 AI는 답할 거리가 없습니다. 이 사실들을 이미 공개해야 하는 중요사항 설명서와 공적 사업소 등록 정보에 맞추고, 같은 사실을 구조화 데이터와 llms.txt에도 넣으면 AI가 잘못 읽을 가능성이 줄어듭니다.",
+ "intro": [
+  "2026년 12월 9일(일본 시간) 작성. 본문에서 다루는 일본 후생노동성 통지, 시청 연수 자료, 정부 개호 서비스 정보 공표 시스템의 안내 및 해설 페이지, schema.org 타입 목록, 검색 상위 기사는 2026년 12월 9일에 확인했습니다.",
+  "이 가이드는 일본의 개호보험(장기요양보험)을 예로 듭니다. 방문요양 기관(訪問介護)은 요양보호사를 가정으로 보내고, 케어매니지먼트 사업소(居宅介護支援)는 이용자마다 케어플랜을 작성하는 케어매니저를 두고 있습니다. 이 사실들은 어떤 재가 돌봄 사업자든 공개해야 하는 내용이기도 합니다. AI의 답변은 날짜와 질문 표현에 따라 달라집니다. 이 작업은 AI가 여러분의 사실을 정확히 읽기 쉽게 만들어 줄 뿐, AI가 여러분을 언급하거나 상위에 올린다고 보장하지는 않습니다. 이 글은 법률 자문이 아닙니다. 게시 규칙은 지정 권한을 가진 기관에 확인하세요."
+ ],
+ "sections": [
+  {
+   "heading": "가족, 퇴원 지원 담당자, 케어매니저가 AI에 묻는 것",
+   "paragraphs": [
+    "방문요양 기관이나 케어매니지먼트 사업소를 찾는 사람은 대개 이용자 본인이 아닙니다. 멀리 사는 가족, 병원의 퇴원 지원 담당자, 또는 이용자의 케어매니저이며, 급한 경우가 많습니다. 부모님이 다음 주에 퇴원하거나, 지금 이용하는 기관이 일요일에는 올 수 없는 상황입니다. 이들은 조건을 그대로 AI에 입력합니다. 질문 유형과 AI가 답하는 데 필요한 사실은 아래와 같습니다."
+   ],
+   "table": {
+    "head": [
+     "질문 유형",
+     "질문 예시",
+     "AI가 답하는 데 필요한 사실"
+    ],
+    "rows": [
+     [
+      "지역",
+      "\"북구 예시동까지 와 주는 방문요양\"",
+      "동네 단위의 평소 서비스 지역, 지역 밖 요청은 어떻게 처리하는지"
+     ],
+     [
+      "요일과 시간",
+      "\"일요일 아침과 저녁에 와 줄 수 있는 요양보호사\"",
+      "어느 요일, 몇 시에 방문하는지(이른 아침, 야간, 주말, 공휴일)"
+     ],
+     [
+      "신규 이용자",
+      "\"지금 신규 이용자를 받는 케어매니지먼트 사업소\"",
+      "요일·시간대별 빈자리와 마지막 갱신 날짜"
+     ],
+     [
+      "서비스 내용",
+      "\"요양보호사가 어머니 병원 진료에 동행해 줄 수 있나요?\"",
+      "제공하는 서비스 구분, 비급여(보험 외) 서비스와 가격"
+     ],
+     [
+      "인력과 강점",
+      "\"치매 이용자에 익숙한 기관\", \"주임 케어매니저가 있는 사업소\"",
+      "직종별 인원(상근·비상근), 자격, 교육, 잘하는 분야"
+     ],
+     [
+      "비용",
+      "\"방문요양은 본인 부담이 얼마인가요?\"",
+      "보험 본인 부담 비율, 가산 비용, 취소 수수료, 교통비, 비급여 서비스 가격"
+     ]
+    ],
+    "caption": "질문 예시는 이 글을 설명하기 위한 것이며, 실제로 측정한 질문 빈도가 아닙니다."
+   },
+   "after": [
+    "Google은 AI Overviews나 AI 모드에 나오기 위한 추가 요건이나 특별한 구조화 데이터는 없으며 일반적인 검색 기본이 그대로 적용된다고 밝히고 있습니다([Google: AI 기능과 웹사이트](https://developers.google.com/search/docs/appearance/ai-features)). 재가 돌봄 사업자의 AI 검색 대책은 요령이 아니라, 사람들이 결정할 때 쓰는 사실을 정확하게 적어 두는 일입니다."
+   ]
+  },
+  {
+   "heading": "검색 상위 기사에 빠져 있는 것",
+   "paragraphs": [
+    "2026년 12월 9일, \"home care agency AI search\", \"訪問介護 集客\", \"居宅介護支援事業所 ホームページ\" 등의 검색에서 일본어와 영어 상위 기사 14개를 골라 그중 13개를 읽었습니다. 방문요양과 주간보호의 AI 검색 대책을 직접 다룬 것은 [uravation](https://uravation.com/llmo/houmon-kaigo-day-service-llmo-taisaku/)의 일본어 기사 하나뿐이었습니다(2026년 10월 7일). 빈자리를 날짜·조건·연락처와 함께 적고 케어매니저용 페이지를 따로 만들자는 점은 이 글과 같습니다. 하지만 WordPress 설정 절차, 구조화 데이터 예시, 2025년 4월부터 시작된 게시 의무에 대한 내용은 없습니다. [같은 사이트의 요양시설 기사](https://uravation.com/llmo/kaigo-shisetsu-llmo-taisaku/)는 입소형 시설을 다룹니다.",
+    "일본어 마케팅 기사들은 전단지, SNS, 일반적인 SEO를 다루거나([Kyakukuru](https://www.shopowner-support.net/attracting_customers/service/nursing/visiting-care/), 최종 갱신 2023년 9월) 입소형 시설의 홈페이지 제작법을 다룹니다([Jinrai](https://jinrai.co.jp/blog/kaigo-homepage-shukyaku/), 2026년 11월 갱신; [Xserver](https://www.xserver.ne.jp/bizhp/nursing-homepage/), 2026년 1월). 방문 서비스의 지역, 요일, 시간대를 어떻게 적는지 보여 주는 기사는 없었습니다. 중요사항의 웹 게시 의무를 언급한 것은 Xserver뿐입니다. [Sungrove](https://www.sungrove.co.jp/visit-nursing-marketing/) 등 상위 결과 몇 개는 규칙이 다른 의료 서비스인 방문간호에 관한 글입니다.",
+    "영어권에서는 [Homecare Boost의 연구](https://hcb-website.vercel.app/research/home-care-ai-search-visibility)(2026년 5월, 키워드 54개)가 AI 답변에 개별 기관보다 디렉터리와 리뷰 사이트가 더 자주 나온다고 보고했고, 같은 회사의 글은 [care.com이 검색의 32%에 등장](https://hcb-website.vercel.app/posts/care-com-dominates-home-care-ai-answers), [Google의 AI Overview가 37%에 등장](https://hcb-website.vercel.app/posts/google-ai-overview-home-care-search)했다고 전합니다. 원자료는 공개되지 않았고 글마다 분모가 다릅니다. [Bili AI](https://bili-ai-nextjsnl-p.netlify.app/blog/how-home-health-care-agencies-can-show-up-in-ai-search-results)와 [Sagapixel](https://sagapixel.com/home-care-marketing-agency/seo/)은 서비스 소개 페이지로, 마크업 예시도 측정 방법도 없습니다. 이 글은 이들에 없는 것을 채웁니다. 적어야 할 사실, 빈자리 표 만드는 법, 공적 등록 정보와 맞추는 법, 구조화 데이터와 WordPress 설정 절차, 결과 확인 방법입니다."
+   ]
+  },
+  {
+   "heading": "방문요양 기관이 페이지에 적어야 할 사실",
+   "paragraphs": [
+    "일본 후생노동성은 방문요양을 신체 돌봄(\"이용자의 몸에 직접 접촉하여 하는 서비스\", 예: 목욕·배설·식사 도움), 생활 지원(\"신체 돌봄 이외의, 이용자의 일상생활에 대한 지원\", 예: 조리·세탁·청소), 그리고 병원 진료를 위한 차량 승하차 도움으로 나눕니다([개호급여비 분과회 제182회 자료 2](https://www.mhlw.go.jp/content/12300000/000660330.pdf)). 이 중 무엇을 제공하는지 페이지에 적어 두면 AI가 \"요양보호사가 어머니 병원 진료에 동행해 줄 수 있나요?\" 같은 질문에 답할 수 있습니다."
+   ],
+   "table": {
+    "head": [
+     "사실",
+     "페이지 본문에 쓰는 법",
+     "주의할 점"
+    ],
+    "rows": [
+     [
+      "서비스 지역",
+      "동네 이름을 적습니다: \"북구 전역과 동구의 예시동·샘플동\"",
+      "\"예시시 및 주변\"만 쓰지 마세요. 지역 밖 요청을 받는지, 교통비가 드는지도 적습니다"
+     ],
+     [
+      "방문 요일과 시간",
+      "요일별 시간(예: 매일 7:00~21:00)과 공휴일 처리",
+      "문의 접수 시간과 방문 시간을 구분해서 씁니다"
+     ],
+     [
+      "서비스 구분",
+      "신체 돌봄, 생활 지원, 승하차 도움 중 무엇을 제공하는지",
+      "제공하지 않는 것도 적습니다"
+     ],
+     [
+      "비급여 서비스",
+      "내용, 시간당 가격, 교통비를 보험 서비스와 별도의 표로",
+      "보험 서비스 요금표에 섞지 않습니다"
+     ],
+     [
+      "빈자리",
+      "요일·시간대별로 신규 이용자를 받을 수 있는지와 갱신 날짜(다음 절 참고)",
+      "날짜 없는 \"빈자리 있음\"은 절대 쓰지 않습니다"
+     ],
+     [
+      "인력 배치",
+      "직종별 인원(상근·비상근), 개호복지사 등 자격, 남성 요양보호사 가능 여부",
+      "\"경험 많은 직원\"이 아니라 숫자로. 이름은 필요 없습니다"
+     ],
+     [
+      "비용",
+      "이용자는 보험 본인 부담 비율(10%, 소득이 높으면 20% 또는 30%)에 따라 지불하고, 여기에 가산 비용과 취소 수수료가 더해집니다",
+      "정부 등록 시스템 해설 페이지의 표현을 사용합니다"
+     ]
+    ],
+    "caption": "본인 부담 비율은 [정부 개호 서비스 정보 공표 시스템의 요금 해설 페이지](https://www.kaigokensaku.mhlw.go.jp/commentary/fee.html) 기준입니다. 항목은 등록 시스템의 기재 항목과 아래에서 설명하는 중요사항 게시 의무를 따릅니다."
+   }
+  },
+  {
+   "heading": "케어매니지먼트 사업소가 페이지에 적어야 할 사실",
+   "paragraphs": [
+    "케어매니지먼트 사업소를 찾는 사람은 AI에 세 가지를 묻습니다. 신규 이용자를 받는지, 어느 지역을 담당하는지, 어떤 케어매니저가 있는지입니다. 등록 시스템의 케어매니지먼트 사업소 기재 항목에는 대부분의 사업소 홈페이지가 언급하지 않는 사실이 많습니다. 이를 자기 페이지에 적으면 다른 사업소와 무엇이 다른지 AI에 전달할 수 있습니다."
+   ],
+   "list": [
+    "케어매니저 인원(상근·비상근), 주임 케어매니저 유무, 경력 연수와 교육.",
+    "동네 단위의 평소 담당 지역, 문의 접수와 가정 방문의 요일·시간.",
+    "요지원(가벼운 등급) 인정자를 지원하는 지정을 받았는지 여부. 2024년 4월 1일부터 일본의 케어매니지먼트 사업소도 이 지정을 받을 수 있게 되었습니다([교토시: 2024년도 개호보수 개정](https://www.city.kyoto.lg.jp/hokenfukushi/cmsfiles/contents/0000330/330970/8_R6kaigohosyuukaitei.pdf)). 이런 이용자를 받는지는 가족이 가장 먼저 알고 싶어 하는 것 중 하나입니다.",
+    "생활보호법 지정 여부, 케어플랜 데이터 연계 시스템 등록 여부, 주요 이동 수단(이동 범위의 대략적인 기준).",
+    "케어매니지먼트의 중립성: 최근 반년(3월 1일~8월 31일, 또는 9월 1일~2월 말)에 작성한 케어플랜 중 방문요양, 주간보호, 지역밀착형 주간보호, 복지용구 대여를 이용한 비율과, 같은 법인이 제공한 비율(상위 3곳). 이는 등록 시스템의 기재 항목입니다([케어매니지먼트 사업소 기재 요령](https://www.kaigokensaku.mhlw.go.jp/kisaiyoryo/023.html)). 기간과 함께 이 수치를 페이지에 적어 두면 \"자기 회사 서비스만 권하지 않을까?\"라는 가족의 걱정에 AI가 사실로 답할 수 있습니다.",
+    "같은 법인이 방문요양이나 주간보호도 운영한다면 그 사실을 적고, 이용자가 다른 사업자의 서비스를 선택할 수 있다고 밝혀 두세요."
+   ],
+   "after": [
+    "케어매니지먼트에 이용자 부담이 있는지, 케어매니저 1인당 담당 인원의 상한은 이 글에서 확인한 자료에 나와 있지 않아 여기서는 다루지 않습니다. 이 내용을 쓴다면 지정 권한 기관이나 후생노동성에 확인한 표현을 사용하세요."
+   ]
+  },
+  {
+   "heading": "빈자리 쓰는 법: 요일·시간대별로, 날짜와 함께",
+   "paragraphs": [
+    "요양시설은 \"빈 방 3개\"라고 말할 수 있습니다. 방문요양 기관의 빈자리는 요양보호사의 일정에 따라 달라지므로 요일과 시간대마다 다릅니다. \"빈자리 있음\"이라고만 쓰면 AI는 일요일 아침 7시도 가능하다고 읽을 수 있고, 여러분은 걸려 오는 전화를 거절하느라 시간을 쓰게 됩니다. 더 나은 방법은 아래와 같은 표를 페이지 본문에 두고 매주처럼 정해진 주기로 갱신하며, 갱신 날짜를 표 바로 위에 적는 것입니다."
+   ],
+   "table": {
+    "head": [
+     "요일",
+     "7:00-9:00",
+     "9:00-12:00",
+     "12:00-17:00",
+     "17:00-21:00"
+    ],
+    "rows": [
+     [
+      "월~금",
+      "△ 문의 바람",
+      "○ 신규 가능",
+      "○ 신규 가능",
+      "× 마감"
+     ],
+     [
+      "토",
+      "× 마감",
+      "○ 신규 가능",
+      "△ 문의 바람",
+      "× 마감"
+     ],
+     [
+      "일·공휴일",
+      "× 마감",
+      "△ 문의 바람",
+      "△ 문의 바람",
+      "× 마감"
+     ]
+    ],
+    "caption": "예시입니다. 표 위에 갱신 날짜와 확인 방법을 적으세요. 예: \"2026년 12월 7일(월) 갱신. 최신 상황은 전화로 확인해 주세요.\" 기호 옆에는 글자도 함께 적습니다."
+   },
+   "after": [
+    "케어매니지먼트 사업소는 세 가지를 적으면 됩니다. 신규 이용자를 받는지, 어떤 이용자(요지원·요개호)를 받는지, 갱신 날짜입니다. 예: \"신규 이용자: 가능(요지원·요개호 모두), 12월 7일 갱신\". 몇 주 동안 갱신할 수 없다면 표를 지우고 \"빈자리 상황은 전화로 안내합니다\"라고 쓰세요. 오래된 상태를 남겨 AI가 되풀이하게 두는 것보다 안전합니다."
+   ]
+  },
+  {
+   "heading": "2025년 4월부터의 중요사항 게시 의무와 공적 등록 정보 맞추기",
+   "paragraphs": [
+    "2024년도 개호보수 개정에 따라 2025년 4월 1일부터 일본의 개호 사업자는 원칙적으로 사업소 게시판뿐 아니라 웹사이트에도 중요사항(운영규정 개요 등)을 게시해야 합니다. 웹사이트는 자사 홈페이지여도 되고 정부 개호 서비스 정보 공표 시스템이어도 됩니다. 시청 연수 자료에 따르면 웹 게시를 확인할 수 없으면 운영기준 위반으로 보아 지도 대상이 되며, 사업소 게시판이나 열람용 비치도 여전히 필요합니다([도요아케시 연수 자료](https://www.city.toyoake.lg.jp/secure/26317/2.webkeisai.pdf), [시즈오카시 자료](https://www.city.shizuoka.lg.jp/documents/2983/ss_1-3-2-5~7.pdf)).",
+    "후생노동성 통지는 등록 시스템에 중요사항을 공개하면 웹사이트에 게시한 것으로 볼 수 있다고 밝히고 있습니다([개호 서비스 정보 공표 제도에 관한 통지](https://www.mhlw.go.jp/content/12300000/001738741.pdf), 최종 개정 2026년 8월 14일). 시즈오카시 자료에는 등록 시스템에서 업로드하는 위치가 설명되어 있습니다.",
+    "AI 검색의 관점에서 보면 의무를 지키는 것과 AI가 읽어 주는 것은 별개입니다. 중요사항 PDF만 있으면 지역과 시간이 문서 속에 묻힙니다. 지역, 방문 요일과 시간, 서비스 구분, 인력 배치, 비용 같은 핵심은 자사 사이트에 HTML로 적고, 거기서 PDF와 등록 시스템의 자사 항목으로 링크하세요. 이름, 주소, 전화, 지역, 시간은 페이지 본문, PDF, 등록 시스템, Google 비즈니스 프로필에서 같은 값으로 유지합니다. AI는 여러 출처를 읽기 때문에 하나라도 오래되면 옛 값이 답변에 나올 수 있습니다."
+   ]
+  },
+  {
+   "heading": "구조화 데이터: LocalBusiness와 서비스별 Service",
+   "paragraphs": [
+    "schema.org에는 방문요양 기관이나 케어매니지먼트 사업소에 해당하는 타입이 없습니다(2026년 12월 9일 schema-dts 2.1.0 타입 목록에서 확인). Nursing은 MedicalSpecialty이고, HomeAndConstructionBusiness는 건축 업종용입니다. AI가 병원이나 건축 회사로 오해하지 않도록 기관은 [LocalBusiness](https://schema.org/LocalBusiness)로, 보험 방문요양과 비급여 서비스 같은 각 서비스는 [Service](https://schema.org/Service)로 공개하고, 페이지 본문과 같은 사실을 담습니다.",
+    "문의 접수 시간은 openingHoursSpecification에 넣고, 방문 시간은 다르다는 점을 description에 적습니다. 서비스 지역은 areaServed에 넣을 수 있습니다. 빈자리처럼 매주 바뀌는 사실은 구조화 데이터에 정해진 자리가 없으므로 갱신 날짜가 있는 페이지 표에 둡니다. Google은 구조화 데이터가 페이지에 보이는 내용과 일치하기를 요구합니다. 아래 가격은 형식을 보여 주는 예시이며 시세가 아닙니다."
+   ],
+   "code": "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"LocalBusiness\",\n      \"@id\": \"https://example.com/#organization\",\n      \"name\": \"Example Home Help Station\",\n      \"description\": \"A home help agency serving North Ward and East Ward of Example City under long-term care insurance: personal care, help with housework and help getting in and out of a vehicle for medical visits. Visits run every day from 7:00 to 21:00, including the New Year holidays. Which weekdays and time slots can take new clients is shown on our availability page, updated every Monday. Private (non-insurance) housework and escort services are priced separately in our fee table.\",\n      \"url\": \"https://example.com/\",\n      \"telephone\": \"+1-000-000-0000\",\n      \"areaServed\": [\"North Ward, Example City\", \"East Ward, Example City\"],\n      \"address\": {\n        \"@type\": \"PostalAddress\",\n        \"addressRegion\": \"Example State\",\n        \"addressLocality\": \"Example City\",\n        \"streetAddress\": \"1 Example Road\"\n      },\n      \"openingHoursSpecification\": {\n        \"@type\": \"OpeningHoursSpecification\",\n        \"dayOfWeek\": [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\"],\n        \"opens\": \"09:00\",\n        \"closes\": \"18:00\"\n      }\n    },\n    {\n      \"@type\": \"Service\",\n      \"name\": \"Home help under long-term care insurance\",\n      \"serviceType\": \"Home help\",\n      \"provider\": { \"@id\": \"https://example.com/#organization\" },\n      \"areaServed\": [\"North Ward, Example City\", \"East Ward, Example City\"],\n      \"description\": \"Personal care (bathing, toileting, eating), help with daily living (cooking, laundry, cleaning) and help getting in and out of a vehicle for medical visits. The client's share follows their insurance co-payment rate. Opening hours are for enquiries and contracts, not visit hours.\"\n    },\n    {\n      \"@type\": \"Service\",\n      \"name\": \"Private housework and escort service (not covered by insurance)\",\n      \"provider\": { \"@id\": \"https://example.com/#organization\" },\n      \"offers\": {\n        \"@type\": \"Offer\",\n        \"price\": \"25\",\n        \"priceCurrency\": \"USD\",\n        \"description\": \"Per hour. A separate contract from the insured service. Travel costs as shown in the fee table.\"\n      }\n    }\n  ]\n}"
+  },
+  {
+   "heading": "WordPress 사이트에서 설정하기",
+   "list": [
+    "[WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/)에서 Nurevo AEO(무료)를 설치하고 활성화합니다. Yoast SEO, Rank Math, All in One SEO, SEO SIMPLE PACK, VK All in One Expansion Unit 같은 플러그인은 그대로 사용할 수 있습니다(0.9.1부터 SEO SIMPLE PACK, VK All in One Expansion Unit과도 구조화 데이터가 겹치지 않습니다).",
+    "설정 마법사에서 \"기타\"를 고릅니다. 업종 타입은 설정되지 않으며, 주소·전화번호·영업시간을 입력하면 플러그인이 LocalBusiness를 출력합니다.",
+    "이름, 주소, 전화번호는 Google 비즈니스 프로필 및 공적 등록 정보와 똑같이 입력합니다. 영업시간에는 문의 접수 시간을 넣고, 설명에는 지역, 방문 시간, 제공하는 서비스 구분을 한 문장에서 세 문장 정도로 적습니다.",
+    "보험 방문요양, 비급여 서비스, 케어매니지먼트, 요지원자 케어매니지먼트를 각각 별도의 서비스로 추가합니다. 비급여 서비스에는 가격을 넣고 별도 계약이라는 점을 설명에 적습니다. 서비스는 llms.txt에도 나열됩니다.",
+    "\"예시동도 오나요?\", \"일요일에도 오나요?\", \"어머니 병원 진료에 동행해 줄 수 있나요?\", \"요지원 이용자도 받나요?\", \"취소 수수료가 있나요?\" 같은 질문의 답을 FAQ로 입력하고, Nurevo FAQ 블록(또는 [nurevo_faq] 숏코드)을 서비스 페이지나 빈자리 페이지에 배치합니다. 쓰는 법은 [FAQ 페이지의 AI 검색 대책](/guide/faq-page-ai-search/)을 참고하세요.",
+    "빈자리, 지역, 중요사항, 등록 정보 페이지를 llms.txt의 한 제목 아래 모으려면 아래 webmcp_canary_llms_txt_lines 필터로 추가합니다. Nurevo AEO는 areaServed를 출력하지 않으므로 지역은 설명과 페이지 본문에 적으세요.",
+    "/llms.txt를 열어 확인하고, AEO 점수 화면에서 진단을 실행해 빠진 것을 채웁니다. 빈자리 표를 갱신할 때마다 페이지의 갱신 날짜도 바꿉니다."
+   ],
+   "code": "// Add to your theme's functions.php or a code snippets plugin.\n// Lists the availability, service area, key terms and public register pages under one heading in llms.txt.\nadd_filter('webmcp_canary_llms_txt_lines', function (array $lines) {\n    $lines[] = '## Before you ask about a new client (for care managers and families)';\n    $lines[] = '';\n    $lines[] = '- [Which weekdays and time slots can take new clients (updated every Monday)](https://example.com/availability/)';\n    $lines[] = '- [Service area, down to neighbourhood, and requests from outside it](https://example.com/area/)';\n    $lines[] = '- [What we can and cannot do (insured and private services)](https://example.com/services/)';\n    $lines[] = '- [Statement of key terms and summary of operating rules (PDF)](https://example.com/key-terms.pdf)';\n    $lines[] = '- [Our entry on the government care service register](https://www.kaigokensaku.mhlw.go.jp/)';\n    return $lines;\n});",
+   "after": [
+    "WordPress로 만들지 않은 사이트도 같은 항목을 확인하세요. [무료 체크](/check)에 URL을 입력하면 가입 없이 구조화 데이터, llms.txt, AI 크롤러 접근 상태를 볼 수 있습니다. 입소형 시설도 운영한다면 [요양시설의 AI 검색 대책](/guide/nursing-care-facility-ai-search/)을, 요양보호사와 케어매니저 채용은 [채용 페이지의 AI 검색 대책](/guide/recruiting-page-ai-search/)을 참고하세요."
+   ]
+  },
+  {
+   "heading": "공개 전 체크리스트",
+   "list": [
+    "서비스 지역을 동네 단위로 적고, 지역 밖 요청 처리 방식과 교통비를 밝혔다.",
+    "문의 접수 시간과 방문 요일·시간(이른 아침, 야간, 주말, 공휴일)을 구분해 적었다.",
+    "신체 돌봄, 생활 지원, 승하차 도움 중 무엇을 제공하는지 페이지에 적었다.",
+    "비급여 서비스의 내용, 가격, 교통비를 보험 서비스와 별도의 표로 적었다.",
+    "빈자리를 요일·시간대별로 보여 주고(케어매니지먼트 사업소는 가능 여부와 대상), 표 위에 갱신 날짜와 확인 방법을 적었다.",
+    "직종별 인원(상근·비상근)과 자격을 \"인력 충분\"이나 \"경험 풍부\"가 아니라 숫자로 적었다.",
+    "케어매니지먼트 사업소: 주임 케어매니저 유무, 요지원 지정, 기간이 명시된 중립성 수치.",
+    "중요사항(운영규정 개요 등)을 웹에서 읽을 수 있고, 페이지에서 공적 등록 시스템의 자사 항목으로 링크했다.",
+    "이름, 주소, 전화, 지역, 시간이 페이지 본문, PDF, 등록 시스템, Google 비즈니스 프로필에서 일치한다.",
+    "구조화 데이터(LocalBusiness + Service)가 페이지와 일치하고, llms.txt에 빈자리 페이지와 지역 페이지가 있다. [llms.txt란](/guide/llms-txt/)"
+   ]
+  },
+  {
+   "heading": "AI가 보여 주는지, 정확히 답하는지 확인하기",
+   "paragraphs": [
+    "페이지를 갖추었다면 가족과 케어매니저가 할 법한 질문을 AI에 해 보세요. \"방문요양 예시시 북구 일요일\", \"케어매니지먼트 사업소 예시동 신규 가능\", \"방문요양 북구 병원 동행\". 여러분의 이름이 나오는지, 나온다면 지역, 방문 시간, 빈자리를 정확히 전하는지 봅니다. AI가 담당하지 않는 지역이나 예전 시간을 말한다면 페이지 본문, PDF, 등록 시스템, Google 비즈니스 프로필 중 어디가 출처인지 찾아 고칩니다. [AI가 업체 정보를 틀리게 답할 때 고치는 법](/guide/fix-business-listings-ai-search/)을 참고하세요.",
+    "앞의 영어권 연구가 보여 주듯 AI 답변에는 개별 기관보다 디렉터리와 리뷰 사이트가 나오기도 합니다. 이름이 나오지 않더라도 AI가 읽을 수 있는 등록 시스템과 지역 디렉터리에 올바른 사실이 실려 있는지 확인해 두면, 그 경로로도 올바른 정보가 사람들에게 닿습니다.",
+    "AI 답변은 실행할 때마다 바뀌므로 같은 질문을 정기적으로 반복하고 기록을 남기세요. Nurevo AEO는 Free와 Standard 플랜에서도 매월 한 번, 업종과 지역으로 만든 질문 세 개(이름은 절대 사용하지 않음)를 Perplexity에 보내 이름이나 사이트가 나왔는지 기록합니다. Pro 플랜(월 USD 99부터)은 AI 노출 측정(베타)을 더해 비교와 추이를 볼 수 있습니다(현재 Perplexity). 둘 다 모든 답변이 아니라 답변의 표본을 봅니다. [AI 노출도 측정 방법](/guide/measure-ai-visibility/)을 참고하세요."
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "방문요양 기관은 AI 검색 대책을 어디서부터 시작해야 하나요?",
+   "a": "동네 단위의 서비스 지역, 방문 요일과 시간, 제공하는 서비스 구분, 빈자리를 갱신 날짜와 함께 페이지 본문에 적으세요. 그다음 같은 사실을 구조화 데이터(LocalBusiness + Service)와 llms.txt에 공개하고, 공적 등록 정보 및 Google 비즈니스 프로필과 맞춰 둡니다."
+  },
+  {
+   "q": "중요사항을 정부 등록 시스템에 공개했다면 자사 사이트에는 쓰지 않아도 되나요?",
+   "a": "일본에서는 후생노동성 통지에 따라 등록 시스템 공개를 웹 게시로 볼 수 있습니다. 하지만 AI에 선택되려면 자사 사이트 본문에도 지역, 방문 시간, 빈자리를 적고 등록 시스템의 자사 항목으로 링크하는 편이 좋습니다. AI와 사람 모두 읽기 쉬워집니다."
+  },
+  {
+   "q": "빈자리는 매일 갱신해야 하나요?",
+   "a": "아닙니다. 매주 월요일처럼 지킬 수 있는 주기로 갱신하고, 표 위에 갱신 날짜를 보여 주는 것이 중요합니다. 한동안 갱신할 수 없다면 표를 지우고 전화로 안내한다고 적으세요. 오래된 상태를 남겨 AI가 되풀이하게 두는 것보다 안전합니다."
+  },
+  {
+   "q": "비급여(보험 외) 서비스도 써야 하나요?",
+   "a": "제공한다면 쓰는 것이 좋습니다. 그래야 AI가 \"요양보호사가 어머니 병원 진료에 동행해 줄 수 있나요?\" 같은 질문에 답할 수 있습니다. 내용, 가격, 교통비를 보험 서비스와 별도의 표에 넣고 별도 계약임을 분명히 하세요."
+  },
+  {
+   "q": "케어매니지먼트 사업소는 케어매니저 이름을 공개해야 하나요?",
+   "a": "이름은 필수가 아닙니다. AI와 가족에게 도움이 되는 것은 사실입니다. 케어매니저가 몇 명인지(상근·비상근), 주임 케어매니저가 있는지, 경력, 요지원 이용자를 받는지, 신규 이용자를 받는지입니다. 이름과 사진은 본인 동의를 얻어 결정하세요."
+  },
+  {
+   "q": "Nurevo AEO는 무료인가요?",
+   "a": "네. 업종, 주소, 영업시간, 서비스, FAQ의 구조화 데이터, llms.txt, AI 크롤러 규칙, AEO 점수, 월 1회 무료 AI 체크가 무료 플랜에 포함됩니다. 유료 플랜은 항상 최신인 규칙 세트(Standard, 월 USD 20)와 베타 AI 노출 측정(Pro, 월 USD 99부터)을 더합니다. [WordPress.org의 Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/)"
+  },
+  {
+   "q": "이렇게 하면 ChatGPT가 우리를 추천한다고 보장되나요?",
+   "a": "아닙니다. AI 답변은 바뀌며, 어떤 도구나 방법도 노출이나 순위를 보장할 수 없습니다. 할 수 있는 것은 지역, 방문 시간, 빈자리를 AI가 읽을 수 있는 형태로 공개하고, 나오는지와 답이 맞는지를 계속 확인하는 것입니다."
+  }
+ ],
+ "relatedHeading": "관련 가이드",
+ "cta": {
+  "heading": "먼저 AI가 우리 기관 사이트를 어떻게 읽는지 확인하세요",
+  "body": "무료 체크로 구조화 데이터, llms.txt, AI 크롤러 접근 상태를 가입 없이 볼 수 있습니다. WordPress에서는 Nurevo AEO가 서비스와 FAQ를 무료로 공개합니다.",
+  "label": "무료 AI 가독성 체크 실행",
+  "href": "/check",
+  "secondary": {
+   "label": "WordPress.org에서 무료로 써 보기",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT는 OpenAI, Perplexity는 Perplexity AI, Google과 Gemini는 Google LLC의 상표입니다. Yoast SEO, Rank Math, All in One SEO, SEO SIMPLE PACK, VK All in One Expansion Unit은 각 소유자의 상표입니다. Nurevo는 이들과 제휴 관계가 없습니다."
+}
