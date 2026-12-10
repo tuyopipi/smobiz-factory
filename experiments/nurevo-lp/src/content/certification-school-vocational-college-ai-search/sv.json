@@ -1,0 +1,316 @@
+{
+ "title": "AI-sökning för yrkesskolor: bidrag, avgifter, resultat | Nurevo",
+ "description": "AEO för certifieringsskolor och yrkeshögskolor: ange vilka kurser som ger offentligt stöd, totalkostnaden per antagningsår och hur andel godkända och i jobb räknas.",
+ "h1": "AI-sökning för certifieringsskolor och yrkesskolor: få AI att läsa din bidragsberättigande, totala avgifter och resultatsiffror rätt",
+ "lead": "AI-sökoptimering (AEO) för en certifieringsskola eller yrkesskola handlar om att, som text på dina egna kurssidor, besvara det som blivande studerande frågar en AI innan de anmäler sig: Ger kursen rätt till offentligt stöd? Vad kostar den totalt? Stämmer siffrorna för andel godkända och andel i jobb? Kan jag plugga samtidigt som jag jobbar? Ange kurs för kurs vilka offentliga godkännanden som gäller; ge totalkostnaden och uppdelningen för ett angivet antagningsår; definiera varje andel godkända och andel i jobb med nämnare och år; och lista studieformer och startdatum. Publicera sedan samma uppgifter i din strukturerade data, llms.txt, Google Business Profile och eventuella utbildningskataloger.",
+ "intro": [
+  "Skriven 10 december 2026 (JST). De officiella exemplen kommer från Japan, där vi mellan 8 och 10 december 2026 kontrollerade Hello Work, ministeriet för hälsa, arbete och välfärd (MHLW), utbildningsministeriet (MEXT) och konsumentverket Consumer Affairs Agency. Regler för stöd, ackreditering och marknadsföring skiljer sig mellan länder och delstater, så använd dem som gäller för dig. Schema.org-typerna kontrollerades i schema-dts 2.1.0 den 10 december 2026. Den här artikeln är ingen juridisk rådgivning.",
+  "AI-svar ändras från dag till dag, beroende på hur frågan formuleras och vilken tjänst som används. Stegen här gör dina uppgifter läsbara för AI och hjälper dig att kontrollera svaren. De garanterar inte att en AI nämner dig eller rankar dig någonstans. Trafikskolor behandlas i [AI-sökning för trafikskolor](/guide/driving-school-ai-search), och hobby- och kursstudior i [AI-sökning för kursstudior](/guide/lesson-studio-ai-search)."
+ ],
+ "sections": [
+  {
+   "heading": "Vad blivande studerande frågar AI",
+   "paragraphs": [
+    "Certifieringsskolor vänder sig mest till yrkesverksamma vuxna som vill ha en behörighet; yrkesskolor vänder sig till unga som går ut skolan, deras föräldrar och vuxna som omskolar sig. Frågorna låter olika men hamnar på samma fyra ställen: får det offentligt stöd, vad kostar det totalt, är resultaten verkliga, och får jag ihop det med mitt liv?"
+   ],
+   "table": {
+    "head": [
+     "Typ av fråga",
+     "Exempel på fråga till AI",
+     "Uppgifter som svaret behöver"
+    ],
+    "rows": [
+     [
+      "Hitta",
+      "\"Kvällskurs i bokföring i Springfield\", \"Utbildning i medicinsk fakturering nära mig\"",
+      "Plats, vilka behörigheter eller jobb det leder till, studieformer (på plats, online, kväll)"
+     ],
+     [
+      "Stöd",
+      "\"Ger Example Schools fastighetskurs rätt till statligt stöd?\"",
+      "Om varje kurs är godkänd, under vilket system och var man kan kontrollera det"
+     ],
+     [
+      "Kostnad",
+      "\"Vad kostar Example College totalt för två år?\"",
+      "Totalt för ett angivet antagningsår; studieavgift, avgifter, labb och material; vad som inte ingår"
+     ],
+     [
+      "Resultat",
+      "\"Hur stor andel klarar provet på Example School? Hur många får jobb?\"",
+      "Definition, nämnare, år och vem som tagit fram siffran"
+     ],
+     [
+      "Passform",
+      "\"Kan jag plugga samtidigt som jag jobbar? Kan jag börja mitt i året?\"",
+      "Dagar och tider, onlineformat (live eller inspelat), startdatum, längd"
+     ],
+     [
+      "Jämföra",
+      "\"Example School eller Other School?\"",
+      "Allt ovan, per kurs eller utbildning, så att de går att jämföra"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Vad de högst rankade artiklarna missar",
+   "paragraphs": [
+    "Vi läste sex högt rankade japanska artiklar och sju engelska. Några av dem tar redan upp att andel godkända ska ha nämnare och period, att avgifter ska anges som en totalsumma och att varje kurs ska ha en egen sida. På engelska tar [The EvoLLLutions artikel](https://evolllution.com/students-asked-ai-where-to-go-to-school.-it-didnt-say-you) upp utbildningssidor och mätning av hänvisningar från AI. De flesta saknar dock följande:"
+   ],
+   "list": [
+    "Hur man kontrollerar och anger offentliga godkännanden på kursnivå (i Japan: kurser med utbildningsstöd, MEXT-certifierade yrkesutbildningar och systemet för studiestöd; ingen artikel tog upp alla tre)",
+    "Stödnivåer, tak och steg före anmälan, med officiell källa",
+    "Vad man gör med strukturerad data nu när Googles rich result för kursinformation (Course info) har upphört",
+    "Ett exempel på strukturerad data och installationssteg i WordPress (ingen av de 13 artiklarna hade båda)",
+    "Vilka frågor man ska ställa till AI för att kontrollera svaren och hur man dokumenterar dem"
+   ]
+  },
+  {
+   "heading": "Börja med att skriva dina offentliga godkännanden som text",
+   "paragraphs": [
+    "För att AI ska kunna svara på \"ger den här kursen rätt till stöd?\" eller \"kan man få studiestöd på den här skolan?\" måste godkännandet gå att läsa som text på sidan. Många godkännanden gäller en enskild kurs eller utbildning snarare än hela skolan, så skriv vilka som omfattas. Så här fungerar det i Japan:"
+   ],
+   "table": {
+    "head": [
+     "Godkännande (Japan)",
+     "Vem beslutar, och om vad",
+     "Var man kontrollerar",
+     "Vad man skriver"
+    ],
+    "rows": [
+     [
+      "Kurs godkänd för utbildningsstödet (education and training benefit)",
+      "Ministern för hälsa, arbete och välfärd; per kurs",
+      "[MHLW:s kurssökning (på japanska)](https://www.kyufu.mhlw.go.jp/kensaku/)",
+      "Kursnamn, stödtyp (allmän, särskild allmän eller professionell praktisk utbildning), var man kan kontrollera"
+     ],
+     [
+      "Professionell och praktisk yrkesutbildning (職業実践専門課程)",
+      "Utbildningsministern; per institution vid en yrkesskola",
+      "[MEXT:s sida om certifieringen (på japanska)](https://www.mext.go.jp/a_menu/shougai/senshuu/mext_00023.html)",
+      "Namnen på de certifierade institutionerna"
+     ],
+     [
+      "System för studiestöd inom högre utbildning (修学支援新制度)",
+      "Nationell bekräftelse; per lärosäte",
+      "[MEXT:s lista över behöriga lärosäten (på japanska)](https://www.mext.go.jp/a_menu/koutou/hutankeigen/1420041.htm)",
+      "Att skolan är behörig"
+     ]
+    ]
+   },
+   "after": [
+    "Den professionella och praktiska yrkesutbildningen är en certifiering från utbildningsministern för institutioner vid yrkesskolor som bygger upp sin kursplan i nära samarbete med arbetsgivare för att hålla yrkesutbildningen praktisk. I omgången för läsåret 2025 (certifierad 31 mars 2026) certifierades 95 skolor och 120 institutioner för första gången. Sammanlagt sedan systemet startade är det 1 144 skolor och 3 289 institutioner: 43,0 % av Japans 2 658 yrkesskolor och 45,7 % av deras 7 201 institutioner med utbildningar på två år eller längre, enligt MEXT. [MEXT (på japanska)](https://www.mext.go.jp/a_menu/shougai/senshuu/mext_00023.html)",
+    "MEXT publicerar listan över lärosäten som är behöriga för studiestödssystemet; den senaste versionen som länkades från översiktssidan var daterad 30 oktober 2026. [MEXT (på japanska)](https://www.mext.go.jp/a_menu/koutou/hutankeigen/1420041.htm). Behörigheten kan ändras från år till år, så skriv ut året (\"behörig för läsåret 2027\") och kontrollera det varje år.",
+    "Utanför Japan ser systemen annorlunda ut (ackreditering, tillstånd, rätt till offentliga lån eller bidrag), men regeln är densamma: skriv systemets namn, vilka utbildningar det omfattar och var en läsare kan verifiera det, som text och inte bara som en märkesbild. Om vissa kurser inte omfattas, säg det tydligt, annars kan AI svara att hela skolan gör det."
+   ]
+  },
+  {
+   "heading": "Kurser med stöd: ange typ, nivå och steg var för sig",
+   "paragraphs": [
+    "Japans utbildningsstöd finns i tre typer med olika nivåer och tak. Enligt Hello Work i december 2026: [Hello Work (på japanska)](https://www.hellowork.mhlw.go.jp/insurance/insurance_education.html)"
+   ],
+   "table": {
+    "head": [
+     "Typ",
+     "När kursen är slutförd",
+     "Ytterligare utbetalning",
+     "Innan kursen börjar"
+    ],
+    "rows": [
+     [
+      "Allmän utbildning",
+      "20 % av avgifterna (upp till 100 000 yen)",
+      "Ingen",
+      "Sidan nämner inget förfarande före kursen (en behörighetskontroll är frivillig)"
+     ],
+     [
+      "Särskild allmän utbildning",
+      "40 % (upp till 200 000 yen)",
+      "50 % (upp till 250 000 yen) efter att ha tagit behörigheten och fått jobb",
+      "Karriärrådgivning före utbildningen, sedan en behörighetskontroll hos Hello Work minst två veckor före start"
+     ],
+     [
+      "Professionell praktisk utbildning",
+      "50 % (upp till 400 000 yen per år)",
+      "70 % (upp till 560 000 yen per år) efter att ha tagit behörigheten och fått jobb; 80 % (upp till 640 000 yen per år) om lönen dessutom höjs med 5 % eller mer",
+      "Samma som för särskild allmän (två veckor före start)"
+     ]
+    ]
+   },
+   "after": [
+    "Nivån på 50 % för särskild allmän utbildning och nivån på 80 % för professionell praktisk utbildning gäller kurser som börjat 1 oktober 2024 eller senare. [MHLW (på japanska)](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000160564_00042.html). Professionell praktisk utbildning betalas ut i upp till tre år, med ett tak på 1,92 miljoner yen. I princip måste deltagaren ha omfattats av arbetslöshetsförsäkringen (employment insurance) i minst tre år (den som söker för första gången: två år för professionell praktisk utbildning, ett år för de övriga) och får inte ha fått stödet under de tre åren innan kursen börjar.",
+    "På skolans webbplats bör du, i stället för att kopiera tabellen, skriva stödtypen per kurs (\"Den här kursen är godkänd för professionell praktisk utbildning\") och länka till den officiella sidan för nivåerna. Då förblir det korrekt när reglerna ändras. Eftersom två av typerna kräver ett förfarande två veckor före kursstart, skriv \"du måste genomföra ett förfarande hos Hello Work innan du anmäler dig\" bredvid startdatumet, så blir det mer sannolikt att AI även nämner villkoret.",
+    "Om du bara skriver maxbeloppet (\"få tillbaka upp till 80 %\") kan AI framställa det som något alla får. Skriv villkoren (behörighet, anställning, löneökning) och att behörigheten beror på deltagarens egen försäkringshistorik i samma stycke. Detsamma gäller alla stödsystem i ditt land."
+   ]
+  },
+  {
+   "heading": "Avgifter: år, totalsumma, uppdelning och undantag",
+   "paragraphs": [
+    "Om avgifterna bara finns i en PDF-katalog eller visas först efter att man beställt en broschyr, kan AI svara utifrån en gammal katalogpost eller en gissning. Lägg dem i sidans brödtext som en tabell och ange alltid vilket antagningsår de gäller. Visa konsumentpriser inklusive moms där moms tillkommer, eller skriv att avgiften är momsfri."
+   ],
+   "table": {
+    "head": [
+     "Post",
+     "Vad man skriver",
+     "Exempel på formulering"
+    ],
+    "rows": [
+     [
+      "År",
+      "Vilken antagning avgifterna gäller",
+      "\"Avgifter för antagningen i september 2027\""
+     ],
+     [
+      "Totalt",
+      "Totalsumma fram till examen, med årssummorna",
+      "\"Totalt för två år: $00,000\""
+     ],
+     [
+      "Uppdelning",
+      "Inskrivningsavgift, studieavgift, lokaler, labb, material, provtentor",
+      "\"Inklusive böcker, verktyg och provtentor\""
+     ],
+     [
+      "Ingår inte",
+      "Prov- och legitimationsavgifter, resor till praktik, omprov",
+      "\"Avgifter för legitimationsprovet ingår inte\""
+     ],
+     [
+      "Betalning",
+      "Engångsbelopp, delbetalning, uppskov, lån",
+      "\"Upp till 0 delbetalningar, avgift $0\""
+     ],
+     [
+      "Rabatter och stöd",
+      "Rabatt vid tidig anmälan eller omprov; vilka kurser som ger stöd",
+      "\"Endast kvällskursen ger rätt till stöd\""
+     ],
+     [
+      "Avhopp och återbetalning",
+      "Hur återbetalning beräknas om en studerande hoppar av",
+      "\"Hoppa av senast [datum] för att få tillbaka allt utom inskrivningsavgiften\""
+     ]
+    ]
+   },
+   "after": [
+    "Ersätt varje \"0\" med dina egna siffror. Vi har inte angett marknadspriser: de varierar kraftigt mellan behörigheter, utbildningar och regioner, och vi hittade ingen offentlig statistik att jämföra dem med."
+   ]
+  },
+  {
+   "heading": "Definiera andel godkända och andel i jobb innan du publicerar dem",
+   "paragraphs": [
+    "\"90 % klarar provet\" och \"100 % får jobb\" är lätta för AI att citera men meningslösa utan en definition, och lätta att missförstå. Skriv de här fem sakerna precis bredvid siffran:"
+   ],
+   "list": [
+    "Vad den mäter: det officiella provet, en intern provtenta eller anställning efter examen.",
+    "Nämnaren: alla som skrev in sig, bara de som skrev provet, de som slutförde, eller bara utexaminerade som sökte jobb.",
+    "Siffrorna: \"0 godkända av 0 som skrev provet\".",
+    "Perioden: vilket provtillfälle eller vilken examensårgång.",
+    "Vem som tagit fram den: skolan själv eller en extern undersökning."
+   ],
+   "after": [
+    "Andelen godkända för ett prov som helhet (publicerad av den som anordnar provet) är inte dina studerandes andel godkända. Om du visar båda, märk dem tydligt i rubriken eller tabellkolumnen.",
+    "Marknadsföring av kurser omfattas av konsumentskyddslagstiftning. I Japan utfärdade till exempel konsumentverket Consumer Affairs Agency den 19 juli 2024 ett föreläggande mot en anordnare av distanskurser för framställningar som myndigheten bedömde som vilseledande om avtalsvillkoren (se föreläggandet på myndighetens sida för själva framställningen). [Consumer Affairs Agency (på japanska)](https://www.caa.go.jp/notice/entry/038627/). Använd tidsbegränsade rabatter och påståenden om att vara \"nr 1\" bara när du kan visa underlaget, och formulera dem så att de fortfarande stämmer om en AI citerar dem ordagrant."
+   ]
+  },
+  {
+   "heading": "Studieform, längd och startdatum, kurs för kurs",
+   "paragraphs": [
+    "Yrkesverksamma vuxna vill veta om de orkar hålla i. Skriv för varje kurs dagar och tider, hur långt varje pass är, den totala längden, onlineformatet (livelektioner, inspelade föreläsningar, hur man ställer frågor), möjlighet att ta igen missade lektioner, om man kan börja mitt i kursen samt nästa startdatum och sista ansökningsdag.",
+    "För skolor: skriv varje utbildnings längd, om den går dagtid eller kvällstid, antagningsvägar och datum samt datum för öppet hus. När en utbildning läggs ned eller byter namn, lämna inte den gamla sidan som den var: skriv när den ändrades och länka till den nya. Gamla sidor är anledningen till att AI rekommenderar en utbildning som inte längre tar in studerande."
+   ]
+  },
+  {
+   "heading": "Strukturerad data: Googles rich result för kursinformation har upphört",
+   "paragraphs": [
+    "Den 12 juni 2025 meddelade Google att det skulle sluta visa flera funktioner för strukturerad data för att förenkla sökresultaten, bland annat Course Info, Estimated Salary och Learning Video. [Google Search Central-bloggen, 12 juni 2025](https://developers.google.com/search/blog/2025/06/simplifying-search-results). Course-markering ger inte längre någon särskild visning i Google Sök. Google skriver också att det inte behövs någon särskild strukturerad data för att synas i dess AI-funktioner. [Google: AI-funktioner och din webbplats](https://developers.google.com/search/docs/appearance/ai-features)",
+    "Strukturerad data är fortfarande användbar som en kopia av uppgifterna på sidan: namn, adress, kontaktuppgifter, utbildningar och avgifter i maskinläsbar form. Schema.org har [School](https://schema.org/School), [Course](https://schema.org/Course) och [EducationalOccupationalProgram](https://schema.org/EducationalOccupationalProgram). Den sistnämnda har bland annat egenskaper för tid till examen (timeToComplete), studieform (educationalProgramMode), behörighetskrav (programPrerequisites), sista ansökningsdag (applicationDeadline), rätt till stöd (financialAidEligible) och den behörighet som utfärdas (occupationalCredentialAwarded) (kontrollerat i schema-dts 2.1.0).",
+    "Nurevo AEO publicerar skolan som verksamheten (som School om du anger den typen) och varje utbildning eller kurs som en Service med ett Offer. Det ser ut så här (priserna är platshållare):"
+   ],
+   "code": "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"School\",\n      \"@id\": \"https://example.com/#business\",\n      \"name\": \"Example Technical College\",\n      \"description\": \"State-licensed vocational college. Electrical, HVAC and medical billing programmes, day and evening. Accredited by the [name of accrediting body]; eligible for [name of aid programme].\",\n      \"telephone\": \"+1-000-000-0000\",\n      \"url\": \"https://example.com/\",\n      \"address\": {\n        \"@type\": \"PostalAddress\",\n        \"streetAddress\": \"123 Example Street\",\n        \"addressLocality\": \"Springfield\",\n        \"addressRegion\": \"IL\",\n        \"postalCode\": \"62701\",\n        \"addressCountry\": \"US\"\n      },\n      \"openingHours\": \"Mo-Fr 08:00-20:00\"\n    },\n    {\n      \"@type\": \"Service\",\n      \"@id\": \"https://example.com/#nurevo-service-1\",\n      \"name\": \"Electrical technician certificate (evening, 12 months), September 2027 start\",\n      \"category\": \"Certificate programme\",\n      \"provider\": { \"@id\": \"https://example.com/#business\" },\n      \"description\": \"Total cost $00,000 for the 2027-28 intake: tuition, lab fees, books and tools. Licensing exam fees are not included. Placement rate: see the outcomes page for the definition and year.\",\n      \"url\": \"https://example.com/programs/electrical/\",\n      \"offers\": { \"@type\": \"Offer\", \"price\": \"00000\", \"priceCurrency\": \"USD\" },\n      \"potentialAction\": {\n        \"@type\": \"ReserveAction\",\n        \"target\": { \"@type\": \"EntryPoint\", \"urlTemplate\": \"https://example.com/visit/\" },\n        \"result\": { \"@type\": \"Reservation\", \"name\": \"Electrical technician certificate (evening, 12 months), September 2027 start\" }\n      }\n    }\n  ]\n}",
+   "after": [
+    "Nurevo AEO publicerar inte Course eller EducationalOccupationalProgram. Om ditt tema eller ett annat tillägg publicerar dem, se till att samma utbildning inte förekommer två gånger med olika namn eller priser, och håll allt identiskt med sidans text. Ingen typ av strukturerad data avgör rätten till stöd eller vad en AI kommer att säga."
+   ]
+  },
+  {
+   "heading": "Så ställer du in det på en skolwebbplats i WordPress",
+   "list": [
+    "Installera och aktivera Nurevo AEO (gratis) från [WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/). Yoast SEO, Rank Math, All in One SEO och Slim SEO fortsätter att fungera. Sedan 0.9.1 fungerar det även tillsammans med SEO SIMPLE PACK och VK All in One Expansion Unit utan dubblerad strukturerad data.",
+    "Välj \"Annat\" i installationsguiden. För en skola anger du School i fältet \"Verksamhetstyp (schema.org-typ)\" på inställningssidan. För ett utbildningsföretag där du helst inte vill ange någon typ, lämna fältet tomt: verksamheten publiceras som LocalBusiness så länge en adress, ett telefonnummer eller öppettider är ifyllda.",
+    "Ange skolans namn, adress, telefon och kontorstider, och skriv din tillstånds- eller ackrediteringsstatus och eventuella godkännanden i beskrivningen som text.",
+    "Lägg till varje utbildning eller kurs under Tjänster, en i taget (upp till 20). Ta med format och antagning i namnet (\"Elteknikercertifikat (kväll, 12 månader), start september 2027\"), och ange totalavgift och valuta, en kategori, kurssidans URL, URL:en för ansökan eller öppet hus och en beskrivning som tar upp uppdelning, undantag och stödtyp. Var och en publiceras som en Service med ett Offer och en ReserveAction och får en rad i llms.txt.",
+    "Lägg in förfaranden för stöd, betalning och återbetalning, hur andel godkända och andel i jobb definieras, onlineformatet, igentagning av lektioner och startdatum i FAQ:n, och placera Nurevo FAQ-blocket (eller kortkoden [nurevo_faq]) på din avgifts- eller kurslistsida. FAQPage publiceras bara på en sida som visar frågorna. Se [FAQ-sidor för AI-sökning](/guide/faq-page-ai-search).",
+    "Lägg kataloguppgifter och avgiftstabeller i sidans brödtext, inte bara i en PDF. Sidor för tidigare antagningar eller nedlagda kurser kan uteslutas från llms.txt via Nurevo AEO-panelen i blockredigeraren.",
+    "Öppna /llms.txt och kontrollera att dina sidor om utbildningar, avgifter, stöd, antagning och startdatum, vägbeskrivning och FAQ finns med. Kör diagnosen på sidan för AEO-poäng och åtgärda det som saknas."
+   ],
+   "after": [
+    "Tillsammans med ett SEO-tillägg skriver Nurevo AEO inte ut någon andra graf; det lägger bara till saknad adress, telefon, öppettider, tjänster och FAQ i SEO-tilläggets graf. På en webbplats som inte är WordPress är kontrollerna desamma: ange din URL i [den kostnadsfria kontrollen](/check), utan registrering, för att se din strukturerade data, llms.txt och AI-crawlers åtkomst."
+   ]
+  },
+  {
+   "heading": "Checklista före publicering",
+   "list": [
+    "Varje kurs med stöd anger sitt system och sin typ som text, och kurser utan stöd säger det.",
+    "Stödnivåer länkar till den officiella sidan och behåller villkoren (behörighet, anställning, löneökning, försäkringshistorik).",
+    "Certifierade utbildningar och skolans behörighet för studiestöd är namngivna, med år.",
+    "Avgifterna står i en tabell i sidans brödtext med antagningsår, totalsumma, uppdelning, undantag, betalningsalternativ och återbetalning.",
+    "Varje andel godkända och andel i jobb anger vad den mäter, nämnaren, siffrorna, perioden och vem som tagit fram den.",
+    "Andel godkända för provet som helhet och dina egna studerandes andel godkända hålls tydligt isär.",
+    "Varje kurs anger dagar, tider, längd, onlineformat, igentagning av lektioner, startdatum och sista ansökningsdag.",
+    "Nedlagda eller omdöpta utbildningar är uppstädade, med datum för ändringen.",
+    "Utbildningsnamn och avgifter i den strukturerade datan stämmer med sidan, och inget publiceras två gånger.",
+    "Google Business Profile och utbildningskataloger visar samma avgifter och tider som din webbplats."
+   ]
+  },
+  {
+   "heading": "Kontrollera om AI nämner dig, och om det blir rätt",
+   "paragraphs": [
+    "När sidorna är i ordning, fråga AI det en blivande studerande skulle fråga. Kontrollera om ditt namn dyker upp för frågor som \"kvällskurs i bokföring i Springfield\" eller \"utbildning i medicinsk fakturering nära mig\". Fråga sedan med skolans namn: \"Ger den här kursen rätt till stöd?\", \"Vad är totalkostnaden för två år?\", \"Hur räknas andelen godkända ut?\", \"Kan jag plugga samtidigt som jag jobbar?\" och jämför svaren med din webbplats. Håll utkik efter kurser utan stöd som beskrivs som stödberättigade, gamla avgifter och nedlagda utbildningar.",
+    "AI-svar ändras varje gång, så ställ samma frågor med jämna mellanrum och för anteckningar. Nurevo AEO:s planer Free och Standard ställer en gång i månaden tre frågor till Perplexity, byggda utifrån din verksamhetstyp och ditt område (utan verksamhetens namn), och registrerar om ditt namn eller din webbplats förekommer. Pro-planen (från USD 99 i månaden) lägger till betaversionen av mätningen av AI-synlighet, med jämförelse mot konkurrenter och trender (för närvarande på Perplexity). Båda tittar på ett urval av svar, inte på alla svar. Se [hur man mäter AI-synlighet](/guide/measure-ai-visibility)."
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Var ska en certifieringsskola eller yrkesskola börja med AI-sökning?",
+   "a": "Börja med att för varje kurs eller utbildning skriva vilka offentliga godkännanden som gäller, som text. Lägg sedan till totala avgifter och uppdelning för ett angivet antagningsår, andel godkända och andel i jobb med definitioner samt studieformer och startdatum, och håll samma uppgifter i din strukturerade data, llms.txt, Google Business Profile och katalogposter."
+  },
+  {
+   "q": "Ska vi kopiera stödnivåerna i sin helhet till vår webbplats?",
+   "a": "Det viktiga är att ange system och typ per kurs. Nivåer och tak ändras med reglerna, så ge huvudpunkterna och länka till den officiella sidan. Om du bara skriver maxbeloppet kan AI framställa det som att det gäller alla, så håll villkoren i samma stycke."
+  },
+  {
+   "q": "Var kan deltagare kontrollera om en kurs ger rätt till stöd?",
+   "a": "I Japan listar MHLW:s kurssökning de godkända kurserna. På andra håll använder du det officiella registret hos den som ger stödet. Använd samma kursnamn på din webbplats som i registret, så att AI och deltagare kan matcha dem."
+  },
+  {
+   "q": "Ska vi utelämna andelen godkända ett dåligt år?",
+   "a": "Det är ditt beslut, men att bara välja bra år eller ändra nämnaren vilseleder den som jämför skolor, och även AI. Om du publicerar den, använd samma definition varje år, med siffrorna, perioden och vem som tagit fram den. Marknadsföring av kurser omfattas av konsumentskyddslagstiftning."
+  },
+  {
+   "q": "Visas våra kurser i Google Sök tack vare Course-markering?",
+   "a": "Google meddelade i juni 2025 att det skulle sluta visa rich result för kursinformation (Course info), så Course-markering ger inte längre någon särskild visning. Se strukturerad data som en kopia av din sida och skriv utbildningar, avgifter och villkor i sidans text först."
+  },
+  {
+   "q": "Är Nurevo AEO gratis?",
+   "a": "Ja. Strukturerad data för din verksamhetstyp, kontaktuppgifter, öppettider, tjänster och FAQ, llms.txt, inställningar för AI-crawlers, AEO-poängen och en kostnadsfri månatlig AI-kontroll ingår i Free-planen. Betalplanerna lägger till regler som alltid hålls uppdaterade (Standard, USD 20 i månaden) och betaversionen av mätningen av AI-synlighet (Pro, från USD 99 i månaden). [Nurevo AEO på WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/)"
+  },
+  {
+   "q": "Garanterar det att ChatGPT rekommenderar oss?",
+   "a": "Nej. AI-svar ändras, och inget verktyg eller ingen metod kan garantera synlighet eller placering. Det du kan göra är att publicera dina godkännanden, avgifter, resultatdefinitioner och studiealternativ i en form som AI kan läsa, och fortsätta kontrollera om du syns och om svaren stämmer."
+  }
+ ],
+ "relatedHeading": "Relaterade guider",
+ "cta": {
+  "heading": "Se först hur AI läser din skolas webbplats",
+  "body": "Den kostnadsfria kontrollen kräver ingen registrering: ange en URL för att se läget för din strukturerade data, llms.txt och AI-crawlers åtkomst. På WordPress publicerar det kostnadsfria tillägget Nurevo AEO dina utbildningar och din FAQ.",
+  "label": "Kör den kostnadsfria kontrollen av AI-läsbarhet",
+  "href": "/check",
+  "secondary": {
+   "label": "Prova det kostnadsfria WordPress-tillägget",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT är ett varumärke som tillhör OpenAI, Perplexity tillhör Perplexity AI och Google tillhör Google LLC. Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit och namnen på de organisationer som citeras i den här guiden är varumärken som tillhör respektive ägare. Nurevo är inte knutet till dem. Den här artikeln är ingen juridisk rådgivning."
+}
