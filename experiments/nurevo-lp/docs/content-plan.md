@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-10 20時 | shopify-store-ai-search | ShopifyストアのAI検索対策：日本の店が管理画面で確かめることと、商品データの整え方（全業種・EC。Shopify の店主向け。agency-non-wordpress-client-sites-ai-search〔制作会社・5基盤〕・chatgpt-shopping-product-feed〔OpenAI のフィード・WooCommerce〕・online-shop-ai-search〔商品ページ全般〕とは分け、2つの通り道〔①クローラー ②Shopify Catalog→エージェンティックストアフロント〕と、チャネルごとの売り先の国の条件に絞る）：上位記事の抜け5行、2つの通り道の表5行、チャネル別の条件の表4行（ChatGPT＝米国の客・Copilot＝米国・Google＝米加豪＋Merchant Center・Meta＝豪加日墨星英米、日本だけで売る店は Meta のみ）、OpenAI ヘルプ（購入はストアで）、管理画面の7手順（ポリシー・マーケット・販売チャネル > Agentic・Manage for me／Manual・Catalog へのアクセス・最大7日）、Catalog の要件と対象外の分野（酒・たばこ・医薬品・武器・花火・危険物・成人向け・金融・チケット・生き物など）、商品データの表7行（6,000文字・オプション名・送料の共有の条件・チャネルマッピング）、/agents.md と /llms.txt（2026年5月ごろの変更・9月の測定は転送でなく同じ中身）、robots.txt は Catalog を止めない・テーマの構造化データ、ナレッジベース（1,000件・Ask MCP で公開・旧アプリ 2027-01-15 廃止・対応言語は書かれていない）、測り方の表3行（Agentic の実績・検索プレビュー 15%・GA4）、Nurevo はWP専用・/check は Shopify でも可、チェックリスト10、FAQ 7問。上位記事9本〔Shopify ブログ（12-02）・Fudge（12-02更新）・eCommerce Fastlane（10-24更新）・AMP（02）・Sufio（2025-07）・DigitalSuits（2025-11）／AI革命（11-20更新）・Shopify 日本ブログ（06-05）・Salesforce（11-17更新）〕とコミュニティ・ニュース5本を読んだ。ja/en のみ | 全業種（EC） | content/daily-20261210-20 |
+メモ：2026-12-10 20時の回は、Shopify ヘルプ（英語）のエージェンティックストアフロント本体・chatgpt・google・meta・microsoft・agentic-home・products・knowledge-base と shopify-catalog/requirements（いずれも更新日の表示なし、12-07〜12-10 の写し）で確かめた。shopify.dev の llms.txt.liquid は今回は読めず、12-08 に確かめた内容（ほとんどのストアは不要）を確認日つきで使った。ベンダー記事のAI流入の統計（Adobe・Shopify 決算など）、Shopify のプラン料金、ナレッジベースの日本語対応、日本の購入者への ChatGPT 等の提供時期は書いていない。今日は8時・11時が業種別、14時が制作会社向け、17時・20時が全業種。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に shopify-store-ai-search を追加、ja/en のみ）
+次の候補：
+1. 成年後見・任意後見の相談を受ける事務所のAI検索対策【業種別】
+2. 語学スクール・英会話教室のAI検索対策（特定継続的役務の契約書面・中途解約）【業種別】
+3. 制作会社向け：お客様の問い合わせフォームと電話の計測（キーイベント）を保守で整える月次作業【制作会社向け】
+4. Meta AI・Muse で日本の客に商品が出る条件（Facebook と Instagram のチャネル、今回の記事の Meta の節を広げる）【全業種・EC】
+5. 屋根工事・雨漏り修理会社のAI検索対策（外壁塗装と分ける）【業種別】
