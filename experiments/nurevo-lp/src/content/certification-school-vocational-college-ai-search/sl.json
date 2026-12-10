@@ -1,0 +1,316 @@
+{
+ "title": "Iskanje z UI za poklicne šole: subvencije, cena, rezultati | Nurevo",
+ "description": "AEO za izobraževalne centre in višje strokovne šole: kateri tečaji imajo javno sofinanciranje, skupna cena za vpis in kako se računata uspešnost in zaposljivost.",
+ "h1": "Iskanje z UI za centre za pridobivanje kvalifikacij in poklicne šole: kako doseči, da UI pravilno prebere upravičenost do sofinanciranja, skupne stroške in rezultate",
+ "lead": "Optimizacija za iskanje z UI (AEO) pri centru, ki pripravlja na kvalifikacijske izpite, ali pri poklicni šoli pomeni, da na straneh lastnih tečajev z besedilom odgovorite na vprašanja, ki jih kandidati zastavijo UI pred vpisom: Ali je ta tečaj javno sofinanciran? Koliko bo skupaj stal? Ali sta deleža uspešnih in zaposlenih resnična? Ali lahko študiram ob delu? Za vsak tečaj navedite, katere uradne oznake veljajo zanj; navedite skupno ceno in njeno razčlenitev za določen vpis; pri vsakem deležu uspešnosti in zaposljivosti opredelite imenovalec in leto; in naštejte oblike študija ter datume začetka. Nato ista dejstva objavite v strukturiranih podatkih, llms.txt, Google Profilu podjetja in v katalogih tečajev.",
+ "intro": [
+  "Napisano 10. decembra 2026 (JST). Uradni primeri so z Japonske, kjer smo med 8. in 10. decembrom 2026 preverili vire Hello Work, Ministrstva za zdravje, delo in socialne zadeve (MHLW), Ministrstva za izobraževanje (MEXT) in Agencije za potrošniške zadeve. Pravila sofinanciranja, akreditacije in oglaševanja se razlikujejo po državah in regijah, zato uporabite tista, ki veljajo za vas. Tipe schema.org smo preverili v schema-dts 2.1.0 dne 10. decembra 2026. Ta članek ni pravni nasvet.",
+  "Odgovori UI se spreminjajo iz dneva v dan, glede na to, kako je vprašanje zastavljeno, in glede na uporabljeno storitev. Tu opisani koraki naredijo vaša dejstva berljiva za UI in pomagajo preverjati odgovore. Ne zagotavljajo, da vas bo UI omenila ali da boste kjer koli uvrščeni. Avtošole obravnavamo v članku [Iskanje z UI za avtošole](/guide/driving-school-ai-search), ljubiteljske tečaje in studie pa v članku [Iskanje z UI za tečaje in studie](/guide/lesson-studio-ai-search)."
+ ],
+ "sections": [
+  {
+   "heading": "Kaj kandidati sprašujejo UI",
+   "paragraphs": [
+    "Centri za pridobivanje kvalifikacij so namenjeni predvsem zaposlenim odraslim, ki želijo pridobiti kvalifikacijo; poklicne šole pa maturantom, njihovim staršem in odraslim, ki se prekvalificirajo. Njihova vprašanja zvenijo različno, a se končajo pri istih štirih stvareh: je javno sofinancirano, koliko skupaj stane, so rezultati resnični in ali se da to uskladiti z življenjem?"
+   ],
+   "table": {
+    "head": [
+     "Vrsta vprašanja",
+     "Primer vprašanja za UI",
+     "Dejstva, ki jih odgovor potrebuje"
+    ],
+    "rows": [
+     [
+      "Iskanje",
+      "„Večerni tečaj knjigovodstva v Springfieldu“, „Šola za zdravstveno administracijo v bližini“",
+      "Lokacija, kvalifikacije ali poklici, do katerih vodi, oblike študija (v živo, na spletu, zvečer)"
+     ],
+     [
+      "Sofinanciranje",
+      "„Ali je tečaj za nepremičninskega posrednika na Example School upravičen do državnega sofinanciranja?“",
+      "Ali ima posamezni tečaj oznako, v okviru katerega programa in kje to preveriti"
+     ],
+     [
+      "Cena",
+      "„Koliko skupaj stanejo dve leti na Example College?“",
+      "Skupaj za določen vpis; šolnina, pristojbine, vaje in gradiva; kaj ni vključeno"
+     ],
+     [
+      "Rezultati",
+      "„Kakšna je uspešnost na izpitih na Example School? In zaposljivost?“",
+      "Opredelitev, imenovalec, leto in kdo je podatek pripravil"
+     ],
+     [
+      "Primernost",
+      "„Ali lahko študiram ob delu? Ali lahko začnem med letom?“",
+      "Dnevi in ure, spletna oblika (v živo ali posnetki), datumi začetka, trajanje"
+     ],
+     [
+      "Primerjava",
+      "„Example School ali Other School?“",
+      "Vse našteto, za vsak tečaj ali program, da ju je mogoče primerjati"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Kaj najbolje uvrščeni članki izpustijo",
+   "paragraphs": [
+    "Prebrali smo šest najbolje uvrščenih japonskih člankov in sedem angleških. Nekateri že pokrivajo navajanje imenovalca in obdobja pri uspešnosti, navajanje pristojbin kot vsote in lastno stran za vsak tečaj. V angleščini [članek The EvoLLLution](https://evolllution.com/students-asked-ai-where-to-go-to-school.-it-didnt-say-you) pokriva strani programov in merjenje obiskov iz UI. Večini pa manjka naslednje:"
+   ],
+   "list": [
+    "Kako preveriti in navesti uradne oznake na ravni tečaja (na Japonskem: tečaji s sofinanciranjem usposabljanja, poklicni tečaji s certifikatom MEXT in program podpore šolnini; noben članek ni pokril vseh treh)",
+    "Deleži sofinanciranja, zgornje meje in koraki pred vpisom z uradnim virom",
+    "Kaj storiti s strukturiranimi podatki zdaj, ko je Google ukinil obogateni rezultat s podatki o tečaju",
+    "Primer strukturiranih podatkov in koraki nastavitve v WordPress (noben od 13 člankov ni imel obojega)",
+    "Katera vprašanja zastaviti UI za preverjanje njenih odgovorov in kako jih beležiti"
+   ]
+  },
+  {
+   "heading": "Začnite z uradnimi oznakami, zapisanimi kot besedilo",
+   "paragraphs": [
+    "Da lahko UI odgovori na vprašanje „ali je ta tečaj sofinanciran?“ ali „ali je ta šola upravičena do študentske podpore?“, mora biti oznaka na strani berljiva kot besedilo. Veliko oznak velja za posamezen tečaj ali program, ne za vso šolo, zato navedite, katere so zajete. Tako to deluje na Japonskem:"
+   ],
+   "table": {
+    "head": [
+     "Oznaka (Japonska)",
+     "Kdo odloča in o čem",
+     "Kje preveriti",
+     "Kaj napisati"
+    ],
+    "rows": [
+     [
+      "Tečaj, določen za nadomestilo za izobraževanje in usposabljanje",
+      "Minister za zdravje, delo in socialne zadeve; za vsak tečaj",
+      "[Iskalnik tečajev MHLW (v japonščini)](https://www.kyufu.mhlw.go.jp/kensaku/)",
+      "Ime tečaja, vrsta nadomestila (splošno, posebno splošno ali strokovno praktično usposabljanje), kje to preveriti"
+     ],
+     [
+      "Strokovni praktični poklicni program (職業実践専門課程)",
+      "Minister za izobraževanje; za vsak oddelek poklicne šole",
+      "[Stran o certificiranju MEXT (v japonščini)](https://www.mext.go.jp/a_menu/shougai/senshuu/mext_00023.html)",
+      "Imena certificiranih oddelkov"
+     ],
+     [
+      "Program podpore šolnini v visokošolskem izobraževanju (修学支援新制度)",
+      "Nacionalna potrditev; za vsako ustanovo",
+      "[Seznam upravičenih ustanov MEXT (v japonščini)](https://www.mext.go.jp/a_menu/koutou/hutankeigen/1420041.htm)",
+      "Da je šola upravičena"
+     ]
+    ]
+   },
+   "after": [
+    "Strokovni praktični poklicni program je certifikat ministra za izobraževanje za oddelke poklicnih šol, ki učni načrt oblikujejo v tesnem sodelovanju z delodajalci, da poklicno izobraževanje ostane praktično. V krogu za študijsko leto 2025 (certificiranje 31. marca 2026) je bilo na novo certificiranih 95 šol in 120 oddelkov. Skupno od začetka programa je to 1.144 šol in 3.289 oddelkov: 43,0 % od 2.658 poklicnih šol na Japonskem in 45,7 % od njihovih 7.201 oddelkov, ki trajajo vsaj dve leti, po podatkih MEXT. [MEXT (v japonščini)](https://www.mext.go.jp/a_menu/shougai/senshuu/mext_00023.html)",
+    "MEXT objavlja seznam ustanov, upravičenih do programa podpore šolnini; najnovejša objava, povezana z njegove kazalne strani, je bila datirana 30. oktobra 2026. [MEXT (v japonščini)](https://www.mext.go.jp/a_menu/koutou/hutankeigen/1420041.htm). Upravičenost se lahko iz leta v leto spremeni, zato navedite leto („upravičena za študijsko leto 2027“) in jo vsako leto preverite.",
+    "Zunaj Japonske so programi drugačni (akreditacija, licence, upravičenost do javnih posojil ali štipendij), pravilo pa je enako: napišite ime programa, katere programe zajema in kje lahko bralec to preveri, in sicer kot besedilo, ne le kot sliko značke. Če nekateri tečaji niso zajeti, to jasno povejte, sicer lahko UI odgovori, da je zajeta vsa šola."
+   ]
+  },
+  {
+   "heading": "Sofinancirani tečaji: ločeno navedite vrsto, delež in korake",
+   "paragraphs": [
+    "Japonsko nadomestilo za izobraževanje in usposabljanje ima tri vrste z različnimi deleži in zgornjimi mejami. Kot navaja Hello Work decembra 2026: [Hello Work (v japonščini)](https://www.hellowork.mhlw.go.jp/insurance/insurance_education.html)"
+   ],
+   "table": {
+    "head": [
+     "Vrsta",
+     "Ob zaključku tečaja",
+     "Dodatno izplačilo",
+     "Pred začetkom tečaja"
+    ],
+    "rows": [
+     [
+      "Splošno usposabljanje",
+      "20 % pristojbin (do 100.000 jenov)",
+      "Brez",
+      "Stran ne omenja postopka pred tečajem (preverjanje upravičenosti je neobvezno)"
+     ],
+     [
+      "Posebno splošno usposabljanje",
+      "40 % (do 200.000 jenov)",
+      "50 % (do 250.000 jenov) po pridobitvi kvalifikacije in zaposlitvi",
+      "Karierno svetovanje pred usposabljanjem, nato preverjanje upravičenosti pri Hello Work vsaj dva tedna pred začetkom"
+     ],
+     [
+      "Strokovno praktično usposabljanje",
+      "50 % (do 400.000 jenov na leto)",
+      "70 % (do 560.000 jenov na leto) po pridobitvi kvalifikacije in zaposlitvi; 80 % (do 640.000 jenov na leto), če se poleg tega plača zviša za 5 % ali več",
+      "Enako kot pri posebnem splošnem (dva tedna pred začetkom)"
+     ]
+    ]
+   },
+   "after": [
+    "Raven 50 % pri posebnem splošnem usposabljanju in raven 80 % pri strokovnem praktičnem usposabljanju veljata za tečaje, začete 1. oktobra 2024 ali pozneje. [MHLW (v japonščini)](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000160564_00042.html). Strokovno praktično usposabljanje se izplačuje največ tri leta, z zgornjo mejo 1,92 milijona jenov. Udeleženec mora biti načeloma vsaj tri leta zavarovan za primer brezposelnosti (pri prvem uveljavljanju: dve leti za strokovno praktično usposabljanje, eno leto za ostale) in v treh letih pred začetkom tečaja ne sme biti prejel nadomestila.",
+    "Na spletni strani šole namesto kopiranja te tabele navedite vrsto nadomestila za vsak tečaj („Ta tečaj je določen za strokovno praktično usposabljanje“) in dodajte povezavo do uradne strani z deleži. Tako podatek ostane točen, ko se pravila spremenijo. Ker dve vrsti zahtevata postopek dva tedna pred začetkom tečaja, ob datum začetka zapišite „pred prijavo morate opraviti postopek pri Hello Work“, da bo UI verjetneje navedla tudi ta pogoj.",
+    "Če napišete le največji znesek („dobite povrnjenih do 80 %“), ga lahko UI predstavi kot nekaj, kar dobi vsak. V isti odstavek vključite pogoje (kvalifikacija, zaposlitev, zvišanje plače) in dejstvo, da je upravičenost odvisna od zavarovalne dobe samega udeleženca. Enako velja za vsak program sofinanciranja v vaši državi."
+   ]
+  },
+  {
+   "heading": "Pristojbine: leto, skupni znesek, razčlenitev in izjeme",
+   "paragraphs": [
+    "Če so pristojbine le v PDF-prospektu ali šele po naročilu brošure, lahko UI odgovori na podlagi starega vpisa v katalogu ali ugiba. Vključite jih v besedilo strani kot tabelo in vedno navedite, za kateri vpis veljajo. Kjer velja davek, navajajte potrošniške cene z davkom ali zapišite, da je pristojbina oproščena davka."
+   ],
+   "table": {
+    "head": [
+     "Postavka",
+     "Kaj napisati",
+     "Primer zapisa"
+    ],
+    "rows": [
+     [
+      "Leto",
+      "Za kateri vpis veljajo pristojbine",
+      "„Pristojbine za vpis septembra 2027“"
+     ],
+     [
+      "Skupaj",
+      "Skupaj do zaključka, z letnimi vsotami",
+      "„Skupaj za dve leti: $00,000“"
+     ],
+     [
+      "Razčlenitev",
+      "Vpisnina, šolnina, prispevek za objekte, vaje, gradiva, poskusni izpiti",
+      "„Vključuje učbenike, orodja in poskusne izpite“"
+     ],
+     [
+      "Ni vključeno",
+      "Pristojbine za izpite in licence, prevoz na prakso, ponovitve",
+      "„Pristojbine za licenčni izpit niso vključene“"
+     ],
+     [
+      "Plačilo",
+      "Enkratno, na obroke, odlog, posojila",
+      "„Do 0 obrokov, provizija $0“"
+     ],
+     [
+      "Popusti in sofinanciranje",
+      "Popusti za zgodnji vpis ali ponovitev; kateri tečaji so sofinancirani",
+      "„Sofinanciran je samo večerni tečaj“"
+     ],
+     [
+      "Izstop in vračila",
+      "Kako se izračuna vračilo, če udeleženec izstopi",
+      "„Ob izstopu do [datum] vrnemo vse razen vpisnine“"
+     ]
+    ]
+   },
+   "after": [
+    "Vsako „0“ zamenjajte s svojimi zneski. Tržnih cen ne navajamo: zelo se razlikujejo glede na kvalifikacijo, program in regijo, javne statistike, s katero bi jih lahko primerjali, pa nismo našli."
+   ]
+  },
+  {
+   "heading": "Opredelite uspešnost in zaposljivost, preden ju objavite",
+   "paragraphs": [
+    "„90-odstotno uspešnost“ in „100-odstotno zaposljivost“ UI zlahka citira, a brez opredelitve ne pomenita nič in ju je lahko napačno razumeti. Takoj ob številko postavite teh pet stvari:"
+   ],
+   "list": [
+    "Kaj meri: uradni izpit, interni poskusni izpit ali zaposlitev po zaključku.",
+    "Imenovalec: vsi vpisani, le tisti, ki so pristopili k izpitu, tisti, ki so zaključili, ali le diplomanti, ki so iskali zaposlitev.",
+    "Številke: „uspešnih 0 od 0, ki so pristopili k izpitu“.",
+    "Obdobje: kateri izpitni rok ali katera generacija diplomantov.",
+    "Kdo je pripravil podatek: šola sama ali zunanja raziskava."
+   ],
+   "after": [
+    "Uspešnost na izpitu kot celoti (ki jo objavi izvajalec izpita) ni uspešnost vaših udeležencev. Če prikazujete obe, ju jasno označite v naslovu ali stolpcu tabele.",
+    "Oglaševanje tečajev spada pod zakonodajo o varstvu potrošnikov. Na Japonskem je na primer Agencija za potrošniške zadeve 19. julija 2024 izdala odredbo o prenehanju ponudniku dopisnih tečajev zaradi navedb, ki jih je ocenila kot zavajajoče glede pogojev posla (samo navedbo najdete v odredbi na strani agencije). [Agencija za potrošniške zadeve (v japonščini)](https://www.caa.go.jp/notice/entry/038627/). Časovno omejene popuste in trditve „št. 1“ uporabljajte le, če lahko pokažete njihovo podlago, in jih zapišite tako, da bi ostale točne, tudi če bi jih UI citirala dobesedno."
+   ]
+  },
+  {
+   "heading": "Oblika študija, trajanje in datumi začetka, za vsak tečaj posebej",
+   "paragraphs": [
+    "Zaposleni odrasli želijo vedeti, ali bodo zmogli. Za vsak tečaj napišite dneve in ure, trajanje posameznega srečanja, skupno trajanje, spletno obliko (predavanja v živo, posnetki, kako zastaviti vprašanja), nadomeščanje zamujenih ur, ali se je mogoče pridružiti med tečajem ter naslednji datum začetka in rok za prijavo.",
+    "Pri šolah navedite trajanje vsakega programa, ali poteka dopoldne ali zvečer, poti in roke za vpis ter datume informativnih dni. Ko se program ukine ali preimenuje, stare strani ne puščajte nespremenjene: napišite, kdaj je prišlo do spremembe, in dodajte povezavo do nove. Prav zaradi starih strani UI priporoča programe, ki ne sprejemajo več študentov."
+   ]
+  },
+  {
+   "heading": "Strukturirani podatki: Googlov obogateni rezultat s podatki o tečaju je ukinjen",
+   "paragraphs": [
+    "Google je 12. junija 2025 napovedal, da bo zaradi poenostavitve rezultatov prenehal prikazovati več funkcij na podlagi strukturiranih podatkov, med njimi Course Info, Estimated Salary in Learning Video. [Blog Google Search Central, 12. junij 2025](https://developers.google.com/search/blog/2025/06/simplifying-search-results). Označevanje tečajev v Iskanju Google ne prinaša več posebnega prikaza. Google tudi navaja, da za pojavljanje v njegovih funkcijah UI niso potrebni nobeni posebni strukturirani podatki. [Google: funkcije UI in vaše spletno mesto](https://developers.google.com/search/docs/appearance/ai-features)",
+    "Strukturirani podatki so še vedno koristni kot kopija dejstev s strani: ime, naslov, kontakti, programi in pristojbine v strojno berljivi obliki. Schema.org ima tipe [School](https://schema.org/School), [Course](https://schema.org/Course) in [EducationalOccupationalProgram](https://schema.org/EducationalOccupationalProgram). Zadnji ima med drugim lastnosti za čas do zaključka (timeToComplete), obliko študija (educationalProgramMode), vpisne pogoje (programPrerequisites), rok za prijavo (applicationDeadline), upravičenost do sofinanciranja (financialAidEligible) in pridobljeno listino (occupationalCredentialAwarded) (preverjeno v schema-dts 2.1.0).",
+    "Nurevo AEO objavi šolo kot podjetje (kot School, če vnesete ta tip), vsak program ali tečaj pa kot Service z Offer. Videti je takole (cene so nadomestne):"
+   ],
+   "code": "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"School\",\n      \"@id\": \"https://example.com/#business\",\n      \"name\": \"Example Technical College\",\n      \"description\": \"State-licensed vocational college. Electrical, HVAC and medical billing programmes, day and evening. Accredited by the [name of accrediting body]; eligible for [name of aid programme].\",\n      \"telephone\": \"+1-000-000-0000\",\n      \"url\": \"https://example.com/\",\n      \"address\": {\n        \"@type\": \"PostalAddress\",\n        \"streetAddress\": \"123 Example Street\",\n        \"addressLocality\": \"Springfield\",\n        \"addressRegion\": \"IL\",\n        \"postalCode\": \"62701\",\n        \"addressCountry\": \"US\"\n      },\n      \"openingHours\": \"Mo-Fr 08:00-20:00\"\n    },\n    {\n      \"@type\": \"Service\",\n      \"@id\": \"https://example.com/#nurevo-service-1\",\n      \"name\": \"Electrical technician certificate (evening, 12 months), September 2027 start\",\n      \"category\": \"Certificate programme\",\n      \"provider\": { \"@id\": \"https://example.com/#business\" },\n      \"description\": \"Total cost $00,000 for the 2027-28 intake: tuition, lab fees, books and tools. Licensing exam fees are not included. Placement rate: see the outcomes page for the definition and year.\",\n      \"url\": \"https://example.com/programs/electrical/\",\n      \"offers\": { \"@type\": \"Offer\", \"price\": \"00000\", \"priceCurrency\": \"USD\" },\n      \"potentialAction\": {\n        \"@type\": \"ReserveAction\",\n        \"target\": { \"@type\": \"EntryPoint\", \"urlTemplate\": \"https://example.com/visit/\" },\n        \"result\": { \"@type\": \"Reservation\", \"name\": \"Electrical technician certificate (evening, 12 months), September 2027 start\" }\n      }\n    }\n  ]\n}",
+   "after": [
+    "Nurevo AEO ne objavlja Course ali EducationalOccupationalProgram. Če ju objavlja vaša tema ali drug vtičnik, poskrbite, da se isti program ne pojavi dvakrat pod različnimi imeni ali cenami, in vse ohranite enako besedilu strani. Noben tip strukturiranih podatkov ne odloča o upravičenosti do sofinanciranja ali o tem, kaj bo rekla UI."
+   ]
+  },
+  {
+   "heading": "Nastavitev na spletnem mestu šole v WordPress",
+   "list": [
+    "Namestite in aktivirajte Nurevo AEO (brezplačno) z [WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/). Yoast SEO, Rank Math, All in One SEO in Slim SEO delujejo naprej. Od različice 0.9.1 deluje tudi skupaj s SEO SIMPLE PACK in VK All in One Expansion Unit brez podvojenih strukturiranih podatkov.",
+    "V čarovniku za nastavitev izberite „Drugo“. Za šolo vnesite School v polje „Vrsta podjetja (tip schema.org)“ na zaslonu z nastavitvami. Če ste podjetje za usposabljanje in tipa raje ne nastavite, pustite polje prazno: podjetje bo objavljeno kot LocalBusiness, če je izpolnjen naslov, telefonska številka ali delovni čas.",
+    "Vnesite ime šole, naslov, telefon in uradne ure, stanje licence ali akreditacije in vse oznake pa v opis zapišite kot besedilo.",
+    "Vsak program ali tečaj dodajte pod Storitve, vsakega posebej (do 20). V ime vključite obliko in vpis („Certifikat za elektrotehnika (večerni, 12 mesecev), začetek septembra 2027“) ter vnesite skupno pristojbino in valuto, kategorijo, URL strani tečaja, URL prijave ali informativnega dne in opis z razčlenitvijo, izjemami in vrsto sofinanciranja. Vsak je objavljen kot Service z Offer in ReserveAction ter dobi vrstico v llms.txt.",
+    "Postopke za sofinanciranje, plačila in vračila, opredelitve uspešnosti in zaposljivosti, spletno obliko, nadomeščanje ur in datume začetka vključite v FAQ, blok FAQ Nurevo (ali kratko kodo [nurevo_faq]) pa postavite na stran s pristojbinami ali seznamom tečajev. FAQPage se objavi le na strani, ki prikazuje vprašanja. Glejte [Strani FAQ za iskanje z UI](/guide/faq-page-ai-search).",
+    "Podatke iz prospekta in tabele pristojbin vključite v besedilo strani, ne le v PDF. Strani preteklih vpisov ali ukinjenih tečajev lahko izključite iz llms.txt v podoknu Nurevo AEO v urejevalniku blokov.",
+    "Odprite /llms.txt in preverite, ali so navedene strani programov, pristojbin, sofinanciranja, vpisa in datumov začetka, poti do vas in FAQ. Zaženite diagnostiko na zaslonu Ocena AEO in dopolnite, kar manjka."
+   ],
+   "after": [
+    "Ob vtičniku za SEO Nurevo AEO ne izpiše drugega grafa; v graf vtičnika za SEO doda le manjkajoči naslov, telefon, delovni čas, storitve in FAQ. Na spletnem mestu, ki ne teče na WordPress, so preverjanja enaka: vnesite URL v [brezplačno preverjanje](/check), brez registracije, in videli boste strukturirane podatke, llms.txt in dostop pajkov UI."
+   ]
+  },
+  {
+   "heading": "Kontrolni seznam pred objavo",
+   "list": [
+    "Vsak sofinanciran tečaj z besedilom navaja program in vrsto, tečaji brez sofinanciranja pa to jasno povedo.",
+    "Deleži sofinanciranja vodijo na uradno stran in ohranjajo pogoje (kvalifikacija, zaposlitev, zvišanje plače, zavarovalna doba).",
+    "Certificirani programi in upravičenost šole do študentske podpore so poimensko navedeni, z letom.",
+    "Pristojbine so v tabeli v besedilu strani, z letom vpisa, skupnim zneskom, razčlenitvijo, izjemami, načini plačila in vračili.",
+    "Vsak delež uspešnosti in zaposljivosti navaja, kaj meri, imenovalec, številke, obdobje in kdo ga je pripravil.",
+    "Uspešnost na izpitu kot celoti in uspešnost vaših udeležencev sta jasno ločeni.",
+    "Vsak tečaj navaja dneve, ure, trajanje, spletno obliko, nadomeščanje ur, datume začetka in roke.",
+    "Ukinjeni ali preimenovani programi so urejeni, z datumom spremembe.",
+    "Imena programov in pristojbine v strukturiranih podatkih se ujemajo s stranjo, nič ni objavljeno dvakrat.",
+    "Google Profil podjetja in katalogi tečajev prikazujejo enake pristojbine in ure kot vaše spletno mesto."
+   ]
+  },
+  {
+   "heading": "Preverjanje, ali vas UI omenja in ali pravilno",
+   "paragraphs": [
+    "Ko so strani urejene, UI zastavite vprašanja, ki bi jih zastavil kandidat. Preverite, ali se vaše ime pojavi pri vprašanjih, kot sta „večerni tečaj knjigovodstva v Springfieldu“ ali „šola za zdravstveno administracijo v bližini“. Nato vprašajte z imenom šole: „Ali je ta tečaj sofinanciran?“, „Koliko skupaj stanejo dve leti?“, „Kako se izračuna uspešnost?“, „Ali lahko študiram ob delu?“ in odgovore primerjajte s svojim spletnim mestom. Bodite pozorni na nesofinancirane tečaje, opisane kot sofinancirane, stare pristojbine in ukinjene programe.",
+    "Odgovori UI so vsakič drugačni, zato ista vprašanja zastavljajte v presledkih in jih beležite. Paketa Free in Standard Nurevo AEO enkrat mesečno zastavita Perplexity tri vprašanja, sestavljena iz vaše vrste dejavnosti in območja (brez imena podjetja), in zabeležita, ali se pojavi vaše ime ali spletno mesto. Paket Pro (od USD 99 na mesec) doda merjenje vidnosti v UI v različici beta, s primerjavo s konkurenco in trendi (trenutno na Perplexity). Oboje zajame vzorec odgovorov, ne vseh odgovorov. Glejte [kako meriti vidnost v UI](/guide/measure-ai-visibility)."
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Kje naj center za pridobivanje kvalifikacij ali poklicna šola začne z iskanjem z UI?",
+   "a": "Začnite tako, da za vsak tečaj ali program z besedilom zapišete, katere uradne oznake veljajo zanj. Nato dodajte skupne pristojbine in razčlenitev za določen vpis, deleža uspešnosti in zaposljivosti z opredelitvami ter oblike študija in datume začetka, ista dejstva pa ohranjajte v strukturiranih podatkih, llms.txt, Google Profilu podjetja in vpisih v katalogih."
+  },
+  {
+   "q": "Ali naj deleže sofinanciranja v celoti prepišemo na svojo stran?",
+   "a": "Pomembno je, da za vsak tečaj navedete program in vrsto. Deleži in zgornje meje se spreminjajo s pravili, zato navedite bistvene točke in dodajte povezavo do uradne strani. Če napišete le največji znesek, ga lahko UI predstavi kot veljavnega za vse, zato pogoje ohranite v istem odstavku."
+  },
+  {
+   "q": "Kje lahko udeleženci preverijo, ali je tečaj sofinanciran?",
+   "a": "Na Japonskem določene tečaje navaja iskalnik tečajev MHLW. Drugje uporabite uradni register financerja. Na svoji strani uporabljajte enako ime tečaja kot v registru, da ju lahko UI in udeleženci povežejo."
+  },
+  {
+   "q": "Ali naj v slabem letu uspešnost izpustimo?",
+   "a": "To je vaša odločitev, vendar izbiranje le dobrih let ali spreminjanje imenovalca zavaja ljudi, ki primerjajo šole, pa tudi UI. Če jo objavljate, vsako leto uporabite enako opredelitev, s številkami, obdobjem in tem, kdo jo je pripravil. Oglaševanje tečajev spada pod zakonodajo o varstvu potrošnikov."
+  },
+  {
+   "q": "Ali bo označevanje Course poskrbelo, da se naši tečaji prikažejo v Iskanju Google?",
+   "a": "Google je junija 2025 napovedal, da bo prenehal prikazovati obogateni rezultat s podatki o tečaju, zato označevanje Course ne prinaša več posebnega prikaza. Strukturirane podatke obravnavajte kot kopijo strani in programe, pristojbine ter pogoje najprej zapišite v besedilo strani."
+  },
+  {
+   "q": "Ali je Nurevo AEO brezplačen?",
+   "a": "Da. Strukturirani podatki za vašo vrsto dejavnosti, kontakti, delovni čas, storitve in FAQ, llms.txt, nastavitve pajkov UI, Ocena AEO in brezplačno mesečno preverjanje UI so v paketu Free. Plačljivi paketi dodajo vedno posodobljena pravila (Standard, USD 20 na mesec) in merjenje vidnosti v UI v različici beta (Pro, od USD 99 na mesec). [Nurevo AEO na WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/)"
+  },
+  {
+   "q": "Ali to zagotavlja, da nas bo ChatGPT priporočil?",
+   "a": "Ne. Odgovori UI se spreminjajo in nobeno orodje ali metoda ne more zagotoviti pojavljanja ali uvrstitve. Lahko pa objavite svoje oznake, pristojbine, opredelitve rezultatov in oblike študija v obliki, ki jo UI lahko prebere, ter sproti preverjate, ali se pojavljate in ali so odgovori pravilni."
+  }
+ ],
+ "relatedHeading": "Sorodni vodniki",
+ "cta": {
+  "heading": "Najprej poglejte, kako UI bere spletno mesto vaše šole",
+  "body": "Brezplačno preverjanje ne zahteva registracije: vnesite URL in videli boste stanje strukturiranih podatkov, llms.txt in dostopa pajkov UI. V WordPress brezplačni vtičnik Nurevo AEO objavi vaše programe in FAQ.",
+  "label": "Zaženite brezplačno preverjanje berljivosti za UI",
+  "href": "/check",
+  "secondary": {
+   "label": "Preizkusite brezplačni vtičnik za WordPress",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT je blagovna znamka družbe OpenAI, Perplexity družbe Perplexity AI in Google družbe Google LLC. Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit in imena organizacij, navedenih v tem vodniku, so blagovne znamke njihovih lastnikov. Nurevo z njimi ni povezan. Ta članek ni pravni nasvet."
+}
