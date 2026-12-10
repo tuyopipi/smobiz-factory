@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-10 14時 | agency-ai-search-monthly-report | AI検索対策の月次レポートの作り方：お客様に出す雛形と、数字の読み方・伝え方（制作会社向け。agency-aeo-monthly-service〔月額サービスの組み方・値付け、レポート項目は5行のみ〕・measure-ai-visibility〔測り方全般〕・search-console-ai-features／bing-webmaster-ai-performance〔ツール1つずつ〕・未マージ #234〔提案前の競合分析〕とは分け、毎月渡すレポートの中身と説明に絞る）：上位記事の抜け6行、6項目×書くこと×出どころの表、数字ごとに分かること・分からないことの表6行〔Search Console 生成AIのレポート：2026-06-03公開・08-31全サイト、12-01にクリック数・平均CTR追加、AIによる概要とAIモードは合計、個々のクエリは非表示、クエリグループとAI表示シェアは一部から順に／API 12-09：scope=generativeAi、掲載順位・クエリ単位なし、履歴は2026-05-18から／GA4 AI Assistant：AIによる概要・AIモードは含まずオーガニック検索、参照元なしはダイレクト（SEJ 05-14）／utm_source=chatgpt.com／Bing AIパフォーマンスはクリックなし〕、質問数ごとの誤差の表（Nurevo の計算、本当の率10/20/30/50%×有効回答10〜100、独立とみなした近似の限界を明記）、60回中6回＝およそ5〜20%（ウィルソン）・0回の読み方、比べてよい月・いけない月の表5行、使う言葉・避ける言葉の表5行、下がった月の説明5手順、コピーして使える雛形（ja/en）、WordPressで残す記録4つ、Nurevo〔無料のAIチェック 月3問・Pro ベータの設計：最大20問×1〜3回・競合10ドメイン・失敗は分母外・有効2件未満は率なし・同じ条件どうしで推移・出典の並びは順位ではない・誤りは人が確認〕、チェックリスト10、FAQ 7問。上位記事12本を読んだ〔TaTap（2026-11-08）・GiftX（11-20）・マイナビ TECH+（09-18）・課題解決プラットフォーム（10-19更新）・HubSpot ヘルプ（11-10更新）・GMO（12-09更新）／Jasper（09-30）・AgencyAnalytics（09-14）・Metehan（09-06）・Exploding Topics（09-07更新）・Blobic（07-14）・Ranktracker（2025-10-15）〕。HubSpot の英語 aeo-metrics は取得できず。ja/en のみ | 制作会社向け | content/daily-20261210-14 |
+メモ：2026-12-10 14時の回は、Google の12月の2本（search-generative-ai-insights・search-console-api-ai-platforms）を読み取りの要約で確かめ、Semrush（12-07）と照らし合わせた。12月の変更後に、AIのクリックが通常の検索パフォーマンスの合計に含まれるかは Google の12月の記事に書かれておらず、書いていない。GA4 の AI Assistant の追加日（SEJ では2026-05-14）は Google の告知が読めず書いていない。レポートツールの料金・業界平均の登場率は書いていない。search-console-ai-features（11-10）は「表示回数のみ」の前提で書かれているため、12月の変更（クリック・CTR・API）を足す書き直しが要る。GitHub の plugin-check が readme.txt の「Tested up to: 7.1 < 7.2」で失敗しており、12-09 以降の記事PRはマージ待ち（オーナーの判断待ち）。今日は8時・11時が業種別、14時が制作会社向け。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に agency-ai-search-monthly-report を追加、ja/en のみ。次は subsidy-application-support-ai-search、その次に lifetime-support-guarantor-service-ai-search）
+次の候補：
+1. Search Console でAIによる概要・AIモードのクリックを見る方法（12月の変更：クリック・CTR・クエリグループ・API）。search-console-ai-features の書き直し、または月曜の書き直し枠で【全業種・計測】
+2. 成年後見・任意後見の相談を受ける事務所のAI検索対策【業種別】
+3. 語学スクール・英会話教室のAI検索対策（特定継続的役務の契約書面・中途解約）【業種別】
+4. Googleビジネスプロフィールとサイトの構造化データの食い違いを見つける手順【全業種】
+5. 屋根工事・雨漏り修理会社のAI検索対策（外壁塗装と分け、屋根工事業と雨漏り診断に絞る）【業種別】
