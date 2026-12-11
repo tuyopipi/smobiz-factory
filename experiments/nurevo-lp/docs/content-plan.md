@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-11 17時 | meta-ai-muse-ai-search | Meta AI・MuseのAI検索対策：日本の店や会社が整えること（全業種。robots-txt-ai-crawlers〔クローラー全般。Meta は meta-externalagent・meta-externalfetcher のみ〕・ai-agent-ready-website〔エージェント全般〕・gemini-claude-citations と分け、Meta の2つのAI〔Meta AI 2025-11-25・Muse 2026-10-23〕に絞る）。上位11本（WebFX、Botify、Hashmeta、Social Media Examiner、Web担当者Forum、gori.me、ECのミカタ、訪日ラボ、TaTap、サングローブ、一創）と比べ、Meta AI と Muse の違いの表、Meta が書いていること・書いていないことの区別、Meta の5つのクローラーの表〔meta-webindexer を許可すると引用・リンクにつながる〕、WordPress の手順と Nurevo AEO のフィルターで meta-webindexer を足すコード、Instagram・Facebook の事実のそろえ方、Muse の予約・購入の通り道、毎月の確認記録の雛形を加えた | ja/en |
+メモ：2026-12-11 17時の回は、Meta の日本語の発表（2025-11、2026-09、2026-10）と Meta for Developers のクローラーのページで確かめた。2024年の Bing・Google の利用は The Decoder・Search Engine Land、自前の索引の報道は SEJ、meta-webindexer の登場時期は PPC Land による。2026年12月に Google・Bing をまだ使っているか、日本の Meta AI が出典リンクを出すか、店を選ぶ基準、Muse が使うクローラー名、GA4 の参照元の名前、Muse の日本の有料プランの価格は確かめられず書いていない。ADSx の記事は読めなかった。Nurevo AEO の既定の robots.txt に Meta のクローラーが入っていないことを本文に書いた（今後プラグイン側で meta-webindexer を既定に入れるかは要検討）。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に meta-ai-muse-ai-search を追加、ja/en のみ）
+次の候補：
+1. 成年後見・任意後見の相談を受ける事務所のAI検索対策【業種別】
+2. 屋根工事・雨漏り修理会社のAI検索対策（外壁塗装 #239 と分け、雨漏り診断の方法と保証に絞る）【業種別】
+3. 制作会社向け：お客様のサイトの robots.txt を Meta・Apple・Amazon など新しいクローラーの名前で四半期ごとに見直す作業【制作会社向け】
+4. Copilot（Microsoft）の回答に店や会社が出る条件（Bing Places・Bing Webmaster とつなげる。bing-places-ai-search と重ならないよう Copilot の画面に絞る）【全業種】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
