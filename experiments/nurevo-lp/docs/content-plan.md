@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-11 20時 | ai-search-optimization-timeline | AI検索対策（LLMO・AEO・GEO）の効果はいつ出る？段階ごとの期間と判断の目安（全業種・計測寄り。measure-ai-visibility〔登場率の計算〕・sitemap-lastmod-indexnow-ai-search〔更新を届ける通り道〕・ai-visibility-drop-causes〔下がった原因〕・choose-ai-search-optimization-provider〔依頼先の選び方〕とは分け、「いつ・何を見て判断するか」に絞る）：上位記事の期間の比較表5行（同じChatGPTで1〜3週と4〜8週に分かれ、根拠データなし）、効果の4段階の表（読める＝robots.txt 約24時間〔OpenAI・Perplexity〕／読み直し＝Google 数日〜数か月〔2026-11-18確認〕／回答に出る＝公式の期間なし／問い合わせ）、答えの出どころ3つ（検索・学習済み・地図データ）、Ahrefs 安定性調査（2026-11-03：翌日50〜83%消失、約75%が20日以内に復帰、約半分が3日以内、8〜14日続いた引用は96〜99%復帰、Gemini 64%・Copilot 53%出典なし、Google上位は約7倍）、確認の日程6行、WordPress 7手順、続ける・変える・やめるの表5行、短縮できること・できないこと、Nurevo（段階1は保存時、無料AIチェック月1回 Perplexity 3問、Pro ベータ）、チェックリスト10、FAQ 7問。上位記事を読んだ〔TaTap（2026-11-18更新）・stock-sun（09-14更新）・Ahrefs 安定性（11-03）・Ahrefs 鮮度（2026-02-23更新）／WebFX（07-10）・AirOps（07-22）・Goodie（06-18）・Lean Labs（日付なし）・Addlly（06-01）・ProvenROI（日付なし）〕。ja/en のみ | 計測・全業種 | content/daily-20261211-20 |
+メモ：2026-12-11 20時の回は、Google の ai-features・ask-google-to-recrawl、Perplexity のクローラーの説明、Googleビジネスプロフィールのヘルプが取得の許可待ちで読めず、Google は 2026-11-18（google-ai-overviews-citations）、Perplexity は 2026-12-04（robots-txt-ai-crawlers）に確かめた内容を確認日つきで使った。OpenAI は 2026-12-10 取得の写しで確認。Googleビジネスプロフィールの編集の反映日数、各モデルの知識の締切日、Semrush の調査は確かめられず書いていない。stellagent（AI検索ドック）の記事は読めなかった。確認の日程は公式の日数と Ahrefs のデータをもとにした予定で、結果の期限ではないと本文に明記。今日は8時・11時が業種別、14時が制作会社向け、17時・20時が全業種。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に ai-search-optimization-timeline を追加、ja/en のみ）
+次の候補：
+1. 屋根工事・雨漏り修理会社のAI検索対策（外壁塗装 #239 と分け、雨漏り診断の方法と保証に絞る）【業種別】
+2. 成年後見・任意後見の相談を受ける事務所のAI検索対策【業種別】
+3. 制作会社向け：お客様の問い合わせフォームと電話の計測（キーイベント）を保守で整える月次作業【制作会社向け】
+4. AIの回答に出典リンクが付くとき・付かないとき：ChatGPT・Gemini・Copilotの違いと記録の分け方【全業種・計測】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
