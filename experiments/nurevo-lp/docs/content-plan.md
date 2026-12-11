@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-11 14時 | agency-apple-business-place-cards | Apple Businessの代理管理：制作会社がお客様のAppleマップの情報を整える手順（制作会社向け。fix-business-listings-ai-search〔掲載先全般・Appleは1行〕・bing-places-ai-search・multi-location-business-ai-search・未マージ #75〔MEO会社×Googleビジネスプロフィール〕・未マージ #240〔月次レポート〕とは分け、Apple Business をパートナーとして代理管理する作業に絞る）：上位の記事の抜け6行、2026年の変更の表〔Apple Newsroom 2026-03-24：4月14日から200以上の国と地域・無料・Connect/Manager/Essentials は終了しデータは自動移行・マップ/Safari/Spotlight/Siri など・マップの広告は2026年夏に米国とカナダのみ〕、AIとの関係〔BrightLocal apple.com 0.07%・ChatGPTの上位出典にApple（2026-11-27確認）、Uberall「less documented」、日本の調査なし〕、管理の2つの形の表（ユーザー追加／パートナー組織＋共有。組織管理者 最大10人）、共有できる範囲の表〔ブランドのプロフィール・所在地＝作成/閲覧/書き込み、マップの広告＝閲覧のみ、表にない機能は不可（2026-08-14）〕、手順1 パートナー登録〔2026-09-10：代理のチェック・新しいApple Account・法的な氏名・2段階の確認（1段階めは米国の番号中心）・最大5営業日〕、手順2 共有と承諾（設定＞統合＞パートナーアクセス権／アクセス共有・30日で期限）、手順3 所在地〔2026-04-14：すでに管理されています→譲渡・国番号つき電話・まもなく開業6か月・4桁コード・社内コードと見直し日〕、サイト・Apple・Googleの6項目の表、インサイト〔店名・ブランド/カテゴリ/その他、操作7種、場所は月のみ、しきい値未満は0、最大1時間、CSV〕、月次作業6・報告の雛形、やってはいけない6、Nurevo（Apple Business とはつながらない、LocalBusiness・営業時間）、チェックリスト10、FAQ 7問。上位記事12本を選び11本を読んだ〔Mac Fan（2026-05-29、11-16更新）・アシスト（日付なし）・口コミラボ転載（2023-01-23）・訪日ラボ（2024-11-19、後半会員限定）・ライフハッカー（2023-01-25）・Apple JP（2024-10-16）／BrightLocal（2023-01-12、2025-10-22更新）・Birdeye（2026-07-09、11-12更新）・Uberall（10-15）・Near Media（2024-11-10）・Vodafone UK（2023-10-02）〕。Uberall の別記事は読めず。ja/en のみ | 制作会社向け | content/daily-20261211-14 |
+メモ：2026-12-11 14時の回は、Appleの日本語ユーザガイド（パートナーの登録・アクセスの共有・所在地の追加・役割・ユーザーの追加）と英語のインサイトのページ、Apple Newsroom で確かめた。日本でショーケース・ブランドメール・マップの広告が使えるか、Appleマップの表示順位の決まり方、ChatGPT や Perplexity が Apple の情報を直接読むか、日本の会社の確認書類の一覧、マップへの反映にかかる時間、日本のAppleマップの利用者数は確かめられず書いていない。プレイスカードのURLに計測用パラメータを付けてよいかは Apple の Action URL のガイドラインで確かめるよう書いた（未確認）。表の caption は Markdown のリンクが描画されない（build-site.mjs の caption は esc のみ）ため、出典リンクは after に置いた。plugin-check が「Tested up to: 7.1 < 7.2」で 12-09 からのPRすべてで失敗しており、通らなければこのPRもマージしない。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に agency-apple-business-place-cards を追加、ja/en のみ。次は lifetime-support-guarantor-service-ai-search、その次に agency-non-wordpress-client-sites-ai-search）
+次の候補：
+1. 成年後見・任意後見の相談を受ける事務所のAI検索対策【業種別】
+2. 屋根工事・雨漏り修理会社のAI検索対策（外壁塗装 #239 と分け、雨漏り診断の方法と保証に絞る）【業種別】
+3. Meta AI で日本の客に商品や店が出る条件（Facebook と Instagram のページ）【全業種】
+4. 制作会社向け：お客様の会社の Wikipedia・Wikidata の扱い（自分で編集しない・利益相反の申告）を保守でどう説明するか【制作会社向け】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
