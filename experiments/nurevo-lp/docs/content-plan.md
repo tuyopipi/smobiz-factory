@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-12 20時 | ga4-ai-referral-traffic | AI検索からのアクセスをGA4で確認する方法：「AIアシスタント」チャネルと自作チャネル、数えられない訪問（全業種・計測。measure-ai-visibility〔回答への登場率〕・search-console-ai-features〔Google側〕・bing-webmaster-ai-performance〔Bingの引用〕・how-to-appear-in-chatgpt〔出典に選ばれる方法〕と分け、「クリックされて来た訪問をGA4で読む」に絞る）：GA4ヘルプ（ja）の AI アシスタントの定義〔ChatGPT・Gemini・Deepseek・Copilot・Grok、メディア ai-assistant／キャンペーン (ai-assistant) に書き換え、AIによる概要・AIモードはオーガニック検索〕、漏れ6つの表（1つの参照元が AIアシスタント／参照／Unassigned に分かれる・Perplexity は報告が食い違う・Direct・AIによる概要・さかのぼらない・クリックなしの登場）、utm_source=chatgpt.com でメディアが (not set) になる理由、5分の確認手順、参照元で絞る自作チャネルの手順と前後を固定した正規表現（google・gpt だけの語を入れない、bing.com は入れない）、着地ページとキーイベントの探索、見えない分を補う表、WordPressの確認5つ（タグの二重・リダイレクトでの utm 消失・同意バナー・キャッシュ・社内アクセス）、毎月の記録の雛形、Nurevo〔GA4と連携しない・無料AIチェック・Pro ベータ〕、チェックリスト10、FAQ 7問。上位記事12本を読んだ〔koukoku.jp（2026-12-10更新）・TaTap（11-12）・ITmedia ブログ（2025-06-18、2026-07追記）・Ahrefs ja（2026-02-22更新）・仁頼（12-12更新）／SEJ ニュース（05-14）・SEJ 手順（07-15）・Orbit Media（07-07更新）・Loves Data（10-09更新）・Analytics Mania（11-13更新）・Ahrefs en（05-31更新）・Swydo（11-19更新）・Clique Studios（09-19）〕。stellagent（別ドメインへ転送）・Web担（取得失敗）は読めず。ja/en のみ | 計測・全業種 | content/daily-20261212-20 |
+メモ：2026-12-12 20時の回は、GA4 ヘルプの英語版（9756891?hl=en）が取得の許可待ちで読めず、日本語版で確かめた。Googleの判定一覧（スプレッドシート）は読んでいない。出典のない「AI訪問の35〜70%はリファラーなし」（ITmedia ブログ）、又聞きのベンチマーク（Swydo が引く Conductor）、2026年10月の ChatGPT 流入の計測不具合（一次情報を確かめず）は書いていない。カスタムのチャネルグループの上限（2つ）は Analytics Mania の記述として書いた。今日は8時・11時が業種別、14時が制作会社向け、17時・20時が全業種。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に ga4-ai-referral-traffic を追加、ja/en のみ）
+次の候補：
+1. 害虫駆除・シロアリ防除業者のAI検索対策（薬剤の安全の説明・保証の条件・点検の頻度）【業種別】
+2. 制作会社向け：お客様のGA4に自作のAIチャネルを入れて月次報告に載せる納品の手順（今回の記事を制作会社の作業に落とす。未マージ #240 の月次レポートと分ける）【制作会社向け】
+3. 成年後見・任意後見の相談を受ける事務所のAI検索対策（相談窓口の案内に絞る）【業種別】
+4. AIの回答に出典リンクが付くとき・付かないとき：ChatGPT・Gemini・Copilotの違いと記録の分け方【全業種・計測】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
