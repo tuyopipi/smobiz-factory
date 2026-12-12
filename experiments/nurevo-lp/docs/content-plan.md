@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-12 11時 | landscaper-garden-maintenance-ai-search | 造園・植木屋のAI検索対策：剪定の料金の決め方、剪定枝の処分、消毒のルール（業種別。demolition-contractor-ai-search〔建物の解体〕・estate-cleanout-junk-removal-ai-search〔家財〕・house-cleaning〔屋内〕・pricing-page-ai-search〔料金ページ全般〕とは分け、庭木の手入れを頼む人が聞く「高さと本数でいくら・枝は誰がどこへ・消毒はどう知らせる・どこまで受ける」に絞る）：質問の型6行、SuperDupr の5都市テスト（2026-10-16、Perplexity、"best landscaper" は50出典中43が比較・一覧サイト、作業を絞ると10/10が業者のサイト）→作業ごとのページ、料金を分ける軸の表6行（ミツモア山口県 2026-12-12更新：2〜3m 1本2,550〜3,600円＋回収850〜1,000円は1サイトの数字と明記）、剪定枝＝一般廃棄物・剪定した業者が排出者（世田谷区 2020-06-30・さいたま市 令和7年4月・岡山市）と書き換え表、住宅地等における農薬使用について（平成25年4月26日 25消安第175号：物理的防除優先・事前周知の4項目・記録、奈良県「少なくとも数年間」）、建設業許可（500万円税込・剪定は通常建設工事と認められない＝大阪府の業種区分）と伐採届（林野庁・90〜30日前・市町村長、青森県 2026-09-02）、時期・年間管理の書き方、HomeAndConstructionBusiness＋Service の JSON-LD、WordPress 7手順、チェックリスト10、FAQ 7問。上位記事11本を読んだ〔uravation 造園（2026-09-05更新）・サングローブ（08-20更新）・キャククル（10-30更新）・StockSun（09-14更新）／Durable（2025-06-27）・BizIQ（2026-06-29）・SuperDupr（11-11更新）・Texta（2025-03）・MarketKeep（04-14更新）・Halstead（日付なし）・Enrich Labs（11-29更新）〕。ja/en のみ | 業種別 | content/daily-20261212-11 |
+メモ：2026-12-12 11時の回は、schema.org と Google の AI 機能のページが取得の許可待ちで読めず、Google の記述は 2026-12-07（demolition-contractor-ai-search）に確かめた内容を確認日つきで使い、schema.org に造園専用の型があるかは書いていない（HomeAndConstructionBusiness を使う形とした）。全国の剪定の相場、樹種ごとの手入れの時期、さいたま市の剪定枝の詳しいページ（p005226.html、取得できず）、罰則の金額は書いていない。plugin-check の失敗（readme の Tested up to）が #232 から続いており、この回のPRもマージを見送り。今日は8時・11時が業種別。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に landscaper-garden-maintenance-ai-search を追加、ja/en のみ。次は agency-non-wordpress-client-sites-ai-search、その次に sitemap-lastmod-indexnow-ai-search）
+次の候補：
+1. 制作会社向け：お客様の問い合わせフォームと電話の計測（キーイベント）を保守で整える月次作業【制作会社向け】
+2. 成年後見・任意後見の相談を受ける事務所のAI検索対策（司法書士・行政書士の記事、lifetime-support-guarantor と重ならない「相談窓口の案内」に絞る）【業種別】
+3. AIの回答に出典リンクが付くとき・付かないとき：ChatGPT・Gemini・Copilotの違いと記録の分け方【全業種・計測】
+4. 害虫駆除・シロアリ防除業者のAI検索対策（薬剤の種類と安全の説明・保証の条件・点検の頻度）【業種別】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
