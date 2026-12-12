@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-12 17時 | glossary-page-ai-search | 用語集ページのAI検索対策：業界の辞書ではなく「自社の言葉の定義」を書く（全業種。faq-page-ai-search〔質問と答え〕・pricing-page-ai-search〔料金表そのもの〕・comparison-pages-ai-search〔AとBの違い〕・blog-articles-ai-citations〔記事〕とは分け、料金・見積もり・契約で使う自社の言葉の定義に絞る）：業種別の「会社ごとに意味が違う言葉」の表5行、1語の定義の5部品、HTMLの例（架空の工務店・見出しの id）、量産の注意〔Google スパムポリシー 大量生成されたコンテンツの不正使用（2026-11-23更新・11-24に確認）／SER 2026-05-15 生成AIの回答にも適用／AIOSEO 2024-01-19 1サイトの事例・因果不明〕、DefinedTerm／DefinedTermSet〔schema.org 2026-12-12確認：name・description・termCode・inDefinedTermSet・hasDefinedTerm〕、Google 生成AI機能の最適化ガイド（2026-07更新・11-18に確認：特別なマークアップ不要）、WordPressの手順8（HTMLアンカー・ページのFAQ・webmcp_canary_schema_graph で DefinedTermSet を足すコード・llms.txt の見出し）、確かめ方5、更新の決まり4、チェックリスト10、FAQ 7問。上位記事13本を読んだ〔uravation（2026-07-30）・TRUE MARKETING（06-08）・SEOcrawl ja（06-09）・汐塾（06-26）／GrowthSpree（11-10）・Pepper（06-05）・dev.to McNeece・Profound（08-20）・eesel（06-19）・AIOSEO（2024-01-19）・Foundation（2024-04-03更新）・Flow Agency（2024-07-04更新）・Upgrow（2023-04-10）〕。ja/en のみ | 全業種 | content/daily-20261212-17 |
+メモ：2026-12-12 17時の回は、Google の spam-policies・search-gallery・ai-features・creating-helpful-content が取得の許可待ちで読めず、11月に確かめた内容を確認日つきで使った。Google が DefinedTerm をリッチリザルトに使うか、ChatGPT・Perplexity が DefinedTerm をどう扱うかは書いていない。Princeton GEO の「最大40%」、ベンダー記事の Ahrefs 由来の流入数（又聞き）は書いていない。funnel-ai.jp は別ホストへ転送され読んでいない。今日は8時・11時が業種別、14時が制作会社向け、17時が全業種。plugin-check（readme の Tested up to 7.1 < 7.2）の失敗で #232 以降のマージが止まっている。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に glossary-page-ai-search を追加、ja/en のみ）
+次の候補：
+1. 成年後見・任意後見の相談を受ける事務所のAI検索対策（相談窓口の案内に絞る）【業種別】
+2. AIの回答に出典リンクが付くとき・付かないとき：ChatGPT・Gemini・Copilotの違いと記録の分け方【全業種・計測】
+3. 害虫駆除・シロアリ防除業者のAI検索対策（薬剤の安全の説明・保証の条件・点検の頻度）【業種別】
+4. 制作会社向け：お客様の用語集・料金の言葉の定義をそろえる納品前の点検（今回の用語集を制作会社の作業に落とす）【制作会社向け】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
