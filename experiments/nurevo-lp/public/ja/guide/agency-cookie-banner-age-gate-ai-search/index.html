@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cookieバナー・年齢確認がAI検索を邪魔していないか：制作会社の点検手順 | Nurevo AIO</title>
+<meta name="description" content="画面下のCookieバナーはAI検索の妨げになりにくい一方、全面の同意画面・同意ページへの移動・同意後にだけ出る事実は、AIが本文を読めない原因になります。見分け方とcurlでの確かめ方、WordPressの設定。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://nurevo.jp/ja/guide/agency-cookie-banner-age-gate-ai-search/">
+<link rel="alternate" hreflang="ja" href="https://nurevo.jp/ja/guide/agency-cookie-banner-age-gate-ai-search/">
+<link rel="alternate" hreflang="en" href="https://nurevo.jp/guide/agency-cookie-banner-age-gate-ai-search/">
+<link rel="alternate" hreflang="en-GB" href="https://nurevo.jp/guide/agency-cookie-banner-age-gate-ai-search/">
+<link rel="alternate" hreflang="en-AU" href="https://nurevo.jp/guide/agency-cookie-banner-age-gate-ai-search/">
+<link rel="alternate" hreflang="en-CA" href="https://nurevo.jp/guide/agency-cookie-banner-age-gate-ai-search/">
+<link rel="alternate" hreflang="en-NZ" href="https://nurevo.jp/guide/agency-cookie-banner-age-gate-ai-search/">
+<link rel="alternate" hreflang="en-ZA" href="https://nurevo.jp/guide/agency-cookie-banner-age-gate-ai-search/">
+<link rel="alternate" hreflang="x-default" href="https://nurevo.jp/ja/guide/agency-cookie-banner-age-gate-ai-search/">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6f4df6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nurevo AIO">
+<meta property="og:title" content="Cookieバナー・年齢確認がAI検索を邪魔していないか：制作会社の点検手順 | Nurevo AIO">
+<meta property="og:description" content="画面下のCookieバナーはAI検索の妨げになりにくい一方、全面の同意画面・同意ページへの移動・同意後にだけ出る事実は、AIが本文を読めない原因になります。見分け方とcurlでの確かめ方、WordPressの設定。">
+<meta property="og:url" content="https://nurevo.jp/ja/guide/agency-cookie-banner-age-gate-ai-search/">
+<meta property="og:image" content="https://nurevo.jp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cookieバナー・年齢確認がAI検索を邪魔していないか：制作会社の点検手順 | Nurevo AIO">
+<meta name="twitter:description" content="画面下のCookieバナーはAI検索の妨げになりにくい一方、全面の同意画面・同意ページへの移動・同意後にだけ出る事実は、AIが本文を読めない原因になります。見分け方とcurlでの確かめ方、WordPressの設定。">
+<meta name="twitter:image" content="https://nurevo.jp/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap"></noscript>
+<style>:root{color-scheme:light;--ink:#171423;--muted:#5c5768;--line:#eee6ef;--purple:#6f4df6;--purple-d:#4b31c6;--wash:#f2edff;--bg:#fff9f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP",ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--purple-d)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:clamp(20px,5vw,32px)}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;border:1px solid var(--purple);color:var(--purple-d);background:#fff}
+.btn.primary{background:var(--purple-d);border-color:var(--purple-d);color:#fff}
+.btn.lg{padding:14px 22px;font-size:16px}
+.crumbs{font-size:13px;color:var(--muted);margin:26px 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.18;letter-spacing:-.02em;margin:8px 0 14px}
+h2{font-size:clamp(20px,3.4vw,24px);line-height:1.3;margin:0 0 10px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+.qa p{margin:0 0 12px}.qa p:last-child{margin-bottom:0}
+.cta{background:var(--wash);border-radius:18px;padding:28px;margin:34px 0;text-align:center}
+.cta p{margin:0 0 18px;color:var(--muted)}
+.related{margin:0 0 44px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}
+.foot{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted);text-align:center}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.6}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.table-wrap thead th{background:var(--wash)}
+.table-wrap caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--muted);padding-top:8px}
+.cta .btn+.btn{margin:8px 0 0 10px}
+.foot .note{margin:0 0 10px;font-size:12px}
+.qa pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;margin:0 0 12px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}.qa pre.code code{font:inherit;color:inherit;background:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nurevo.jp/#organization","name":"Nurevo AIO","legalName":"Bestie.合同会社","alternateName":"Bestie.合同会社","brand":{"@type":"Brand","name":"Nurevo AIO"},"url":"https://nurevo.jp/","logo":{"@type":"ImageObject","url":"https://nurevo.jp/assets/logo.png","width":128,"height":128},"email":"info@nurevo.jp","foundingDate":"2025-05","founder":{"@type":"Person","name":"橋本 剛"},"address":{"@type":"PostalAddress","streetAddress":"神田三崎町3-2-6","addressLocality":"千代田区","addressRegion":"東京都","addressCountry":"JP"},"sameAs":["https://wordpress.org/plugins/nurevo-webmcp/"]},{"@type":"WebSite","@id":"https://nurevo.jp/#website","name":"Nurevo AIO","url":"https://nurevo.jp/","publisher":{"@id":"https://nurevo.jp/#organization"},"inLanguage":["ja","en","ar","bg","ca","cs","da","de","el","es","et","fa","fi","fr","fy","gl","gu","he","hi","hr","hu","id","it","ko","lo","nb","nl","pl","pt-BR","pt-PT","ro","ru","sk","sl","sr","sv","tr","uk","vi","zh-Hans","zh-Hant"]},{"@type":"WebPage","@id":"https://nurevo.jp/ja/guide/agency-cookie-banner-age-gate-ai-search/#webpage","url":"https://nurevo.jp/ja/guide/agency-cookie-banner-age-gate-ai-search/","name":"Cookieバナー・年齢確認がAI検索を邪魔していないか：制作会社の点検手順 | Nurevo AIO","description":"画面下のCookieバナーはAI検索の妨げになりにくい一方、全面の同意画面・同意ページへの移動・同意後にだけ出る事実は、AIが本文を読めない原因になります。見分け方とcurlでの確かめ方、WordPressの設定。","inLanguage":"ja","isPartOf":{"@id":"https://nurevo.jp/#website"},"publisher":{"@id":"https://nurevo.jp/#organization"},"breadcrumb":{"@id":"https://nurevo.jp/ja/guide/agency-cookie-banner-age-gate-ai-search/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nurevo.jp/ogp.png","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://nurevo.jp/ja/guide/agency-cookie-banner-age-gate-ai-search/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nurevo.jp/"},{"@type":"ListItem","position":2,"name":"AEOガイド","item":"https://nurevo.jp/ja/guide/"},{"@type":"ListItem","position":3,"name":"Cookieバナーと年齢確認がAI検索を邪魔していないか：制作会社のための見分け方と点検の手順","item":"https://nurevo.jp/ja/guide/agency-cookie-banner-age-gate-ai-search/"}]},{"@type":"FAQPage","@id":"https://nurevo.jp/ja/guide/agency-cookie-banner-age-gate-ai-search/#faq","mainEntity":[{"@type":"Question","name":"Cookieのバナーを入れると、AI検索に出にくくなりますか？","acceptedAnswer":{"@type":"Answer","text":"画面の一部に出る帯で、本文がHTMLにあれば、ほとんど影響しないと考えられます。困るのは、全面の同意画面で本文を隠す形、同意ページへの移動、同意のあとにだけ事実が出る形です。"}},{"@type":"Question","name":"ChatGPTのクローラーは「同意する」を押しますか？","acceptedAnswer":{"@type":"Answer","text":"押しません。主なAIのクローラーはJavaScriptを実行していなかったと報告されており（Vercel、2024年）、最初に受け取ったHTMLを読みます。ボタンの後ろにある内容は読めないものとして考えてください。"}},{"@type":"Question","name":"日本の会社のサイトに、Cookieのバナーは必要ですか？","acceptedAnswer":{"@type":"Answer","text":"総務省の資料（2026年5月、案）では、自社の情報発信や自社商品の販売のサイトは外部送信規律の対象外とされていますが、他者の情報も提供している場合や、海外の訪問者を受ける場合は別の判断が要ります。お客様と、必要に応じて専門家と決めてください。"}},{"@type":"Question","name":"ボットにはバナーを出さない設定にしても、問題ありませんか？","acceptedAnswer":{"@type":"Answer","text":"本文が人とボットで同じなら問題になりにくい形です。ただし「同意あり」として扱うと、ボットのアクセスで計測のタグが動くことがあります。選べるなら「同意なし」として扱う方が計測への影響は小さくなります。"}},{"@type":"Question","name":"酒のネットショップの年齢確認は、どう作ればよいですか？","acceptedAnswer":{"@type":"Answer","text":"同じURLの上に確認の画面を重ね、商品名・容量・価格などの事実はHTMLに入れておく形が、GoogleにもAIのクローラーにも読める形です。別の確認ページへリダイレクトする作りは避けます。"}},{"@type":"Question","name":"Googleマップを同意ツールで止めています。住所は伝わりますか？","acceptedAnswer":{"@type":"Answer","text":"地図の中身はもともとクローラーに読まれにくいので、地図の近くに住所・最寄り駅・駐車場を文章で書いてください。構造化データにも住所を入れておくと確実です。"}},{"@type":"Question","name":"直せば、AIの回答に出るようになりますか？","acceptedAnswer":{"@type":"Answer","text":"保証はできません。本文を読める形にすることは前提で、AIの回答は日や聞き方、ページに書かれている事実の量によって変わります。"}}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="28" height="28">Nurevo AIO</a>
+  <a class="btn primary" href="/check">無料でAIの読みやすさをチェック</a>
+</div></header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト"><a href="/">ホーム</a> <span aria-hidden="true">›</span> <a href="/ja/guide/">AEOガイド</a> <span aria-hidden="true">›</span> <span>Cookieバナーと年齢確認がAI検索を邪魔していないか：制作会社のための見分け方と点検の手順</span></nav>
+  <article>
+    <h1>Cookieバナーと年齢確認がAI検索を邪魔していないか：制作会社のための見分け方と点検の手順</h1>
+    <p class="lead">画面の一部に出るCookieの同意バナーは、それだけでAI検索の妨げになることはほとんどありません。困るのは、ページ全体を覆う同意画面、同意や年齢確認のための別ページへの移動、そして「同意する」を押したあとにJavaScriptで出てくる部分に料金や住所などの事実を置いている場合です。ChatGPTやPerplexityの主なクローラーはJavaScriptを実行しないと報告されており、ボタンも押しません。この記事では、お客様のサイトがどの形かを見分ける表と、curlで確かめる手順、WordPressの同意プラグインで見る設定、保守に入れる項目をまとめます。</p>
+<p>作成日：2026年12月12日（JST）。対象は、お客様のサイトにCookieの同意バナーや年齢確認を入れる・保守する制作会社、WordPressの保守会社、フリーランスの方です。法律でどこまで必要かは、お客様の事業と訪問者の国で変わるため、この記事では判断しません。お客様と、必要に応じて専門家と決めてください。</p>
+<p>AIの回答は日や聞き方によって変わります。本文を読める形にすることは引用されるための前提で、AIの回答に出ることを保証するものではありません。</p>
+<section class="qa"><h2>よく読まれている記事と、足りないこと</h2><p>「Cookieバナー SEO」「cookie consent banner SEO」「cookie banner ChatGPT」などで上位に出る英語9本・日本語2本を、2026年12月12日に読みました。英語は、<a href="https://www.cookieyes.com/blog/cookie-consent-and-seo/">CookieYes</a>（2024年10月11日）、<a href="https://cookie-script.com/guides/seo-impact-2026">CookieScript</a>（2025年9月19日）、<a href="https://www.seroundtable.com/google-cookie-banners-are-fine-for-search-28842.html">Search Engine Roundtable</a>（2020年1月16日）、<a href="https://support.cookiebot.com/hc/en-us/articles/360005114894-Does-using-Cookiebot-affect-my-website-s-performance-SEO-ranking-and-indexation-of-content">Cookiebotのヘルプ</a>（2026年8月18日更新）、<a href="https://pendium.ai/learn/how-your-shopify-cookie-banner-blocks-chatgpt-and-the-fix">Pendium</a>（5月25日）、<a href="https://www.pravinkumar.co/blog/how-ai-search-reads-a-page-behind-a-cookie-banner-2026">Pravin Kumar</a>（10月27日）、<a href="https://www.onetrust.com/blog/cookie-consent-performance-seo-availability/">OneTrust</a>（2021年11月11日）、brandlight、<a href="https://support.cookieinformation.com/articles/faq/will-the-consent-banner-impact-my-seo/">Cookie Information</a>（7月6日更新）。日本語は、<a href="https://wpforms.com/ja/best-cookie-consent-plugins-for-wordpress/">WPFormsの日本語版</a>（7月7日更新）と、Seahawkの日本語のURL（中身は英語）でした。日本語で、Cookieバナーと検索・AIの関係を正面から扱った記事は見つかりませんでした。</p>
+<p>多くの記事は「バナーはSEOの問題にならない」で一致していますが、同意ツールの会社の記事が中心で、制作会社が点検するときに要る次の点が抜けていました。</p><div class="table-wrap"><table><thead><tr><th scope="col">足りない点</th><th scope="col">この記事で書いていること</th></tr></thead><tbody><tr><th scope="row">Googleの話だけで、JavaScriptを実行しないAIのクローラーへの影響がない</th><td>Googleと、JavaScriptを実行しないクローラーを分けた見分け方の表</td></tr><tr><th scope="row">「同意後にだけ出る部分」（地図・口コミ・予約カレンダー）に事実を置く問題に触れていない</th><td>同意ツールが止める部分の中身を本文にも書く手順</td></tr><tr><th scope="row">年齢確認（酒・成人向け）の扱いがない</th><td>Googleの公式の書き方（2026年12月8日更新）と、別ページへ移動させない形</td></tr><tr><th scope="row">確かめ方がない、または「ChatGPTに聞く」だけ</th><td>curlでリダイレクト・本文・スクリプトの読み込み方を見る手順</td></tr><tr><th scope="row">日本の外部送信規律と、バナーを入れる理由の整理がない</th><td>総務省の資料（2026年5月26日、案）にある対象の範囲</td></tr><tr><th scope="row">ボットを「同意あり」として扱う設定の注意がない</th><td>同意ツールの設定の選び方と、記録・計測への影響</td></tr></tbody></table></div></section>
+<section class="qa"><h2>結論：見た目の形ごとの影響</h2><p>Googleは、インタースティシャル（全面を覆う画面）ではなくバナーを使うこと、法律で義務付けられている場合を除いて「インタースティシャルでページ全体を覆わないようにする」「同意や入力のために、ユーザーを別のページにリダイレクトしないようにする」ことを勧めています（<a href="https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials?hl=ja">Google 検索セントラル</a>、2026年12月8日更新）。Googleのジョン・ミューラー氏も、Cookieのバナーは問題ないが、本文を差し替える画面ではGoogleが本文を見られないと答えています（<a href="https://www.seroundtable.com/google-cookie-banners-are-fine-for-search-28842.html">Search Engine Roundtable</a>、2020年）。</p>
+<p>AIのクローラーについては、OpenAI・Perplexityの公式文書（<a href="https://developers.openai.com/api/docs/bots">OpenAI</a>、<a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">Perplexity</a>）に同意画面の扱いは書かれていません。手がかりは、OAI-SearchBot・ChatGPT-User・GPTBot・ClaudeBot・PerplexityBot などの主なAIのクローラーがJavaScriptを実行していなかったというVercelの集計です（<a href="https://vercel.com/blog/the-rise-of-the-ai-crawler">Vercel</a>、2024年12月17日）。そこから、次のように考えると点検しやすくなります。</p><div class="table-wrap"><table><thead><tr><th scope="col">形</th><th scope="col">Google</th><th scope="col">JavaScriptを実行しないAIのクローラー</th><th scope="col">判定</th></tr></thead><tbody><tr><th scope="row">画面の下か上の帯。本文はHTMLにあり、帯の後ろで読める</th><td>問題になりにくい</td><td>本文をそのまま読める</td><td>このままでよい（表示速度だけ見る）</td></tr><tr><th scope="row">全面を覆う画面。ただし本文はHTMLにある</th><td>勧められない（法律で必要な場合を除く）</td><td>HTMLの本文は読める</td><td>帯に変えられないか相談</td></tr><tr><th scope="row">全面を覆い、本文は「同意する」のあとにJavaScriptで出る</th><td>本文を見られないおそれ</td><td>本文を読めない</td><td>直す</td></tr><tr><th scope="row">同意や年齢確認のための別のURLへ移動させる</th><td>そのページしか取得できない</td><td>そのページしか取得できない</td><td>直す</td></tr><tr><th scope="row">本文は読めるが、地図・口コミ・予約カレンダーが同意後にだけ出る</th><td>埋め込みの中身はもともと読まれにくい</td><td>その部分は読めない</td><td>中身の事実を本文にも書く</td></tr></tbody></table></div><p>いちばん多いのは最後の形です。同意ツールは、同意の前にGoogleマップやYouTube、口コミや予約のウィジェットを止めて、代わりの枠を出します。止めること自体は同意ツールの役目ですが、「営業時間は予約カレンダーの中」「料金は埋め込みの表の中」というサイトでは、AIはその事実を読めません。</p></section>
+<section class="qa"><h2>お客様がバナーを入れる理由を整理する</h2><p>日本の電気通信事業法の外部送信規律について、総務省の資料（<a href="https://www.soumu.go.jp/main_content/001074356.pdf">とりまとめ骨子（案）</a>、2026年5月26日）は、規律の対象をメッセージ、SNS・掲示板・ネットショッピングモールなど、検索、ニュースや各種情報の提供という4つの種類のサービスに限っています。企業が自社の情報発信や自社商品の販売のために置くサイトは電気通信事業に当たらず、他者の情報も提供している場合に対象になる、と書かれています。対象のサービスでも、求められる最低限は「通知または公表」で、同意を必ず取る（オプトイン）ことまでは求めていません。対象外のサイトにも、同じ考え方で公表することを勧めています。</p>
+<p>一方、EUなど海外の訪問者を受けるサイトでは、別の決まりで同意が要る場合があります。どこまで必要かはお客様の事業によって違い、制作会社が決めることではありません。点検の前に、次の3つをお客様と確かめておくと、直し方を選びやすくなります。</p><ol><li>なぜ入れたか（外部送信の公表のため、海外の訪問者のため、広告の計測のため、なんとなく）。</li><li>全面の画面や、同意するまで計測しない設定が、本当に必要か（必要なら、その形のまま本文を読める形にする）。</li><li>誰が決めたか（お客様、法務、制作会社の提案）。変えるときに確認する相手。</li></ol></section>
+<section class="qa"><h2>確かめる手順：4つを順に見る</h2><p>ブラウザで見るだけでは、同意を押した状態の記憶（Cookie）が残っていて、初めての訪問者やクローラーと同じ画面になりません。シークレットウィンドウと、JavaScriptを実行しないで受け取るHTMLの両方で確かめます。</p><pre class="code" dir="ltr"><code># 確かめたいページ（トップ・料金・アクセス・予約など）
+URL="https://example.com/price/"
+
+# 1) リダイレクトの行き先を見る（同意ページ・年齢確認ページに飛ばしていないか）
+curl -s -o /dev/null -w '%{http_code} -&gt; %{redirect_url}\n' "$URL"
+curl -s -o /dev/null -w '%{http_code} -&gt; %{redirect_url}\n' -A "OAI-SearchBot/1.0" "$URL"
+
+# 2) JavaScriptを実行しないで受け取るHTMLに、大事な事実が入っているか
+#    （料金・住所・電話・営業時間など、ページに書いてあるはずの言葉で調べる）
+curl -sL -A "OAI-SearchBot/1.0" "$URL" &gt; raw.html
+grep -c "税込" raw.html
+grep -o "〒[0-9-]*[^&lt;]*" raw.html | head -3
+
+# 3) 同意ツールが本文を差し替えていないか（本文の文字数の目安）
+sed -e 's/&lt;script[^&gt;]*&gt;.*&lt;\/script&gt;//g' -e 's/&lt;[^&gt;]*&gt;//g' raw.html | tr -d ' \n' | wc -m
+
+# 4) 同意ツールのスクリプトの読み込み方（async・defer があるか）
+grep -oE '&lt;script[^&gt;]*(cookie|consent|cmp)[^&gt;]*&gt;' raw.html | head</code></pre><p>1つ目で、ブラウザの名前でもAIのクローラーの名前でも 200 が返り、別のURLへ移動していないことを確かめます。301・302で同意ページや年齢確認ページに飛ぶ場合は、上の表の「直す」に当たります。</p>
+<p>2つ目では、ページに書いてあるはずの事実（料金の「税込」、郵便番号、電話番号、営業時間など）がHTMLの中にあるかを調べます。ブラウザでは見えるのにHTMLにない場合、その部分はJavaScriptで出ています。同意のあとに出る部分か、もともとJavaScriptで出る部分かは、ブラウザの開発者ツールでJavaScriptを止めて再読み込みすると見分けられます。</p>
+<p>3つ目は、同意ツールが本文をまるごと差し替えていないかの目安です。数十文字しかなければ、本文が読めていません。4つ目は表示速度の確認で、後の節で説明します。</p>
+<p>Googleについては、Search Consoleの「URL検査」で「公開URLをテスト」し、取得されたHTMLとスクリーンショットで本文が見えるかを確かめます。curlで名乗ったユーザーエージェントは本物のクローラーではないので、IPアドレスで判定する仕組みがあると結果が変わることがあります。本物の応答はアクセスログで見ます（<a href="/ja/guide/agency-ai-crawler-blocking-audit/">CDNやWAFの確かめ方</a>）。</p></section>
+<section class="qa"><h2>直し方：形ごとの手順</h2><ol><li>全面の画面を帯に変える：同意ツールの表示位置を「画面下のバー」などに変えます。法律上全面が必要とお客様が判断した場合も、本文はHTMLに入れたまま、上に重ねるだけにします。</li><li>別ページへの移動をやめる：同意ページや年齢確認ページにリダイレクトする作りは、同じURLの上に重ねる形に変えます。</li><li>同意の後にだけ出る事実を本文にも書く：地図の下に住所・最寄り駅・駐車場、予約カレンダーの横に受付時間と予約のルール、口コミのウィジェットの近くに件数ではなく「何を評価されているか」を文章で書きます。</li><li>構造化データを同意に関係なく出す：JSON-LDを同意ツールの止める対象にしたり、タグマネージャーで同意後に足したりしないようにします。サーバー側でHTMLに入れるのが確実です。</li><li>同意ツールの「止めるスクリプト」の一覧を見直す：計測や広告のタグを止めるのは正しい使い方ですが、本文やFAQを出すスクリプトまで止めていないかを確かめます。</li></ol></section>
+<section class="qa"><h2>年齢確認（酒・成人向けなど）の扱い</h2><p>法律で求められる年齢確認のような画面は、Googleの「煩わしいインタースティシャル」の対象外です。そのうえでGoogleは、少なくとも一部のコンテンツをインデックスできるようにすること、同意や情報を得るために別のページへリダイレクトしないこと、成人向けのコンテンツでは、Googlebotからのアクセスであることを確かめたうえで、年齢確認なしでクロールさせることを勧めています（<a href="https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials?hl=ja">Google 検索セントラル</a>）。</p>
+<p>AIのクローラーについて、各社の公式文書に年齢確認の扱いは見つかりませんでした。酒のネットショップのように、本文は誰に見せても問題ないが確認の画面を出したい場合は、同じURLの上に重ねる形にして、商品名・容量・価格などの事実はHTMLに入れておくのが、Google・AIのどちらにも読める形です。成人向けのように本文を見せられない場合は、AIのクローラーに読ませない判断も含めて、お客様と決めてください。</p></section>
+<section class="qa"><h2>ボットを「同意あり」として扱う設定の注意</h2><p>同意ツールには、ボットにはバナーを出さない設定があります。Cookiebotは、検索エンジンのクローラーにはバナーを出さず、すべて同意した状態として扱うため、内容をすべてインデックスできると書いています（<a href="https://support.cookiebot.com/hc/en-us/articles/360005114894-Does-using-Cookiebot-affect-my-website-s-performance-SEO-ranking-and-indexation-of-content">Cookiebot</a>）。どのボットをどう見分けるかは書かれていません。ShopifyのアプリのPandectesは、初期状態ではボットも人と同じ流れで、「既知のボットにはバナーを隠し、同意ありとして扱う」設定を選べます。見分け方はユーザーエージェントだけで、偽装されたものは見分けられない場合があり、同意の記録にも残らないと書かれています（<a href="https://help.pandectes.io/en/article/bots-blocking-new-version-y6ex3x/">Pandectes</a>、2026年10月27日更新）。</p>
+<p>本文がHTMLにある形なら、この設定はAI検索のためにはほとんど要りません。使う場合は、次の点をお客様と確かめてください。</p><ol><li>「同意あり」にすると、ボットのアクセスで計測や広告のタグが動き、アクセス解析の数字にボットが混ざることがあります。選べるなら「バナーを隠し、同意なしとして扱う」の方が、計測への影響が小さくなります。</li><li>人とボットで本文が違う形（ボットにだけ本文を見せる）にはしないでください。見せる内容は同じで、バナーの有無だけが違う形にします。</li><li>ブラウザを操作するAIエージェントがバナーを押しても、それが本人の有効な同意になるとは限らず、バナーを飛ばしたことは同意したことにならない、とCookieYesは説明しています（<a href="https://www.cookieyes.com/knowledge-base/google-consent-mode/how-does-gcm-behave-when-agent-skips-banner/">CookieYes</a>、<a href="https://www.cookieyes.com/blog/agent-readiness-websites/">CookieYes</a>）。エージェントのために同意の扱いを変える必要はありません。</li></ol></section>
+<section class="qa"><h2>表示速度：バナーで遅くしない</h2><p>web.devの解説（<a href="https://web.dev/articles/cookie-notice-best-practices?hl=ja">Cookieに関する通知のベストプラクティス</a>、2024年6月13日更新）では、Cookieの通知はレイアウトのずれ（CLS）のよくある原因で、ページの上に差し込むと本文が押し下げられるとしています。対策として、通知のスクリプトを async で、タグマネージャーではなくHTMLから直接読み込むこと、場所はふつう画面下が望ましいこと、スマートフォンで大きな文章の通知が最も大きな要素（LCP）になる場合があること、「同意する」を押したときに多くのタグが一度に動いて操作の反応（INP）が悪くなることが書かれています。</p><ol><li>上の手順の4つ目で、同意ツールのスクリプトに async か defer が付いているか確かめる。</li><li>PageSpeed Insights をシークレットウィンドウの状態（同意前）で測り、バナーによるずれがないか見る。</li><li>通知の文章を短くし、詳しい説明はプライバシーポリシーのページに置く。</li></ol></section>
+<section class="qa"><h2>WordPressでの点検</h2><p>日本語の WordPress.org の「cookie-consent」タグの一覧では、2026年12月12日時点で Complianz と CookieYes がそれぞれ有効インストール100万以上、GDPR Cookie Compliance が30万以上、WPConsent が20万以上、Real Cookie Banner と Cookiebot が10万以上でした（<a href="https://ja.wordpress.org/plugins/tags/cookie-consent/">WordPress.org</a>）。プラグインごとに画面の名前は違いますが、見る場所は共通です。</p><ol><li>表示の形：バナーの位置（画面下・上・中央の全面）と、同意するまで本文を隠す設定（「Cookieウォール」など）を使っていないか。</li><li>止めるスクリプトと埋め込み：Googleマップ・YouTube・口コミ・予約のウィジェットを止めている場合、その中身の事実を本文にも書いたか。</li><li>ボットの扱い：ボットへの表示の設定があるか、ある場合はどれを選んでいるか（上の節）。</li><li>地域ごとの表示：EUの訪問者だけに出すなどの設定を使っている場合、日本からのアクセスとクローラーへの表示がどうなるか。</li><li>読み込み方：スクリプトが同期で読み込まれていないか。キャッシュのプラグインと組み合わせたときに、初回の表示が崩れていないか。</li><li>更新のあと：同意プラグインの更新で既定の表示が変わることがあるので、更新後に上のcurlをもう一度実行する。</li></ol></section>
+<section class="qa"><h2>Nurevo AEOを使う場合</h2><p>無料のプラグイン<a href="https://wordpress.org/plugins/nurevo-webmcp/">Nurevo AEO</a>は、構造化データ（JSON-LD）・llms.txt・AIのクローラーのルールをサーバー側で出すため、JavaScriptを実行しないクローラーにも、同意バナーの有無に関係なく読まれます。同意ツールの止める対象に入れる必要はありません。</p>
+<p>任意のブラウザ用のタグ（tag.js）は初期状態で切ってあり、AEOには不要です。入れる場合は、公開ページで nurevo.jp からスクリプトを読み込み、フォームの構造と送信の結果を送ります（入力された値は送らない設計です）。お客様のプライバシーポリシーや外部送信の公表に載せるか、同意ツールでどう扱うかを、お客様と決めてください。</p>
+<p>無料のAEOの診断は、公開されているトップページ・/robots.txt・/llms.txt を読みます。Cookieバナーや年齢確認の形は判定しないので、この記事の手順で別に確かめてください。</p></section>
+<section class="qa"><h2>お客様への報告と、保守に入れる項目</h2><p>同意ツールは、プラグインの更新や担当者の設定変更で形が変わります。月額の保守に入れておくと、気づくのが早くなります（<a href="/ja/guide/agency-aeo-monthly-service/">月額サービスにする方法</a>）。紹介の仕組みを使って保守と組み合わせる場合は、<a href="https://nurevo.jp/partner/">パートナープログラム</a>も参考にしてください。報告は次の形にすると、お客様に決めていただくことがはっきりします。</p><pre class="code" dir="ltr"><code>【Cookieバナー・年齢確認の点検結果】◯◯様サイト（2026年◯月◯日）
+
+1. 表示の形
+   ・Cookieバナー：画面下の帯（本文は隠れない）／全面を覆う／別ページへ移動
+   ・年齢確認：なし／同じURLの上に重ねる／別ページへ移動
+2. JavaScriptを実行しないで読めるか（主なページ5つ）
+   ・料金・住所・電話・営業時間：すべてHTMLにある／◯◯ページの◯◯がない
+   ・同意のあとにだけ出る部分：地図・口コミ・予約カレンダー（中身の事実は本文にも書いてある／ない）
+3. ボットの扱い（同意ツールの設定）
+   ・ボットに同意ありとして扱う設定：使っていない／使っている（理由：◯◯）
+4. 表示速度
+   ・バナーによるレイアウトのずれ：なし／あり（◯◯ページ）
+   ・同意ツールのスクリプト：async／同期
+5. 変えたこと／お客様に決めていただきたいこと
+   ・◯◯</code></pre></section>
+<section class="qa"><h2>点検のチェックリスト</h2><ol><li>お客様がバナーや年齢確認を入れた理由と、決めた人を確かめた。</li><li>主なページが、ブラウザの名前でもAIのクローラーの名前でも 200 で、別のURLへ移動しない。</li><li>バナーや年齢確認は、同じURLの上に重ねる形になっている。</li><li>料金・住所・電話・営業時間が、JavaScriptを実行しないHTMLに入っている。</li><li>同意のあとにだけ出る地図・口コミ・予約の中身を、本文にも書いた。</li><li>構造化データを、同意ツールやタグマネージャーで止めていない。</li><li>ボットの扱いの設定を確かめ、人とボットで本文が同じになっている。</li><li>Search Consoleの「公開URLをテスト」で、本文が見えている。</li><li>同意ツールのスクリプトが async か defer で、バナーによるずれがない。</li><li>同意プラグインの更新のあとに、同じ確認をする予定を保守に入れた。</li></ol></section>
+    <section class="qa"><h2>よくある質問</h2><h3>Cookieのバナーを入れると、AI検索に出にくくなりますか？</h3><p>画面の一部に出る帯で、本文がHTMLにあれば、ほとんど影響しないと考えられます。困るのは、全面の同意画面で本文を隠す形、同意ページへの移動、同意のあとにだけ事実が出る形です。</p>
+<h3>ChatGPTのクローラーは「同意する」を押しますか？</h3><p>押しません。主なAIのクローラーはJavaScriptを実行していなかったと報告されており（Vercel、2024年）、最初に受け取ったHTMLを読みます。ボタンの後ろにある内容は読めないものとして考えてください。</p>
+<h3>日本の会社のサイトに、Cookieのバナーは必要ですか？</h3><p>総務省の資料（2026年5月、案）では、自社の情報発信や自社商品の販売のサイトは外部送信規律の対象外とされていますが、他者の情報も提供している場合や、海外の訪問者を受ける場合は別の判断が要ります。お客様と、必要に応じて専門家と決めてください。</p>
+<h3>ボットにはバナーを出さない設定にしても、問題ありませんか？</h3><p>本文が人とボットで同じなら問題になりにくい形です。ただし「同意あり」として扱うと、ボットのアクセスで計測のタグが動くことがあります。選べるなら「同意なし」として扱う方が計測への影響は小さくなります。</p>
+<h3>酒のネットショップの年齢確認は、どう作ればよいですか？</h3><p>同じURLの上に確認の画面を重ね、商品名・容量・価格などの事実はHTMLに入れておく形が、GoogleにもAIのクローラーにも読める形です。別の確認ページへリダイレクトする作りは避けます。</p>
+<h3>Googleマップを同意ツールで止めています。住所は伝わりますか？</h3><p>地図の中身はもともとクローラーに読まれにくいので、地図の近くに住所・最寄り駅・駐車場を文章で書いてください。構造化データにも住所を入れておくと確実です。</p>
+<h3>直せば、AIの回答に出るようになりますか？</h3><p>保証はできません。本文を読める形にすることは前提で、AIの回答は日や聞き方、ページに書かれている事実の量によって変わります。</p></section>
+  </article>
+  <aside class="cta">
+    <h2>お客様のサイトを、AIがどう読んでいるか確認</h2>
+    <p>無料のチェックは登録不要です。URLを入れると、構造化データ・llms.txt・AIのクローラーの扱いを確かめられます。Cookieバナーや年齢確認の形は、この記事の手順とあわせて確かめてください。</p>
+    <a class="btn primary lg" href="/check">無料でAIの読みやすさをチェック</a>
+    <a class="btn lg" href="https://nurevo.jp/partner/">パートナープログラムを見る</a>
+  </aside>
+  <nav class="related" aria-label="あわせて読みたい"><h2>あわせて読みたい</h2><ul><li><a href="/ja/guide/agency-ai-crawler-blocking-audit/">CloudflareやWAFがAIのクローラーを止めていないか：制作会社のための確かめ方と設定の手順</a></li><li><a href="/ja/guide/ai-crawlers-javascript-rendering/">AIのクローラーはJavaScriptを読むのか：ChatGPTやPerplexityに見えている中身の確かめ方</a></li><li><a href="/ja/guide/agency-aeo-monthly-service/">制作会社がAI検索対策（AEO）を月額サービスにする方法：作業範囲・レポート・価格の決め方</a></li><li><a href="/ja/guide/ai-agent-ready-website/">AIエージェントが操作できるサイトにする手順：フォーム・ボタン・ボット対策・試し方</a></li><li><a href="/ja/guide/agency-new-site-build-ai-search/">新規サイト制作にAI検索対策を最初から入れる手順：ヒアリングから公開後の測定まで</a></li></ul></nav>
+  <nav class="langs" aria-label="他の言語"><h2>他の言語</h2><ul><li><a href="/guide/agency-cookie-banner-age-gate-ai-search/" hreflang="en" lang="en">English</a></li></ul></nav>
+</main>
+<footer class="foot"><div class="wrap"><p class="note">GoogleはGoogle LLC、ChatGPT・GPTBot・OAI-SearchBotはOpenAI、PerplexityはPerplexity AI、ClaudeはAnthropic、CookiebotはUsercentrics、CookieYesはCookieYes Limited、ShopifyはShopify Inc.の商標です。WordPressは WordPress Foundation の商標です。その他の名称は各社の商標です。Nurevoはこれらの企業と提携・承認の関係にありません。</p><a href="/">Nurevo AIO</a> ・ <a href="/terms">利用規約</a> ・ <a href="/privacy">プライバシーポリシー</a></div></footer>
+<script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

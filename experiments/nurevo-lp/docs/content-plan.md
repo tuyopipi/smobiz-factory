@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-12 14時 | agency-cookie-banner-age-gate-ai-search | Cookieバナー・年齢確認がAI検索を邪魔していないか：制作会社の点検手順（制作会社向け。agency-ai-crawler-blocking-audit〔CDN・WAFが403/429で止める層〕・ai-crawlers-javascript-rendering〔JavaScript全般〕・ai-agent-ready-website〔フォームとボタン〕・gated-content-whitepaper-ai-search〔資料ダウンロードのフォーム〕・未マージ #194〔酒のネットショップの書く事実〕とは分け、読めるはずのページの上にかぶさる同意・年齢確認の層に絞る）：上位記事の抜け6行、形×Google×JSを実行しないAIクローラー×判定の表5行（Google 煩わしいインタースティシャル ja 2026-12-08更新：バナーを使う・全面を覆わない・同意のため別ページへリダイレクトしない、年齢確認は対象外だが一部はインデックス可能に・リダイレクトしない・成人向けは Googlebot を確かめて年齢確認なし／SER 2020 Mueller／Vercel 2024-12-17 主なAIクローラーはJS非実行）、同意後にだけ出る地図・口コミ・予約の事実を本文に書く、総務省 とりまとめ骨子（案）2026-05-26（4類型のみ・自社の情報発信や自社商品販売のサイトは非該当・最低限は通知または公表・オプトインは必ずしも不要）、curl 4手順（リダイレクト・HTMLの事実・本文の文字数・async）、直し方5、年齢確認、ボットを「同意あり」として扱う設定（Cookiebot 2026-08-18・Pandectes 2026-10-27 UAのみ・同意記録に残らない／CookieYes 2026-09-01・08-10 エージェントのクリックは同意とは限らない）、web.dev 2024-06-13（CLS・async・HTMLから直接・画面下・モバイルLCP・INP）、WordPress.org cookie-consent タグ（2026-12-12：Complianz・CookieYes 100万以上ほか）で見る6項目、Nurevo（サーバー側出力・tag.js は初期オフ・診断はバナーを判定しない）、報告の雛形、チェックリスト10、FAQ 7問。上位記事11本を読んだ〔CookieYes（2024-10-11）・CookieScript（2025-09-19）・SER（2020-01-16）・Cookiebot（2026-08-18更新）・Pendium（05-25）・Pravin Kumar（10-27）・OneTrust（2021-11-11）・brandlight・Cookie Information（07-06更新）／WPForms ja（07-07更新）・Seahawk /ja/（中身は英語）〕。ja/en のみ | 制作会社向け | content/daily-20261212-14 |
+メモ：2026-12-12 14時の回は、wordpress.org の各プラグインのページ（Complianz・CookieYes・Cookie Notice）と cookie-script の AI エージェントの記事が取得の許可待ちで読めず、プラグインごとのボットの扱いは書いていない（タグ一覧のインストール数のみ）。OpenAI・Perplexity の公式文書に同意画面・年齢確認の扱いは見つからず、「書かれていない」とした。GDPR・個人情報保護法の詳細、ベンダー記事の速度の数字（又聞き）は書いていない。日本語で Cookie バナーと検索・AI を正面から扱った上位記事は見つからなかった。今日は8時・11時が業種別、14時が制作会社向け。plugin-check（readme の Tested up to 7.1 < 7.2）の失敗で #232 以降のマージが止まっている。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（前回の一覧に agency-cookie-banner-age-gate-ai-search を追加、ja/en のみ）
+次の候補：
+1. 成年後見・任意後見の相談を受ける事務所のAI検索対策（相談窓口の案内に絞る）【業種別】
+2. AIの回答に出典リンクが付くとき・付かないとき：ChatGPT・Gemini・Copilotの違いと記録の分け方【全業種・計測】
+3. 害虫駆除・シロアリ防除業者のAI検索対策（薬剤の安全の説明・保証の条件・点検の頻度）【業種別】
+4. 制作会社向け：お客様のサイトのプライバシーポリシー・外部送信の公表ページをAIに正しく読ませる（今回のバナーと分け、公表ページの中身に絞る）【制作会社向け】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
