@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI検索からのアクセスをGA4で確認する方法と正規表現 | Nurevo AIO</title>
+<meta name="description" content="GA4の「AIアシスタント」チャネルが数えるもの・数えないもの、参照元で絞る自作チャネルの正規表現、着地ページとキーイベントの見方、WordPressでの確認と毎月の記録の仕方。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://nurevo.jp/ja/guide/ga4-ai-referral-traffic/">
+<link rel="alternate" hreflang="ja" href="https://nurevo.jp/ja/guide/ga4-ai-referral-traffic/">
+<link rel="alternate" hreflang="en" href="https://nurevo.jp/guide/ga4-ai-referral-traffic/">
+<link rel="alternate" hreflang="en-GB" href="https://nurevo.jp/guide/ga4-ai-referral-traffic/">
+<link rel="alternate" hreflang="en-AU" href="https://nurevo.jp/guide/ga4-ai-referral-traffic/">
+<link rel="alternate" hreflang="en-CA" href="https://nurevo.jp/guide/ga4-ai-referral-traffic/">
+<link rel="alternate" hreflang="en-NZ" href="https://nurevo.jp/guide/ga4-ai-referral-traffic/">
+<link rel="alternate" hreflang="en-ZA" href="https://nurevo.jp/guide/ga4-ai-referral-traffic/">
+<link rel="alternate" hreflang="x-default" href="https://nurevo.jp/ja/guide/ga4-ai-referral-traffic/">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6f4df6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nurevo AIO">
+<meta property="og:title" content="AI検索からのアクセスをGA4で確認する方法と正規表現 | Nurevo AIO">
+<meta property="og:description" content="GA4の「AIアシスタント」チャネルが数えるもの・数えないもの、参照元で絞る自作チャネルの正規表現、着地ページとキーイベントの見方、WordPressでの確認と毎月の記録の仕方。">
+<meta property="og:url" content="https://nurevo.jp/ja/guide/ga4-ai-referral-traffic/">
+<meta property="og:image" content="https://nurevo.jp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI検索からのアクセスをGA4で確認する方法と正規表現 | Nurevo AIO">
+<meta name="twitter:description" content="GA4の「AIアシスタント」チャネルが数えるもの・数えないもの、参照元で絞る自作チャネルの正規表現、着地ページとキーイベントの見方、WordPressでの確認と毎月の記録の仕方。">
+<meta name="twitter:image" content="https://nurevo.jp/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap"></noscript>
+<style>:root{color-scheme:light;--ink:#171423;--muted:#5c5768;--line:#eee6ef;--purple:#6f4df6;--purple-d:#4b31c6;--wash:#f2edff;--bg:#fff9f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP",ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--purple-d)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:clamp(20px,5vw,32px)}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;border:1px solid var(--purple);color:var(--purple-d);background:#fff}
+.btn.primary{background:var(--purple-d);border-color:var(--purple-d);color:#fff}
+.btn.lg{padding:14px 22px;font-size:16px}
+.crumbs{font-size:13px;color:var(--muted);margin:26px 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.18;letter-spacing:-.02em;margin:8px 0 14px}
+h2{font-size:clamp(20px,3.4vw,24px);line-height:1.3;margin:0 0 10px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+.qa p{margin:0 0 12px}.qa p:last-child{margin-bottom:0}
+.cta{background:var(--wash);border-radius:18px;padding:28px;margin:34px 0;text-align:center}
+.cta p{margin:0 0 18px;color:var(--muted)}
+.related{margin:0 0 44px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}
+.foot{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted);text-align:center}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.6}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.table-wrap thead th{background:var(--wash)}
+.table-wrap caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--muted);padding-top:8px}
+.cta .btn+.btn{margin:8px 0 0 10px}
+.foot .note{margin:0 0 10px;font-size:12px}
+.qa pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;margin:0 0 12px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}.qa pre.code code{font:inherit;color:inherit;background:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nurevo.jp/#organization","name":"Nurevo AIO","legalName":"Bestie.合同会社","alternateName":"Bestie.合同会社","brand":{"@type":"Brand","name":"Nurevo AIO"},"url":"https://nurevo.jp/","logo":{"@type":"ImageObject","url":"https://nurevo.jp/assets/logo.png","width":128,"height":128},"email":"info@nurevo.jp","foundingDate":"2025-05","founder":{"@type":"Person","name":"橋本 剛"},"address":{"@type":"PostalAddress","streetAddress":"神田三崎町3-2-6","addressLocality":"千代田区","addressRegion":"東京都","addressCountry":"JP"},"sameAs":["https://wordpress.org/plugins/nurevo-webmcp/"]},{"@type":"WebSite","@id":"https://nurevo.jp/#website","name":"Nurevo AIO","url":"https://nurevo.jp/","publisher":{"@id":"https://nurevo.jp/#organization"},"inLanguage":["ja","en","ar","bg","ca","cs","da","de","el","es","et","fa","fi","fr","fy","gl","gu","he","hi","hr","hu","id","it","ko","lo","nb","nl","pl","pt-BR","pt-PT","ro","ru","sk","sl","sr","sv","tr","uk","vi","zh-Hans","zh-Hant"]},{"@type":"WebPage","@id":"https://nurevo.jp/ja/guide/ga4-ai-referral-traffic/#webpage","url":"https://nurevo.jp/ja/guide/ga4-ai-referral-traffic/","name":"AI検索からのアクセスをGA4で確認する方法と正規表現 | Nurevo AIO","description":"GA4の「AIアシスタント」チャネルが数えるもの・数えないもの、参照元で絞る自作チャネルの正規表現、着地ページとキーイベントの見方、WordPressでの確認と毎月の記録の仕方。","inLanguage":"ja","isPartOf":{"@id":"https://nurevo.jp/#website"},"publisher":{"@id":"https://nurevo.jp/#organization"},"breadcrumb":{"@id":"https://nurevo.jp/ja/guide/ga4-ai-referral-traffic/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nurevo.jp/ogp.png","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://nurevo.jp/ja/guide/ga4-ai-referral-traffic/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nurevo.jp/"},{"@type":"ListItem","position":2,"name":"AEOガイド","item":"https://nurevo.jp/ja/guide/"},{"@type":"ListItem","position":3,"name":"AI検索からのアクセスをGA4で確認する方法：「AIアシスタント」チャネルと自作チャネル、数えられない訪問","item":"https://nurevo.jp/ja/guide/ga4-ai-referral-traffic/"}]},{"@type":"FAQPage","@id":"https://nurevo.jp/ja/guide/ga4-ai-referral-traffic/#faq","mainEntity":[{"@type":"Question","name":"GA4でAIからの流入はどこで見られますか？","acceptedAnswer":{"@type":"Answer","text":"［集客］＞［トラフィック獲得］で、デフォルトのチャネルグループの「AI アシスタント」を見ます。ただし同じサービスが参照やUnassignedにも分かれるため、「セッションの参照元」で絞る自作のチャネルを作ると漏れが少なくなります。"}},{"@type":"Question","name":"PerplexityはAIアシスタントのチャネルに入りますか？","acceptedAnswer":{"@type":"Answer","text":"Googleのヘルプの説明には名前がなく、入ったという報告と参照に残るという報告の両方があります。自社のGA4で「セッションの参照元 / メディア」を perplexity で絞り、メディアが ai-assistant か referral かを確かめてください。"}},{"@type":"Question","name":"AIによる概要やAIモードからのアクセスは分けられますか？","acceptedAnswer":{"@type":"Answer","text":"GA4では分けられません。Googleのヘルプでは、AIによる概要とAIモードはオーガニック検索に含まれると説明されています。Search Consoleで見てください。"}},{"@type":"Question","name":"過去のChatGPTからの流入も「AIアシスタント」に入りますか？","acceptedAnswer":{"@type":"Answer","text":"さかのぼって振り分け直されないため、2026年5月の追加より前は参照のままです。参照元で絞るカスタムのチャネルグループなら、過去の分も同じ条件で並べられます。"}},{"@type":"Question","name":"正規表現はどこに貼りますか？","acceptedAnswer":{"@type":"Answer","text":"カスタムのチャネルグループのチャネルの条件で、「セッションの参照元」「正規表現に一致」を選んで貼ります。探索のフィルタでも同じ正規表現を使えます。"}},{"@type":"Question","name":"AIからの訪問がとても少ないのですが、対策は失敗ですか？","acceptedAnswer":{"@type":"Answer","text":"そうとは限りません。参照元が付かずDirectに入る訪問や、名前を見てから検索して来る人はAIの数に入りません。回答への登場の記録や、問い合わせ時の「何で知ったか」と合わせて判断してください。"}},{"@type":"Question","name":"Nurevo AEOを入れるとGA4にAIの数字が出ますか？","acceptedAnswer":{"@type":"Answer","text":"出ません。Nurevo AEOはGA4とは連携せず、AIが読む情報の整備と、AIの回答への登場の確認を担当します。GA4の数字と並べて使ってください。"}}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="28" height="28">Nurevo AIO</a>
+  <a class="btn primary" href="/check">無料でAI可読性をチェック</a>
+</div></header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト"><a href="/">ホーム</a> <span aria-hidden="true">›</span> <a href="/ja/guide/">AEOガイド</a> <span aria-hidden="true">›</span> <span>AI検索からのアクセスをGA4で確認する方法：「AIアシスタント」チャネルと自作チャネル、数えられない訪問</span></nav>
+  <article>
+    <h1>AI検索からのアクセスをGA4で確認する方法：「AIアシスタント」チャネルと自作チャネル、数えられない訪問</h1>
+    <p class="lead">GA4では、2026年5月に追加されたデフォルトチャネル「AIアシスタント」を見れば、ChatGPT・Gemini・Copilotなどから来た訪問の多くがわかります。ただし、同じChatGPTからの訪問が「参照」や「Unassigned」にも分かれること、Perplexityなど一部のサービスが入らない場合があること、GoogleのAIによる概要・AIモードは「オーガニック検索」に数えられることから、この数字だけでは足りません。参照元（セッションの参照元）で絞る自作のチャネルを1つ作り、着地ページとキーイベントまで見るのが確実です。</p>
+<p>作成日：2026年12月12日（JST）。GA4のチャネルの定義は、同日にGoogleアナリティクスのヘルプ（日本語版）で確かめました。英語版のヘルプは今回読めていないため、日本語版の記述をもとにしています。</p>
+<p>この記事は「AIの回答からクリックされて来た訪問を、GA4でどう読むか」に絞っています。AIの回答に名前が出たかどうか（クリックされない登場）の測り方は<a href="/ja/guide/measure-ai-visibility/">AIでの登場率の測り方</a>、Google側の見方は<a href="/ja/guide/search-console-ai-features/">Search ConsoleでAIによる概要を見る</a>、Bingの引用数は<a href="/ja/guide/bing-webmaster-ai-performance/">Bing Webmaster ToolsのAI Performance</a>にまとめています。</p>
+<p>先に大事な前提を書きます。AIの回答は日々変わり、AIからの訪問はまだ多くのサイトで全体のごく一部です。少ない数字の上下で一喜一憂せず、毎月同じ条件で記録して傾向を見てください。</p>
+<section class="qa"><h2>GA4の「AIアシスタント」チャネルとは</h2><p>Googleアナリティクスのヘルプでは、「AIアシスタント」を、ChatGPT・Gemini・Deepseek・Copilot・Grok などのソースからユーザーがサイトに来るときのチャネルと説明しています。判定のしくみは、参照元のURLがGoogleの持つAIアシスタントの一覧に当たると、メディアを「ai-assistant」、キャンペーンを「(ai-assistant)」に書き換え、そのメディアでチャネルを決めるというものです。GoogleのAIによる概要とAIモードは除外され、「オーガニック検索」に入ると明記されています（<a href="https://support.google.com/analytics/answer/9756891?hl=ja">Googleアナリティクス ヘルプ：デフォルト チャネル グループ</a>）。</p>
+<p>このチャネルは2026年5月に追加されたと報じられています。それまでAIからの訪問は、ふつう「参照」に入っていました。Googleは判定に使う一覧の全体を公開していません（<a href="https://www.searchenginejournal.com/google-analytics-adds-ai-assistant-as-default-channel-group/574974/">Search Engine Journal、2026-05-14</a>）。デフォルトのチャネルの定義は、利用者が変えることはできません。</p></section>
+<section class="qa"><h2>「AIアシスタント」だけを見ると少なく出る理由</h2><p>上位の記事や実際のデータで指摘されている「漏れ」は、次の6つです。自社のGA4で、どれがどのくらい起きているかを最初に確かめます。</p><div class="table-wrap"><table><caption>出典：Googleアナリティクス ヘルプ、Search Engine Journal（2026-07-15）、Clique Studios（2026-09-19）、koukoku.jp（2026-12-10更新）。Perplexityの扱いは記事によって違うため、自社のデータで確かめてください。</caption><thead><tr><th scope="col">漏れ</th><th scope="col">何が起きるか</th><th scope="col">どこに入るか</th></tr></thead><tbody><tr><th scope="row">同じサービスが3つに分かれる</th><td>chatgpt.com からの訪問が、判定されたもの・されなかったもの・メディアが空のものに分かれる</td><td>AIアシスタント／参照／Unassigned</td></tr><tr><th scope="row">一覧にないサービス</th><td>Googleの説明に名前がないサービス（Perplexityなど）は判定されないことがある。Perplexityが入ったという報告と、参照に残るという報告の両方がある</td><td>参照</td></tr><tr><th scope="row">参照元が付かない訪問</th><td>AIのアプリからブラウザに移ったとき、URLをコピーして貼ったときなど</td><td>ノーリファラー（Direct）</td></tr><tr><th scope="row">GoogleのAI機能</th><td>AIによる概要・AIモードからのクリック</td><td>オーガニック検索（分けられない）</td></tr><tr><th scope="row">追加前のデータ</th><td>さかのぼって振り分け直されない</td><td>2026年5月より前は参照のまま</td></tr><tr><th scope="row">クリックされない登場</th><td>回答に名前が出ても、クリックがなければGA4には何も残らない</td><td>どこにも入らない</td></tr></tbody></table></div><p>表の出典：<a href="https://www.searchenginejournal.com/ga4s-ai-assistant-channel-undercounts-your-ai-traffic-how-to-build-one-that-doesnt/580133/">Search Engine Journal（2026-07-15）</a>、<a href="https://cliquestudios.com/university/resources/ga4-ai-assistant-channel">Clique Studios（2026-09-19）</a>、<a href="https://www.koukoku.jp/service/suketto/marketer/seo/%e7%94%9f%e6%88%90ai%e6%a4%9c%e7%b4%a2%e3%81%8b%e3%82%89%e3%81%ae%e6%b5%81%e5%85%a5%e3%82%92ga4%e3%81%a7%e8%a8%88%e6%b8%ac%e3%81%97aio%e6%96%bd%e7%ad%96%e3%81%ae%e5%8a%b9%e6%9e%9c%e3%82%92%e6%a4%9c/">koukoku.jp（2026-12-10更新）</a>。</p>
+<p>「Unassigned」に入る理由の一つは、ChatGPTの検索結果のリンクに utm_source=chatgpt.com が付くことです（<a href="https://help.openai.com/en/articles/12627856-publishers-and-developers-faq">OpenAI：パブリッシャー向けFAQ</a>）。GA4は参照元よりURLのパラメータを優先するため、utm_source だけが付いてメディアがない訪問は、参照元が chatgpt.com、メディアが (not set) になり、どのチャネルの条件にも当たらないことがあります（<a href="https://www.searchenginejournal.com/ga4s-ai-assistant-channel-undercounts-your-ai-traffic-how-to-build-one-that-doesnt/580133/">Search Engine Journal</a>）。</p>
+<p>もう一つの注意は、判定された訪問のメディアが「ai-assistant」に書き換わることです。以前に「メディアが referral で参照元が chatgpt.com」という条件でセグメントや絞り込みを作っていた場合、2026年5月以降はその条件に当たらなくなっています。</p></section>
+<section class="qa"><h2>まず5分で確かめる：今あるレポートの見方</h2><ol><li>［レポート］＞［集客］＞［トラフィック獲得］を開き、期間を直近28日にする。</li><li>表の左上のディメンションが「セッションのデフォルト チャネル グループ」になっていることを確かめ、「AI アシスタント」の行を見る。</li><li>ディメンションを「セッションの参照元 / メディア」に切り替え、検索窓に chatgpt と入れる。chatgpt.com / ai-assistant、chatgpt.com / referral、chatgpt.com / (not set) の3つが並んでいれば、上の表の「3つに分かれる」が起きています。</li><li>同じように perplexity、gemini、copilot、claude と入れ、どのメディアに入っているかをメモする。</li><li>「AI アシスタント」の行の数字と、メモした行を全部足した数字を比べる。差が大きいほど、次の自作チャネルが役に立ちます。</li></ol></section>
+<section class="qa"><h2>参照元で絞る自作チャネルを作る</h2><p>デフォルトの定義は変えられないので、カスタムのチャネルグループを作ります。条件を「メディア」ではなく「参照元」にするのがポイントです。参照元はメディアの書き換えや (not set) の影響を受けないため、3つに分かれた訪問を1つにまとめられます。</p><ol><li>［管理］＞［データの表示］＞［チャネル グループ］を開き、新しいチャネルグループを作る（既定のグループをコピーして作ると、他のチャネルの条件がそのまま使えます）。</li><li>「新しいチャネルを追加」で、名前を「AI検索（自作）」などにする。</li><li>条件を「セッションの参照元」「正規表現に一致」にして、下の正規表現を貼る。</li><li>このチャネルを並び順のいちばん上に移す。チャネルは上から順に判定され、先に「参照」や「Unassigned」の条件に当たると、自作チャネルまで届かないためです。</li><li>保存し、［トラフィック獲得］のディメンションの選択から、作ったチャネルグループに切り替えて数字を見る。</li></ol><p>作れるカスタムのチャネルグループの数には上限があります（Analytics Maniaは1プロパティ2つと説明しています：<a href="https://www.analyticsmania.com/post/ai-traffic-in-google-analytics-4/">Analytics Mania</a>）。他の用途ですでに使っている場合は、そのグループに「AI検索（自作）」のチャネルを足すほうが無理がありません。カスタムのチャネルグループは過去のデータにもさかのぼって適用されるため、2026年5月より前の「参照」の分も同じ物差しで並べられます。</p></section>
+<section class="qa"><h2>そのまま使える正規表現と、書くときの注意</h2><p>セッションの参照元に入るのは、chatgpt.com のようなホスト名です（https:// やパスは付きません）。サブドメイン付き（www. など）にも当たり、関係のないサイトに当たらないよう、前後を固定した形にしています。</p><pre class="code" dir="ltr"><code>^(.*\.)?(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai|deepseek\.com|grok\.com|meta\.ai)$</code></pre><p>「google」や「gpt」だけの短い語を入れないでください。google.com や google.co.jp（オーガニック検索）や、名前に gpt を含む関係のないサイトまで拾ってしまいます。Gemini は gemini.google.com と完全に書きます。</p>
+<p>一覧は増えたり変わったりします。毎月、［トラフィック獲得］を「セッションの参照元」で並べ、知らないAIサービスのホスト名が出ていないかを確かめ、必要なら足します。自社のGA4に実際に出た値を足すのが確実です。</p>
+<p>bing.com はオーガニック検索として扱われるため、この正規表現には入れていません。BingのCopilotの回答からの訪問と、通常のBing検索からの訪問はGA4では分けられないため、Bing側の数字は<a href="/ja/guide/bing-webmaster-ai-performance/">Bing Webmaster ToolsのAI Performance</a>で見ます。</p></section>
+<section class="qa"><h2>どのページに来て、何をしたか：着地ページとキーイベント</h2><p>人数より役に立つのは、AIから来た人が「どのページに着いて」「問い合わせや予約をしたか」です。AIがどのページを出典に選んでいるかの手がかりにもなります。</p><ol><li>問い合わせ・予約・電話タップなど、成果にあたるイベントを［管理］＞［データの表示］＞［イベント］でキーイベントにしておく（すでにある場合は、正しく記録されているかを［リアルタイム］で自分で試して確かめる）。</li><li>［探索］＞［自由形式］を作り、ディメンションに「セッションの参照元」と「ランディング ページ + クエリ文字列」、指標に「セッション」「エンゲージメント率」「キーイベント」を入れる。</li><li>フィルタで「セッションの参照元」が上の正規表現に一致するものだけにする。</li><li>行に「ランディング ページ」、列に「セッションの参照元」を置くと、AIごとにどのページへ人が来ているかが一目でわかる。</li><li>トップページ以外が多く並んでいれば、AIはそのページを出典にしています。そのページの事実（料金・営業時間・対応エリアなど）が最新かを先に確かめます。</li></ol><p>ランディングページが「(not set)」になる行が多いときは、ページを表示する前にセッションが始まっている可能性があり、タグの入れ方を見直します。</p></section>
+<section class="qa"><h2>GA4に見えない分を補う</h2><div class="table-wrap"><table><thead><tr><th scope="col">見えないもの</th><th scope="col">補う方法</th></tr></thead><tbody><tr><th scope="row">GoogleのAIによる概要・AIモードからのクリック</th><td>GA4では分けられない。Search Consoleで見る（<a href="/ja/guide/search-console-ai-features/">Search ConsoleでAIによる概要を見る</a>）</td></tr><tr><th scope="row">BingのCopilotの回答に出た回数</th><td>Bing Webmaster ToolsのAI Performance</td></tr><tr><th scope="row">参照元が付かずDirectに入った訪問</th><td>問い合わせフォームに「当社を何で知りましたか」の選択肢（ChatGPTなどのAI）を足す。電話の受付でも同じことを聞く</td></tr><tr><th scope="row">回答に名前が出たが、クリックされなかった</th><td>決めた質問をAIに定期的に聞いて記録する（<a href="/ja/guide/measure-ai-visibility/">AIでの登場率の測り方</a>）</td></tr><tr><th scope="row">AIのクローラーがページを読んだか</th><td>サーバーのアクセスログで OAI-SearchBot・PerplexityBot などの来訪を探す（<a href="/ja/guide/robots-txt-ai-crawlers/">robots.txtとAIクローラー</a>）</td></tr></tbody></table></div><p>数の大きさの感覚として、Ahrefsは2025年の時点で、LLM（AIチャット）からの訪問は同社の調べでトラフィックのおよそ0.1%とし、例に挙げたサイトでは検索が約230万、LLMが約3,700ユニークユーザーでした（<a href="https://ahrefs.com/ja/blog/track-analyze-ai-traffic/">Ahrefs</a>）。業種やサイトによって大きく違いますが、AIからの訪問が全体のごく一部でも、問い合わせにつながっている割合が高ければ見る価値があります。</p></section>
+<section class="qa"><h2>WordPressで先に確かめること</h2><p>数字がおかしいときの原因は、AIではなくタグの入れ方であることがよくあります。WordPressでは次の点を確かめます。</p><ol><li>GA4のタグが1つだけ入っている：Site Kit by Google、テーマの設定欄（SWELL・Lightningなどの「アクセス解析」の項目）、Googleタグマネージャー、ヘッダーに直接貼ったコードのうち、2か所以上で同じ測定IDを入れていると、ページビューが二重になります。ブラウザでページのソースを開き、測定ID（G-から始まる値）がいくつ出るかを数えます。</li><li>リダイレクトでURLのパラメータが消えていない：http から https、末尾のスラッシュの有無、旧URLから新URLへの転送などで、utm_source が落ちていないかを、?utm_source=test を付けたURLを開いて確かめます。</li><li>Cookieの同意バナーの設定：同意を得るまで計測しない設定の場合、AIから来た人も同意しなければ数に入りません。設定どおりの動きかどうかを知っておきます。</li><li>キャッシュ系のプラグイン：タグをあとから入れた場合、キャッシュを消さないと古いページが配られ、タグのないページが残ることがあります。</li><li>社内のアクセス：自分たちのアクセスを除外していないと、テストでChatGPTのリンクを何度も押した分が数字に入ります。</li></ol></section>
+<section class="qa"><h2>毎月の記録の雛形</h2><div class="table-wrap"><table><thead><tr><th scope="col">項目</th><th scope="col">見る場所</th><th scope="col">例</th></tr></thead><tbody><tr><th scope="row">AI検索（自作）のセッション</th><td>トラフィック獲得（自作のチャネルグループ）</td><td>AIごとの内訳も書く</td></tr><tr><th scope="row">うちデフォルトの「AIアシスタント」</th><td>トラフィック獲得（デフォルト）</td><td>差が大きければ漏れが多い</td></tr><tr><th scope="row">AIから来た人のキーイベント</th><td>探索（自由形式）</td><td>問い合わせ・予約の数</td></tr><tr><th scope="row">AIからの着地ページ上位5つ</th><td>探索（自由形式）</td><td>そのページの事実を更新したか</td></tr><tr><th scope="row">新しく出たAIのホスト名</th><td>参照元の一覧</td><td>正規表現に足したか</td></tr><tr><th scope="row">フォームの「AIで知った」の数</th><td>問い合わせの記録</td><td>GA4に見えない分</td></tr><tr><th scope="row">その月にしたこと</th><td>作業の記録</td><td>料金ページを直した、など</td></tr></tbody></table></div><p>AIからのセッションは数が少ないため、1か月の増減は偶然の影響を強く受けます。3か月以上並べて、作業をした月の前後で変化があったかを見るようにします。</p></section>
+<section class="qa"><h2>Nurevo AEOでできること・できないこと</h2><p>Nurevo AEO（WordPressプラグイン）は、GA4のタグを入れたり、GA4のデータを読んだりはしません。GA4は「クリックされて来た訪問」を見る道具で、Nurevo AEOは「AIが正しく読める状態か」と「AIの回答に名前が出ているか」を見る道具、と役割が分かれています。</p>
+<p>無料プランと Standard（月3,000円）では、月に1回、業種と地域から作ったお客様が聞きそうな質問を3つ Perplexity に聞き、回答に店や会社の名前が出たか、サイトが出典に使われたかを表示します。Pro（月14,800円〜、ベータ）では、登場率を競合と比べて推移で見られます（現在の計測は Perplexity）。GA4の数字と並べると、「名前は出ているのにクリックが少ない」「クリックは来ているのに名前が出る質問が少ない」といった違いがわかります。</p>
+<p>まずは<a href="/check">無料のチェック</a>で、構造化データ・llms.txt・AIクローラーの許可など、AIが読む情報の状態を確かめられます。WordPressなら<a href="https://wordpress.org/plugins/nurevo-webmcp/">WordPress.orgから無料で入れてみる</a>こともできます。</p></section>
+<section class="qa"><h2>チェックリスト</h2><ol><li>トラフィック獲得で「AI アシスタント」の行を確認した</li><li>「セッションの参照元 / メディア」で chatgpt.com などが何行に分かれているかを見た</li><li>参照元で絞る自作チャネルを作り、並び順のいちばん上に置いた</li><li>正規表現に「google」「gpt」だけの短い語を入れていない</li><li>問い合わせ・予約などをキーイベントにして、AIから来た人の成果を見ている</li><li>AIからの着地ページ上位のページの事実が最新である</li><li>GA4のタグが二重に入っていない</li><li>AIによる概要はSearch Console、CopilotはBing Webmaster Toolsで別に見ている</li><li>問い合わせフォームに「何で知ったか」の選択肢がある</li><li>毎月同じ項目を記録し、3か月以上で傾向を見ている</li></ol></section>
+    <section class="qa"><h2>よくある質問</h2><h3>GA4でAIからの流入はどこで見られますか？</h3><p>［集客］＞［トラフィック獲得］で、デフォルトのチャネルグループの「AI アシスタント」を見ます。ただし同じサービスが参照やUnassignedにも分かれるため、「セッションの参照元」で絞る自作のチャネルを作ると漏れが少なくなります。</p>
+<h3>PerplexityはAIアシスタントのチャネルに入りますか？</h3><p>Googleのヘルプの説明には名前がなく、入ったという報告と参照に残るという報告の両方があります。自社のGA4で「セッションの参照元 / メディア」を perplexity で絞り、メディアが ai-assistant か referral かを確かめてください。</p>
+<h3>AIによる概要やAIモードからのアクセスは分けられますか？</h3><p>GA4では分けられません。Googleのヘルプでは、AIによる概要とAIモードはオーガニック検索に含まれると説明されています。Search Consoleで見てください。</p>
+<h3>過去のChatGPTからの流入も「AIアシスタント」に入りますか？</h3><p>さかのぼって振り分け直されないため、2026年5月の追加より前は参照のままです。参照元で絞るカスタムのチャネルグループなら、過去の分も同じ条件で並べられます。</p>
+<h3>正規表現はどこに貼りますか？</h3><p>カスタムのチャネルグループのチャネルの条件で、「セッションの参照元」「正規表現に一致」を選んで貼ります。探索のフィルタでも同じ正規表現を使えます。</p>
+<h3>AIからの訪問がとても少ないのですが、対策は失敗ですか？</h3><p>そうとは限りません。参照元が付かずDirectに入る訪問や、名前を見てから検索して来る人はAIの数に入りません。回答への登場の記録や、問い合わせ時の「何で知ったか」と合わせて判断してください。</p>
+<h3>Nurevo AEOを入れるとGA4にAIの数字が出ますか？</h3><p>出ません。Nurevo AEOはGA4とは連携せず、AIが読む情報の整備と、AIの回答への登場の確認を担当します。GA4の数字と並べて使ってください。</p></section>
+  </article>
+  <aside class="cta">
+    <h2>まず、AIがあなたのサイトを読めるか確認</h2>
+    <p>登録不要の無料チェックで、構造化データやllms.txt、AI検索のクローラーの許可など、AIが読む情報の状態がわかります。WordPressなら、Nurevo AEOで不足分を無料で整えられます。</p>
+    <a class="btn primary lg" href="/check">無料でAI可読性をチェック</a>
+    <a class="btn lg" href="https://wordpress.org/plugins/nurevo-webmcp/">WordPress.orgでNurevo AEOを入手</a>
+  </aside>
+  <nav class="related" aria-label="関連ガイド"><h2>関連ガイド</h2><ul><li><a href="/ja/guide/measure-ai-visibility/">AIでの登場率（AI可視性）の測り方：質問の選び方・回数・数字の読み方</a></li><li><a href="/ja/guide/search-console-ai-features/">Search ConsoleでAIによる概要・AIモードの表示を見る方法：生成AIレポートの読み方と注意点</a></li><li><a href="/ja/guide/bing-webmaster-ai-performance/">Bing Webmaster ToolsのAI Performanceの見方：Copilotの引用数・グラウンディングクエリ・引用シェアを、ページの直しにつなげる</a></li><li><a href="/ja/guide/perplexity-citations/">Perplexityに自社サイトが引用される仕組みと、引用されているかの確かめ方</a></li></ul></nav>
+  <nav class="langs" aria-label="他の言語"><h2>他の言語</h2><ul><li><a href="/guide/ga4-ai-referral-traffic/" hreflang="en" lang="en">English</a></li></ul></nav>
+</main>
+<footer class="foot"><div class="wrap"><p class="note">Google、Googleアナリティクス、Search Console、Gemini、Site Kit、Microsoft、Bing、Copilot、Bing Webmaster Tools、ChatGPT、OpenAI、Perplexity、Claude、DeepSeek、Grok、Meta AI、Ahrefs、Analytics Mania、Search Engine Journal、Clique Studios、SWELL、Lightning、WordPressおよび各製品名は、それぞれの権利者の商標または登録商標です。Nurevoはこれらの企業と提携・協賛関係にありません。</p><a href="/">Nurevo AIO</a> ・ <a href="/terms">利用規約</a> ・ <a href="/privacy">プライバシーポリシー</a></div></footer>
+<script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>
