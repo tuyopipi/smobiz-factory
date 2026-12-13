@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-13 11時 | psychiatry-mental-health-clinic-ai-search | 心療内科・精神科のAI検索対策：初診の予約状況・費用・オンライン診療・緊急時の相談先（業種別。medical-clinic-ai-search〔一般のクリニック〕・dermatology-clinic-ai-search〔自費とリスク〕・booking-page-ai-search・business-hours-holidays-ai-search とは分け、初診待ちを日付つきで書くこと・対象と行っていないこと・自立支援医療（精神通院医療）と診断書・オンライン初診の制限・夜間の相談先に絞る）：質問の型6行、Mayui調査（Web担 2026-09-28：5,460回答・地図99%・料金の質問で公式96%／評判31%・精神科は都市別分析の対象外）、MGMA（2026-05-20：200診療所ゼロ）、NCNP 藤井「精神科診療所の機能に関する調査（速報値）」（2024年12月・回答787・初診待機 平均20.9日・中央値14日）、書き換えの表4行、自立支援医療（障害者部会 第144回 資料3 R6.12.23：対象・保険優先・上限との差額・1割・実施主体 都道府県・指定都市。上限額の表は載せない）、情報通信機器を用いた精神療法の指針（2025-12-26：オンライン初診の5条件・初診で向精神薬を処方しない）、まもろうよこころ 電話相談窓口（統一ダイヤル・よりそい・いのちの電話）、医療広告Q&A（11-16確認：体験談・問い合わせ先・自費のリスク）、MedicalClinic＋medicalSpecialty Psychiatric＋isAcceptingNewPatients（schema-dts 2.1.0）、webmcp_canary_business_node の PHP、WordPress 7手順、チェックリスト10、FAQ 7問。上位記事11本〔uravation 医療クリニック（09-05）・Mayui/Web担（09-28）・アシスト（日付なし）・課題解決PF（10-20）・StockSun 内科（11-11）／APA掲載 TherapySites ウェビナーとその書き起こし（10-07）・Texta（2025-03）・MGMA（05-20）・The Search Sherpa（日付なし）・Seobility（06-30）〕。ja/en のみ | 業種別 | content/daily-20261213-11 |
+メモ：2026-12-13 11時の回は、厚労省の精神通院医療のページ（seishin.html）と負担軽減のPDF（001507767）が取得の許可待ちで読めず、上限額・有効期間・申請窓口は書いていない（自治体の窓口へ案内）。stellagent の記事は別ドメインへ転送されて読めなかった。plugin-check の失敗（readme の Tested up to: 7.1 < WordPress 7.2）が #232 から続いており、この回のPRもマージを見送る見込み。
+翻訳の残り（8時台で補完）：前回の一覧に psychiatry-mental-health-clinic-ai-search を追加（ja/en のみ）。次は sitemap-lastmod-indexnow-ai-search
+次の候補：
+1. 成年後見・任意後見の相談を受ける事務所のAI検索対策（相談窓口の案内に絞る）【業種別】
+2. 制作会社向け：お客様のGA4に自作のAIチャネルを入れて月次報告に載せる納品の手順【制作会社向け】
+3. AIの回答に出典リンクが付くとき・付かないとき：ChatGPT・Gemini・Copilotの違いと記録の分け方【全業種・計測】
+4. 訪問看護ステーションのAI検索対策（対応地域・24時間対応の体制・精神科訪問看護の有無）【業種別】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
