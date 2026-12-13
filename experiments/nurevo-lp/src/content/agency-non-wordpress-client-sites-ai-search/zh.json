@@ -1,0 +1,270 @@
+{
+ "title": "非 WordPress 客户网站的 AI 搜索：代理商指南 | Nurevo",
+ "description": "客户网站建在 Wix、Shopify、Webflow、Squarespace 或 STUDIO 上时，代理商能为 AI 搜索改动什么：robots.txt、llms.txt 与结构化数据。",
+ "h1": "不在 WordPress 上的客户网站如何做 AI 搜索：代理商在 Wix、Shopify、Webflow、Squarespace 和 STUDIO 上能改什么",
+ "lead": "无论网站用哪个平台搭建，AI 读取的内容都一样：页面文字、结构化数据、robots.txt 和 llms.txt。不同的是代理商能改动其中哪些、在哪个界面改、能改到什么程度。在 Wix 和 Shopify 上，这三类文件或设置都能触及，但有限制和警告。Squarespace 不允许直接编写 robots.txt，STUDIO 则有部分要点无法从官方资料中确认。请先从外部查看客户线上的 /robots.txt、/llms.txt 和页面源代码，梳理哪些能改、哪些不能改，再提出方案。",
+ "intro": [
+  "本文写于 2026年12月8日（日本时间），面向客户网站不在 WordPress 上的代理商和自由职业者。各平台的界面与行为已于 2026年12月8日对照其官方帮助文档核实；无法读取官方文档之处改用第三方文章，并予以注明。平台可能随时变更而不另行通知，开工前请先查看客户的后台。",
+  "没有任何平台、任何工作能保证一家企业出现在 AI 的回答中。回答会因日期和提问方式而变化。本文不是“哪个平台最适合 AI 搜索”的排名，而是梳理在客户现有平台上能做些什么。"
+ ],
+ "sections": [
+  {
+   "heading": "排名靠前的文章遗漏了什么",
+   "paragraphs": [
+    "我们阅读了在“AEO Wix Squarespace”“Wix AI search”等查询中排名靠前的十篇文章（2026年12月8日）：[INSIDEA](https://insidea.com/blog/seo/is-wix-good-for-seo-and-aeo)（10月更新）、[Passionfruit](https://www.getpassionfruit.com/blog/seo-aeo-for-wix-squarespace-without-migrating-platforms)（11月）、[Elementor](https://elementor.com/blog/which-website-builder-is-best-for-ai-seo/)（6月更新）、[HubSpot](https://blog.hubspot.com/website/best-website-builder-for-aeo-platforms-marketers-actually-use-to-boost-llm-visibility)（3月更新）、[Hashmeta](https://hashmeta.com/blog/wix-ai-vs-wordpress-ai-which-builder-is-smarter/)（11月更新）、[Wix AI Search Lab](https://www.wix.com/studio/ai-search-lab/ai-search-on-wix-harmony)（9月），以及日语的 [Web 担当者 Forum 活动报道](https://webtan.impress.co.jp/e/2026/01/21/51849)（1月）、[anzuDESIGN](https://blog.anzudesignlogue.com/studio-seo-settings-checklist/)（2025年6月）、[Galera](https://galera.co.jp/blog/SaXuvSMS)（2023年10月）和 [Pentaprogram](https://www.pentaprogram.tokyo/blog/studio/)（2022年，2026年10月修订）。",
+    "这些文章大多出自平台厂商，或是在某一平台上销售迁移或服务的公司，而且在部分事实上说法不一（一篇说 Wix 的 robots.txt 可以编辑，另一篇说受限）。"
+   ],
+   "table": {
+    "head": [
+     "缺少的内容",
+     "对代理商为何重要"
+    ],
+    "rows": [
+     [
+      "横跨五个平台的一张对照表",
+      "只有一篇文章真正把 Shopify 列为一行；没有一篇从 AI 搜索角度谈 STUDIO。客户分布在多个平台的代理商只能逐个平台重新调研"
+     ],
+     [
+      "无需后台权限即可进行的诊断",
+      "每篇文章都从后台内部讲起。提方案之前，你需要从外部检查：/robots.txt、/llms.txt 和页面源代码"
+     ],
+     [
+      "平台自动生成什么，覆盖后会停止什么",
+      "编辑 Wix 的 llms.txt 会停止其自动更新；Shopify 的 robots.txt.liquid 会替换自动生成的文件。没有一篇把这些副作用汇总在一起"
+     ],
+     [
+      "日本常用的平台",
+      "关于 STUDIO 的文章只讲传统 SEO 设置，不涉及 AI 爬虫或 llms.txt"
+     ],
+     [
+      "何时建议迁移、何时不建议",
+      "WordPress 插件厂商建议迁移，平台厂商说不必。双方都没有给出以客户成本为依据的判断标准"
+     ]
+    ],
+    "caption": "这不是对单篇文章的评价，而是在客户网站上做这项工作时最常缺失的要点。"
+   }
+  },
+  {
+   "heading": "简短回答：AI 读的东西一样，能改的地方不同",
+   "paragraphs": [
+    "ChatGPT、Perplexity 和 Google 的 AI 概览都根据页面的公开内容作答，与网站用什么搭建无关。代理商要检查和整理的仍是四项，与 WordPress 上完全相同。"
+   ],
+   "list": [
+    "页面文字：名称、地址、价格、营业时间、服务区域等事实是否以文字写出，而不是放在图片里？",
+    "结构化数据（JSON-LD）：同样的事实是否也能被机器读取，并且与文字一致？",
+    "robots.txt：AI 搜索回答所依赖的爬虫是否被误拦？",
+    "llms.txt：是否有面向 AI 的主要页面指引？如果有，是否是最新的？"
+   ],
+   "after": [
+    "这些文件的写法请参阅[如何在 robots.txt 中允许 AI 爬虫](/guide/robots-txt-ai-crawlers)和[如何编写 llms.txt](/guide/llms-txt)。本指南讨论的是：在无法像 WordPress 那样添加插件或上传文件的平台上，你能把它们改到什么程度。"
+   ]
+  },
+  {
+   "heading": "各平台能改什么",
+   "paragraphs": [
+    "核实日期为 2026年12月8日。方案名称和价格会变动，因此未列出。“未确认”表示我们无法读取官方资料，或官方资料未提及。"
+   ],
+   "table": {
+    "head": [
+     "平台",
+     "robots.txt",
+     "AI 爬虫",
+     "llms.txt",
+     "结构化数据"
+    ],
+    "rows": [
+     [
+      "Wix",
+      "可在 robots.txt 编辑器中编辑。Wix 称之为高级功能，因编辑引起的问题不提供支持",
+      "通过 robots.txt 规则，或按页面设置 robots meta 标签（nosnippet）。未说明默认的 AI 机器人策略",
+      "自动生成；可查看、编辑或关闭。编辑后自动更新停止。仅部分网站可用，正在逐步推出",
+      "仅支持 JSON-LD。每页最多 5 个，每个 7,000 个字符，仅限静态页面。提供商品、预约、博客文章、活动等预设"
+     ],
+     [
+      "Shopify",
+      "在主题中添加 robots.txt.liquid 以替换自动生成的文件。Shopify 称其不受支持，并警告误用可能导致流量全部丧失",
+      "Shopify 在网络层面管理机器人。robots.txt 规则仅具建议性。拦截并不能阻止商品数据发送到已启用的 AI 销售渠道",
+      "默认情况下，Shopify 在 /llms.txt 提供 /agents.md 的内容。仅在必须不同时才添加 llms.txt.liquid",
+      "视主题而定，商品页和文章页会输出基本的结构化数据。其余部分通过主题代码或应用添加"
+     ],
+     [
+      "Webflow",
+      "在“网站设置 > SEO > 索引”中编写规则",
+      "通过 robots.txt 规则。可使用 Content-Signal 行；Webflow 表示它尚未成为标准",
+      "在“网站设置 > SEO > LLMs.txt”中上传（UTF-8，小于 100 KB）。发布后在自定义域名上提供",
+      "本次未确认"
+     ],
+     [
+      "Squarespace",
+      "无法直接编辑（第三方资料）",
+      "“爬虫”设置可整体拦截或不拦截 AI 爬虫。默认允许",
+      "未确认",
+      "未确认"
+     ],
+     [
+      "STUDIO",
+      "未确认（存在官方社区帖子，但无法读取回答）",
+      "未确认",
+      "未确认",
+      "付费方案可在 </head> 之前添加代码（第三方）。页面设置中有结构化数据栏位（第三方，2022年）"
+     ]
+    ],
+    "caption": "资料来源链接见下方各节。由于无法读取官方帮助，Squarespace 和 STUDIO 部分依赖第三方文章。"
+   }
+  },
+  {
+   "heading": "Wix：可编辑的很多，要决定是否覆盖自动生成的部分",
+   "paragraphs": [
+    "Wix 允许在“SEO 与 GEO > 工具和设置 > robots.txt 编辑器”中编辑 robots.txt。其帮助文档称这是高级功能，警告编辑可能使网站从搜索结果中消失，并说明客服不支持由此引起的问题（[Wix 帮助：robots.txt](https://support.wix.com/ja/article/%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE-robotstxt-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E7%B7%A8%E9%9B%86%E3%81%99%E3%82%8B)）。其拦截 AI 爬虫的示例列出了 CCBot、GPTBot、ChatGPT-User 等（[Wix 帮助：AI 爬虫](https://support.wix.com/ja/article/サイトから-ai-クローラをブロックする)）。如果客户希望出现在 AI 搜索中，只拦截一般认为用于训练的机器人，或者什么都不加。拦截 ChatGPT-User 这类为回答用户问题而抓取页面的机器人，会让网站在作答时更难被读取。",
+    "Wix 会自行生成 llms.txt，可在后台查看、编辑或关闭。它需要升级后的方案、已连接的自定义域名，并开启搜索索引。保存编辑后自动更新即停止；点击“恢复默认”可重新启用（[Wix 帮助：llms.txt](https://support.wix.com/en/article/understanding-your-sites-llmstxt-file)）。一个功能请求页面（2025年9月更新）称目前只有部分 Wix 网站提供此功能（[Wix 帮助：功能请求](https://support.wix.com/ja/article/seo-リクエスト：すべてのサイトで-llmstxt-を利用できるようにしたい)），而 Wix AI Search Lab 的一篇文章（2026年9月）提到的是高级电商方案（[Wix AI Search Lab](https://www.wix.com/studio/ai-search-lab/wix-geo-features)）。最可靠的确认方式是查看客户的后台。",
+    "结构化数据仅接受 JSON-LD：每页最多五个标记，每个 7,000 个字符，仅限静态页面（[Wix 帮助：结构化标记](https://support.wix.com/ja/article/構造化マークアップをサイトのページに追加する-6322048)）。商店商品、预约服务、博客文章、活动和作品集会自动套用预设，但其中不包括 LocalBusiness（[Wix 帮助：预设](https://support.wix.com/ja/article/サイトページのプリセットマークアップについて)）。对于本地商家客户，主要工作通常是在首页或“关于我们”页面添加自己编写的 LocalBusiness JSON-LD。",
+    "Wix 还提供 AI 可见度概览，含 ChatGPT、Gemini 和 Perplexity 标签页。它要求过去 30 天至少有 50 位独立访客，最多保存 50 个问题（[Wix 帮助：AI 可见度概览](https://support.wix.com/ja/article/ai-visibility-overview)）。此外，每个 Wix 网站都在“<your-site>/_api/mcp”作为 MCP 服务器运行，只共享公开信息（[Wix 帮助：连接 AI 平台](https://support.wix.com/ja/article/ai-ツール：wix-サイトを-ai-プラットフォームに接続する)）。向客户汇报这些内容时，请说明它们是平台功能，做法由平台决定。"
+   ]
+  },
+  {
+   "heading": "Shopify：默认设置往往已足够，覆盖是最后手段",
+   "paragraphs": [
+    "Shopify 默认生成 robots.txt，并表示它适合大多数商店。要修改，需要在主题中添加 robots.txt.liquid，它会替换自动生成的输出。开发者文档要求先保存当前的 /robots.txt，在发布前进行对比，并强烈建议使用提供的 Liquid 对象（[shopify.dev：robots.txt.liquid](https://shopify.dev/docs/storefronts/themes/architecture/templates/robots-txt-liquid)）。帮助中心称这是不受支持的自定义，并警告误用可能导致流量全部丧失（[Shopify 帮助](https://help.shopify.com/ru/manual/promoting-marketing/seo/editing-robots-txt)）。",
+    "同一帮助页面也谈到了 AI 爬虫。Shopify 在网络层面管理机器人，不建议在商店前面加代理。有些爬虫不遵守 robots.txt。而且在 robots.txt 中拦截 AI 机器人，并不能阻止 Shopify Catalog 将商品数据发送到商店已启用的 AI 销售渠道，例如 ChatGPT 和 Microsoft Copilot。如果客户表示不希望商品出现在 AI 中，那属于销售渠道设置，而不是编辑 robots.txt。",
+    "关于 llms.txt，Shopify 默认在 /llms.txt 提供 /agents.md 的内容。在主题中添加 llms.txt.liquid 只会改变 /llms.txt，但 Shopify 表示大多数情况下不应这样做，而且该模板只能使用 request 和 agents 对象（[shopify.dev：llms.txt.liquid](https://shopify.dev/docs/storefronts/themes/architecture/templates/llms-txt-liquid)）。如果商店以前有手工制作的 /llms.txt，请打开它，确认现在实际提供的是什么。",
+    "视主题而定，商品页和文章页会输出基本的结构化数据（[Shopify 博客，2026年7月](https://www.shopify.com/jp/blog/ecommerce-schema)）。代理商的工作是确认主题输出了什么，并确保应用或主题修改不会重复输出同一类型。针对 AI 销售渠道，Shopify 建议完整填写标题、描述、图片、商品类型和标签、条形码以及多属性（[Shopify 帮助：为 AI 平台优化商品](https://help.shopify.com/ja/manual/shopify-catalog/optimizing-products)）。商品页内容请参阅[网店的 AI 搜索](/guide/online-shop-ai-search)。"
+   ]
+  },
+  {
+   "heading": "Webflow 和 Squarespace",
+   "paragraphs": [
+    "自 2025年7月23日起，Webflow 允许在“网站设置 > SEO > LLMs.txt”中上传 llms.txt（[Webflow 更新](https://webflow.com/updates/introducing-llmstxt)）。文件须为 UTF-8 编码且小于 100 KB，发布后在自定义域名的根目录提供，而不是在 Webflow 的测试域名上（[Webflow 帮助：llms.txt](https://help.webflow.com/hc/en-us/articles/43240104183315-Upload-an-llms-txt-file-to-your-site)）。它不会自动生成，因此新增页面时需要由代理商重写。robots.txt 规则写在“网站设置 > SEO > 索引”中。同一界面上的 Content-Signal 选项，用 Webflow 的话说，是一项提议中的扩展，尚未成为标准（[Webflow 帮助：robots.txt](https://help.webflow.com/hc/en-us/articles/41954080897683-Set-robots-txt-rules)）。",
+    "Squarespace 有一个“爬虫”设置，由网站所有者选择是否拦截搜索引擎和 AI 爬虫；两者默认均为允许（[PetaPixel，2023年11月](https://petapixel.com/2023/11/30/photographers-alarmed-over-squarespaces-auto-opt-in-of-ai-crawlers)）。一份第三方指南（2026年4月更新）称 robots.txt 无法直接编辑，而 AI 选项会拦截包括 GPTBot、ClaudeBot、CCBot 和 Google-Extended 在内的一组机器人（[Collaborada](https://www.collaborada.com/blog/robots-txt-guide)）。由于无法逐个选择机器人，如果客户开启了该选项，请与客户讨论“不希望内容被用于训练”与“希望被 AI 搜索读取”之间的取舍，由客户决定。本次我们无法读取 Squarespace 自己的帮助文档，请先在后台确认。"
+   ]
+  },
+  {
+   "heading": "STUDIO：无法确认的部分，从外部检查",
+   "paragraphs": [
+    "我们无法读取 STUDIO 的官方帮助。一篇第三方文章称，付费方案可以在 </head> 和 </body> 之前添加代码，免费方案不行；CMS 文章无法逐篇设置 noindex；HTML 无法直接编辑或导出（[GORO，2026年10月更新](https://studio-goro.com/column/knowledge/studio_cannot)）。另一篇介绍了页面设置中的结构化数据栏位，但发表于 2022年（[NOROSHI](https://noroshi.design/blog/studio-seo)）。",
+    "关于 robots.txt，官方社区有一个标记为已解决的问题，但我们无法读取回答（[STUDIO 社区](https://community-ja.studio.design/c/publish/studio-robots-txt)）。关于 llms.txt，我们没有找到任何资料。对于 STUDIO 客户，请先在浏览器中打开线上的 /robots.txt 和 /llms.txt，记录其中内容。至于结构化数据，能做到什么在很大程度上取决于方案是否允许在 head 中加入代码。"
+   ]
+  },
+  {
+   "heading": "取得后台权限前的五步初步诊断",
+   "paragraphs": [
+    "在提方案之前，你很少能拿到客户的后台权限。以下五项检查只需要线上网站。每个客户用一张表，所有平台都使用相同的项目。"
+   ],
+   "list": [
+    "确定平台：通过源代码、页脚或直接询问，弄清平台和方案。许多平台的功能取决于方案。",
+    "打开 /robots.txt：用于 AI 搜索回答的爬虫（OAI-SearchBot、ChatGPT-User、PerplexityBot 等）是否被拦截？如果是，询问这是客户的选择，还是只是勾选了平台的某个选项。",
+    "打开 /llms.txt：文件是否存在？由谁制作（平台还是之前的开发者）？是否与当前页面一致？",
+    "在源代码中搜索“application/ld+json”：主要页面（首页、关于我们、价格、商品）是否有结构化数据？是哪些类型？名称、地址和电话是否与文字一致？用 Google 富媒体搜索结果测试等验证工具检查是否有错误。",
+    "梳理可改动的范围：根据上表，按客户的方案把每一项分为“能改”“能改但会停止某项自动功能”和“不能改”，并据此做报价和方案。"
+   ],
+   "after": [
+    "还要在源代码中确认正文不是在 JavaScript 运行后才出现；请参阅[AI 爬虫与 JavaScript](/guide/ai-crawlers-javascript-rendering)。要把结果整理成方案，请参阅[代理商的 AI 搜索方案与初步诊断](/guide/agency-aeo-first-audit-proposal)。"
+   ]
+  },
+  {
+   "heading": "何时建议迁移，何时不建议",
+   "paragraphs": [
+    "仅凭 AI 搜索，很少有理由把客户迁移到 WordPress 或其他平台。如上表所示，Wix、Shopify 和 Webflow 都能触及主要的四项。迁移需要客户花钱，还会改变 URL，从而影响搜索。"
+   ],
+   "table": {
+    "head": [
+     "情况",
+     "判断标准"
+    ],
+    "rows": [
+     [
+      "页面文字中的事实陈旧或缺失",
+      "无需迁移。无论哪个平台，都应先修正文字"
+     ],
+     [
+      "所需的结构化数据超出平台的限制或页面类型",
+      "先在限制范围内选出优先类型（LocalBusiness、Product 等）。如果仍有大量内容放不下，迁移才成为选项"
+     ],
+     [
+      "无法编写 robots.txt，而希望允许的机器人被拦截",
+      "先确认客户的意愿。如果唯一的选择是全有或全无，且与其意愿冲突，迁移才成为选项"
+     ],
+     [
+      "方案不允许在 head 中加入代码",
+      "把升级方案的费用与迁移的费用并列给客户看"
+     ],
+     [
+      "已因其他原因决定重建网站",
+      "按照[网站改版时的 AI 搜索](/guide/site-renewal-ai-search)，在迁移过程中一并完成"
+     ]
+    ],
+    "caption": "是否迁移由客户决定。代理商的职责是如实说明哪些能改、哪些不能改。"
+   }
+  },
+  {
+   "heading": "Nurevo 的调查显示了非 WordPress 网站的哪些情况",
+   "paragraphs": [
+    "2026年11月，Nurevo 调查了 14,361 家网络代理商自己的网站。首页上有 JSON-LD 的，WordPress 网站占 88.8%，其他网站占 17.6%；有 llms.txt 的分别为 29.6% 和 9.8%。非 WordPress 网站在 robots.txt 中拦截 AI 机器人的比例更高（13.3% 对 3.7%），拦截的几乎都是一般认为用于训练的机器人。在日本的非 WordPress 网站中（191 个），28.3% 有 JSON-LD，45.0% 有 robots.txt（[完整报告](/guide/research-wordpress-vs-non-wordpress-2026)）。",
+    "这些是代理商自己的网站，且未按平台细分。即便如此，结果表明在非 WordPress 网站上，往往除了平台自行输出的内容外什么都没有添加。值得先检查一下客户的网站是否存在同样的缺口。"
+   ]
+  },
+  {
+   "heading": "Nurevo 能做什么、不能做什么",
+   "paragraphs": [
+    "Nurevo 插件（[在 WordPress.org 免费提供](https://wordpress.org/plugins/nurevo-webmcp/)）仅适用于 WordPress，无法安装在 Wix、Shopify、Webflow、Squarespace 或 STUDIO 上。在这些平台上，请按照本指南在平台自己的后台中操作。",
+    "[免费检测](/check)无需注册，适用于任何公开 URL，与网站用什么搭建无关。它显示结构化数据、llms.txt 和 AI 爬虫访问的状态，一次涵盖上述诊断的第 2 至第 4 步，适合用于给客户的第一份报告。同时拥有 WordPress 和其他平台客户的代理商可以加入[合作伙伴计划](https://nurevo.jp/partner/)。"
+   ]
+  },
+  {
+   "heading": "开工前检查清单",
+   "list": [
+    "已确认客户的平台和方案。",
+    "已打开线上的 /robots.txt，确认 AI 搜索爬虫未被拦截。",
+    "如果被拦截，已询问这是客户的本意，还是只是平台的某个选项。",
+    "已检查 /llms.txt 是否存在以及由谁制作。",
+    "已向客户说明覆盖平台生成的 llms.txt 或 robots.txt 后会停止什么。",
+    "已在主要页面的源代码中核对 JSON-LD 的类型和内容是否与文字一致。",
+    "已在平台限制内确定要添加类型的优先级（Wix：每页五个、7,000 个字符、仅限静态页面）。",
+    "在 Shopify 上，添加 robots.txt.liquid 或 llms.txt.liquid 之前已保存当前输出。",
+    "已梳理哪些能改、哪些不能改，并据此做报价和方案。",
+    "已告知客户 AI 的回答会变化，无法保证一定出现在其中。"
+  ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "非 WordPress 网站在 AI 搜索中处于劣势吗？",
+   "a": "我们没有找到任何官方说法称仅因平台就会让网站处于劣势。AI 读取的是页面内容。不同的是代理商能在哪里做改动，这取决于平台和方案。"
+  },
+  {
+   "q": "应该重写 Wix 生成的 llms.txt 吗？",
+   "a": "如果生成的内容已经足够，保持原样可以省事。在 Wix 上，保存编辑后自动更新就会停止，所以如果要重写，也要承诺在每次新增页面时更新它。"
+  },
+  {
+   "q": "在 Shopify 上编辑 robots.txt，能让商品不出现在 ChatGPT 中吗？",
+   "a": "根据 Shopify 的帮助文档，在 robots.txt 中拦截 AI 机器人，并不能阻止 Shopify Catalog 将商品数据发送到商店已启用的 AI 销售渠道。要停止展示，请检查销售渠道设置。"
+  },
+  {
+   "q": "一位 Squarespace 客户拦截了 AI 爬虫，我应该关闭这个设置吗？",
+   "a": "这由客户决定。该设置会拦截一组机器人，因此“不希望内容被用于训练”与“希望被 AI 搜索读取”相互冲突。请说明两方面的影响，让客户决定。"
+  },
+  {
+   "q": "能在 STUDIO 上添加结构化数据吗？",
+   "a": "一篇第三方文章称，付费方案可以在 </head> 之前添加代码，免费方案不行。我们无法在 STUDIO 的官方帮助中确认这一点，请查看客户的方案和后台。"
+  },
+  {
+   "q": "代理商应该拥有自己的后台登录账号吗？",
+   "a": "如果由你来做这项工作，应该。不要共用客户的账号，而应使用平台的协作者邀请等功能，为代理商的每位员工各设一个登录账号，以便合同结束时可以撤销权限。"
+  },
+  {
+   "q": "免费检测适用于非 WordPress 网站吗？",
+   "a": "适用。输入 URL 即可查看结构化数据、llms.txt 和 AI 爬虫访问的状态。插件仅适用于 WordPress，但检测在任何平台上都查看相同的项目。"
+  }
+ ],
+ "relatedHeading": "相关指南",
+ "cta": {
+  "heading": "无论什么平台，都用相同的项目检查每个客户网站",
+  "body": "免费的 AI 可读性检测无需注册。输入 URL 即可查看结构化数据、llms.txt 和 AI 爬虫访问的状态，同样适用于 Wix、Shopify 和 STUDIO 网站。",
+  "label": "运行免费 AI 检测",
+  "href": "/check",
+  "secondary": {
+   "label": "面向代理商的合作伙伴计划",
+   "href": "https://nurevo.jp/partner/"
+  }
+ },
+ "footnote": "Wix、Shopify、Webflow、Squarespace、STUDIO、WordPress、ChatGPT、Perplexity、Google、Gemini、Microsoft Copilot、HubSpot 和 Elementor 是其各自所有者的商标。Nurevo 与上述公司均无关联，也未获得其认可。"
+}
