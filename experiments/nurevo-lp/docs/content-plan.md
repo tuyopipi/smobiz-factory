@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-13 14時 | agency-generative-ai-content-rules | 生成AIで記事を作る制作会社のルール：確認の工程と契約（制作会社向け。agency-content-refresh-service〔既存記事の見直しを売る〕・blog-articles-ai-citations〔1本の書き方〕・agency-ai-search-manipulation-risks〔断る手法〕・agency-regulated-industry-clients-ai-search とは分け、「生成AIを使って作るときの社内ルールと契約」に絞る）：結論（Google 生成AIガイダンス ja 2026-12-08更新：価値を足さない大量生成は大量生成コンテンツの不正使用のおそれ・予測であって事実の取得ではない・公開前に手で確認・title/メタ/構造化データ/alt も対象・作り方の背景・画像メタデータ・Merchant Center は IPTC TrainedAlgorithmicMedia と AI 生成の表示）、Ahrefs（10万KW・上位20：人のみ13.5%・人+AI 81.9%・AIのみ4.6%、2026-08-21更新）、上位記事の抜け6行、AIに任せる/人が持つ工程の表7行、公開までの7工程、本数でなく質問で受ける（SEL 2025-04-09：QRG 2025年1月 Lowest）、WordPressの投稿者の表示名と抜粋（Nurevo の BlogPosting：author＝投稿者の表示名、description＝抜粋か本文の最初の40語）、AI使用の伝え方の基準、画像、著作権（文化審議会 2024-03-15：責任は使う人・類似性と依拠性）、契約の文5つ、WordPress 5手順、チェックリスト11、FAQ 7問。上位記事14本〔マネーフォワード（2026-02-06）・AX（08-18）・AIsmiley（12-02更新）・JAPAN AI（11-27）・GMO AIかんたん集客（11-27更新）・マイナビ TECH+（05-22）／Ahrefs（08-21更新）・WebFX（08-25）・SEO.com（11-05）・SEL 生成AIガイド・SEL 人の専門性・SEL AIガバナンス・Rahul Sharma（06-15）・Mangools（09-23）〕。ja/en のみ | 制作会社向け | content/daily-20261213-14 |
+メモ：2026-12-13 14時の回は、Google のスパムに関するポリシー（ja/en）・有用なコンテンツ（再確認）・生成AIガイダンスの英語版・2023年のブログ記事が取得の許可待ちで読めず、スパムポリシーの文言は引用せず、有用なコンテンツは 2026-11-16 の確認内容を確認日つきで使った。文化庁の資料は p.6・pp.16-17 の記述だけを使い、AI生成物の著作物性は書いていない。AI使用の表示の法的な義務は確かめておらず書いていない。plugin-check の失敗（readme の Tested up to: 7.1 < WordPress 7.2）が #232 から続いており、この回のPRもマージを見送る見込み。
+翻訳の残り（8時台で補完）：前回の一覧に agency-generative-ai-content-rules を追加（ja/en のみ）。
+次の候補：
+1. 成年後見・任意後見の相談を受ける事務所のAI検索対策（相談窓口の案内に絞る）【業種別】
+2. 訪問看護ステーションのAI検索対策（対応地域・24時間対応の体制・精神科訪問看護の有無）【業種別】
+3. AIの回答に出典リンクが付くとき・付かないとき：ChatGPT・Gemini・Copilotの違いと記録の分け方【全業種・計測】
+4. 制作会社向け：お客様のサイトのWordPressユーザーと投稿者の整理（著者情報・権限・退職者のアカウント）【制作会社向け】
+5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
