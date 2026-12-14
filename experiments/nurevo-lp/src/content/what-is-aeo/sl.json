@@ -1,22 +1,439 @@
 {
-"title": "Kaj je AEO (Answer Engine Optimization)? | Nurevo",
-"description": "Kako Answer Engine Optimization pomaga, da ChatGPT, Perplexity, AI Overviews in Gemini vaše podjetje berejo, mu zaupajo in ga navajajo.",
-"h1": "Kaj je AEO (Answer Engine Optimization)?",
-"lead": "AEO – Answer Engine Optimization – pomeni narediti spletno mesto berljivo in navedljivo za odgovorne sisteme UI, kot so ChatGPT, Perplexity, Googlovi AI Overviews in Gemini, da je vaše podjetje omenjeno, ko ljudje UI prosijo za priporočilo.",
-"intro": ["Dvajset let je biti najden na spletu pomenilo biti visoko na strani modrih povezav. To obdobje se izteka. Vse več ljudi vpraša pomočnika UI »kateri je najboljši X v bližini?« in ravna po njegovem kratkem odgovoru – pogosto ne da bi sploh videli seznam povezav. Če vas UI ne omeni, v tistem trenutku ne obstajate. AEO je pot v odgovor."],
-"sections": [
-{"heading": "AEO v enem stavku", "paragraphs": ["SEO vas je spravil na stran s povezavami. AEO poskrbi, da vas UI imenuje v svojem odgovoru."]},
-{"heading": "Kako odgovorni sistemi UI dejansko delujejo", "paragraphs": ["Odgovorni sistemi UI ne brskajo po vašem mestu kot človek. Pomembne so tri stvari:"], "list": ["Pogosto ne izvajajo JavaScripta. Mnogi pajki UI berejo surovi HTML, ki ga vrne vaš strežnik. Če se ključne informacije pokažejo šele po izvedbi JavaScripta v brskalniku, jih UI morda nikoli ne vidi.", "Zanašajo se na strukturo, ne na videz. Človek bere lepo stran; UI bere strojno berljive signale – strukturirane podatke schema.org, pregledne naslove in stvarne trditve, ki jih lahko dobesedno povzame.", "Imajo raje vire, ki jim lahko zaupajo in jih navajajo. Jasne, dosledne in dobro strukturirane strani – in datoteka, ki vaše mesto izrecno opiše za UI, kot je llms.txt – vas naredijo za lahek in varen vir za navajanje."], "after": ["Spletno mesto je torej lahko obiskovalcem videti popolno, za UI pa ostane nevidno. [Preverite, ali UI lahko prebere vaše mesto](/check)."]},
-{"heading": "AEO, SEO in GEO", "list": ["SEO optimizira za algoritem razvrščanja, ki ureja povezave.", "AEO (Answer Engine Optimization) optimizira za to, da ste navedeni v odgovoru UI.", "GEO (Generative Engine Optimization) je izraz, ki ga mnogi angleško govoreči tržniki uporabljajo za isto zamisel kot AEO."], "after": ["V praksi AEO in GEO opisujeta isti cilj. Dober SEO še vedno pomaga – UI pogosto črpa iz dobro uvrščenih, zaupanja vrednih strani – a sam ne zadošča več."]},
-{"heading": "Štirje gradniki AEO", "list": ["Strukturirani podatki (schema.org). Povejte UI natančno, kaj so vaše podjetje, izdelki, storitve in pogosta vprašanja, v obliki, ki jo zanesljivo razčleni. [AEO za WordPress](/guide/aeo-wordpress)", "llms.txt. Preprosta datoteka v korenu domene, ki opiše vaše mesto in UI usmeri na najpomembnejše strani. [Več o llms.txt](/guide/llms-txt)", "Dostop pajkov UI. Vaš robots.txt mora pajke UI (GPTBot, ClaudeBot, PerplexityBot, Google-Extended in druge) dejansko dovoliti. Mnoga mesta jih blokirajo, ne da bi vedela.", "Jasna vsebina, ki jo je lahko povzeti. Kratki, stvarni odgovori z dobrimi naslovi na vprašanja, ki jih stranke dejansko zastavljajo UI. [Kako se pojaviti v ChatGPT](/guide/appear-in-chatgpt)"]},
-{"heading": "Zakaj zdaj", "paragraphs": ["Sprememba je hitra. Vsak mesec se več nakupnih poti začne z vprašanjem UI namesto z iskalnim poljem. Podjetja, ki so navedena zgodaj, gradijo prednost, ki se kopiči: UI rada prikazuje vire, ki jim že zaupa. Zgodnji začetek z AEO je kot zgodnji začetek s SEO leta 2005 – kdor čaka, manjka v odgovoru, medtem ko ga zasede tekmec."]}
-],
-"faqs": [
-{"q": "Je AEO isto kot GEO?", "a": "V bistvu da. GEO (Generative Engine Optimization) je izraz, ki ga uporablja veliko tržnikov; AEO (Answer Engine Optimization) ima isti cilj – da vas navajajo odgovorni sistemi UI."},
-{"q": "Ali AEO nadomesti SEO?", "a": "Ne. SEO še vedno pomaga, ker UI pogosto črpa iz dobro uvrščenih, zaupanja vrednih strani. AEO doda strukturo in signale, s katerimi vas UI lahko dejansko prebere in navaja. Potrebujete oboje."},
-{"q": "Kako vem, ali UI vidi moje mesto?", "a": "Opravite brezplačno preverjanje: preveri, ali strukturirani podatki, llms.txt in dostop pajkov UI omogočajo, da vas bere, in ali se trenutno pojavljate v odgovorih UI. [Zaženite brezplačno preverjanje](/check)."},
-{"q": "Ali za AEO potrebujem tehnično znanje?", "a": "Ne. V WordPressu lahko vtičnik samodejno ustvari ustrezne strukturirane podatke, llms.txt in nastavitve pajkov. [Oglejte si AEO za WordPress](/guide/aeo-wordpress)."}
-],
-"relatedHeading": "Sorodni vodniki",
-"cta": {"heading": "Vas zanima, kje ste?", "body": "Opravite brezplačno preverjanje vidnosti v UI. Brez registracije.", "label": "Zaženite brezplačno preverjanje", "href": "/check"}
+ "title": "Kaj je AEO? Kako deluje, 7 korakov in kako meriti učinek | Nurevo",
+ "description": "AEO pomeni, da ChatGPT, Perplexity in Google AI Overviews lahko berejo in navajajo vaše strani: kako deluje, kaj je dokumentirano, 7 korakov in merjenje.",
+ "h1": "Kaj je AEO (Answer Engine Optimization)? Kako deluje, 7 korakov in kako meriti učinek",
+ "lead": "AEO (answer engine optimization, optimizacija za odgovorne iskalnike) je delo, s katerim vaše strani postanejo berljive za orodja UI, ki neposredno odgovarjajo na vprašanja, kot so ChatGPT, Perplexity in Google AI Overviews, tako da je večja verjetnost, da bo vaše podjetje v njihovih odgovorih omenjeno ali navedeno kot vir. Jedro so štiri stvari: ne blokirajte pajkov, ki jih uporablja iskanje z UI, v besedilo strani zapišite dejstva, ki odgovarjajo na vprašanja (cene, območje, delovni čas, pogoje), ta dejstva uskladite s strukturiranimi podatki in vpisi drugje ter redno preverjajte z enakimi vprašanji. Trika ni in nobena metoda ne zagotavlja, da vas bo UI omenila.",
+ "intro": [
+  "Napisano 14. decembra 2026 (JST). To je popolnoma prenovljena različica kratke strani, objavljene oktobra 2026, pripravljena po ponovnem branju enajstih najbolje uvrščenih japonskih in angleških člankov ter dokumentacije Googla, OpenAI, Perplexity in Microsofta. Razlike med AEO, GEO, LLMO in AIO obravnavamo v članku [AEO, GEO in SEO](/guide/aeo-vs-seo-vs-geo); ta stran se drži tega, kaj AEO je in kaj dejansko narediti.",
+  "Odgovori UI se spreminjajo glede na dan, ubeseditev, prijavo in lokacijo. Tukaj opisani koraki zagotovijo, da UI lahko prebere vaša dejstva in pravilno odgovori; ne zagotavljajo, da se boste pojavili, niti na katerem mestu."
+ ],
+ "sections": [
+  {
+   "heading": "Kaj je AEO, v enem odstavku",
+   "paragraphs": [
+    "SEO stremi k uvrstitvi na seznamu povezav. AEO stremi k temu, da se ime vašega podjetja ali vaša stran uporabi v odgovoru, ki ga napiše UI. V takem odgovoru se lahko pojavita dve različni stvari: omemba, ko je vaše ime v besedilu odgovora, in navedba, ko je povezava do vaše strani podana kot vir. AEO ju obravnava ločeno in ločeno tudi meri.",
+    "AEO ni toliko nova tehnologija kot urejanje spletnega mesta glede na to, kako UI najde in bere strani: ali jih lahko prebere, razume in preveri. Zato se temelji prekrivajo s SEO. Google navaja, da za prikaz v AI Overviews ali načinu AI ni dodatnih zahtev ali posebnih optimizacij in da veljajo običajne osnove iskanja ([Google: funkcije UI in vaše spletno mesto](https://developers.google.com/search/docs/appearance/ai-features), preverjeno 18. novembra 2026)."
+   ]
+  },
+  {
+   "heading": "Katera orodja UI zajema AEO in kako spletno mesto pride vanje",
+   "paragraphs": [
+    "»Pojavljanje v UI« pri vsakem orodju deluje drugače. Lastnik spletnega mesta lahko vpliva predvsem na iskalnega pajka in iskalni indeks posameznega podjetja."
+   ],
+   "table": {
+    "head": [
+     "Funkcija UI",
+     "Kako odgovarja",
+     "Pot noter (kaj bere vaše mesto)",
+     "Kje lahko lastnik preveri"
+    ],
+    "rows": [
+     [
+      "Google AI Overviews in način AI",
+      "Zbira strani iz Googlovega iskalnega indeksa z več sorodnimi iskanji (query fan-out)",
+      "Googlebot. Strani morajo biti indeksirane in primerne za prikaz z izrezkom",
+      "Poročilo o uspešnosti generativne UI v Search Console (prikazi; [pomoč](https://support.google.com/webmasters/answer/16984139?hl=en))"
+     ],
+     [
+      "ChatGPT (iskanje)",
+      "Kadar je koristno, išče po spletu in prebrane strani prikaže kot vire",
+      "OAI-SearchBot. Spletna mesta, ki ga blokirajo, se v odgovorih iskanja ChatGPT ne prikazujejo ([OpenAI](https://developers.openai.com/api/docs/bots))",
+      "utm_source=chatgpt.com v vaši analitiki"
+     ],
+     [
+      "Perplexity",
+      "Za vsako vprašanje išče in odgovori s seznamom virov",
+      "PerplexityBot (za prikaz spletnih mest v rezultatih iskanja) in Perplexity-User ([Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers))",
+      "Dnevniki strežnika, lasten ročni zapis"
+     ],
+     [
+      "Microsoft Copilot in povzetki UI v Bingu",
+      "Odgovarja iz Bingovega indeksa",
+      "Bingbot",
+      "AI Performance v Bing Webmaster Tools (število navedb; [Bing](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview))"
+     ],
+     [
+      "Gemini, Claude in drugi",
+      "Vsaka aplikacija uporablja iskanje drugače",
+      "Pajki posameznih podjetij ([vodnik za Gemini in Claude](/guide/gemini-claude-citations))",
+      "Lasten ročni zapis"
+     ]
+    ]
+   },
+   "after": [
+    "Vsako od teh orodij lahko odgovarja iz tega, kar se je model naučil med učenjem, ali iz sprotnega iskanja. Lokalna in mala podjetja so v učnih podatkih pogosto slabo zastopana, zato je pot, na katero AEO dejansko lahko vpliva, predvsem sprotno iskanje."
+   ]
+  },
+  {
+   "heading": "Štiri faze od vprašanja do navedenega vira",
+   "paragraphs": [
+    "UI, ki pred odgovorom išče, gre približno skozi štiri faze. Nobeno podjetje ne objavlja podrobnih meril izbire, a vprašanje, v kateri fazi izpadete, vam pove, kaj popraviti."
+   ],
+   "table": {
+    "head": [
+     "Faza",
+     "Kaj naredi UI",
+     "Glavni razlogi, da spletno mesto izpade",
+     "Kaj narediti na svojem mestu"
+    ],
+    "rows": [
+     [
+      "1. Razčlenitev vprašanja",
+      "»Otroški zobozdravnik odprt v soboto« razdeli na iskanja po območju, dnevu in storitvi",
+      "Pogoji iz vprašanja (dan, območje, za koga) se na vašem mestu nikjer ne pojavijo",
+      "Zapišite vprašanja s pogoji, ki jih postavljajo stranke, in ta dejstva zapišite na svoje strani"
+     ],
+     [
+      "2. Zbiranje kandidatnih strani",
+      "Kandidate pridobi iz iskalnega indeksa",
+      "Pajek je blokiran, stran ni indeksirana, WAF ali pasica za piškotke pajku prepreči branje besedila",
+      "Dovolite pajke iskanja z UI in preverite, ali ste indeksirani"
+     ],
+     [
+      "3. Branje strani",
+      "Izlušči dele, ki odgovarjajo na vprašanje",
+      "Ključna dejstva so le na slikah ali v PDF-jih, izrisana le z JavaScriptom ali na različnih straneh različna",
+      "Dejstva postavite v besedilo HTML, številke opremite z datumom, strukturirane podatke uskladite z besedilom"
+     ],
+     [
+      "4. Vključitev v odgovor",
+      "Iz izluščenih dejstev napiše odgovor in doda imena ali vire",
+      "Drugo mesto bolje ustreza pogojem; vaši vpisi drugje se ne ujemajo z vašim mestom",
+      "Uskladite vpise (zemljevidi, imeniki) in zapišite tudi primerljiva dejstva (skupna cena, česa ne delate)"
+     ]
+    ]
+   },
+   "after": [
+    "Fazi 1 in 4 od zunaj nista vidni. Delate lahko na fazah 2 in 3 – ali je vaše strani mogoče prebrati – in na tem, ali dejstva, ki odgovarjajo na vprašanje, sploh obstajajo."
+   ]
+  },
+  {
+   "heading": "Kaj pravi uradna dokumentacija in česa ne",
+   "paragraphs": [
+    "Vodilni članki pogosto odločno trdijo, da »UI izbira strani takole«, a podjetja objavijo le malo. Ta stran kot dejstvo obravnava samo tisto, kar potrjuje njihova lastna dokumentacija."
+   ],
+   "table": {
+    "head": [
+     "Tema",
+     "Dokumentirano?",
+     "Kaj navaja"
+    ],
+    "rows": [
+     [
+      "Pogoji za Googlove funkcije UI",
+      "Da",
+      "Indeksirano in primerno za prikaz z izrezkom. Brez dodatnih zahtev ali posebnih optimizacij ([Google](https://developers.google.com/search/docs/appearance/ai-features))"
+     ],
+     [
+      "Datoteke ali označevanje posebej za UI",
+      "Da (Google)",
+      "Iskanje Google ne uporablja llms.txt; niti ne pomaga niti ne škoduje ([Google: optimizacija za funkcije generativne UI](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)). Za UI ni potreben noben poseben schema.org"
+     ],
+     [
+      "Strukturirani podatki in besedilo strani",
+      "Da (Google)",
+      "Strukturirani podatki se morajo ujemati z besedilom, vidnim na strani"
+     ],
+     [
+      "Pajek za iskanje ChatGPT",
+      "Da",
+      "Blokiranje OAI-SearchBot vas izključi iz odgovorov iskanja ChatGPT; nastavi se ločeno od pajka za učenje GPTBot ([OpenAI](https://developers.openai.com/api/docs/bots))"
+     ],
+     [
+      "Iskalni pajek Perplexity",
+      "Da",
+      "PerplexityBot je namenjen prikazovanju spletnih mest in povezovanju nanje v rezultatih iskanja ([Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers))"
+     ],
+     [
+      "Razlikovanje obiskov iz UI",
+      "Delno",
+      "ChatGPT povezavam doda utm_source=chatgpt.com ([OpenAI](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq)). Kliki iz Googlovih funkcij UI se v Search Console štejejo kot običajni »Splet«"
+     ],
+     [
+      "Merila, število in vrstni red virov",
+      "Ne",
+      "Nihče od njih jih ne objavlja"
+     ],
+     [
+      "Ali ChatGPT ali Perplexity uporabljata llms.txt ali strukturirane podatke",
+      "Ni najdeno",
+      "Uradne izjave, da ju uporabljata, nismo našli"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Pogoste trditve iz vodilnih člankov in kako trdni so dokazi",
+   "paragraphs": [
+    "Članki o AEO so polni številk. Ni nujno, da so napačne, a preden se nanje zanesete, preverite vir, metodo in kaj je bilo s čim v korelaciji."
+   ],
+   "table": {
+    "head": [
+     "Pogosta trditev",
+     "Dokazi",
+     "Kako jo obravnava ta stran"
+    ],
+    "rows": [
+     [
+      "»88 % URL-jev, ki jih navaja ChatGPT, prihaja iz njegovega iskalnega indeksa«, »44 % navedb prihaja iz prvih 30 % strani«",
+      "Številke se pojavijo pri [Ahrefs](https://ahrefs.com/aeo/what-is-aeo) brez povezave do izvirne raziskave",
+      "Ne uporabljamo jih. Odgovor na začetku vseeno priporočamo, ker pomaga bralcem"
+     ],
+     [
+      "»Optimizacija poveča vidnost v generativni UI do 40 %«",
+      "[Članek o GEO](https://arxiv.org/abs/2311.09735) (KDD '24), merjeno na raziskovalnem merilu",
+      "Ne predstavljamo je kot učinka, ki ga bodo videla resnična poslovna spletna mesta"
+     ],
+     [
+      "»Strukturirani podatki FAQ povečajo število navedb«",
+      "V lastnih podatkih [SE Ranking](https://visible.seranking.com/blog/answer-engine-optimization/) so imele strani s FAQPage v povprečju manj navedb v ChatGPT (3,6 proti 4,2). Oboje so korelacije",
+      "Strukturirane podatke dodajte, da pravilno navedete dejstva, ne zato, da bi pridobili navedbe"
+     ],
+     [
+      "»Z llms.txt se pojavite v UI«",
+      "Google pravi, da ga ne uporablja. SE Ranking ni našel korelacije med obstojem llms.txt in navedbami",
+      "Kot povzetek za UI zunaj Googla je v redu; njegov učinek ni potrjen"
+     ],
+     [
+      "»Odgovori UI so vsakič drugačni«",
+      "V lastnih zapisih [Fyve](https://fyve.co.jp/web/blog/aio-optimization-guide) se je, ko je bilo isto vprašanje postavljeno dva dni pozneje, spremenilo 30–70 % navedenih virov (zapis enega spletnega mesta)",
+      "Ne sodite po enem odgovoru; glejte deleže iz več ponovitev"
+     ],
+     [
+      "»Popravite spletno mesto in UI vas bo omenila«",
+      "Raziskava Nurevo na 62 lokalnih podjetjih je pokazala skoraj nično korelacijo med oceno spletnega mesta in pojavljanjem v Perplexity (korelacija rangov 0,03)",
+      "Delo na spletnem mestu je predpogoj, da je prebrano in da je odgovor pravilen, ne pa zagotovilo za pojavljanje"
+     ]
+    ]
+   },
+   "after": [
+    "Metodo in omejitve raziskave Nurevo opisujemo v članku [Ocene spletnih mest in odgovori UI: raziskava](/guide/aeo-signals-ai-answers-study)."
+   ]
+  },
+  {
+   "heading": "Sedem korakov AEO po vrsti (za mala podjetja)",
+   "paragraphs": [
+    "Preden porabite denar, pojdite skozi te korake po vrsti, da vidite, kje se zatika. Koraki od 1 do 4 so brezplačni in veljajo za vsa orodja UI."
+   ],
+   "table": {
+    "head": [
+     "Korak",
+     "Kaj narediti",
+     "Zakaj",
+     "Kako preveriti"
+    ],
+    "rows": [
+     [
+      "1",
+      "Zapišite deset vprašanj, ki bi jih stranke lahko postavile UI, brez imena vašega podjetja (npr. »otroški zobozdravnik [kraj] sobota«)",
+      "Dokler vprašanja niso določena, ne morete odločiti, kaj pisati ali kaj meriti",
+      "Ali za vsako lahko navedete stran na svojem mestu, ki nanj odgovarja?"
+     ],
+     [
+      "2",
+      "Preverite, da ne blokirate pajkov iskanja z UI",
+      "Če jih blokirate, se ne morete pojaviti v odgovorih iskanja tega podjetja",
+      "V robots.txt ni Disallow za OAI-SearchBot, PerplexityBot, Bingbot ali Googlebot in jih ne blokira niti WAF ([vodnik za robots.txt](/guide/robots-txt-ai-crawlers))"
+     ],
+     [
+      "3",
+      "Dejstva, ki odgovarjajo na vprašanja, zapišite kot besedilo strani: skupna cena, območje storitev, delovni čas, kvalifikacije, česa ne delate",
+      "UI dejstva izlušči iz besedila. Dejstva le na slikah ali v PDF-jih se težko preberejo",
+      "Ali lahko besedilo označite in kopirate? Ali imajo številke datum, npr. »stanje decembra 2026«?"
+     ],
+     [
+      "4",
+      "Strukturirane podatke uskladite z besedilom (naslov, telefon, delovni čas, storitve)",
+      "Strukturirani podatki, ki se ne ujemajo s stranjo, so manj uporabni, Google pa zahteva, da se ujemajo",
+      "Zaženite Preizkus obogatenih rezultatov ali validator schema in preverite napake ter neujemajoče se vrednosti"
+     ],
+     [
+      "5",
+      "Uskladite vpise zunaj mesta (Google Business Profile, Bing Places, panožni imeniki)",
+      "UI bere tudi te. Kjer se razlikujejo, lahko v odgovor zaide zastarela različica",
+      "Povsod isto ime, naslov, telefon in delovni čas ([popravljanje vpisov](/guide/fix-business-listings-ai-search))"
+     ],
+     [
+      "6",
+      "Po želji objavite llms.txt s povzetkom in glavnimi stranmi",
+      "Iskanje Google ga ne uporablja; ali ga uporabljajo druga orodja UI, ni objavljeno",
+      "/llms.txt se odpre in vsak URL v njem obstaja ([vodnik za llms.txt](/guide/llms-txt))"
+     ],
+     [
+      "7",
+      "Vsak mesec orodjem UI postavite enaka vprašanja pod enakimi pogoji in zapišite rezultate",
+      "Odgovori se spreminjajo, zato ena ponovitev pove malo",
+      "Omembo, navedbo vašega URL-ja in kdo se je pojavil namesto vas zapisujte v ločene stolpce"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Po vrsti dejavnosti: dejstva, ki jih zapišete na stran",
+   "paragraphs": [
+    "Vsaka vrsta dejavnosti dobiva vprašanja s predvidljivimi pogoji. Če na vaših straneh manjkajo dejstva, ki jih izpolnjujejo, se odgovor sestavi iz podatkov drugih podjetij."
+   ],
+   "table": {
+    "head": [
+     "Dejavnost",
+     "Pogosti pogoji",
+     "Dejstva, ki jih zapišete v besedilo"
+    ],
+    "rows": [
+     [
+      "Zobozdravnik ali klinika",
+      "Sobotni ali večerni delovni čas, otroci, naročanje, stroški",
+      "Delovni čas po dnevih v tednu, ponujeni posegi, način naročanja, cenovni razponi za samoplačnike z datumom ([vodnik za zobozdravnike](/guide/dental-clinic-ai-search))"
+     ],
+     [
+      "Frizerski ali kozmetični salon",
+      "Cene storitev, parkiranje, naročanje",
+      "Cena posamezne storitve (z davkom, z datumom), trajanje, način naročanja, dostop"
+     ],
+     [
+      "Restavracija",
+      "Ločeni prostori, otroci, rezervacije, dnevi zaprtja",
+      "Vrste in število sedežev, redni in izredni dnevi zaprtja, način rezervacije, v kolikšni meri upoštevate alergije"
+     ],
+     [
+      "Odvetniška ali računovodska pisarna",
+      "Cena posveta, področja dela, območje",
+      "Cena in trajanje prvega posveta, področja, ki jih pokrivate in jih ne, območje delovanja, dovoljenja in registrske številke"
+     ],
+     [
+      "Spletna trgovina ali B2B",
+      "Cena, dostava, vračila, študije primerov, razlike od konkurence",
+      "Cena in pogoji dostave, pogoji vračila, specifikacije, stran s cenami, številke iz študij primerov z datumom"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Na WordPressu",
+   "paragraphs": [
+    "Na spletnem mestu WordPress lahko temelje AEO postavite brez menjave teme ali vtičnika SEO, in sicer v tem vrstnem redu."
+   ],
+   "list": [
+    "Namestite [Nurevo AEO (brezplačno)](https://wordpress.org/plugins/nurevo-webmcp/) in izberite vrsto spletnega mesta (lokalno podjetje, spletna trgovina, B2B/SaaS). Nadzorna plošča prikaže oceno AEO od 0 do 100 in seznam stvari, ki jih je treba popraviti.",
+    "V nastavitvah pajkov UI dovolite pajke iskanja z UI (OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User). Pajki za učenje (GPTBot, ClaudeBot, Google-Extended in drugi) so privzeto prepuščeni vašemu robots.txt in jih lahko ločeno dovolite ali blokirate. Njihovo blokiranje ne vpliva na iskanje z UI ali na vašo oceno AEO.",
+    "Vnesite podatke o podjetju (naslov, telefon, delovni čas, storitve). Če uporabljate Yoast SEO, Rank Math, All in One SEO ali Slim SEO, se strukturiranim podatkom tega vtičnika dodajo le manjkajoči podatki, brez podvajanja. SEO SIMPLE PACK in VK All in One Expansion Unit sta podprta od različice 0.9.1, prav tako brez podvojenih strukturiranih podatkov.",
+    "Ista dejstva zapišite v besedilo strani, ker se morajo strukturirani podatki ujemati z besedilom. Pogosta vprašanja se kot FAQPage objavijo le na strani, kamor postavite blok Nurevo FAQ ([vodnik za stran s pogostimi vprašanji](/guide/faq-page-ai-search)).",
+    "Objavite llms.txt (dostopen na /llms.txt in sestavljen iz vsebine vašega WordPressa).",
+    "Preverite z brezplačnim preizkusom in preizkusom UI. Ko je spletno mesto povezano, se Perplexity enkrat na mesec postavijo tri vprašanja, sestavljena iz vaše vrste dejavnosti in območja, rezultat pa pokaže, ali ste bili omenjeni, ali je bilo navedeno vaše mesto in kdo se je pojavil namesto vas."
+   ],
+   "after": [
+    "Opombe za posamezne teme in nastavitve so v članku [AEO za WordPress](/guide/aeo-wordpress)."
+   ]
+  },
+  {
+   "heading": "Kako meriti AEO brez plačljivega orodja",
+   "paragraphs": [
+    "Rezultati AEO ne pridejo kot ena številka, kot je uvrstitev. Zapisujte jih iz več ločenih virov."
+   ],
+   "table": {
+    "head": [
+     "Kaj",
+     "Kje",
+     "Kaj vam pove in česa ne"
+    ],
+    "rows": [
+     [
+      "Prikazi v Googlovih funkcijah UI",
+      "Poročilo o uspešnosti generativne UI v Search Console (za vsa spletna mesta od 31. avgusta 2026; [pomoč](https://support.google.com/webmasters/answer/16984139?hl=en))",
+      "Prikaže prikaze. Klikov v tem poročilu ni"
+     ],
+     [
+      "Navedbe v Copilotu in povzetkih UI v Bingu",
+      "AI Performance v Bing Webmaster Tools ([Bing](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview))",
+      "Prikaže število navedb in navedene strani"
+     ],
+     [
+      "Obiski iz ChatGPT",
+      "Obiski z utm_source=chatgpt.com v GA4 ali podobnem orodju",
+      "Prikaže obiske in vstopne strani, ne pa, kako pogosto ste bili prikazani"
+     ],
+     [
+      "Ali ste bili omenjeni ali navedeni",
+      "Določite vprašanja brez imena blagovne znamke in zapisujte datum, orodje, stanje prijave in rezultat",
+      "Pokaže vzorce po orodjih. Odgovori se spreminjajo, zato vsako vprašanje postavite večkrat in uporabite delež"
+     ],
+     [
+      "Ali UI napačno navaja vaša dejstva",
+      "Vprašanja z imenom blagovne znamke (»Kakšen je sobotni delovni čas [ordinacije]?«)",
+      "Z njimi poiščite napake, nato popravite zastarela dejstva na spletnem mestu in v vpisih"
+     ]
+    ]
+   },
+   "after": [
+    "V raziskavi Pew so ljudje, ko je Googlovo iskanje prikazalo povzetek UI, kliknili običajno povezavo v rezultatih pri 8 % obiskov, v primerjavi s 15 %, ko povzetka ni bilo, povezavo znotraj povzetka pa pri 1 % obiskov ([Pew Research Center](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/); 900 odraslih v ZDA, marec 2025). Če merite samo klike, spregledate primere, ko ste bili v odgovoru, zato prikaze in omembe zapisujte ločeno. Celotno metodo opisujemo v članku [Kako meriti vidnost v UI](/guide/measure-ai-visibility).",
+    "Nurevo Pro (od 99 USD na mesec, beta) redno postavlja stalen nabor vprašanj in prikaže delež vašega pojavljanja, primerjavo s konkurenco in zgodovino. Trenutno meri Perplexity; ChatGPT bo sledil, ko bo nastavljen."
+   ]
+  },
+  {
+   "heading": "Česa ne delati",
+   "list": [
+    "Verjeti obljubam, da se boste »zagotovo pojavili v UI« ali imate »zagotovljeno mesto«, ali jih dajati sami. Izbira virov ni objavljena in odgovori se spreminjajo ([izbira ponudnika](/guide/choose-ai-search-optimization-provider)).",
+    "V strukturirane podatke vnašati dejstva, ki jih ni v besedilu strani, ali ključne besede iz vprašanj tlačiti v skrito besedilo.",
+    "Množično ustvarjati skoraj enake strani, ki se razlikujejo le po imenu kraja ali dejavnosti.",
+    "Objavljati mnenja, ki ste jih napisali sami, ali trditev »številka 1«, ki jih ne morete podkrepiti.",
+    "Ustvariti le datoteko ali ločeno stran »za UI«, pravo besedilo strani pa pustiti nespremenjeno."
+   ]
+  },
+  {
+   "heading": "Kontrolni seznam AEO",
+   "list": [
+    "Zapisanih deset vprašanj brez imena blagovne znamke, za vsako stran, ki nanj odgovarja",
+    "Pajki iskanja z UI in iskalnikov niso blokirani v robots.txt ali WAF",
+    "Cene, območje, delovni čas, pogoji in kaj ne delate so zapisani kot besedilo strani",
+    "Številke in cene imajo datum",
+    "Naslov, telefon in delovni čas v strukturiranih podatkih se ujemajo z besedilom in so brez napak",
+    "Vpisi zunaj spletnega mesta se ujemajo z mestom",
+    "Če objavljate llms.txt, vsak URL v njem obstaja",
+    "Search Console in Bing Webmaster Tools sta nastavljena",
+    "Enaka vprašanja se postavljajo vsak mesec pod enakimi pogoji, omembe in navedbe pa se zapisujejo ločeno"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Ali moram AEO in SEO izvajati ločeno?",
+   "a": "Temelj je enak: da vas pajki obiščejo, da ste indeksirani in da je odgovor v besedilu. AEO doda zapisovanje dejstev, ki odgovarjajo na vprašanja s pogoji, usklajevanje vpisov zunaj mesta ter merjenje omemb in navedb v odgovorih UI. Za razlago izrazov glejte [AEO, GEO in SEO](/guide/aeo-vs-seo-vs-geo)."
+  },
+  {
+   "q": "V čem se AEO razlikuje od GEO ali LLMO?",
+   "a": "Vsi opisujejo to, da vas UI izbere v svojih odgovorih; različni ljudje in podjetja uporabljajo različna imena. Dejansko delo je skoraj enako."
+  },
+  {
+   "q": "Koliko časa traja, da AEO začne delovati?",
+   "a": "Določenega obdobja ni. Za nekatere stvari je zamik objavljen (OpenAI navaja, da spremembe nastavitev OAI-SearchBot začnejo veljati po približno 24 urah), a ali in kdaj se boste pojavili v odgovorih, je odvisno od sistema posameznega podjetja. Spremembe spremljajte z mesečnim zapisom."
+  },
+  {
+   "q": "Ali majhna trgovina ali pisarna potrebuje AEO?",
+   "a": "Če vaše stranke UI sprašujejo po »[storitvi] v bližini« ali »nekom, ki dela [X]«, je pomembno. Začnete lahko s štirimi brezplačnimi koraki: zapišite vprašanja, preverite dostop pajkov, zapišite dejstva v besedilo in uskladite strukturirane podatke."
+  },
+  {
+   "q": "Me bodo strukturirani podatki pripeljali v odgovore UI?",
+   "a": "Ne nujno. Strukturirani podatki strojem natančno sporočajo vaša dejstva; niso objavljen pogoj za navedbo. Ujemati se morajo z besedilom strani."
+  },
+  {
+   "q": "Ali potrebujem orodje za AEO?",
+   "a": "Za začetek ne. Search Console, Bing Webmaster Tools, vaša analitika in ročni zapis pokrijejo osnove. Orodje razmislite, ko je vprašanj in ponovitev več, kot jih lahko zapišete ročno ([primerjava orodij AEO](/guide/aeo-tools-comparison))."
+  },
+  {
+   "q": "Kaj, če UI napačno navaja podatke o mojem podjetju?",
+   "a": "Najprej poiščite zastarele ali nasprotujoče si podatke na svojem spletnem mestu in v vpisih drugje ter jih popravite. Odgovora UI ni mogoče neposredno urediti. Kako popraviti imenike in primerjalne strani, opisujemo v članku [Popravljanje vpisov podjetja](/guide/fix-business-listings-ai-search)."
+  }
+ ],
+ "relatedHeading": "Sorodni vodniki",
+ "cta": {
+  "heading": "Preverite, ali UI lahko prebere vaše spletno mesto",
+  "body": "Brezplačni preizkus ne zahteva registracije. Vnesite URL in si oglejte dostop pajkov UI, strukturirane podatke in llms.txt. Na WordPressu brezplačni vtičnik na enem mestu dovoli pajke iskanja z UI in objavi podatke o vašem podjetju kot strukturirane podatke.",
+  "label": "Zaženite brezplačni preizkus pripravljenosti na UI",
+  "href": "/check",
+  "secondary": {
+   "label": "Preizkusite brezplačni vtičnik za WordPress",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT je blagovna znamka družbe OpenAI. Google in Gemini sta blagovni znamki družbe Google LLC, Bing in Copilot družbe Microsoft Corporation, Perplexity družbe Perplexity AI, Claude družbe Anthropic, Ahrefs družbe Ahrefs Pte. Ltd., Semrush družbe Semrush Inc., SE Ranking družbe SE Ranking in Similarweb družbe Similarweb Ltd. Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit in WordPress so blagovne znamke ali registrirane blagovne znamke njihovih lastnikov. Nurevo ni povezan s temi podjetji niti ga ta ne podpirajo."
 }
