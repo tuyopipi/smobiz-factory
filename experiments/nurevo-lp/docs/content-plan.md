@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-14 14時 | agency-case-study-interview-service | 事例取材を月額サービスにする方法（制作会社向け。お客様の導入事例・施工事例を毎月1件取材して書く。未マージ #260 case-study-pages-ai-search〔事例1件の書き方〕・agency-reviews-testimonials-ai-search・agency-content-refresh-service・agency-aeo-monthly-service とは分け、運用と契約に絞る）：3者の役割の表、取材と公開を1か月ずらす4週の流れ（@SOHO：取材60分・依頼から公開1〜2か月・確認2〜3週）、取材先の選び方と依頼（謝礼は記事に書く。ステマ規制・FTC 16 CFR 255 は 11-26 確認の内容）、取材シート12問（数字がないときの書き方つき）、承諾書10項目、文章と写真の利用範囲は契約で（条文は読めず書いていない）、原稿の型、WordPress 6手順〔導入事例ページ（BtoB）欄→llms.txt Key facts／カスタム投稿タイプは webmcp_canary_llms_txt_lines で足すコード〕、月次レポートの項目、料金は作業時間の積み上げ（@SOHO 5万〜30万円は出典なしの見立て、Compose.ly USD 2,300〜は1本の価格）、契約の文6つ、止まる原因5つ、チェックリスト10、FAQ 7問。上位記事9本を読んだ〔@SOHO 2本・課題解決プラットフォーム aio-153／Compose.ly・AgencyAnalytics・Duda・MaxAEO・Connective・Single Grain。ランサーズは取得失敗、funnel-ai.jp は別ホストへの転送で読まず〕。ja/en のみ | 制作会社向け | content/daily-20261214-14 |
+メモ：2026-12-14 14時の回は、e-Gov の著作権法・消費者庁のステマのページ・eCFR が取得の許可待ちで読めず、著作権の条文は書かず、ステマ規制と FTC は 2026-11-26 に確かめた内容（確認日つき）だけを使った。事例取材の月額の相場、AIの引用に占める事例の割合（MaxAEO の自社パネルの数字）は書いていない。12-09以降の記事PR（#232〜#263）は plugin-check（readme の Tested up to: 7.1 < 7.2）で失敗したまま未マージ。
+翻訳の残り（8時台で補完）：前回の一覧に agency-case-study-interview-service を追加（ja/en のみ）。次は esthetic-salon-ai-search、その次に tax-accountant-office-ai-search
+次の候補：
+1. 成年後見・任意後見の相談を受ける事務所のAI検索対策（相談窓口の案内に絞る）【業種別】
+2. AIの回答に出典リンクが付くとき・付かないとき：ChatGPT・Gemini・Copilotの違いと記録の分け方【全業種・計測】
+3. 障害福祉サービス（就労継続支援・放課後等デイサービス）のAI検索対策（情報公表システムとサイトの事実をそろえる）【業種別】
+4. 制作会社向け：お客様のサイトのWordPressユーザーと投稿者の整理（著者情報・権限・退職者のアカウント）【制作会社向け】
+5. 次の月曜（12-21）の書き直し候補：llms-txt（llms.txtの書き方。research-llms-txt-adoption-2026 の数字と役割を分ける）
