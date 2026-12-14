@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-14 8時（月曜・書き直し） | what-is-aeo | スカイスクレイパー方式で全面書き直し（2026-10の短い版から。用語の違いは aeo-vs-seo-vs-geo、エンジン別は appear-in-chatgpt・perplexity-citations・google-ai-overviews-citations、測り方の詳細は measure-ai-visibility に任せ、「AEOとは何で、何をするか」に絞る）：冒頭で定義と4つの中心（クローラーを止めない・本文の事実・構造化データとサイト外の一致・同じ質問で確かめる）、言及と出典の違い、対象のAIと入口の表5行〔Google AI機能=Googlebot・インデックス＋スニペット／ChatGPT=OAI-SearchBot／Perplexity=PerplexityBot／Copilot=Bingbot・AI Performance／Gemini・Claude〕、質問から出典までの4段階と落ちる原因の表、公式に分かること・分からないことの表8行、上位記事の主張と根拠の強さの表6行〔Ahrefsの出典なしの数字は不使用、GEO論文はテスト環境、SE RankingのFAQPageは相関で逆の結果、llms.txt、Fyveの入れ替わり、Nurevo 62件 ρ=0.03〕、やること7つの表、業種別5行、WordPress 6手順、測り方の表5行＋Pew、やってはいけないこと、チェックリスト9、FAQ 7問。上位記事11本を読んだ〔Ahrefs JA 2本・Semrush JA・AIOSEO JA・Fyve／Ahrefs・Salesforce・Similarweb・AirOps・SE Ranking Visible・IONOS。Jinrai・Stellagent・HubSpot は取得できず〕。41言語（39言語は書き直した英語から再翻訳） | 書き直し | content/daily-20261214-08 |
+メモ：2026-12-14 8時の回は、Google・OpenAI・Perplexity・llmstxt.org の公式ページが取得の許可待ちで読めず、このサイトの既存記事で確かめた内容（確認日つき：Google 2026-11-18、OpenAI 2026-12-04、Perplexity 2026-11-18、Search Console 2026-11-10）を使った。市場の規模・利用者数・「数週間〜数か月」の期間・回答の文字数の目安は書いていない。12-09以降の記事PR（#232〜#261）は plugin-check（readme の Tested up to: 7.1 < 7.2）で失敗したまま未マージ。
+翻訳の残り（8時台で補完）：今回 dental-clinic-ai-search に39言語を追加（41言語）。未マージPRで補完済み：manufacturer-product-spec-pages-ai-search・land-surveyor-office-ai-search・subsidy-application-support-ai-search・lifetime-support-guarantor-service-ai-search・agency-non-wordpress-client-sites-ai-search・images-video-ai-search。次は esthetic-salon-ai-search、その次に tax-accountant-office-ai-search
+次の候補：
+1. 成年後見・任意後見の相談を受ける事務所のAI検索対策（相談窓口の案内に絞る）【業種別】
+2. 訪問看護ステーションのAI検索対策（対応地域・24時間対応の体制・精神科訪問看護の有無）【業種別】
+3. 制作会社向け：お客様の施工事例・導入事例を月1件ずつ取材して書く運用サービスの作り方【制作会社向け】
+4. AIの回答に出典リンクが付くとき・付かないとき：ChatGPT・Gemini・Copilotの違いと記録の分け方【全業種・計測】
+5. 次の月曜（12-21）の書き直し候補：llms-txt（llms.txtの書き方。research-llms-txt-adoption-2026 の数字と役割を分ける）

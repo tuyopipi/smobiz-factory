@@ -1,22 +1,439 @@
 {
-"title": "什么是 AEO（答案引擎优化）？ | Nurevo",
-"description": "了解答案引擎优化（AEO）如何让 ChatGPT、Perplexity、AI Overviews 和 Gemini 读懂、信任并引用您的业务。",
-"h1": "什么是 AEO（答案引擎优化）？",
-"lead": "AEO（Answer Engine Optimization，答案引擎优化）是让您的网站能被 ChatGPT、Perplexity、Google 的 AI Overviews 和 Gemini 等 AI 答案引擎读懂并引用的做法，让人们向 AI 寻求推荐时，您的业务会被提到。",
-"intro": ["二十年来，在网上被找到意味着在一页蓝色链接中排名靠前。这个时代正在结束。越来越多的人直接问 AI 助手“我附近最好的 X 是哪家？”，并按照它给出的简短回答行动——往往根本看不到链接列表。如果 AI 没有提到您，那一刻您就不存在。AEO 就是让您进入答案的方法。"],
-"sections": [
-{"heading": "一句话说清 AEO", "paragraphs": ["SEO 让您在链接列表中排名靠前；AEO 让 AI 在回答中说出您的名字。"]},
-{"heading": "AI 答案引擎实际上如何工作", "paragraphs": ["AI 答案引擎不会像人一样浏览您的网站。关键有三点："], "list": ["它们通常不执行 JavaScript。许多 AI 爬虫读取的是服务器返回的原始 HTML。如果您的关键信息要在浏览器执行 JavaScript 后才出现，AI 可能永远看不到。", "它们依赖结构而不是版面。人看的是漂亮的页面；AI 读取的是机器可读的信号——schema.org 结构化数据、清晰的标题，以及可以原样引用的事实陈述。", "它们偏好可信、可引用的来源。清晰、一致、结构良好的页面，再加上一个向 AI 明确介绍网站的文件（如 llms.txt），会让您成为一个容易引用、引用起来也放心的来源。"], "after": ["因此，一个网站在访客看来可能完美无缺，对 AI 却可能是隐形的。[看看如何检查 AI 能否读懂您的网站](/check)。"]},
-{"heading": "AEO、SEO 与 GEO", "list": ["SEO 针对的是给链接排序的排名算法。", "AEO（答案引擎优化）的目标是在 AI 的回答中被引用。", "GEO（Generative Engine Optimization，生成式引擎优化）是许多英语圈营销人员对与 AEO 相同概念的称呼。"], "after": ["实际上，AEO 和 GEO 描述的是同一个目标。好的 SEO 依然有帮助——AI 经常引用排名靠前、可信的页面——但仅靠 SEO 已经不够了。"]},
-{"heading": "AEO 的四大基础", "list": ["结构化数据（schema.org）。用 AI 能稳定解析的格式，准确告诉它您的业务、产品、服务和常见问题是什么。[WordPress 的 AEO](/guide/aeo-wordpress)", "llms.txt。放在域名根目录的一个简单文件，用来介绍您的网站，并把 AI 引向您最重要的页面。[了解 llms.txt](/guide/llms-txt)", "AI 爬虫访问。您的 robots.txt 必须真正允许 AI 爬虫（GPTBot、ClaudeBot、PerplexityBot、Google-Extended 等）。许多网站在不知不觉中屏蔽了它们。", "清晰、易于提取的内容。针对客户真正会问 AI 的问题，给出简短、基于事实、标题清楚的回答。[如何出现在 ChatGPT 中](/guide/appear-in-chatgpt)"]},
-{"heading": "为什么是现在", "paragraphs": ["变化来得很快。每个月都有更多的购买过程从向 AI 提问开始，而不是从搜索框开始。较早被引用的企业会积累不断放大的优势：AI 倾向于持续展示它已经信任的来源。尽早做 AEO，就像 2005 年尽早做 SEO——等待的代价是，在竞争对手占据答案时，您却不在其中。"]}
-],
-"faqs": [
-{"q": "AEO 和 GEO 是一回事吗？", "a": "基本上是。GEO（生成式引擎优化）是许多营销人员使用的说法；AEO（答案引擎优化）追求的是同一个目标——被 AI 答案引擎引用。"},
-{"q": "AEO 会取代 SEO 吗？", "a": "不会。SEO 依然有帮助，因为 AI 经常参考排名靠前、可信的页面。AEO 增加的是让 AI 真正读懂并引用您的结构和信号。两者都需要。"},
-{"q": "怎样知道 AI 能否看到我的网站？", "a": "做一次免费检测：它会检查您的结构化数据、llms.txt 和爬虫访问设置能否让 AI 读懂您，以及您目前是否出现在 AI 的回答中。[进行免费检测](/check)。"},
-{"q": "做 AEO 需要懂技术吗？", "a": "不需要。在 WordPress 上，插件可以自动输出合适的结构化数据、llms.txt 和爬虫设置。[查看 WordPress 的 AEO](/guide/aeo-wordpress)。"}
-],
-"relatedHeading": "相关指南",
-"cta": {"heading": "想知道您现在的状况吗？", "body": "免费检测 AI 可见度，无需注册。", "label": "进行免费检测", "href": "/check"}
+ "title": "什么是 AEO？原理、7 个步骤与衡量方法 | Nurevo",
+ "description": "AEO 就是让 ChatGPT、Perplexity、Google AI Overviews 回答问题时能读懂并引用你的网页。本文介绍原理、官方文档的说法、7 个步骤和衡量方法。",
+ "h1": "什么是 AEO（答案引擎优化）？原理、7 个步骤与衡量方法",
+ "lead": "AEO（answer engine optimization，答案引擎优化）是指让 ChatGPT、Perplexity、Google AI Overviews 等直接回答问题的 AI 工具能够读懂你的网页，从而提高你的企业在其回答中被提及或作为来源被引用的可能性。核心只有四点：不屏蔽 AI 搜索使用的爬虫；把能回答问题的事实（价格、服务区域、营业时间、条件）写进页面正文；让这些事实与结构化数据及其他平台上的商家信息保持一致；定期用同样的问题进行检查。没有任何捷径，也没有任何方法能保证 AI 一定会提到你。",
+ "intro": [
+  "撰写于 2026 年 12 月 14 日（日本时间）。本文是对 2026 年 10 月发布的简短页面的全面重写，重写前重新阅读了排名靠前的 11 篇日文和英文文章，以及 Google、OpenAI、Perplexity 和 Microsoft 的官方文档。AEO、GEO、LLMO 和 AIO 之间的区别请参阅[AEO、GEO 与 SEO 的区别](/guide/aeo-vs-seo-vs-geo)；本文只讲 AEO 是什么，以及具体要做什么。",
+  "AI 的回答会因日期、提问措辞、登录状态和所在地而变化。这里的步骤是为了确保 AI 能读到你的事实并正确作答，并不保证你一定会出现，也不保证出现的位置。"
+ ],
+ "sections": [
+  {
+   "heading": "一段话说清什么是 AEO",
+   "paragraphs": [
+    "SEO 的目标是在链接列表中获得排名，AEO 的目标则是让你的企业名称或网页被用在 AI 撰写的回答里。回答中可能出现两种不同的情况：一是“提及”，即你的名称出现在回答正文中；二是“引用”，即你的网页链接被列为来源。AEO 会把这两者分开对待、分开衡量。",
+    "与其说 AEO 是一项新技术，不如说是按照 AI 查找和阅读网页的方式来整理网站：AI 能否读取、能否理解、能否核实。因此它的基础与 SEO 是重合的。Google 表示，要出现在 AI Overviews 或 AI 模式中，没有额外的要求，也不需要特殊优化，常规的搜索基本功同样适用（[Google：AI 功能与你的网站](https://developers.google.com/search/docs/appearance/ai-features)，2026 年 11 月 18 日查阅）。"
+   ]
+  },
+  {
+   "heading": "AEO 涉及哪些 AI 工具，网站如何被纳入",
+   "paragraphs": [
+    "“出现在 AI 里”的机制因工具而异。网站所有者能够影响的，主要是各家公司的搜索爬虫和搜索索引。"
+   ],
+   "table": {
+    "head": [
+     "AI 功能",
+     "回答方式",
+     "入口（读取你网站的是谁）",
+     "所有者可以在哪里查看"
+    ],
+    "rows": [
+     [
+      "Google AI Overviews 和 AI 模式",
+      "通过多个相关搜索（查询扇出）从 Google 搜索索引中收集网页",
+      "Googlebot。网页必须已被编入索引，并且符合以摘要形式展示的条件",
+      "Search Console 的生成式 AI 效果报告（展示次数；[帮助](https://support.google.com/webmasters/answer/16984139?hl=en)）"
+     ],
+     [
+      "ChatGPT（搜索）",
+      "在需要时搜索网络，并将读取过的网页列为来源",
+      "OAI-SearchBot。屏蔽它的网站不会出现在 ChatGPT 搜索回答中（[OpenAI](https://developers.openai.com/api/docs/bots)）",
+      "分析工具中的 utm_source=chatgpt.com"
+     ],
+     [
+      "Perplexity",
+      "针对每个问题进行搜索，并附上来源列表作答",
+      "PerplexityBot（用于在搜索结果中展示网站）和 Perplexity-User（[Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)）",
+      "服务器日志、自己的手动记录"
+     ],
+     [
+      "Microsoft Copilot 和 Bing AI 摘要",
+      "基于 Bing 的索引作答",
+      "Bingbot",
+      "Bing Webmaster Tools 中的 AI Performance（引用次数；[Bing](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview)）"
+     ],
+     [
+      "Gemini、Claude 等",
+      "各个应用使用搜索的方式不同",
+      "各公司的爬虫（[Gemini 和 Claude 指南](/guide/gemini-claude-citations)）",
+      "自己的手动记录"
+     ]
+    ]
+   },
+   "after": [
+    "这些工具都可能根据模型训练时学到的内容作答，也可能通过实时搜索作答。本地商家和小企业在训练数据中往往信息很少，因此 AEO 真正能发挥作用的，主要是实时搜索这条路径。"
+   ]
+  },
+  {
+   "heading": "从提问到被引用为来源的四个阶段",
+   "paragraphs": [
+    "先搜索再作答的 AI 大致会经过四个阶段。没有哪家公司公开详细的选择标准，但弄清自己在哪个阶段被淘汰，就知道该修复什么。"
+   ],
+   "table": {
+    "head": [
+     "阶段",
+     "AI 做什么",
+     "网站被淘汰的主要原因",
+     "你的网站该做什么"
+    ],
+    "rows": [
+     [
+      "1. 拆解问题",
+      "把“周六营业的儿童牙科”拆分为地区、日期和服务等多个搜索",
+      "问题中的条件（日期、地区、服务对象）在你的网站上完全找不到",
+      "列出客户会问的带条件的问题，并把这些事实写在网页上"
+     ],
+     [
+      "2. 收集候选网页",
+      "从搜索索引中提取候选网页",
+      "爬虫被屏蔽、网页未被编入索引，或者 WAF、Cookie 墙导致爬虫无法读取正文",
+      "允许 AI 搜索爬虫访问，并确认网页已被编入索引"
+     ],
+     [
+      "3. 阅读网页",
+      "提取能回答问题的部分",
+      "关键事实只存在于图片或 PDF 中、只能通过 JavaScript 渲染，或者不同页面上的说法不一致",
+      "把事实写成 HTML 文本，为数字标注日期，让结构化数据与正文一致"
+     ],
+     [
+      "4. 写入回答",
+      "根据提取的事实撰写回答，并附上名称或来源",
+      "其他网站更符合条件；你在其他平台上的商家信息与网站不一致",
+      "统一各平台上的商家信息（地图、目录网站），并写出可比较的事实（总价、不提供的服务）"
+     ]
+    ]
+   },
+   "after": [
+    "第 1 和第 4 阶段从外部看不到。你能着手改进的是第 2 和第 3 阶段（网页能否被读取），以及能回答问题的事实是否存在。"
+   ]
+  },
+  {
+   "heading": "官方文档说了什么，没说什么",
+   "paragraphs": [
+    "排名靠前的文章常常断言“AI 会这样挑选网页”，但各公司公开的信息其实有限。本文只把各公司官方文档确认过的内容当作事实。"
+   ],
+   "table": {
+    "head": [
+     "主题",
+     "是否有文档说明",
+     "内容"
+    ],
+    "rows": [
+     [
+      "Google AI 功能的条件",
+      "有",
+      "已编入索引且符合以摘要形式展示的条件。没有额外要求，也不需要特殊优化（[Google](https://developers.google.com/search/docs/appearance/ai-features)）"
+     ],
+     [
+      "AI 专用文件或标记",
+      "有（Google）",
+      "Google 搜索不使用 llms.txt，它既没有帮助也没有坏处（[Google：针对生成式 AI 功能进行优化](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)）。也不需要为 AI 添加特殊的 schema.org"
+     ],
+     [
+      "结构化数据与页面正文",
+      "有（Google）",
+      "结构化数据必须与页面上可见的文字一致"
+     ],
+     [
+      "ChatGPT 搜索的爬虫",
+      "有",
+      "屏蔽 OAI-SearchBot 就不会出现在 ChatGPT 搜索回答中；它与训练用爬虫 GPTBot 分开设置（[OpenAI](https://developers.openai.com/api/docs/bots)）"
+     ],
+     [
+      "Perplexity 的搜索爬虫",
+      "有",
+      "PerplexityBot 用于在搜索结果中展示和链接网站（[Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)）"
+     ],
+     [
+      "识别来自 AI 的访问",
+      "部分有",
+      "ChatGPT 会在链接中添加 utm_source=chatgpt.com（[OpenAI](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq)）。来自 Google AI 功能的点击在 Search Console 中计为普通的“网页”"
+     ],
+     [
+      "来源的选择标准、数量和顺序",
+      "没有",
+      "各家都未公开"
+     ],
+     [
+      "ChatGPT 或 Perplexity 是否使用 llms.txt 或结构化数据",
+      "未找到",
+      "未找到表明它们使用的官方说明"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "热门文章中的常见说法及其证据强度",
+   "paragraphs": [
+    "AEO 文章里充斥着各种数字。它们未必是错的，但在采信之前，请先核实来源、方法，以及究竟是什么和什么之间的相关性。"
+   ],
+   "table": {
+    "head": [
+     "常见说法",
+     "证据",
+     "本文的处理方式"
+    ],
+    "rows": [
+     [
+      "“ChatGPT 引用的 URL 有 88% 来自其搜索索引”“44% 的引用来自网页的前 30% 部分”",
+      "数字出现在 [Ahrefs](https://ahrefs.com/aeo/what-is-aeo) 的文章中，但没有链接到原始研究",
+      "不采用。不过仍建议把答案放在前面，因为这对读者有帮助"
+     ],
+     [
+      "“优化可使在生成式 AI 中的可见度最多提升 40%”",
+      "[GEO 论文](https://arxiv.org/abs/2311.09735)（KDD '24），基于研究用基准测试得出",
+      "不将其视为真实企业网站能获得的效果"
+     ],
+     [
+      "“FAQ 结构化数据能增加引用”",
+      "在 [SE Ranking](https://visible.seranking.com/blog/answer-engine-optimization/) 的自有数据中，带有 FAQPage 的网页平均获得的 ChatGPT 引用反而更少（3.6 对 4.2）。两者都只是相关性",
+      "添加结构化数据是为了准确表达事实，而不是为了争取引用"
+     ],
+     [
+      "“有了 llms.txt 就能出现在 AI 中”",
+      "Google 表示不使用它。SE Ranking 未发现是否有 llms.txt 与引用之间存在相关性",
+      "作为面向非 Google AI 的概要可以使用，但效果尚未得到证实"
+     ],
+     [
+      "“AI 的回答每次都不一样”",
+      "在 [Fyve](https://fyve.co.jp/web/blog/aio-optimization-guide) 的自有记录中，两天后再问同一个问题，被引用的来源有 30–70% 发生了变化（单一网站的记录）",
+      "不要凭一次回答下结论，要看多次运行的比例"
+     ],
+     [
+      "“改好网站，AI 就会提到你”",
+      "Nurevo 对 62 家本地商家的研究发现，网站得分与是否出现在 Perplexity 中几乎没有相关性（等级相关系数 0.03）",
+      "网站优化是被读取和被正确回答的前提，而不是出现的保证"
+     ]
+    ]
+   },
+   "after": [
+    "Nurevo 研究的方法和局限请参阅[网站得分与 AI 回答：研究报告](/guide/aeo-signals-ai-answers-study)。"
+   ]
+  },
+  {
+   "heading": "AEO 要做的七件事（按顺序，面向小企业）",
+   "paragraphs": [
+    "在花钱之前，请先按顺序完成以下事项，这样能看清自己卡在哪里。第 1 到第 4 步免费，且适用于所有 AI 工具。"
+   ],
+   "table": {
+    "head": [
+     "步骤",
+     "要做什么",
+     "原因",
+     "如何检查"
+    ],
+    "rows": [
+     [
+      "1",
+      "写下客户可能向 AI 提出的十个不含你企业名称的问题（例如“[城镇] 儿童牙科 周六”）",
+      "问题不确定，就无法决定写什么、衡量什么",
+      "能否说出网站上回答每个问题的是哪个页面？"
+     ],
+     [
+      "2",
+      "确认没有屏蔽 AI 搜索爬虫",
+      "如果屏蔽了，就无法出现在该公司的搜索回答中",
+      "robots.txt 中没有针对 OAI-SearchBot、PerplexityBot、Bingbot 或 Googlebot 的 Disallow，WAF 也没有拦截（[robots.txt 指南](/guide/robots-txt-ai-crawlers)）"
+     ],
+     [
+      "3",
+      "把能回答问题的事实写成页面正文：总价、服务区域、营业时间、资质、不提供的服务",
+      "AI 从正文中提取事实。只存在于图片或 PDF 中的事实很难被读取",
+      "文字能否被选中复制？数字是否标注了日期，例如“截至 2026 年 12 月”？"
+     ],
+     [
+      "4",
+      "让结构化数据与正文一致（地址、电话、营业时间、服务）",
+      "与页面不一致的结构化数据用处不大，而且 Google 要求两者一致",
+      "用富媒体搜索结果测试或 schema 验证工具检查错误和不一致的值"
+     ],
+     [
+      "5",
+      "统一站外商家信息（Google Business Profile、Bing Places、行业目录网站）",
+      "AI 也会读取这些信息。如果不一致，过时的信息可能会出现在回答中",
+      "各处的名称、地址、电话和营业时间保持一致（[修正商家信息](/guide/fix-business-listings-ai-search)）"
+     ],
+     [
+      "6",
+      "可选：发布包含概要和主要页面的 llms.txt",
+      "Google 搜索不使用它；其他 AI 工具是否使用未公开",
+      "/llms.txt 能正常打开，且其中的每个 URL 都存在（[llms.txt 指南](/guide/llms-txt)）"
+     ],
+     [
+      "7",
+      "每月在相同条件下向 AI 工具提出相同的问题并记录结果",
+      "回答会变化，只运行一次说明不了什么",
+      "将提及、是否引用你的 URL、以及取而代之出现的是谁分列记录"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "按行业：需要写在页面上的事实",
+   "paragraphs": [
+    "每种行业收到的问题都带有可预见的条件。如果你的页面缺少满足这些条件的事实，回答就会用其他商家的信息来组织。"
+   ],
+   "table": {
+    "head": [
+     "行业",
+     "常见条件",
+     "要写进正文的事实"
+    ],
+    "rows": [
+     [
+      "牙科或诊所",
+      "周六或夜间营业、儿童、预约、费用",
+      "按星期列出的营业时间、提供的治疗项目、预约方式、标注日期的自费价格区间（[牙科指南](/guide/dental-clinic-ai-search)）"
+     ],
+     [
+      "美发或美容沙龙",
+      "项目价格、停车、预约",
+      "各项目价格（含税、标注日期）、所需时间、预约方式、交通指引"
+     ],
+     [
+      "餐厅",
+      "包间、儿童、预订、休息日",
+      "座位类型和数量、固定及不定期休息日、预订方式、过敏应对的范围"
+     ],
+     [
+      "律师或会计事务所",
+      "咨询费、业务领域、地区",
+      "首次咨询的费用和时长、受理与不受理的领域、服务地区、执照和登记号码"
+     ],
+     [
+      "网店或 B2B",
+      "价格、配送、退货、案例、与竞争对手的区别",
+      "价格和配送条件、退货条款、规格、价格页面、标注日期的案例数据"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "在 WordPress 上",
+   "paragraphs": [
+    "在 WordPress 网站上，无需更换主题或 SEO 插件，就可以按以下顺序打好 AEO 基础。"
+   ],
+   "list": [
+    "安装 [Nurevo AEO（免费）](https://wordpress.org/plugins/nurevo-webmcp/)，并选择网站类型（本地商家、网店、B2B/SaaS）。控制面板会显示 0 到 100 的 AEO 分数和待修复事项列表。",
+    "在 AI 爬虫设置中，允许 AI 搜索爬虫（OAI-SearchBot、ChatGPT-User、PerplexityBot、Perplexity-User、Claude-SearchBot、Claude-User）。训练用爬虫（GPTBot、ClaudeBot、Google-Extended 等）默认交由你的 robots.txt 决定，你可以单独允许或屏蔽它们。屏蔽它们不会影响 AI 搜索，也不会影响你的 AEO 分数。",
+    "输入企业信息（地址、电话、营业时间、服务）。如果你使用 Yoast SEO、Rank Math、All in One SEO 或 Slim SEO，只会把缺少的信息添加到该插件的结构化数据中，不会重复输出。从 0.9.1 版起还支持 SEO SIMPLE PACK 和 VK All in One Expansion Unit，同样不会重复输出结构化数据。",
+    "把相同的事实写进页面正文，因为结构化数据必须与正文一致。FAQ 只会在你放置了 Nurevo FAQ 区块的页面上以 FAQPage 形式发布（[FAQ 页面指南](/guide/faq-page-ai-search)）。",
+    "发布 llms.txt（通过 /llms.txt 提供，根据你的 WordPress 内容生成）。",
+    "用免费检测和 AI 检测进行确认。网站连接后，每月会根据你的行业和地区生成三个问题向 Perplexity 提问，并显示你是否被提及、网站是否被引用，以及取而代之出现的是谁。"
+   ],
+   "after": [
+    "针对特定主题和配置的注意事项，请参阅[WordPress 的 AEO](/guide/aeo-wordpress)。"
+   ]
+  },
+  {
+   "heading": "不用付费工具如何衡量 AEO",
+   "paragraphs": [
+    "AEO 的结果不像排名那样是一个单一数字，需要从不同的地方分别记录。"
+   ],
+   "table": {
+    "head": [
+     "衡量什么",
+     "在哪里看",
+     "能看出什么，看不出什么"
+    ],
+    "rows": [
+     [
+      "在 Google AI 功能中的展示次数",
+      "Search Console 的生成式 AI 效果报告（自 2026 年 8 月 31 日起面向所有网站；[帮助](https://support.google.com/webmasters/answer/16984139?hl=en)）",
+      "显示展示次数。该报告不包含点击次数"
+     ],
+     [
+      "在 Copilot 和 Bing AI 摘要中的引用",
+      "Bing Webmaster Tools 中的 AI Performance（[Bing](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview)）",
+      "显示引用次数和被引用的页面"
+     ],
+     [
+      "来自 ChatGPT 的访问",
+      "GA4 等工具中带有 utm_source=chatgpt.com 的访问",
+      "显示访问量和着陆页，但看不出被展示的频率"
+     ],
+     [
+      "是否被提及或引用",
+      "固定一组不含品牌名的问题，记录日期、工具、登录状态和结果",
+      "可以看出各工具的趋势。回答会变化，所以每个问题要问多次，看比例"
+     ],
+     [
+      "AI 是否弄错了你的事实",
+      "含品牌名的问题（“[诊所] 周六的营业时间是几点？”）",
+      "用来发现错误，然后修正网站和商家信息中过时的事实"
+     ]
+    ]
+   },
+   "after": [
+    "在 Pew 的研究中，当 Google 搜索显示 AI 摘要时，用户在 8% 的访问中点击了普通搜索结果链接，而未显示摘要时为 15%；点击摘要内链接的比例为 1%（[Pew Research Center](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/)；900 名美国成年人，2025 年 3 月）。只衡量点击会漏掉你出现在回答中的情况，所以要把展示和提及分开记录。完整方法请参阅[如何衡量 AI 可见度](/guide/measure-ai-visibility)。",
+    "Nurevo Pro（每月 99 美元起，测试版）会反复提出一组固定的问题，并显示你的出现率、与竞争对手的比较以及历史记录。目前衡量的是 Perplexity；ChatGPT 将在配置完成后跟进。"
+   ]
+  },
+  {
+   "heading": "不该做的事",
+   "list": [
+    "相信或做出“保证出现在 AI 中”“保证排名”之类的承诺。来源的选择标准并未公开，回答也会变化（[如何选择服务商](/guide/choose-ai-search-optimization-provider)）。",
+    "在结构化数据中放入页面正文里没有的事实，或在隐藏文字中堆砌问题关键词。",
+    "批量制作只替换地名或行业名、内容几乎相同的页面。",
+    "发布自己写的评价，或无法证实的“第一”之类的说法。",
+    "只制作“给 AI 看”的文件或单独页面，而真正的页面正文却原封不动。"
+   ]
+  },
+  {
+   "heading": "AEO 检查清单",
+   "list": [
+    "已写下十个不含品牌名的问题，且每个问题都有对应的回答页面",
+    "robots.txt 和 WAF 没有屏蔽 AI 搜索爬虫和搜索引擎爬虫",
+    "价格、服务区域、营业时间、条件和不提供的服务已写成页面正文",
+    "数字和价格标注了日期",
+    "结构化数据中的地址、电话和营业时间与正文一致，且没有错误",
+    "站外商家信息与网站一致",
+    "如果发布了 llms.txt，其中的每个 URL 都存在",
+    "已设置 Search Console 和 Bing Webmaster Tools",
+    "每月在相同条件下提出相同的问题，并分开记录提及和引用"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "AEO 和 SEO 需要分开做吗？",
+   "a": "基础是相同的：被抓取、被编入索引、正文中有答案。AEO 在此基础上增加了：写出能回答带条件问题的事实、统一站外商家信息，以及衡量在 AI 回答中的提及和引用。术语方面请参阅[AEO、GEO 与 SEO 的区别](/guide/aeo-vs-seo-vs-geo)。"
+  },
+  {
+   "q": "AEO 与 GEO 或 LLMO 有什么不同？",
+   "a": "它们说的都是在 AI 回答中被选中，只是不同的人和公司使用了不同的名称。实际要做的工作几乎相同。"
+  },
+  {
+   "q": "AEO 多久能见效？",
+   "a": "没有固定的时间。有些环节有公开的延迟时间（OpenAI 表示 OAI-SearchBot 设置的更改大约需要 24 小时生效），但是否以及何时出现在回答中，取决于各公司的系统。请用每月的记录来追踪变化。"
+  },
+  {
+   "q": "小店或小事务所需要做 AEO 吗？",
+   "a": "如果你的客户会问 AI“附近的 [服务]”或“能做 [某事] 的地方”，那就很重要。你可以从四个免费步骤开始：列出问题、检查爬虫访问、把事实写进正文、让结构化数据保持一致。"
+  },
+  {
+   "q": "有了结构化数据就能出现在 AI 回答中吗？",
+   "a": "不一定。结构化数据用于向机器准确传达你的事实，但它并不是公开的被引用条件。它必须与页面正文一致。"
+  },
+  {
+   "q": "我需要 AEO 工具吗？",
+   "a": "刚开始不需要。Search Console、Bing Webmaster Tools、你的分析工具和手动记录就能覆盖基本需求。当问题和运行次数多到无法手动记录时，再考虑使用工具（[AEO 工具对比](/guide/aeo-tools-comparison)）。"
+  },
+  {
+   "q": "如果 AI 弄错了我的企业信息怎么办？",
+   "a": "首先在你的网站和其他平台的商家信息中查找过时或相互矛盾的信息，并加以修正。没有办法直接修改 AI 的回答。如何修正目录网站和比较网站上的信息，请参阅[修正商家信息](/guide/fix-business-listings-ai-search)。"
+  }
+ ],
+ "relatedHeading": "相关指南",
+ "cta": {
+  "heading": "检查 AI 能否读懂你的网站",
+  "body": "免费检测无需注册。输入网址即可查看 AI 爬虫访问、结构化数据和 llms.txt 的状态。在 WordPress 上，免费插件可以一站式允许 AI 搜索爬虫访问，并将你的企业信息发布为结构化数据。",
+  "label": "运行免费 AI 就绪度检测",
+  "href": "/check",
+  "secondary": {
+   "label": "试用免费的 WordPress 插件",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "ChatGPT 是 OpenAI 的商标。Google 和 Gemini 是 Google LLC 的商标，Bing 和 Copilot 是 Microsoft Corporation 的商标，Perplexity 是 Perplexity AI 的商标，Claude 是 Anthropic 的商标，Ahrefs 是 Ahrefs Pte. Ltd. 的商标，Semrush 是 Semrush Inc. 的商标，SE Ranking 是 SE Ranking 的商标，Similarweb 是 Similarweb Ltd. 的商标。Yoast SEO、Rank Math、All in One SEO、Slim SEO、SEO SIMPLE PACK、VK All in One Expansion Unit 和 WordPress 是其各自所有者的商标或注册商标。Nurevo 与上述公司均无关联，也未获得其认可。"
 }
