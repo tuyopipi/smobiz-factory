@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-14 20時 | ai-mentions-vs-citations | AIに名前は出るのに自社サイトがリンクされない理由：言及と引用の違いと、結果別の直し方（全業種・計測寄り。measure-ai-visibility〔測り方全般・率の出し方〕・appear-in-chatgpt / perplexity-citations / gemini-claude-citations / google-ai-overviews-citations〔AIごとの仕組み〕・ai-visibility-drop-causes〔時系列の低下〕とは分け、「名前」と「リンク」のずれの診断に絞る）：4つの結果（名前だけ・リンクだけ・両方・どちらもなし）の表、AIごとに出典リンクが付く条件の表5行（ChatGPT・Perplexity・Gemini アプリ・AIによる概要/AIモード・Claude。Copilot は公式の説明を確かめられず載せない）、調査の表5行〔Semrush 2026-06 3,981件：引用だけ61.7%・言及だけ25.1%・両方13.2%、ChatGPT 引用87%/名前20.7%、Gemini 名前83.7%/引用21.4%／Writesonic（SEL）約1,600万件・引用の約40%で名前なし・Perplexity 52%〜Gemini 25%／BuzzStream 23.1%・69.9%／BrightEdge 3.2倍（2025-08）／Ahrefs 相関 0.65・0.3・0.15〕、名前だけ5つ・リンクだけ（ゴーストサイテーション）4つの原因と直し方（効果は未確認と明記）、記録表6列、Nurevo〔AEOスコア v2：名前だけ0.75・引用1.0、無料のAIチェック、Pro は Perplexity〕、WordPress 6手順、チェックリスト10、FAQ 7問。上位記事15本を読んだ〔Semrush（2026-12-03）・HubSpot（11-03更新）・Yoast（05-28）・Search Engine Land・BrightEdge（2025-08-14）・Similarweb（10-04更新）・BuzzStream（09-30更新）・Adobe（動画）／Ahrefs ja 3本・giftx（11-20）・Web担（09-01）・issoh（12-02更新）〕。ja/en のみ | 計測・全業種 | content/daily-20261214-20 |
+メモ：2026-12-14 20時の回は、OpenAI のヘルプ 9237897・OpenAI のクローラーの説明・Google の AI 機能のページが取得の許可待ちで読めず、appear-in-chatgpt（2026-12-07）・google-ai-overviews-citations（11-18）・gemini-claude-citations（11-19）で確かめた内容を確認日つきで使った。OpenAI の ChatGPT search の紹介（2025-02-05更新）は保存された写しで読んだ。名前が落ちる原因、Copilot の出典の扱い、対策で名前が出るようになるという主張は書いていない。今日は8時が書き直し、11時・17時が業種別、14時が制作会社向け、20時が全業種。12-09以降の記事PRは plugin-check（readme の Tested up to: 7.1 < 7.2）で失敗したまま未マージ（このPRは main から分岐、未マージの #232〜#265 の content-plan の行は含まない）。
+翻訳の残り（8時台で補完）：前回の一覧に ai-mentions-vs-citations を追加（ja/en のみ）。
+次の候補：
+1. 就労継続支援（A型・B型）・就労移行支援のAI検索対策（利用者向けと、仕事を発注する企業向けを分ける）【業種別】
+2. 制作会社向け：お客様のサイトのWordPressユーザーと投稿者の整理（著者情報・権限・退職者のアカウント）【制作会社向け】
+3. 成年後見・任意後見の相談を受ける事務所のAI検索対策（相談窓口の案内に絞る）【業種別】
+4. 会社名・店名の表記ゆれをそろえる手順：正式名・通称・英語表記と構造化データの name / alternateName【全業種】
+5. 次の月曜（12-21）の書き直し候補：llms-txt（llms.txtの書き方。research-llms-txt-adoption-2026 の数字と役割を分ける）
