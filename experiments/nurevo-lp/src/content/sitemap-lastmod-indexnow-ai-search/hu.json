@@ -1,0 +1,318 @@
+{
+  "title": "Frissítések gyorsabban az AI-keresésben: lastmod, IndexNow | Nurevo",
+  "description": "Átírta az árakat, de az AI még a régieket mondja. Hogyan jelez frissítést a lastmod, az IndexNow és a Search Console, a ChatGPT korlátai és a WordPress-lépések.",
+  "h1": "Hogyan jutnak el gyorsabban a webhely frissítései az AI-keresésbe: sitemap lastmod, IndexNow és WordPress-lépések",
+  "lead": "Három fő módja van annak, hogy jelezze a keresőknek egy oldal megváltozását: pontos lastmod közzététele a sitemapben, a módosított URL-ek elküldése IndexNow-val (a Bingnek és a többi résztvevő keresőnek; a Google nem vesz részt benne), valamint újrafeltérképezés kérése a Google-tól a Search Console URL-vizsgálatával. Az általunk átnézett hivatalos dokumentumokban sem a ChatGPT, sem a Perplexity nem kínál módot arra, hogy azt mondjuk: „ez az oldal megváltozott, olvasd el újra”. Minden AI esetében ugyanaz az alap: javítsa ki a tényeket az oldal szövegében, és csak akkor módosítsa a dátumot, ha a tartalom valóban megváltozott.",
+  "intro": [
+    "Készült 2026. december 8-án (JST). A Bing, a Google és az IndexNow működését aznap ellenőriztük a hivatalos blogjaik és dokumentációjuk alapján. A WordPress sitemap működését a WordPress core forráskódjában (fejlesztői verzió) ellenőriztük.",
+    "Ez az útmutató a frissítések továbbítási csatornájáról szól. Arról, hogy mely cikkeket frissítse, lásd: [tartalomfrissítési szolgáltatás működtetése](/guide/agency-content-refresh-service); a Bing AI-hivatkozási jelentésének értelmezéséhez lásd: [Bing Webmaster Tools AI Performance](/guide/bing-webmaster-ai-performance).",
+    "Egyik módszer sem ígéri, hogy az AI válasza azonnal megváltozik. Minden cég maga dönti el, mikor térképez fel újra, és mikor jut el egy frissítés a válaszaiba, az AI-válaszok pedig napról napra változnak."
+  ],
+  "sections": [
+    {
+      "heading": "Hogyan halad egy frissítés: minden AI más értesítési lehetőséget kínál",
+      "paragraphs": [
+        "Az „AI-keresést” gyakran egyetlen dologként kezelik, de az oldalak olvasásának módja és az, hogy mit tehet egy frissítés jelzéséért, szolgáltatásonként eltér. Íme az átfogó kép."
+      ],
+      "table": {
+        "head": [
+          "Honnan jön a válasz",
+          "Mi olvassa az oldalait",
+          "Hogyan jelezhet frissítést a webhely",
+          "Hol ellenőrizheti, hogy megérkezett"
+        ],
+        "rows": [
+          [
+            "Google AI Overviews és AI Mode",
+            "Googlebot (a Google Keresés indexe)",
+            "Sitemap lastmod; Search Console URL-vizsgálat (Indexelés kérése). A sitemap ping megszűnt",
+            "Search Console (Webhelytérképek, URL-vizsgálat, generatív AI-jelentés)"
+          ],
+          [
+            "Microsoft Copilot és a Bing AI-összefoglalói",
+            "Bingbot (Bing-index)",
+            "Sitemap lastmod; IndexNow",
+            "Bing Webmaster Tools (a sitemap utolsó beolvasásának dátuma, AI Performance)"
+          ],
+          [
+            "Más IndexNow-keresők (Yandex, Naver, Seznam.cz, Yep, Amazon)",
+            "Saját feltérképező robotjaik",
+            "IndexNow (egyszer küldi el, minden résztvevő megkapja)",
+            "Az egyes keresők webmestereszközei"
+          ],
+          [
+            "ChatGPT-keresés",
+            "OAI-SearchBot és mások",
+            "Nyilvános értesítési módot nem találtunk. Az alapok: ne tiltsa le a robots.txt-ben, és tartsa olvashatóan az oldalt",
+            "Szervernaplók (OAI-SearchBot látogatásai), hivatkozó források az analitikában"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot és mások",
+            "Ugyanaz, mint fent",
+            "Szervernaplók (PerplexityBot látogatásai), hivatkozó források az analitikában"
+          ]
+        ],
+        "caption": "Forrás: Bing Webmaster Blog (2025-07-31), Google Search Central Blog (2023-06-26), indexnow.org, valamint az OpenAI és a Perplexity robotokról szóló oldalai."
+      },
+      "after": [
+        "Sok cikk állítja: „A ChatGPT a Bing indexét használja, ezért az IndexNow gyorsabban eljut a ChatGPT-hez.” Az általunk olvasott OpenAI-dokumentum ([OpenAI robotjai](https://developers.openai.com/api/docs/bots)) ezt nem mondja, ezért ez az útmutató nem feltételezi. A ChatGPT és a Perplexity esetében a webhely annyit tehet, hogy beengedi a robotjaikat ([Perplexity robotjai](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)), és gondoskodik róla, hogy érkezésükkor a helyes tények legyenek az oldalon. Annak ellenőrzéséhez, hogy nem tiltja-e le őket, lásd: [robots.txt és AI-robotok](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Mit mutatnak az adatok: frissebb oldalakat idéznek az AI-asszisztensek?",
+      "paragraphs": [
+        "2025-ben az Ahrefs nagyjából 17 millió, AI-asszisztensek által idézett URL-t elemzett, és azt közölte, hogy az idézett oldalak átlagosan 25,7%-kal újabbak voltak a Google organikus találatainál (1064, illetve 1432 nap az első észlelés óta) ([Ahrefs](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/)). A „közzététel” dátuma az, amikor az Ahrefs robotja először megtalálta az oldalt, nem a valódi közzétételi dátum. A tanulmány ráadásul az idézett oldalak korát hasonlítja össze; nem állítja, hogy egy oldal frissítése 25,7%-kal növeli a hivatkozásokat.",
+        "A Seer Interactive négy anonimizált márkát vizsgált 2026 márciusától júniusáig: a ChatGPT, a Gemini és a Perplexity által legalább háromszor idézett 7683 dátumozható oldal 75%-át egy éven belül frissítették. Keresőnként az egy éven belül frissítettek aránya a Gemininél 78%, a ChatGPT-nél 73%, a Perplexitynél 65% volt ([Seer Interactive](https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026)). A vizsgálat négy márkára terjed ki, és csak azokat az oldalakat számolja, amelyek dátuma kiolvasható volt.",
+        "Mindkettő korrelációt mutat — a nemrég frissített oldalakat gyakran idézik —, nem pedig azt, hogy az újabb dátum okozza a hivatkozást. Ha egy régi tartalmú oldalon csak a dátumot tolja el, attól nem fog jobban válaszolni a kérdésekre. Az számít, hogy tényváltozáskor kijavítsa a szöveget, és hogy a keresők könnyen észrevegyék ezt a frissítést."
+      ]
+    },
+    {
+      "heading": "A helyes lastmod: mit mond a Google és a Bing",
+      "paragraphs": [
+        "2023 júniusában a Google bejelentette a sitemap ping végpont megszüntetését, és elmagyarázta, hogyan használja a lastmodot: a már ismert URL-ek újrafeltérképezésének ütemezéséhez használt jelzésként, amelyben akkor bízik meg, ha az érték következetesen megfelel a valóságnak. A főszöveg, a strukturált adatok vagy a linkek módosítása jelentősnek számít; az oldalsáv vagy a lábléc szövegének apró változásai nem. A changefreq és a priority értékét a Google nem használja ([Google Search Central Blog](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)).",
+        "2025 júliusában a Bing közölte, hogy a lastmod az AI-alapú keresésben is „kulcsfontosságú jelzés marad”, és ISO 8601 formátumot kért dátummal és időponttal, arra az időpontra állítva, amikor az oldal tartalma ténylegesen megváltozott — nem a sitemap generálásának idejére. Ugyanez a bejegyzés fájlonként 50 000 URL-t, a robots.txt-n vagy a Bing Webmaster Toolson keresztüli beküldést, a beküldéskor azonnali letöltést, majd jellemzően legalább naponta egyszeri újraolvasást említ, és kimondja, hogy a changefreq és a priority figyelmen kívül marad ([Bing Webmaster Blog 2025](https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search)).",
+        "A Bing 2023-as bejegyzése szerint a vizsgált sitemapek 84%-a adott meg lastmodot, de ezeknek csak 79%-a volt helyes, 18%-a pedig hibás. A leggyakoribb hiba az volt, hogy minden URL ugyanazt a dátumot kapta. A mindig „most” értékű lastmodot gyanúsnak tekinthetik, és figyelmen kívül hagyhatják ([Bing Webmaster Blog 2023](https://blogs.bing.com/webmaster/february-2023/The-Importance-of-Setting-the-lastmod-Tag-in-Your-Sitemap))."
+      ],
+      "table": {
+        "head": [
+          "Állapot",
+          "Példa",
+          "Értékelés"
+        ],
+        "rows": [
+          [
+            "Minden URL a tartalma módosításának idejét viseli",
+            "Csak az árlista oldala mutat 2026-12-08T10:15:00+09:00 értéket; a többi megtartja a korábbi időpontot",
+            "Jó"
+          ],
+          [
+            "Minden URL-nek ugyanaz az időpontja",
+            "Minden sitemap-generálás a mai dátumot írja minden oldalra",
+            "Rossz. Elveszítheti a hitelességét"
+          ],
+          [
+            "A lábléc évszámának vagy egy widgetnek a módosítása minden oldalt frissítettnek jelöl",
+            "Egy sablonbeállítás módosítása minden oldal módosítási idejét eltolja",
+            "Rossz. Nem jelentős változás"
+          ],
+          [
+            "Jövőbeli időpont",
+            "Rosszul beállított időzített bejegyzés",
+            "Rossz"
+          ],
+          [
+            "Nincs lastmod",
+            "Kategória- és címke-sitemapek (WordPress core)",
+            "Önmagában nem gond. Ellenőrizze, hogy a fontos oldalain megvan"
+          ],
+          [
+            "Gondosan beállított changefreq és priority",
+            "daily, 0.8 stb.",
+            "Sem a Google, sem a Bing nem használja. Spórolja meg a munkát"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Hogyan adja meg a lastmodot a WordPress core sitemapje",
+      "paragraphs": [
+        "A WordPress core a /wp-sitemap.xml címen szolgál ki sitemapet. A fejlesztői forráskódban minden bejegyzés és oldal URL-je lastmodként az utolsó módosítás idejét (post_modified_gmt) kapja. Ha a kezdőlap a legújabb bejegyzéseket mutatja, a lastmodja ezek közül a legfrissebb módosítási idő. A kategória-, címke- és szerzői sitemapekben nincs lastmod ([WordPress-forrás: bejegyzés-sitemap](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/providers/class-wp-sitemaps-posts.php)).",
+        "Minden sitemap alapértelmezésben 2000 URL-t tartalmaz, és e fölött automatikusan feldarabolódik ([WordPress-forrás](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps.php)). Ha a Beállítások > Olvasás alatt be van jelölve „A keresőmotorok ne indexeljék ezt a honlapot”, a core sitemap nem érhető el (404-et ad vissza). Ha a webhely nyilvános, a WordPress által visszaadott virtuális robots.txt-be bekerül egy Sitemap sor ([WordPress-forrás: sitemaps](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/class-wp-sitemaps.php)).",
+        "Ha egy SEO-bővítmény saját sitemapet szolgál ki, általában azt kapják meg a keresők, ezért előbb ellenőrizze, melyik URL-t (például /sitemap.xml vagy /sitemap_index.xml) küldte be valójában, és csak utána végezze el az alábbi ellenőrzéseket.",
+        "Egy dologra figyeljen: a WordPress minden mentéskor frissíti a módosítási időt. Javítson ki egyetlen elírást, mentsen, és a lastmod, valamint a strukturált adatok dateModified értéke is erre a pillanatra ugrik. A WordPress nem tudja megkülönböztetni a jelentős változást a jelentéktelentől, ezért ezt a munkamódszerrel kezelje: az apró javításokat egyetlen mentésbe gyűjtse, és ne mentse újra az összes oldalt, ha a szöveg nem változott (tömeges újramentés és hasonlók). Már ez a két szokás megelőzi az „ugyanaz az időpont minden URL-en” mintát."
+      ]
+    },
+    {
+      "heading": "Hogyan működik az IndexNow, és hogyan használja",
+      "paragraphs": [
+        "Az IndexNow segítségével közvetlenül közölheti a keresőkkel, mely URL-eket adta hozzá, frissítette vagy törölte. A résztvevő keresők megosztják a kapott URL-eket a többi résztvevővel, így elég egyetlen végpontra küldeni. Az indexnow.org-on felsorolt végpontok: api.indexnow.org, Amazon, Bing, Naver, Seznam.cz, Yandex és Yep. A Google nincs a listán ([IndexNow FAQ](https://www.indexnow.org/faq))."
+      ],
+      "table": {
+        "head": [
+          "Elem",
+          "Részletek"
+        ],
+        "rows": [
+          [
+            "Kulcs",
+            "8–128 karakter (betűk, számjegyek, kötőjelek). Helyezzen el a webhely gyökerében egy, a kulcsról elnevezett, a kulcsot tartalmazó UTF-8 .txt fájlt"
+          ],
+          [
+            "URL-ek kérésenként",
+            "Legfeljebb 10 000 egy POST-ban"
+          ],
+          [
+            "200",
+            "Sikeresen elküldve"
+          ],
+          [
+            "202",
+            "Fogadva; a kulcs ellenőrzése függőben (az első kérésnél előfordulhat)"
+          ],
+          [
+            "400",
+            "Érvénytelen formátum"
+          ],
+          [
+            "403",
+            "A kulcs érvénytelen (a fájl nem található, vagy a tartalma nem egyezik)"
+          ],
+          [
+            "422",
+            "Az URL-ek nem a hoszthoz tartoznak, vagy a kulcs nem felel meg a sémának"
+          ],
+          [
+            "429",
+            "Túl sok kérés (lehetséges spam)"
+          ]
+        ],
+        "caption": "Forrás: az indexnow.org dokumentációja."
+      },
+      "after": [
+        "Csak olyan URL-eket küldjön, amelyek tartalma megváltozott (a táblázat forrása: [IndexNow-dokumentáció](https://www.indexnow.org/documentation)); az IndexNow FAQ arra kér, hogy változatlan URL-eket ne küldjön be újra. A Yandex referenciája hozzáteszi, hogy törölt oldalak (404, 410) és átirányított URL-ek is beküldhetők, és hogy ugyanazt az URL-t ne küldje túl gyakran (szükség esetén hagyjon legalább 10 percet) ([Yandex IndexNow-referencia](https://yandex.com/support/webmaster/indexnow/reference.html)).",
+        "WordPressen a szokásos megoldás egy SEO-bővítmény vagy külön IndexNow-bővítmény, amely közzétételkor és frissítéskor automatikusan beküld. A funkciók a csomagtól is függhetnek: az AIOSEO termékoldala például az XML sitemapet ingyenesként, az IndexNow-t fizetős csomagban elérhető funkcióként sorolja fel ([AIOSEO](https://aioseo.com/ja/speed-up-indexing/)). Nézze meg a saját bővítménye beállításait és dokumentációját, és győződjön meg róla, hogy nem küld két bővítmény kétszer ugyanazt.",
+        "Tájékoztatásul: ez a webhely (nurevo.jp) is elküldi az oldallistáját az IndexNow-nak minden közzététel után."
+      ]
+    },
+    {
+      "heading": "Ha egy tény megváltozik: lépésről lépésre, egy árváltozás példáján",
+      "paragraphs": [
+        "Tegyük fel, hogy egy fodrászat decembertől megváltoztatja a hajvágás árát. Hogy az AI ne ismételje a régi árat, ebben a sorrendben haladjon."
+      ],
+      "list": [
+        "Javítsa a szöveget: frissítse az árlistát és minden mondatot, amely említi az árat. Írja le, mikortól érvényes, például: „2026. december 1-jétől: hajvágás ¥5,500 (adóval)”. Keressen rá a régi összegre a webhelyen, és győződjön meg róla, hogy nem maradt blogbejegyzésben vagy GYIK-ben.",
+        "Igazítsa a strukturált adatokat: ha az árakat vagy a nyitvatartást strukturált adatként is közzéteszi, ugyanazokat az értékeket használja. Ha a szöveg és a strukturált adatok eltérnek, egyikük sem egyértelműen megbízható.",
+        "Mutassa a frissítés dátumát: jelenítsen meg az oldalon egy „Utoljára frissítve” dátumot, és egyeztesse a strukturált adatok dateModified értékével ([Google: dátumok a szerzői sorban](https://developers.google.com/search/docs/appearance/publication-dates)).",
+        "Mentsen egyszer: a szerkesztéseket egyetlen mentésbe gyűjtse, hogy a módosítási idő a valódi változást tükrözze.",
+        "Ellenőrizze a sitemapet: nyissa meg, és győződjön meg róla, hogy az árlista oldalának lastmodja a mai napot mutatja, a többi oldalé pedig nem mozdult el.",
+        "Ellenőrizze az IndexNow-t: ha a bővítmény naplózza a beküldéseket, nézze meg, hogy az árlista oldala elment-e. Ha nem naplóz, ellenőrizze, hogy az IndexNow be van-e kapcsolva a bővítményben.",
+        "Kérje a Google-t: vizsgálja meg az árlista oldalát a Search Console URL-vizsgálatával, és kattintson az „Indexelés kérése” gombra.",
+        "Igazítsa a külső adatlapokat: ugyanazon a napon frissítse a Google Business Profile-t, a Bing Placest, a foglalási oldalakat és minden más helyet, ahol az árai vagy a nyitvatartása szerepel.",
+        "Jegyezze fel, és ellenőrizze újra: rögzítse a dátumot, az oldalt és a változást, majd egy–négy hét múlva tegye fel az AI-nak az árra vonatkozó kérdést, és jegyezze fel a választ. Ha még semmi sem változott, mielőtt aggódna, nézze meg a szervernaplóban, jártak-e már a robotok."
+      ]
+    },
+    {
+      "heading": "Annak ellenőrzése, hogy a frissítés megérkezett: képernyők, parancsok és naplók",
+      "table": {
+        "head": [
+          "Mit ellenőrizzen",
+          "Hogyan"
+        ],
+        "rows": [
+          [
+            "A lastmod helyes",
+            "Nyissa meg a sitemapet (például /wp-sitemap-posts-page-1.xml), és olvassa le a javított oldal <lastmod> értékét. Ha minden URL-nek ugyanaz az időpontja, vizsgálja felül a beállításokat"
+          ],
+          [
+            "Az IndexNow-kulcs a helyén van",
+            "Nyissa meg a https://your-site/your-key.txt címet, és ellenőrizze, hogy megjelenik a kulcs"
+          ],
+          [
+            "A Bing beolvasta a sitemapet",
+            "A Bing Webmaster Tools sitemap-képernyőjén nézze meg az állapotot, az utolsó beolvasás dátumát és a hibákat"
+          ],
+          [
+            "A Google beolvasta a sitemapet",
+            "A Search Console Webhelytérképek jelentésében nézze meg az utolsó beolvasás dátumát és az állapotot; az URL-vizsgálattal nézze meg, mikor térképezték fel a javított oldalt"
+          ],
+          [
+            "Jártak az AI-robotok",
+            "Keresse meg a szervernaplóban az OAI-SearchBot, PerplexityBot, Bingbot és Googlebot javított oldalra irányuló kéréseit"
+          ],
+          [
+            "Megváltozott az AI válasza",
+            "Tegye fel az állandó kérdéseit, és rögzítse a válaszokat dátummal. Lásd: [az AI-láthatóság mérése](/guide/measure-ai-visibility)"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Példa: robotlátogatások keresése a szervernaplóban",
+      "paragraphs": [
+        "SSH-hozzáférés esetén ez a parancs megkeresi a robotok kéréseit a javított oldalra (például /price/). A naplók helye és fájlneve szerverenként eltér."
+      ],
+      "code": "grep -E \"OAI-SearchBot|PerplexityBot|bingbot|Googlebot\" access.log | grep \"/price/\" | tail -20",
+      "after": [
+        "Bárki megadhatja egy robot nevét a User-Agentben, ezért a valódi látogatásokat az egyes cégek által közzétett IP-tartományok alapján erősítse meg. Naplóhozzáférés nélküli osztott tárhelyen inkább a Search Console és a Bing Webmaster Tools képernyőire hagyatkozzon."
+      ]
+    },
+    {
+      "heading": "Mit ne tegyen",
+      "list": [
+        "Csak a dátum eltolása a tartalom módosítása nélkül: ha a szöveg ugyanaz, az újabb dátumtól nem válaszol jobban a kérdésekre, a dátum pedig elveszítheti a hitelességét.",
+        "A sitemap generálási idejének beírása minden URL lastmodjába: a Google és a Bing is a tartalom tényleges módosításának idejét várja.",
+        "Az összes URL elküldése az IndexNow-nak minden futáskor: csak a módosítottakat küldje.",
+        "Csak a címben szereplő évszám frissítése minden januárban: ha a szövegben lévő számok és tények tavalyiak, az az olvasókat és az AI-t egyaránt félrevezeti.",
+        "Apró szerkesztések újra meg újra történő mentése: WordPressben minden mentés eltolja a módosítási időt.",
+        "Új információ hozzáadása úgy, hogy a régi árak vagy lezárult akciók is az oldalon maradnak: sem az emberek, sem az AI nem tudja eldönteni, mi az érvényes. Távolítsa el a régi információt, vagy dátumozza egyértelműen, például „2026 novemberéig érvényes árak”."
+      ]
+    },
+    {
+      "heading": "Mit csinál és mit nem a Nurevo AEO",
+      "paragraphs": [
+        "Ahol a Nurevo AEO (ingyenes WordPress-bővítmény) közzéteszi egy oldal strukturált adatait, a bejegyzések BlogPosting, az oldalak WebPage jelölést kapnak, dateModified értékként a WordPress utolsó módosítási idejével. A „Konzisztencia és frissesség” diagnosztikai tétel jelzi a strukturált adatok és az oldal szövege közötti eltéréseket, valamint a hiányzó látható frissítési dátumot vagy dateModified értéket.",
+        "Az /llms.txt legfeljebb 30 közzétett bejegyzést és oldalt sorol fel, a legutóbb módosítottakkal kezdve (az llms.txt-ből kizárt oldalak kimaradnak). Egy oldal mentése újraépíti a gyorsítótárazott llms.txt-t, így az éppen javított oldal azonnal a lista elejére kerül.",
+        "A Nurevo AEO nem készít sitemapet, és nem küld IndexNow-t. A sitemaphez a WordPress core-t vagy a SEO-bővítményét, az IndexNow-hoz a SEO-bővítményét vagy egy IndexNow-bővítményt használjon. A 0.9.1-es verzió óta a SEO SIMPLE PACK és a VK All in One Expansion Unit mellett is működik a strukturált adatok megkettőzése nélkül.",
+        "Kezdje az [ingyenes ellenőrzéssel](/check), hogy lássa, milyen állapotban van az, amit az AI olvas (strukturált adatok, llms.txt, AI-robotok hozzáférése). WordPressen [ingyen kipróbálhatja a Nurevo AEO-t a WordPress.org-ról](https://wordpress.org/plugins/nurevo-webmcp/)."
+      ]
+    },
+    {
+      "heading": "Ellenőrzőlista",
+      "list": [
+        "Ismeri a sitemap URL-jét, és a robots.txt-ben van Sitemap sor",
+        "A sitemap be van küldve a Search Console-ba és a Bing Webmaster Toolsba",
+        "A javított oldal lastmodja egyezik azzal, amikor ténylegesen módosította",
+        "Nem minden URL-nek ugyanaz a lastmodja",
+        "Ha IndexNow-t használ, a kulcsfájl megnyílik, és a beküldések nem duplikálódnak",
+        "Az IndexNow csak a módosított URL-eket küldi",
+        "A látható utolsó frissítési dátum egyezik a strukturált adatok dateModified értékével",
+        "A tények (árak, nyitvatartás, cím) egyeznek az oldal szövegében, a strukturált adatokban és a külső adatlapokon",
+        "Az AI-robotok nincsenek letiltva a robots.txt-ben vagy a CDN beállításaiban",
+        "Rögzítette a dátumot, az oldalt és a változást, és néhány hét múlvára beütemezte az AI-válaszok ellenőrzését"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Gyorsabban eljut a frissítésem a ChatGPT-be az IndexNow-val?",
+      "a": "Nem tudni. Az IndexNow résztvevői közé tartozik a Bing, a Yandex, a Naver, a Seznam.cz, a Yep és az Amazon, az OpenAI hivatalos dokumentumaiból viszont nem tudtuk megerősíteni, hogy a ChatGPT-keresés az IndexNow-t vagy a Bing indexét használja. A ChatGPT esetében az alap az, hogy ne tiltsa le az OAI-SearchBotot, és a helyes tények legyenek az oldalon."
+    },
+    {
+      "q": "Hogyan jelezzek frissítést a Google-nak?",
+      "a": "A Google nem vesz részt az IndexNow-ban. Tegyen közzé pontos lastmodot a sitemapben, és küldje be a sitemapet a Search Console-ban. Sürgős oldalaknál használja az URL-vizsgálatot és az „Indexelés kérése” funkciót. A sitemap ping végpontot 2023-ban megszüntették."
+    },
+    {
+      "q": "Elég a csak dátumot tartalmazó lastmod?",
+      "a": "A Bing 2023-as bejegyzése elfogadta a csak dátumot tartalmazó értékeket, a 2025-ös viszont dátumot és időpontot tartalmazó ISO 8601 formátumot ajánl. A WordPress core sitemapje már tartalmazza az időpontot."
+    },
+    {
+      "q": "Megváltoztatja egy elírás javítása a lastmodot?",
+      "a": "Igen. A WordPress minden mentéskor frissíti a módosítási időt. A Google a főszöveg változásait jelentősnek tekinti, mégis jobb az apró javításokat egyetlen mentésbe gyűjteni, mint sokszor menteni."
+    },
+    {
+      "q": "Mennyi idő alatt jelenik meg a frissítés az AI-válaszokban?",
+      "a": "Nincs rögzített idő. A Bing szerint a beküldött sitemapet azonnal letölti, és jellemzően legalább naponta egyszer újraolvassa, de hogy a frissítés mikor jut el az AI-válaszokba, az az egyes cégeken múlik. Jegyezze fel a javítás dátumát, és néhány héten át ellenőrizze."
+    },
+    {
+      "q": "Beállítsam a changefreq és a priority értékét?",
+      "a": "A Google és a Bing is azt mondja, hogy nem használja őket, így nem érdemes időt szánni rájuk. A helyes lastmod fontosabb."
+    },
+    {
+      "q": "Tud a Nurevo AEO IndexNow-t küldeni?",
+      "a": "Nem. A Nurevo AEO a strukturált adatokat (köztük a dateModified értéket), az llms.txt-t és az AI-robotok beállításait kezeli; a sitemapről és az IndexNow-ról a WordPress core, a SEO-bővítménye vagy egy külön bővítmény gondoskodik."
+    }
+  ],
+  "relatedHeading": "Kapcsolódó útmutatók",
+  "cta": {
+    "heading": "Először nézze meg, el tudja-e olvasni az AI a webhelyét",
+    "body": "Az ingyenes, regisztráció nélküli ellenőrzés megmutatja, milyen állapotban van az, amit az AI olvas: strukturált adatok, llms.txt és az AI-keresőrobotok hozzáférése. WordPressen a Nurevo AEO ingyen pótolja a hiányokat.",
+    "label": "AI-olvashatóság ingyenes ellenőrzése",
+    "href": "/check",
+    "secondary": {
+      "label": "Nurevo AEO letöltése a WordPress.org-ról",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "A Google, a Search Console, a Microsoft, a Bing, a Copilot, a Bing Webmaster Tools, a Bing Places, az IndexNow, a ChatGPT, az OpenAI, a Perplexity, a Yandex, a Naver, a Seznam.cz, a Yep, az Amazon, az Ahrefs, a Seer Interactive, az AIOSEO, a WordPress és termékeik nevei a megfelelő tulajdonosaik védjegyei. A Nurevo nem áll kapcsolatban velük."
+}

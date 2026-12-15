@@ -1,0 +1,318 @@
+{
+  "title": "Cập nhật web vào tìm kiếm AI nhanh hơn: lastmod, IndexNow | Nurevo",
+  "description": "Đã đổi giá nhưng AI vẫn nói giá cũ? Cách lastmod trong sitemap, IndexNow và Search Console báo hiệu cập nhật, giới hạn với ChatGPT và các bước trên WordPress.",
+  "h1": "Cách đưa cập nhật website vào tìm kiếm AI nhanh hơn: lastmod trong sitemap, IndexNow và các bước trên WordPress",
+  "lead": "Có ba cách chính để báo cho công cụ tìm kiếm rằng một trang đã thay đổi: công bố lastmod chính xác trong sitemap, gửi các URL đã thay đổi bằng IndexNow (dành cho Bing và các công cụ tham gia khác; Google không tham gia), và yêu cầu Google thu thập lại qua công cụ Kiểm tra URL trong Search Console. Trong các tài liệu chính thức mà chúng tôi đã đọc, cả ChatGPT lẫn Perplexity đều không công bố cách nào để báo \"trang này đã thay đổi, hãy đọc lại\". Với mọi AI, nền tảng đều như nhau: sửa thông tin trong nội dung trang, và chỉ đổi ngày khi nội dung thực sự thay đổi.",
+  "intro": [
+    "Viết ngày 8 tháng 12 năm 2026 (giờ Nhật Bản). Cách hoạt động của Bing, Google và IndexNow đã được kiểm tra trong ngày đó dựa trên blog và tài liệu chính thức của họ. Cách hoạt động của sitemap WordPress đã được kiểm tra trực tiếp trong mã nguồn lõi WordPress (bản phát triển).",
+    "Hướng dẫn này nói về kênh truyền tải cập nhật. Để chọn bài viết nào cần làm mới, xem [vận hành dịch vụ làm mới nội dung](/guide/agency-content-refresh-service); để đọc báo cáo trích dẫn AI của Bing, xem [AI Performance trong Bing Webmaster Tools](/guide/bing-webmaster-ai-performance).",
+    "Không cách nào trong số này hứa hẹn câu trả lời của AI sẽ thay đổi ngay. Mỗi công ty tự quyết định khi nào thu thập lại và khi nào cập nhật được đưa vào câu trả lời, và câu trả lời của AI thay đổi theo từng ngày."
+  ],
+  "sections": [
+    {
+      "heading": "Cập nhật đi đến đâu: mỗi AI có cách thông báo khác nhau",
+      "paragraphs": [
+        "\"Tìm kiếm AI\" thường được xem như một thứ duy nhất, nhưng cách các trang được đọc, và những gì bạn có thể làm để báo hiệu cập nhật, khác nhau theo từng dịch vụ. Dưới đây là bức tranh tổng thể."
+      ],
+      "table": {
+        "head": [
+          "Nguồn của câu trả lời",
+          "Thứ đọc trang của bạn",
+          "Cách website báo hiệu cập nhật",
+          "Nơi kiểm tra đã đến nơi chưa"
+        ],
+        "rows": [
+          [
+            "Google AI Overviews và Chế độ AI",
+            "Googlebot (chỉ mục Google Tìm kiếm)",
+            "lastmod trong sitemap; Kiểm tra URL trong Search Console (Yêu cầu lập chỉ mục). Ping sitemap đã bị ngừng",
+            "Search Console (Sơ đồ trang web, Kiểm tra URL, báo cáo AI tạo sinh)"
+          ],
+          [
+            "Microsoft Copilot và bản tóm tắt AI của Bing",
+            "Bingbot (chỉ mục Bing)",
+            "lastmod trong sitemap; IndexNow",
+            "Bing Webmaster Tools (ngày đọc sitemap gần nhất, AI Performance)"
+          ],
+          [
+            "Các công cụ IndexNow khác (Yandex, Naver, Seznam.cz, Yep, Amazon)",
+            "Trình thu thập riêng của từng bên",
+            "IndexNow (gửi một lần, chia sẻ với mọi bên tham gia)",
+            "Công cụ quản trị web của từng bên"
+          ],
+          [
+            "Tìm kiếm ChatGPT",
+            "OAI-SearchBot và các bot khác",
+            "Không tìm thấy cách thông báo công khai. Cơ bản: không chặn trong robots.txt và giữ trang đọc được",
+            "Nhật ký máy chủ (lượt truy cập của OAI-SearchBot), nguồn giới thiệu trong công cụ phân tích"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot và các bot khác",
+            "Như trên",
+            "Nhật ký máy chủ (lượt truy cập của PerplexityBot), nguồn giới thiệu trong công cụ phân tích"
+          ]
+        ],
+        "caption": "Dựa trên Bing Webmaster Blog (2025-07-31), Google Search Central Blog (2023-06-26), indexnow.org và các trang về trình thu thập của OpenAI và Perplexity."
+      },
+      "after": [
+        "Nhiều bài viết nói \"ChatGPT dùng chỉ mục của Bing, nên IndexNow giúp cập nhật đến ChatGPT nhanh hơn\". Tài liệu OpenAI mà chúng tôi đã đọc ([trình thu thập của OpenAI](https://developers.openai.com/api/docs/bots)) không nói như vậy, nên hướng dẫn này không giả định điều đó. Điều website của bạn có thể làm cho ChatGPT và Perplexity là cho phép trình thu thập của họ truy cập ([trình thu thập của Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)) và bảo đảm thông tin đúng đã có trên trang khi chúng đến. Để kiểm tra bạn không chặn chúng, xem [robots.txt và trình thu thập AI](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Dữ liệu nói gì: trợ lý AI có trích dẫn trang mới hơn không?",
+      "paragraphs": [
+        "Năm 2025, Ahrefs phân tích khoảng 17 triệu URL được trợ lý AI trích dẫn và cho biết các trang được trích dẫn trung bình mới hơn 25,7% so với kết quả tự nhiên của Google (1.064 so với 1.432 ngày kể từ lần đầu được phát hiện) ([Ahrefs](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/)). Ngày \"xuất bản\" ở đây là lúc trình thu thập của Ahrefs lần đầu tìm thấy trang, không phải ngày xuất bản thật. Nghiên cứu này so sánh độ tuổi của các trang được trích dẫn; nó không nói rằng cập nhật trang sẽ tăng trích dẫn thêm 25,7%.",
+        "Seer Interactive khảo sát bốn thương hiệu ẩn danh từ tháng 3 đến tháng 6 năm 2026: trong 7.683 trang xác định được ngày và được ChatGPT, Gemini và Perplexity trích dẫn từ ba lần trở lên, 75% đã được cập nhật trong vòng một năm. Theo từng công cụ, tỷ lệ cập nhật trong vòng một năm là 78% với Gemini, 73% với ChatGPT và 65% với Perplexity ([Seer Interactive](https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026)). Nghiên cứu chỉ gồm bốn thương hiệu và chỉ tính những trang đọc được ngày.",
+        "Cả hai đều cho thấy mối tương quan — các trang mới cập nhật thường được trích dẫn — chứ không phải ngày mới hơn gây ra trích dẫn. Chỉ đổi ngày trên một trang có nội dung cũ không giúp nó trả lời câu hỏi tốt hơn. Điều quan trọng là sửa nội dung khi thông tin thay đổi, và làm cho công cụ tìm kiếm dễ nhận ra cập nhật đó."
+      ]
+    },
+    {
+      "heading": "Thiết lập lastmod đúng cách: Google và Bing nói gì",
+      "paragraphs": [
+        "Tháng 6 năm 2023, Google thông báo ngừng điểm cuối ping sitemap và giải thích cách họ dùng lastmod: như một tín hiệu để lên lịch thu thập lại các URL đã biết, được tin cậy khi giá trị liên tục khớp với thực tế. Thay đổi ở nội dung chính, dữ liệu có cấu trúc hoặc liên kết được coi là đáng kể; thay đổi nhỏ ở chữ trong thanh bên hoặc chân trang thì không. Google không dùng changefreq hay priority ([Google Search Central Blog](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)).",
+        "Tháng 7 năm 2025, Bing cho biết lastmod \"vẫn là một tín hiệu then chốt\" cả với tìm kiếm dựa trên AI, và yêu cầu định dạng ISO 8601 có ngày và giờ, đặt theo thời điểm nội dung trang thực sự thay đổi — không phải thời điểm tạo sitemap. Cùng bài viết nêu giới hạn 50.000 URL mỗi tệp, cách gửi qua robots.txt hoặc Bing Webmaster Tools, việc tải ngay khi gửi rồi thường đọc lại ít nhất mỗi ngày một lần, và cho biết changefreq và priority bị bỏ qua ([Bing Webmaster Blog 2025](https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search)).",
+        "Bài viết năm 2023 của Bing cho biết 84% sitemap họ xem xét có đặt lastmod, nhưng chỉ 79% trong số đó đúng và 18% sai. Lỗi phổ biến nhất là cùng một ngày cho mọi URL. Một lastmod lúc nào cũng là \"bây giờ\" có thể bị xem là đáng ngờ và bị bỏ qua ([Bing Webmaster Blog 2023](https://blogs.bing.com/webmaster/february-2023/The-Importance-of-Setting-the-lastmod-Tag-in-Your-Sitemap))."
+      ],
+      "table": {
+        "head": [
+          "Tình trạng",
+          "Ví dụ",
+          "Đánh giá"
+        ],
+        "rows": [
+          [
+            "Mỗi URL mang thời điểm nội dung của nó thay đổi",
+            "Chỉ trang bảng giá hiển thị 2026-12-08T10:15:00+09:00; các trang khác giữ thời điểm cũ",
+            "Tốt"
+          ],
+          [
+            "Mọi URL có cùng một thời điểm",
+            "Mỗi lần tạo sitemap lại đóng ngày hôm nay lên tất cả các trang",
+            "Không tốt. Có thể không còn được tin cậy"
+          ],
+          [
+            "Đổi năm ở chân trang hoặc widget khiến mọi trang bị đánh dấu là đã cập nhật",
+            "Đổi một thiết lập giao diện làm thay đổi thời điểm sửa của mọi trang",
+            "Không tốt. Không phải thay đổi đáng kể"
+          ],
+          [
+            "Thời điểm trong tương lai",
+            "Bài đăng hẹn giờ bị cấu hình sai",
+            "Không tốt"
+          ],
+          [
+            "Không có lastmod",
+            "Sitemap chuyên mục và thẻ (lõi WordPress)",
+            "Bản thân không phải vấn đề. Hãy kiểm tra các trang quan trọng có lastmod"
+          ],
+          [
+            "Tinh chỉnh kỹ changefreq và priority",
+            "daily, 0.8, v.v.",
+            "Cả Google lẫn Bing đều không dùng. Không cần mất công"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Sitemap của lõi WordPress xuất lastmod như thế nào",
+      "paragraphs": [
+        "Lõi WordPress cung cấp sitemap tại /wp-sitemap.xml. Trong mã nguồn bản phát triển, mọi URL bài viết và trang đều mang thời điểm sửa cuối cùng (post_modified_gmt) làm lastmod. Khi trang chủ hiển thị các bài viết mới nhất, lastmod của nó là thời điểm sửa mới nhất trong số các bài đó. Sitemap chuyên mục, thẻ và tác giả không có lastmod ([mã nguồn WordPress: sitemap bài viết](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/providers/class-wp-sitemaps-posts.php)).",
+        "Mỗi sitemap mặc định chứa 2.000 URL và tự động tách khi vượt quá ([mã nguồn WordPress](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps.php)). Nếu mục Cài đặt > Đọc > \"Ngăn chặn các công cụ tìm kiếm đánh chỉ mục website này\" được đánh dấu, sitemap lõi sẽ không được cung cấp (trả về 404). Khi website ở chế độ công khai, một dòng Sitemap được thêm vào robots.txt ảo mà WordPress trả về ([mã nguồn WordPress: sitemaps](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/class-wp-sitemaps.php)).",
+        "Nếu một plugin SEO cung cấp sitemap riêng, thường đó mới là sitemap mà công cụ tìm kiếm nhận, vì vậy trước hết hãy xác nhận bạn thực sự đã gửi URL nào (ví dụ /sitemap.xml hoặc /sitemap_index.xml), rồi mới thực hiện các bước kiểm tra bên dưới.",
+        "Một điều cần lưu ý: WordPress cập nhật thời điểm sửa mỗi lần bạn lưu. Sửa một lỗi chính tả rồi lưu, cả lastmod lẫn dateModified trong dữ liệu có cấu trúc đều chuyển sang thời điểm đó. WordPress không phân biệt được thay đổi đáng kể với thay đổi nhỏ, nên hãy xử lý bằng cách làm việc: gom các chỉnh sửa nhỏ vào một lần lưu, và tránh lưu lại mọi trang khi nội dung không đổi (lưu lại hàng loạt và những việc tương tự). Chỉ hai thói quen này đã ngăn được kiểu lỗi \"mọi URL cùng một thời điểm\"."
+      ]
+    },
+    {
+      "heading": "IndexNow hoạt động thế nào và cách sử dụng",
+      "paragraphs": [
+        "IndexNow cho phép bạn báo trực tiếp cho công cụ tìm kiếm biết URL nào đã được thêm, cập nhật hoặc xóa. Các công cụ tham gia chia sẻ URL nhận được với các bên tham gia khác, nên chỉ cần gửi đến một điểm cuối là đủ. Các điểm cuối được liệt kê trên indexnow.org là api.indexnow.org, Amazon, Bing, Naver, Seznam.cz, Yandex và Yep. Google không có trong danh sách ([Câu hỏi thường gặp IndexNow](https://www.indexnow.org/faq))."
+      ],
+      "table": {
+        "head": [
+          "Mục",
+          "Chi tiết"
+        ],
+        "rows": [
+          [
+            "Khóa",
+            "Từ 8 đến 128 ký tự (chữ cái, chữ số, dấu gạch ngang). Đặt một tệp .txt UTF-8 mang tên khóa, chứa chính khóa đó, tại thư mục gốc của website"
+          ],
+          [
+            "Số URL mỗi yêu cầu",
+            "Tối đa 10.000 mỗi lần POST"
+          ],
+          [
+            "200",
+            "Gửi thành công"
+          ],
+          [
+            "202",
+            "Đã nhận; đang chờ xác thực khóa (có thể xảy ra ở yêu cầu đầu tiên)"
+          ],
+          [
+            "400",
+            "Định dạng không hợp lệ"
+          ],
+          [
+            "403",
+            "Khóa không hợp lệ (không tìm thấy tệp, hoặc nội dung không khớp)"
+          ],
+          [
+            "422",
+            "URL không thuộc về máy chủ, hoặc khóa không khớp với lược đồ"
+          ],
+          [
+            "429",
+            "Quá nhiều yêu cầu (có thể là spam)"
+          ]
+        ],
+        "caption": "Nguồn: tài liệu của indexnow.org."
+      },
+      "after": [
+        "Chỉ gửi những URL có nội dung thay đổi (nguồn bảng: [tài liệu IndexNow](https://www.indexnow.org/documentation)); phần Câu hỏi thường gặp của IndexNow yêu cầu không gửi lại các URL không đổi. Tài liệu tham khảo của Yandex bổ sung rằng có thể gửi các trang đã xóa (404, 410) và URL đã chuyển hướng, và không nên gửi cùng một URL quá thường xuyên (cách nhau ít nhất 10 phút nếu cần) ([tài liệu IndexNow của Yandex](https://yandex.com/support/webmaster/indexnow/reference.html)).",
+        "Trên WordPress, cách thiết lập thường gặp là dùng plugin SEO hoặc plugin IndexNow chuyên dụng để tự động gửi khi đăng và cập nhật. Tính năng có thể phụ thuộc vào gói: chẳng hạn trang sản phẩm của AIOSEO ghi sitemap XML là miễn phí và IndexNow là tính năng của gói trả phí ([AIOSEO](https://aioseo.com/ja/speed-up-indexing/)). Hãy kiểm tra cài đặt và tài liệu của plugin bạn dùng, và bảo đảm không có hai plugin cùng gửi trùng một lượt.",
+        "Để tham khảo, chính website này (nurevo.jp) cũng gửi danh sách trang của mình đến IndexNow sau mỗi lần đăng."
+      ]
+    },
+    {
+      "heading": "Khi thông tin thay đổi: từng bước, lấy ví dụ đổi giá",
+      "paragraphs": [
+        "Giả sử một tiệm làm tóc đổi giá cắt tóc từ tháng 12. Để AI không nhắc lại giá cũ, hãy làm theo thứ tự sau."
+      ],
+      "list": [
+        "Sửa nội dung: cập nhật bảng giá và mọi câu có nhắc đến giá. Ghi rõ thời điểm áp dụng, chẳng hạn \"Từ ngày 1 tháng 12 năm 2026: cắt tóc ¥5.500 (đã gồm thuế)\". Tìm con số cũ trên toàn website và bảo đảm nó không còn sót trong bài blog hay mục Câu hỏi thường gặp.",
+        "Đồng bộ dữ liệu có cấu trúc: nếu bạn công bố giá hoặc giờ mở cửa dưới dạng dữ liệu có cấu trúc, hãy dùng cùng giá trị. Khi nội dung và dữ liệu có cấu trúc không khớp, không bên nào được tin cậy rõ ràng.",
+        "Hiển thị ngày cập nhật: hiển thị ngày \"Cập nhật lần cuối\" trên trang và cho khớp với dateModified trong dữ liệu có cấu trúc ([Google: ngày tháng trong dòng tác giả](https://developers.google.com/search/docs/appearance/publication-dates)).",
+        "Lưu một lần: gom các chỉnh sửa vào một lần lưu để thời điểm sửa phản ánh đúng thay đổi thực tế.",
+        "Kiểm tra sitemap: mở sitemap và xác nhận lastmod của trang bảng giá là hôm nay, còn các trang khác không bị thay đổi.",
+        "Kiểm tra IndexNow: nếu plugin có lưu nhật ký gửi, xác nhận trang bảng giá đã được gửi. Nếu không có, xác nhận IndexNow đã được bật trong plugin.",
+        "Yêu cầu Google: kiểm tra trang bảng giá bằng Kiểm tra URL trong Search Console và nhấp \"Yêu cầu lập chỉ mục\".",
+        "Đồng bộ thông tin bên ngoài: ngay trong ngày, cập nhật Hồ sơ doanh nghiệp trên Google, Bing Places, các trang đặt lịch và mọi nơi khác có đăng giá hoặc giờ mở cửa của bạn.",
+        "Ghi lại và kiểm tra lại: ghi ngày, trang và thay đổi, rồi một đến bốn tuần sau hỏi AI về giá và ghi lại câu trả lời. Nếu chưa thay đổi, hãy xem nhật ký máy chủ để biết trình thu thập đã ghé chưa trước khi lo lắng."
+      ]
+    },
+    {
+      "heading": "Kiểm tra cập nhật đã đến nơi: màn hình, lệnh và nhật ký",
+      "table": {
+        "head": [
+          "Cần kiểm tra",
+          "Cách làm"
+        ],
+        "rows": [
+          [
+            "lastmod có đúng không",
+            "Mở sitemap (ví dụ /wp-sitemap-posts-page-1.xml) và xem <lastmod> của trang bạn đã sửa. Nếu mọi URL có cùng một thời điểm, hãy xem lại thiết lập"
+          ],
+          [
+            "Khóa IndexNow đã đặt đúng chỗ chưa",
+            "Mở https://your-site/your-key.txt và xác nhận khóa được hiển thị"
+          ],
+          [
+            "Bing đã đọc sitemap chưa",
+            "Trong màn hình sitemap của Bing Webmaster Tools, kiểm tra trạng thái, ngày đọc gần nhất và lỗi"
+          ],
+          [
+            "Google đã đọc sitemap chưa",
+            "Trong báo cáo Sơ đồ trang web của Search Console, kiểm tra ngày đọc gần nhất và trạng thái; dùng Kiểm tra URL để xem trang đã sửa được thu thập khi nào"
+          ],
+          [
+            "Trình thu thập AI đã ghé chưa",
+            "Tìm trong nhật ký máy chủ các yêu cầu của OAI-SearchBot, PerplexityBot, Bingbot và Googlebot đến trang đã sửa"
+          ],
+          [
+            "Câu trả lời của AI đã đổi chưa",
+            "Hỏi bộ câu hỏi cố định của bạn và ghi lại câu trả lời kèm ngày. Xem [đo lường mức độ hiển thị trên AI](/guide/measure-ai-visibility)"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Ví dụ: tìm lượt truy cập của trình thu thập trong nhật ký máy chủ",
+      "paragraphs": [
+        "Nếu có quyền truy cập SSH, lệnh này tìm các yêu cầu của trình thu thập đến trang bạn đã sửa (ví dụ /price/). Vị trí và tên tệp nhật ký khác nhau tùy máy chủ."
+      ],
+      "code": "grep -E \"OAI-SearchBot|PerplexityBot|bingbot|Googlebot\" access.log | grep \"/price/\" | tail -20",
+      "after": [
+        "Bất kỳ ai cũng có thể mạo danh tên trình thu thập trong User-Agent, vì vậy hãy xác nhận lượt truy cập thật bằng cách đối chiếu với dải IP mà từng công ty công bố. Trên hosting dùng chung không có quyền xem nhật ký, hãy dựa vào màn hình của Search Console và Bing Webmaster Tools."
+      ]
+    },
+    {
+      "heading": "Những điều không nên làm",
+      "list": [
+        "Chỉ đổi ngày mà không đổi nội dung: nếu nội dung vẫn vậy, ngày mới hơn không giúp trang trả lời câu hỏi tốt hơn, và bản thân ngày đó có thể không còn được tin cậy.",
+        "Đóng thời điểm tạo sitemap lên lastmod của mọi URL: cả Google và Bing đều muốn thời điểm nội dung thực sự thay đổi.",
+        "Gửi mọi URL lên IndexNow mỗi lần chạy: chỉ gửi những URL đã thay đổi.",
+        "Chỉ đổi năm trong tiêu đề vào mỗi tháng 1: nếu số liệu và thông tin trong bài vẫn là của năm ngoái, điều đó gây hiểu lầm cho cả người đọc lẫn AI.",
+        "Lưu đi lưu lại những chỉnh sửa nhỏ: trong WordPress, mỗi lần lưu đều làm thay đổi thời điểm sửa.",
+        "Thêm thông tin mới nhưng để nguyên giá cũ hoặc chương trình khuyến mãi đã kết thúc trên trang: cả người lẫn AI đều không biết đâu là thông tin hiện hành. Hãy xóa thông tin cũ, hoặc ghi rõ ngày, chẳng hạn \"giá đến tháng 11 năm 2026\"."
+      ]
+    },
+    {
+      "heading": "Nurevo AEO làm gì và không làm gì",
+      "paragraphs": [
+        "Khi Nurevo AEO (plugin WordPress miễn phí) xuất dữ liệu có cấu trúc của một trang, bài viết được đánh dấu là BlogPosting và trang là WebPage, với thời điểm sửa cuối cùng của WordPress làm dateModified. Mục chẩn đoán \"Tính nhất quán và độ mới\" cảnh báo khi dữ liệu có cấu trúc và nội dung trang không khớp, cũng như khi thiếu ngày cập nhật hiển thị hoặc dateModified.",
+        "/llms.txt liệt kê tối đa 30 bài viết và trang đã đăng, sắp xếp theo thời điểm sửa mới nhất trước (các trang bạn loại khỏi llms.txt sẽ không xuất hiện). Lưu một trang sẽ tạo lại llms.txt trong bộ nhớ đệm, nên trang bạn vừa sửa sẽ lên đầu danh sách ngay lập tức.",
+        "Nurevo AEO không tạo sitemap và không gửi IndexNow. Hãy dùng lõi WordPress hoặc plugin SEO cho sitemap, và plugin SEO hoặc plugin IndexNow cho IndexNow. Từ phiên bản 0.9.1, plugin cũng hoạt động cùng SEO SIMPLE PACK và VK All in One Expansion Unit mà không bị trùng lặp dữ liệu có cấu trúc.",
+        "Hãy bắt đầu với [bài kiểm tra miễn phí](/check) để xem tình trạng những gì AI đọc (dữ liệu có cấu trúc, llms.txt, quyền truy cập của trình thu thập AI). Trên WordPress, bạn có thể [dùng thử Nurevo AEO miễn phí từ WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/)."
+      ]
+    },
+    {
+      "heading": "Danh sách kiểm tra",
+      "list": [
+        "Bạn biết URL sitemap của mình, và robots.txt có dòng Sitemap",
+        "Sitemap đã được gửi lên Search Console và Bing Webmaster Tools",
+        "lastmod của trang đã sửa khớp với thời điểm bạn thực sự thay đổi",
+        "Không phải mọi URL đều có chung một lastmod",
+        "Nếu dùng IndexNow, tệp khóa mở được và các lượt gửi không bị trùng",
+        "IndexNow chỉ gửi các URL đã thay đổi",
+        "Ngày cập nhật hiển thị trên trang khớp với dateModified trong dữ liệu có cấu trúc",
+        "Thông tin (giá, giờ mở cửa, địa chỉ) thống nhất giữa nội dung trang, dữ liệu có cấu trúc và các trang bên ngoài",
+        "Trình thu thập AI không bị chặn trong robots.txt hoặc cài đặt CDN",
+        "Bạn đã ghi lại ngày, trang và thay đổi, và lên lịch kiểm tra câu trả lời của AI sau vài tuần"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "IndexNow có giúp cập nhật của tôi đến ChatGPT nhanh hơn không?",
+      "a": "Chưa rõ. Các bên tham gia IndexNow gồm Bing, Yandex, Naver, Seznam.cz, Yep và Amazon, và chúng tôi không thể xác nhận từ tài liệu chính thức của OpenAI rằng tìm kiếm ChatGPT dùng IndexNow hay chỉ mục của Bing. Với ChatGPT, nền tảng là không chặn OAI-SearchBot và giữ thông tin đúng trên trang."
+    },
+    {
+      "q": "Làm sao báo cho Google biết về cập nhật?",
+      "a": "Google không tham gia IndexNow. Hãy công bố lastmod chính xác trong sitemap và gửi sitemap trong Search Console. Với các trang cần gấp, dùng Kiểm tra URL và \"Yêu cầu lập chỉ mục\". Điểm cuối ping sitemap đã bị ngừng vào năm 2023."
+    },
+    {
+      "q": "lastmod chỉ có ngày có đủ không?",
+      "a": "Bài viết năm 2023 của Bing chấp nhận giá trị chỉ có ngày, nhưng bài năm 2025 khuyến nghị ISO 8601 có cả ngày và giờ. Sitemap của lõi WordPress đã bao gồm giờ."
+    },
+    {
+      "q": "Sửa lỗi chính tả có làm đổi lastmod không?",
+      "a": "Có. WordPress cập nhật thời điểm sửa mỗi lần lưu. Google xem thay đổi ở nội dung chính là đáng kể, nhưng vẫn nên gom các chỉnh sửa nhỏ vào một lần lưu thay vì lưu nhiều lần."
+    },
+    {
+      "q": "Bao lâu thì câu trả lời của AI phản ánh cập nhật của tôi?",
+      "a": "Không có thời gian cố định. Bing cho biết họ tải sitemap được gửi ngay lập tức và thường đọc lại ít nhất mỗi ngày một lần, nhưng khi nào cập nhật đến được câu trả lời của AI là do từng công ty quyết định. Hãy ghi lại ngày bạn sửa và theo dõi trong vài tuần."
+    },
+    {
+      "q": "Tôi có nên đặt changefreq và priority không?",
+      "a": "Cả Google và Bing đều nói họ không dùng chúng, nên không cần tốn thời gian. Đặt lastmod cho đúng quan trọng hơn nhiều."
+    },
+    {
+      "q": "Nurevo AEO có gửi IndexNow được không?",
+      "a": "Không. Nurevo AEO xử lý dữ liệu có cấu trúc (bao gồm dateModified), llms.txt và thiết lập cho trình thu thập AI; sitemap và IndexNow do lõi WordPress, plugin SEO của bạn hoặc plugin chuyên dụng đảm nhận."
+    }
+  ],
+  "relatedHeading": "Hướng dẫn liên quan",
+  "cta": {
+    "heading": "Trước hết, hãy kiểm tra AI có đọc được website của bạn không",
+    "body": "Bài kiểm tra miễn phí, không cần đăng ký, cho thấy tình trạng những gì AI đọc: dữ liệu có cấu trúc, llms.txt và quyền truy cập của trình thu thập tìm kiếm AI. Trên WordPress, Nurevo AEO bổ sung những phần còn thiếu miễn phí.",
+    "label": "Kiểm tra khả năng đọc của AI miễn phí",
+    "href": "/check",
+    "secondary": {
+      "label": "Tải Nurevo AEO trên WordPress.org",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google, Search Console, Microsoft, Bing, Copilot, Bing Webmaster Tools, Bing Places, IndexNow, ChatGPT, OpenAI, Perplexity, Yandex, Naver, Seznam.cz, Yep, Amazon, Ahrefs, Seer Interactive, AIOSEO, WordPress và tên sản phẩm của họ là nhãn hiệu của chủ sở hữu tương ứng. Nurevo không liên kết với các bên này."
+}

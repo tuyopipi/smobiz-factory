@@ -1,0 +1,318 @@
+{
+  "title": "让网站更新更快进入 AI 搜索：lastmod 与 IndexNow | Nurevo",
+  "description": "改了价格，AI 却还在说旧价格？讲解站点地图 lastmod、IndexNow 和 Search Console 如何传达更新、ChatGPT 方面的局限，以及 WordPress 操作步骤。",
+  "h1": "如何让网站更新更快进入 AI 搜索：站点地图 lastmod、IndexNow 与 WordPress 操作步骤",
+  "lead": "告诉搜索引擎“页面已更新”主要有三种方法：发布准确的站点地图 lastmod；用 IndexNow 发送已更改的 URL（面向 Bing 及其他参与的搜索引擎，Google 未参与）；以及通过 Search Console 的网址检查请求 Google 重新抓取。在我们查阅的官方文档中，ChatGPT 和 Perplexity 都没有公开“这个页面已更新，请重新读取”的通知方法。无论面对哪种 AI，基础都一样：修正页面正文中的事实，并且只在内容真正改变时才更新日期。",
+  "intro": [
+    "撰写于 2026 年 12 月 8 日（日本时间）。Bing、Google 和 IndexNow 的行为已于当天对照其官方博客和文档进行核实。WordPress 站点地图的行为已对照 WordPress 核心源代码（开发版）进行核实。",
+    "本指南讨论的是更新的传递渠道。关于如何选择要更新的文章，请参阅[内容更新服务的运营方法](/guide/agency-content-refresh-service)；关于如何解读 Bing 的 AI 引用报告，请参阅[Bing Webmaster Tools 的 AI Performance](/guide/bing-webmaster-ai-performance)。",
+    "以上任何方法都不能保证 AI 的回答会立即改变。何时重新抓取、何时把更新反映到回答中，都由各公司自行决定，而且 AI 的回答每天都在变化。"
+  ],
+  "sections": [
+    {
+      "heading": "更新是如何传递的：各家 AI 的通知方式各不相同",
+      "paragraphs": [
+        "“AI 搜索”常被当作一回事，但页面的读取方式以及您能用来传达更新的手段因服务而异。下面是整体情况。"
+      ],
+      "table": {
+        "head": [
+          "回答的来源",
+          "读取您页面的是谁",
+          "网站可以如何传达更新",
+          "在哪里确认是否已送达"
+        ],
+        "rows": [
+          [
+            "Google AI Overviews 和 AI 模式",
+            "Googlebot（Google 搜索索引）",
+            "站点地图 lastmod；Search Console 网址检查（请求编入索引）。站点地图 ping 已停用",
+            "Search Console（站点地图、网址检查、生成式 AI 报告）"
+          ],
+          [
+            "Microsoft Copilot 和 Bing 的 AI 摘要",
+            "Bingbot（Bing 索引）",
+            "站点地图 lastmod；IndexNow",
+            "Bing Webmaster Tools（站点地图最后读取日期、AI Performance）"
+          ],
+          [
+            "其他 IndexNow 参与引擎（Yandex、Naver、Seznam.cz、Yep、Amazon）",
+            "各自的爬虫",
+            "IndexNow（发送一次即与所有参与者共享）",
+            "各引擎的站长工具"
+          ],
+          [
+            "ChatGPT 搜索",
+            "OAI-SearchBot 等",
+            "未找到公开的通知方法。基本做法：不在 robots.txt 中屏蔽它，并保持页面可读",
+            "服务器日志（OAI-SearchBot 访问记录）、分析工具中的来源"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot 等",
+            "同上",
+            "服务器日志（PerplexityBot 访问记录）、分析工具中的来源"
+          ]
+        ],
+        "caption": "依据 Bing Webmaster Blog（2025-07-31）、Google Search Central Blog（2023-06-26）、indexnow.org，以及 OpenAI 和 Perplexity 的爬虫说明页面。"
+      },
+      "after": [
+        "很多文章说“ChatGPT 使用 Bing 的索引，所以 IndexNow 能让更新更快进入 ChatGPT”。但我们查阅的 OpenAI 文档（[OpenAI 爬虫](https://developers.openai.com/api/docs/bots)）并没有这样说，因此本指南不以此为前提。对于 ChatGPT 和 Perplexity，网站能做的是允许它们的爬虫访问（[Perplexity 爬虫](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)），并确保爬虫到来时页面上的事实是正确的。要确认自己没有屏蔽它们，请参阅[robots.txt 与 AI 爬虫](/guide/robots-txt-ai-crawlers)。"
+      ]
+    },
+    {
+      "heading": "数据怎么说：AI 助手更倾向于引用较新的页面吗？",
+      "paragraphs": [
+        "2025 年，Ahrefs 分析了约 1,700 万个被 AI 助手引用的 URL，报告称被引用页面平均比 Google 自然搜索结果新 25.7%（自首次发现以来分别为 1,064 天和 1,432 天）（[Ahrefs](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/)）。其中的“发布”日期是 Ahrefs 爬虫首次发现该页面的时间，而不是真实的发布日期。此外，该研究比较的是被引用页面的新旧程度，并没有说更新页面就能让引用增加 25.7%。",
+        "Seer Interactive 考察了 2026 年 3 月至 6 月四个匿名品牌的数据：在被 ChatGPT、Gemini 和 Perplexity 引用三次以上、且能判断日期的 7,683 个页面中，75% 在一年内更新过。按引擎来看，一年内更新过的比例为 Gemini 78%、ChatGPT 73%、Perplexity 65%（[Seer Interactive](https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026)）。该研究只涵盖四个品牌，且只统计了能读取日期的页面。",
+        "两项研究显示的都是相关性——最近更新过的页面经常被引用——而不是较新的日期导致了引用。内容陈旧的页面只改日期，并不会让它更好地回答问题。重要的是：事实变化时修正正文，并让搜索引擎容易发现这次更新。"
+      ]
+    },
+    {
+      "heading": "正确设置 lastmod：Google 和 Bing 怎么说",
+      "paragraphs": [
+        "2023 年 6 月，Google 宣布停用站点地图 ping 端点，并说明了它如何使用 lastmod：作为安排重新抓取已知 URL 的信号，只有当这个值持续与实际情况相符时才会被信任。正文、结构化数据或链接的更改属于重大更改；侧边栏或页脚文字的小改动则不算。Google 不使用 changefreq 或 priority（[Google Search Central Blog](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)）。",
+        "2025 年 7 月，Bing 表示 lastmod 对 AI 驱动的搜索而言同样“仍是关键信号”，并要求使用包含日期和时间的 ISO 8601 格式，设置为页面内容实际更改的时间，而不是站点地图生成的时间。同一篇文章还提到：每个文件 50,000 个 URL；可通过 robots.txt 或 Bing Webmaster Tools 提交；提交后会立即抓取，之后通常至少每天重新读取一次；changefreq 和 priority 会被忽略（[Bing Webmaster Blog 2025](https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search)）。",
+        "Bing 在 2023 年的文章中报告，其查看的站点地图中有 84% 设置了 lastmod，但其中只有 79% 是正确的，18% 是错误的。最常见的错误是所有 URL 使用同一个日期。始终为“当前时间”的 lastmod 可能被视为可疑而被忽略（[Bing Webmaster Blog 2023](https://blogs.bing.com/webmaster/february-2023/The-Importance-of-Setting-the-lastmod-Tag-in-Your-Sitemap)）。"
+      ],
+      "table": {
+        "head": [
+          "状态",
+          "示例",
+          "判断"
+        ],
+        "rows": [
+          [
+            "每个 URL 都带有其内容更改的时间",
+            "只有价格页面显示 2026-12-08T10:15:00+09:00；其他页面保留之前的时间",
+            "良好"
+          ],
+          [
+            "所有 URL 的时间都相同",
+            "每次生成站点地图都把当天日期打到所有页面上",
+            "不好。可能不再被信任"
+          ],
+          [
+            "页脚年份或小工具的更改让所有页面都显示为已更新",
+            "更改主题设置后，所有页面的修改时间都变了",
+            "不好。不属于重大更改"
+          ],
+          [
+            "未来的时间",
+            "定时发布的文章设置错误",
+            "不好"
+          ],
+          [
+            "没有 lastmod",
+            "分类和标签站点地图（WordPress 核心）",
+            "本身不是问题。确认重要页面带有 lastmod 即可"
+          ],
+          [
+            "精心调整 changefreq 和 priority",
+            "daily、0.8 等",
+            "Google 和 Bing 都不使用。不必花这份功夫"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "WordPress 核心站点地图如何输出 lastmod",
+      "paragraphs": [
+        "WordPress 核心在 /wp-sitemap.xml 提供站点地图。在开发版源代码中，每个文章和页面的 URL 都会以其最后修改时间（post_modified_gmt）作为 lastmod。当首页显示最新文章时，它的 lastmod 是这些文章中最新的修改时间。分类、标签和作者站点地图不带 lastmod（[WordPress 源代码：文章站点地图](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/providers/class-wp-sitemaps-posts.php)）。",
+        "每个站点地图默认容纳 2,000 个 URL，超出后会自动拆分（[WordPress 源代码](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps.php)）。如果勾选了“设置 > 阅读”中的“建议搜索引擎不索引本站点”，核心站点地图将不会提供（返回 404）。网站公开时，WordPress 返回的虚拟 robots.txt 中会添加一行 Sitemap（[WordPress 源代码：站点地图](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/class-wp-sitemaps.php)）。",
+        "如果 SEO 插件提供了自己的站点地图，搜索引擎收到的通常是那一个，所以请先确认您实际提交的是哪个 URL（例如 /sitemap.xml 或 /sitemap_index.xml），再进行下面的检查。",
+        "需要注意的一点是：WordPress 每次保存都会更新修改时间。哪怕只改一个错别字并保存，lastmod 和结构化数据的 dateModified 都会变成那个时刻。WordPress 无法区分重大更改和细微更改，所以要靠工作方式来处理：把小的修改合并成一次保存，并在文字未改变时避免重新保存所有页面（批量重新保存之类）。仅这两个习惯就能避免“所有 URL 时间相同”的情况。"
+      ]
+    },
+    {
+      "heading": "IndexNow 的工作原理和使用方法",
+      "paragraphs": [
+        "IndexNow 让您可以直接告诉搜索引擎哪些 URL 被添加、更新或删除了。参与的引擎会把收到的 URL 与其他参与者共享，所以发送到一个端点就足够了。indexnow.org 列出的端点有 api.indexnow.org、Amazon、Bing、Naver、Seznam.cz、Yandex 和 Yep。其中没有 Google（[IndexNow 常见问题](https://www.indexnow.org/faq)）。"
+      ],
+      "table": {
+        "head": [
+          "项目",
+          "说明"
+        ],
+        "rows": [
+          [
+            "密钥",
+            "8 到 128 个字符（字母、数字、连字符）。在网站根目录放置一个以密钥命名、内容为该密钥的 UTF-8 .txt 文件"
+          ],
+          [
+            "每次请求的 URL 数",
+            "每次 POST 最多 10,000 个"
+          ],
+          [
+            "200",
+            "提交成功"
+          ],
+          [
+            "202",
+            "已接收，密钥验证待处理（首次请求时可能出现）"
+          ],
+          [
+            "400",
+            "格式无效"
+          ],
+          [
+            "403",
+            "密钥无效（找不到文件，或内容不匹配）"
+          ],
+          [
+            "422",
+            "URL 不属于该主机，或密钥与规范不符"
+          ],
+          [
+            "429",
+            "请求过多（可能被视为垃圾请求）"
+          ]
+        ],
+        "caption": "来源：indexnow.org 文档。"
+      },
+      "after": [
+        "只发送内容有变化的 URL（表格来源：[IndexNow 文档](https://www.indexnow.org/documentation)）；IndexNow 常见问题要求不要重复提交未更改的 URL。Yandex 的参考文档补充说，已删除的页面（404、410）和重定向的 URL 也可以提交，并且不要过于频繁地发送同一个 URL（必要时至少间隔 10 分钟）（[Yandex IndexNow 参考](https://yandex.com/support/webmaster/indexnow/reference.html)）。",
+        "在 WordPress 上，常见做法是使用 SEO 插件或专门的 IndexNow 插件，在发布和更新时自动提交。功能可能取决于套餐：例如 AIOSEO 的产品页面将 XML 站点地图列为免费功能，将 IndexNow 列为付费套餐功能（[AIOSEO](https://aioseo.com/ja/speed-up-indexing/)）。请查看您所用插件的设置和文档，并确保没有两个插件重复发送同样的提交。",
+        "供参考：本站（nurevo.jp）也会在每次发布后将页面列表提交给 IndexNow。"
+      ]
+    },
+    {
+      "heading": "事实变化时：以价格调整为例的分步操作",
+      "paragraphs": [
+        "假设一家美发店从 12 月起调整剪发价格。为了不让 AI 继续说旧价格，请按以下顺序操作。"
+      ],
+      "list": [
+        "修正正文：更新价目表以及所有提到价格的句子。写明适用时间，例如“2026 年 12 月 1 日起：剪发 ¥5,500（含税）”。在站内搜索旧数字，确认它没有残留在博客文章或常见问题中。",
+        "让结构化数据保持一致：如果您以结构化数据发布价格或营业时间，请使用相同的值。正文和结构化数据不一致时，哪一个都不能被明确信任。",
+        "显示更新日期：在页面上显示“最后更新”日期，并使其与结构化数据的 dateModified 一致（[Google：署名日期](https://developers.google.com/search/docs/appearance/publication-dates)）。",
+        "只保存一次：把修改合并成一次保存，让修改时间反映真实的更改。",
+        "检查站点地图：打开站点地图，确认价格页面的 lastmod 显示为今天，并且其他页面没有变化。",
+        "检查 IndexNow：如果插件保留提交记录，确认价格页面已发送；如果没有，确认插件中已启用 IndexNow。",
+        "请求 Google：用 Search Console 的网址检查查看价格页面，并点击“请求编入索引”。",
+        "统一外部信息：同一天更新 Google 商家资料、Bing Places、预约网站以及其他列出您价格或营业时间的地方。",
+        "记录并复查：记下日期、页面和更改内容，一到四周后向 AI 询问价格并记录其回答。如果还没有变化，先查看服务器日志确认爬虫是否来访过，再考虑是否需要担心。"
+      ]
+    },
+    {
+      "heading": "确认更新已送达：界面、命令和日志",
+      "table": {
+        "head": [
+          "检查项目",
+          "方法"
+        ],
+        "rows": [
+          [
+            "lastmod 是否正确",
+            "打开站点地图（例如 /wp-sitemap-posts-page-1.xml），查看已修改页面的 <lastmod>。如果所有 URL 的时间都相同，请重新检查设置"
+          ],
+          [
+            "IndexNow 密钥是否到位",
+            "打开 https://your-site/your-key.txt，确认显示了密钥"
+          ],
+          [
+            "Bing 是否读取了站点地图",
+            "在 Bing Webmaster Tools 的站点地图界面查看状态、最后读取日期和错误"
+          ],
+          [
+            "Google 是否读取了站点地图",
+            "在 Search Console 的站点地图报告中查看最后读取日期和状态；用网址检查查看已修改页面的抓取时间"
+          ],
+          [
+            "AI 爬虫是否来访",
+            "在服务器日志中搜索 OAI-SearchBot、PerplexityBot、Bingbot 和 Googlebot 对已修改页面的请求"
+          ],
+          [
+            "AI 的回答是否改变",
+            "用固定的问题提问，并连同日期记录回答。请参阅[如何衡量 AI 可见度](/guide/measure-ai-visibility)"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "示例：在服务器日志中查找爬虫访问",
+      "paragraphs": [
+        "如果有 SSH 权限，以下命令可以查找爬虫对已修改页面（例如 /price/）的请求。日志的位置和文件名因服务器而异。"
+      ],
+      "code": "grep -E \"OAI-SearchBot|PerplexityBot|bingbot|Googlebot\" access.log | grep \"/price/\" | tail -20",
+      "after": [
+        "任何人都可以在 User-Agent 中冒用爬虫名称，因此请对照各公司公布的 IP 范围确认是否为真实访问。在无法查看日志的共享主机上，请改用 Search Console 和 Bing Webmaster Tools 的界面。"
+      ]
+    },
+    {
+      "heading": "不应该做的事",
+      "list": [
+        "内容不变只改日期：文字相同的话，更新的日期并不会让它更好地回答问题，而且日期本身也可能不再被信任。",
+        "把站点地图生成时间打到每个 URL 的 lastmod 上：Google 和 Bing 都要求的是内容真正更改的时间。",
+        "每次运行都把所有 URL 发送给 IndexNow：只发送有变化的 URL。",
+        "每年 1 月只改标题中的年份：如果正文中的数字和事实还是去年的，会同时误导读者和 AI。",
+        "反复保存小改动：在 WordPress 中，每次保存都会改变修改时间。",
+        "添加新信息却把旧价格或已结束的活动留在页面上：无论是人还是 AI 都无法判断哪个是最新的。请删除旧信息，或明确标注日期，例如“截至 2026 年 11 月的价格”。"
+      ]
+    },
+    {
+      "heading": "Nurevo AEO 能做和不能做的事",
+      "paragraphs": [
+        "在 Nurevo AEO（免费 WordPress 插件）输出页面结构化数据的情况下，文章标记为 BlogPosting，页面标记为 WebPage，并以 WordPress 的最后修改时间作为 dateModified。诊断项目“一致性与新鲜度”会指出结构化数据与页面正文的不一致，以及缺少可见的更新日期或 dateModified 的情况。",
+        "/llms.txt 按修改时间从新到旧列出最多 30 个已发布的文章和页面（您从 llms.txt 中排除的页面不会列出）。保存页面会重建缓存的 llms.txt，因此刚修改的页面会立即移到列表顶部。",
+        "Nurevo AEO 不生成站点地图，也不发送 IndexNow。站点地图请使用 WordPress 核心或您的 SEO 插件，IndexNow 请使用您的 SEO 插件或 IndexNow 插件。自 0.9.1 起，它还能与 SEO SIMPLE PACK 和 VK All in One Expansion Unit 共存，不会重复输出结构化数据。",
+        "先用[免费检测](/check)查看 AI 读取内容的状态（结构化数据、llms.txt、AI 爬虫访问）。如果使用 WordPress，可以[从 WordPress.org 免费试用 Nurevo AEO](https://wordpress.org/plugins/nurevo-webmcp/)。"
+      ]
+    },
+    {
+      "heading": "检查清单",
+      "list": [
+        "您知道自己的站点地图 URL，且 robots.txt 中有 Sitemap 行",
+        "站点地图已提交到 Search Console 和 Bing Webmaster Tools",
+        "已修改页面的 lastmod 与实际更改时间一致",
+        "并非所有 URL 都使用相同的 lastmod",
+        "如果使用 IndexNow，密钥文件可以打开，且提交没有重复",
+        "IndexNow 只发送有变化的 URL",
+        "页面上显示的最后更新日期与结构化数据的 dateModified 一致",
+        "事实（价格、营业时间、地址）在页面正文、结构化数据和外部信息之间保持一致",
+        "AI 爬虫没有在 robots.txt 或 CDN 设置中被屏蔽",
+        "已记录日期、页面和更改内容，并安排在几周后检查 AI 的回答"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "IndexNow 能让更新更快进入 ChatGPT 吗？",
+      "a": "不确定。IndexNow 的参与者包括 Bing、Yandex、Naver、Seznam.cz、Yep 和 Amazon，我们无法从 OpenAI 的官方文档中确认 ChatGPT 搜索使用 IndexNow 或 Bing 的索引。对 ChatGPT 而言，基础是不屏蔽 OAI-SearchBot，并让页面上保持正确的事实。"
+    },
+    {
+      "q": "如何把更新告诉 Google？",
+      "a": "Google 不参与 IndexNow。请发布准确的站点地图 lastmod，并在 Search Console 中提交站点地图。紧急的页面可使用网址检查并“请求编入索引”。站点地图 ping 端点已于 2023 年停用。"
+    },
+    {
+      "q": "lastmod 只写日期够吗？",
+      "a": "Bing 2023 年的文章接受只有日期的值，但 2025 年的文章推荐包含日期和时间的 ISO 8601 格式。WordPress 核心的站点地图已经包含时间。"
+    },
+    {
+      "q": "修正错别字会改变 lastmod 吗？",
+      "a": "会。WordPress 每次保存都会更新修改时间。Google 把正文的更改视为重大更改，但与其多次保存，还是把小修改合并成一次保存更好。"
+    },
+    {
+      "q": "AI 的回答多久才会反映我的更新？",
+      "a": "没有固定时间。Bing 表示会立即抓取已提交的站点地图，之后通常至少每天重新读取一次，但更新何时进入 AI 的回答由各公司决定。请记下修改日期，并在几周内持续确认。"
+    },
+    {
+      "q": "需要设置 changefreq 和 priority 吗？",
+      "a": "Google 和 Bing 都表示不使用它们，所以无需在这上面花时间。把 lastmod 设置正确更重要。"
+    },
+    {
+      "q": "Nurevo AEO 能发送 IndexNow 吗？",
+      "a": "不能。Nurevo AEO 负责结构化数据（包括 dateModified）、llms.txt 和 AI 爬虫设置；站点地图和 IndexNow 由 WordPress 核心、您的 SEO 插件或专门插件负责。"
+    }
+  ],
+  "relatedHeading": "相关指南",
+  "cta": {
+    "heading": "首先，检查 AI 能否读取您的网站",
+    "body": "无需注册的免费检测，可查看 AI 读取内容的状态：结构化数据、llms.txt 以及 AI 搜索爬虫的访问情况。如果使用 WordPress，Nurevo AEO 可以免费补齐不足之处。",
+    "label": "免费检测 AI 可读性",
+    "href": "/check",
+    "secondary": {
+      "label": "在 WordPress.org 获取 Nurevo AEO",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google、Search Console、Microsoft、Bing、Copilot、Bing Webmaster Tools、Bing Places、IndexNow、ChatGPT、OpenAI、Perplexity、Yandex、Naver、Seznam.cz、Yep、Amazon、Ahrefs、Seer Interactive、AIOSEO、WordPress 及其产品名称均为其各自所有者的商标。Nurevo 与它们均无关联。"
+}

@@ -1120,3 +1120,13 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-15 8時 | employment-support-office-ai-search | 就労継続支援（A型・B型）・就労移行支援のAI検索対策：工賃・作業内容・利用料・就労選択支援をAIに正しく読ませる手順（業種別。nursing-care-facility-ai-search〔介護施設〕・未マージ #232〔訪問介護〕・#265〔放課後等デイ・児童発達支援〕とは分け、成人の就労系障害福祉サービスに絞る）：利用を考える人の質問の型、3サービスの表（工賃 令和6年度 B型 月24,141円・A型 月91,451円〔厚労省〕、就労選択支援 2025-10-01〜・B型新規は原則先に利用・A型新規と就労移行の更新は2027-04〜〔広島市〕、就労移行 標準利用期間 原則2年〔仙台市〕）、公開する事実の表8行、A型スコア公表〔4月中・インターネット等・未公表は100分の85（大阪府 2026-04-10更新）・1年目は不要（神戸市 2026-09-30更新）〕、利用料の上限 0/0/9,300/37,200円・所得割16万円未満＝収入概ね670万円以下・18歳以上は本人と配偶者〔厚労省〕、情報公表システム、企業向けの受注ページを分ける、書かないこと、LocalBusiness＋サービス、WordPress 5手順、チェックリスト10、FAQ 7問。上位記事10本を読んだ〔サングローブ（2026-06-08更新）・uravation LLMO（09-19）・キャククル（12-07更新）・マネーフォワード 開業（10-19更新）・ココナラ MEO（2025-10-09）／Supple NDIS SEO（2025-07-31更新）・WebFX rehab SEO（2026-10-19）・WebFX rehab web design・DOL ESP・Sevita〕。41言語 | 業種別 | content/daily-20261215-08 |
+メモ：2026-12-15 8時の回は、A型・B型の雇用契約の有無は一次情報で確かめておらず、「賃金」「工賃」として集計される事実だけを書いた。事業所数の推移（上位記事が引く厚労省の資料）、就労選択支援の利用期間、優先調達の制度の細部、就職率の全国平均は書いていない。情報公表システムの事実は 12-14 の child-development-support-ai-search（未マージ #265）で確かめた大阪府のページによる。翻訳：sitemap-lastmod-indexnow-ai-search を39言語に広げた（41言語）。
+メモ（重要）：12-09 以降の記事PR（#232〜）は plugin-check の「Tested up to: 7.1 < 7.2」で止まったまま。readme の値を上げる判断（WordPress 7.2 での動作確認）はオーナー待ち。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（未マージの8時台PRで manufacturer-product-spec-pages・land-surveyor-office・subsidy-application-support・lifetime-support-guarantor-service・agency-non-wordpress-client-sites・dental-clinic を補完済み、今回 sitemap-lastmod-indexnow を補完。次は choose-ai-search-optimization-provider、その次に 12-09 以降の ja/en のみの記事の公開順）
+次の候補：
+1. 制作会社向け：お客様のサイトのWordPressユーザーと投稿者の整理（著者情報・権限・退職者のアカウント）【制作会社向け】
+2. 成年後見・任意後見の相談を受ける事務所のAI検索対策（相談窓口の案内に絞る）【業種別】
+3. 会社名・店名の表記ゆれをそろえる手順：正式名・通称・英語表記と構造化データの name / alternateName【全業種】
+4. グループホーム（障害者の共同生活援助）のAI検索対策（今回の就労系と分け、住まいの側に絞る）【業種別】
+5. 次の月曜（12-21）の書き直し候補：llms-txt（llms.txtの書き方。research-llms-txt-adoption-2026 の数字と役割を分ける）

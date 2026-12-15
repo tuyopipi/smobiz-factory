@@ -1,0 +1,318 @@
+{
+  "title": "Atualizações mais rápidas na pesquisa IA: lastmod, IndexNow | Nurevo",
+  "description": "Mudou os preços, mas a IA ainda indica os antigos? Como o lastmod do sitemap, o IndexNow e a Search Console sinalizam mudanças, limites do ChatGPT e passos no WordPress.",
+  "h1": "Como fazer a pesquisa com IA captar mais depressa as atualizações do seu site: lastmod do sitemap, IndexNow e passos no WordPress",
+  "lead": "Há três formas principais de avisar os motores de pesquisa de que uma página mudou: publicar um lastmod correto no sitemap, enviar os URL alterados através do IndexNow (para o Bing e os restantes motores participantes; a Google não participa) e pedir à Google um novo rastreio através da Inspeção de URL da Search Console. Nos documentos oficiais que lemos, nem o ChatGPT nem o Perplexity publicam uma forma de dizer «esta página mudou, volte a lê-la». Para todas as IA, a base é a mesma: corrigir os factos no texto da página e alterar a data apenas quando o conteúdo mudou mesmo.",
+  "intro": [
+    "Redigido a 8 de dezembro de 2026 (JST). O funcionamento do Bing, da Google e do IndexNow foi verificado nesse dia nos respetivos blogues e documentação oficiais. O comportamento do sitemap do WordPress foi verificado no código-fonte do núcleo do WordPress (versão de desenvolvimento).",
+    "Este guia trata do canal de entrega das atualizações. Para escolher que artigos atualizar, consulte [como oferecer um serviço de atualização de conteúdos](/guide/agency-content-refresh-service); para ler o relatório de citações em IA do Bing, consulte [Bing Webmaster Tools AI Performance](/guide/bing-webmaster-ai-performance).",
+    "Nenhum destes métodos garante que uma resposta de IA mude de imediato. Cada empresa decide quando volta a rastrear e quando uma atualização chega às suas respostas, e as respostas de IA mudam de um dia para o outro."
+  ],
+  "sections": [
+    {
+      "heading": "O percurso de uma atualização: cada IA oferece formas diferentes de ser avisada",
+      "paragraphs": [
+        "A «pesquisa com IA» é muitas vezes tratada como uma só coisa, mas a forma como as páginas são lidas, e o que pode fazer para sinalizar uma atualização, varia de serviço para serviço. Eis o panorama geral."
+      ],
+      "table": {
+        "head": [
+          "De onde vem a resposta",
+          "O que lê as suas páginas",
+          "Como o seu site pode sinalizar uma atualização",
+          "Onde verificar se chegou"
+        ],
+        "rows": [
+          [
+            "Google AI Overviews e AI Mode",
+            "Googlebot (índice da Pesquisa Google)",
+            "lastmod do sitemap; Inspeção de URL da Search Console (Solicitar indexação). O ping de sitemap foi descontinuado",
+            "Search Console (Sitemaps, Inspeção de URL, relatório de IA generativa)"
+          ],
+          [
+            "Microsoft Copilot e resumos com IA do Bing",
+            "Bingbot (índice do Bing)",
+            "lastmod do sitemap; IndexNow",
+            "Bing Webmaster Tools (data da última leitura do sitemap, AI Performance)"
+          ],
+          [
+            "Outros motores do IndexNow (Yandex, Naver, Seznam.cz, Yep, Amazon)",
+            "Os seus próprios rastreadores",
+            "IndexNow (um só envio, partilhado com todos os participantes)",
+            "As ferramentas para webmasters de cada motor"
+          ],
+          [
+            "ChatGPT search",
+            "OAI-SearchBot e outros",
+            "Não foi encontrado nenhum método público de aviso. O essencial: não o bloquear no robots.txt e manter a página legível",
+            "Registos do servidor (visitas do OAI-SearchBot), referenciadores na ferramenta de análise"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot e outros",
+            "Igual ao anterior",
+            "Registos do servidor (visitas do PerplexityBot), referenciadores na ferramenta de análise"
+          ]
+        ],
+        "caption": "Com base no Bing Webmaster Blog (31 de julho de 2025), no Google Search Central Blog (26 de junho de 2023), no indexnow.org e nas páginas sobre rastreadores da OpenAI e do Perplexity."
+      },
+      "after": [
+        "Muitos artigos afirmam: «O ChatGPT usa o índice do Bing, por isso o IndexNow chega mais depressa ao ChatGPT.» O documento da OpenAI que lemos ([rastreadores da OpenAI](https://developers.openai.com/api/docs/bots)) não o diz, pelo que este guia não o pressupõe. O que o seu site pode fazer pelo ChatGPT e pelo Perplexity é deixar entrar os respetivos rastreadores ([rastreadores do Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)) e garantir que os factos corretos estão na página quando chegarem. Para confirmar que não os está a bloquear, consulte [robots.txt e rastreadores de IA](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "O que dizem os dados: os assistentes de IA citam páginas mais recentes?",
+      "paragraphs": [
+        "Em 2025, a Ahrefs analisou cerca de 17 milhões de URL citados por assistentes de IA e indicou que as páginas citadas eram, em média, 25,7% mais recentes do que os resultados orgânicos da Google (1064 contra 1432 dias desde a primeira deteção) ([Ahrefs](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/)). A data de «publicação» é o momento em que o rastreador da Ahrefs encontrou a página pela primeira vez, não a verdadeira data de publicação. Além disso, o estudo compara a idade das páginas citadas; não diz que atualizar uma página aumenta as citações em 25,7%.",
+        "A Seer Interactive analisou quatro marcas anonimizadas de março a junho de 2026: das 7683 páginas datáveis citadas três ou mais vezes pelo ChatGPT, Gemini e Perplexity, 75% tinham sido atualizadas no espaço de um ano. Por motor, a proporção atualizada no espaço de um ano foi de 78% no Gemini, 73% no ChatGPT e 65% no Perplexity ([Seer Interactive](https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026)). O estudo abrange quatro marcas e conta apenas as páginas cuja data foi possível ler.",
+        "Ambos mostram uma correlação (as páginas atualizadas recentemente são citadas com frequência), e não que uma data mais recente cause citações. Alterar a data de uma página com conteúdo antigo não faz com que responda melhor às perguntas. O que importa é corrigir o texto quando um facto muda e tornar essa atualização fácil de detetar pelos motores de pesquisa."
+      ]
+    },
+    {
+      "heading": "Acertar no lastmod: o que dizem a Google e o Bing",
+      "paragraphs": [
+        "Em junho de 2023, a Google anunciou a descontinuação do endpoint de ping de sitemaps e explicou como usa o lastmod: como sinal para planear novos rastreios de URL que já conhece, no qual confia quando o valor continua a corresponder à realidade. Alterações ao texto principal, aos dados estruturados ou às ligações contam como significativas; pequenas alterações ao texto da barra lateral ou do rodapé, não. A Google não usa changefreq nem priority ([Google Search Central Blog](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)).",
+        "Em julho de 2025, o Bing afirmou que o lastmod «continua a ser um sinal-chave» também para a pesquisa com IA, e pediu ISO 8601 com data e hora, definido no momento em que o conteúdo da página mudou de facto, e não quando o sitemap foi gerado. A mesma publicação refere 50 000 URL por ficheiro, a submissão através do robots.txt ou do Bing Webmaster Tools, uma obtenção imediata na submissão seguida de releituras normalmente pelo menos uma vez por dia, e diz que changefreq e priority são ignorados ([Bing Webmaster Blog 2025](https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search)).",
+        "A publicação do Bing de 2023 indicava que 84% dos sitemaps analisados definiam lastmod, mas apenas 79% destes estavam corretos e 18% estavam errados. O erro mais comum era a mesma data em todos os URL. Um lastmod que indica sempre «agora» pode ser considerado suspeito e ignorado ([Bing Webmaster Blog 2023](https://blogs.bing.com/webmaster/february-2023/The-Importance-of-Setting-the-lastmod-Tag-in-Your-Sitemap))."
+      ],
+      "table": {
+        "head": [
+          "Situação",
+          "Exemplo",
+          "Avaliação"
+        ],
+        "rows": [
+          [
+            "Cada URL indica a hora em que o seu conteúdo mudou",
+            "Só a página de preços mostra 2026-12-08T10:15:00+09:00; as restantes mantêm horas anteriores",
+            "Bom"
+          ],
+          [
+            "Todos os URL têm a mesma hora",
+            "Cada geração do sitemap carimba a data de hoje em todas as páginas",
+            "Mau. Pode deixar de ser fiável"
+          ],
+          [
+            "A mudança do ano no rodapé ou de um widget marca todas as páginas como atualizadas",
+            "Uma alteração nas definições do tema muda a hora de modificação de todas as páginas",
+            "Mau. Não é uma alteração significativa"
+          ],
+          [
+            "Uma hora no futuro",
+            "Um artigo agendado mal configurado",
+            "Mau"
+          ],
+          [
+            "Sem lastmod",
+            "Sitemaps de categorias e etiquetas (núcleo do WordPress)",
+            "Não é um problema em si. Confirme que as suas páginas importantes o têm"
+          ],
+          [
+            "changefreq e priority afinados com cuidado",
+            "daily, 0.8, etc.",
+            "Nem a Google nem o Bing os usam. Poupe o esforço"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Como o sitemap do núcleo do WordPress gera o lastmod",
+      "paragraphs": [
+        "O núcleo do WordPress disponibiliza um sitemap em /wp-sitemap.xml. No código-fonte de desenvolvimento, cada URL de artigo e de página indica a sua última hora de modificação (post_modified_gmt) como lastmod. Quando a página inicial mostra os artigos mais recentes, o seu lastmod é a hora de modificação mais recente entre esses artigos. Os sitemaps de categorias, etiquetas e autores não têm lastmod ([código-fonte do WordPress: sitemap de artigos](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/providers/class-wp-sitemaps-posts.php)).",
+        "Cada sitemap contém 2000 URL por predefinição e divide-se automaticamente acima disso ([código-fonte do WordPress](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps.php)). Se em Definições > Leitura estiver assinalada a opção «Desencorajar os motores de pesquisa de indexar este site», o sitemap do núcleo não é disponibilizado (devolve 404). Quando o site é público, é acrescentada uma linha Sitemap ao robots.txt virtual que o WordPress devolve ([código-fonte do WordPress: sitemaps](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/class-wp-sitemaps.php)).",
+        "Se um plugin de SEO disponibilizar o seu próprio sitemap, é normalmente esse que os motores de pesquisa recebem; por isso, confirme primeiro que URL (por exemplo /sitemap.xml ou /sitemap_index.xml) submeteu realmente e depois faça as verificações abaixo.",
+        "Um ponto a ter em conta: o WordPress atualiza a hora de modificação sempre que guarda. Corrija uma única gralha e guarde, e tanto o lastmod como o dateModified dos dados estruturados passam para esse momento. O WordPress não distingue uma alteração significativa de uma trivial, por isso resolva-o na forma de trabalhar: agrupe pequenas correções num único guardar e evite voltar a guardar todas as páginas quando o texto não mudou (gravações em massa e afins). Só estes dois hábitos evitam o padrão «a mesma hora em todos os URL»."
+      ]
+    },
+    {
+      "heading": "Como funciona o IndexNow e como usá-lo",
+      "paragraphs": [
+        "O IndexNow permite indicar diretamente aos motores de pesquisa que URL foram adicionados, atualizados ou eliminados. Os motores participantes partilham os URL recebidos com os restantes participantes, pelo que basta enviar para um único endpoint. Os endpoints indicados no indexnow.org são api.indexnow.org, Amazon, Bing, Naver, Seznam.cz, Yandex e Yep. A Google não consta da lista ([FAQ do IndexNow](https://www.indexnow.org/faq))."
+      ],
+      "table": {
+        "head": [
+          "Elemento",
+          "Detalhe"
+        ],
+        "rows": [
+          [
+            "Chave",
+            "De 8 a 128 caracteres (letras, algarismos, hífenes). Coloque na raiz do site um ficheiro .txt em UTF-8 com o nome da chave e que contenha a chave"
+          ],
+          [
+            "URL por pedido",
+            "Até 10 000 por POST"
+          ],
+          [
+            "200",
+            "Submetido com êxito"
+          ],
+          [
+            "202",
+            "Recebido; validação da chave pendente (pode acontecer no primeiro pedido)"
+          ],
+          [
+            "400",
+            "Formato inválido"
+          ],
+          [
+            "403",
+            "Chave inválida (ficheiro não encontrado ou conteúdo não corresponde)"
+          ],
+          [
+            "422",
+            "Os URL não pertencem ao anfitrião, ou a chave não corresponde ao esquema"
+          ],
+          [
+            "429",
+            "Demasiados pedidos (possível spam)"
+          ]
+        ],
+        "caption": "Fonte: documentação do indexnow.org."
+      },
+      "after": [
+        "Envie apenas os URL cujo conteúdo mudou (fonte da tabela: [documentação do IndexNow](https://www.indexnow.org/documentation)); as FAQ do IndexNow pedem que não volte a submeter URL inalterados. A referência do Yandex acrescenta que podem ser submetidas páginas eliminadas (404, 410) e URL redirecionados, e que não deve enviar o mesmo URL com demasiada frequência (deixe pelo menos 10 minutos, se necessário) ([referência do IndexNow no Yandex](https://yandex.com/support/webmaster/indexnow/reference.html)).",
+        "No WordPress, a configuração habitual é um plugin de SEO ou um plugin dedicado de IndexNow que submete automaticamente ao publicar e ao atualizar. As funcionalidades podem depender do plano: a página de produto do AIOSEO, por exemplo, apresenta o sitemap XML como gratuito e o IndexNow como funcionalidade dos planos pagos ([AIOSEO](https://aioseo.com/ja/speed-up-indexing/)). Verifique as definições e a documentação do seu plugin e garanta que não há dois plugins a enviar as mesmas submissões em duplicado.",
+        "A título de referência, este site (nurevo.jp) também submete a sua lista de páginas ao IndexNow após cada publicação."
+      ]
+    },
+    {
+      "heading": "Quando um facto muda: passo a passo, com uma mudança de preço",
+      "paragraphs": [
+        "Imagine que um cabeleireiro muda o preço do corte a partir de dezembro. Para a IA não continuar a repetir o preço antigo, siga esta ordem."
+      ],
+      "list": [
+        "Corrija o texto: atualize a tabela de preços e todas as frases que mencionam o preço. Indique a partir de quando se aplica, por exemplo «A partir de 1 de dezembro de 2026: corte ¥5,500 (IVA incluído)». Procure o valor antigo no site e garanta que não ficou num artigo do blogue ou nas FAQ.",
+        "Alinhe os dados estruturados: se publica preços ou horários como dados estruturados, use os mesmos valores. Quando o texto e os dados estruturados divergem, nenhum dos dois é claramente fiável.",
+        "Mostre a data de atualização: apresente uma data de «Última atualização» na página e faça-a coincidir com o dateModified dos dados estruturados ([Google: datas de assinatura](https://developers.google.com/search/docs/appearance/publication-dates)).",
+        "Guarde uma só vez: agrupe as edições num único guardar para que a hora de modificação reflita a alteração real.",
+        "Verifique o sitemap: abra-o e confirme que o lastmod da página de preços mostra a data de hoje e que as outras páginas não mudaram.",
+        "Verifique o IndexNow: se o seu plugin mantém um registo de submissões, confirme que a página de preços foi enviada. Caso contrário, confirme que o IndexNow está ativado no plugin.",
+        "Peça à Google: inspecione a página de preços com a Inspeção de URL da Search Console e clique em «Solicitar indexação».",
+        "Alinhe as fichas externas: no mesmo dia, atualize o Google Business Profile, o Bing Places, os sites de reservas e qualquer outro sítio que mostre os seus preços ou horários.",
+        "Registe e volte a verificar: anote a data, a página e a alteração e, uma a quatro semanas depois, pergunte o preço a uma IA e registe a resposta. Se ainda nada mudou, verifique nos registos do servidor se os rastreadores já passaram antes de se preocupar."
+      ]
+    },
+    {
+      "heading": "Verificar se a atualização chegou: ecrãs, comandos e registos",
+      "table": {
+        "head": [
+          "O que verificar",
+          "Como"
+        ],
+        "rows": [
+          [
+            "O lastmod está correto",
+            "Abra o sitemap (por exemplo /wp-sitemap-posts-page-1.xml) e leia o <lastmod> da página corrigida. Se todos os URL tiverem a mesma hora, reveja a sua configuração"
+          ],
+          [
+            "A chave do IndexNow está no sítio",
+            "Abra https://your-site/your-key.txt e confirme que a chave aparece"
+          ],
+          [
+            "O Bing leu o sitemap",
+            "No ecrã de sitemaps do Bing Webmaster Tools, verifique o estado, a data da última leitura e os erros"
+          ],
+          [
+            "A Google leu o sitemap",
+            "No relatório de Sitemaps da Search Console, verifique a data da última leitura e o estado; use a Inspeção de URL para ver quando a página corrigida foi rastreada"
+          ],
+          [
+            "Os rastreadores de IA passaram",
+            "Procure nos registos do servidor pedidos do OAI-SearchBot, PerplexityBot, Bingbot e Googlebot à página corrigida"
+          ],
+          [
+            "A resposta da IA mudou",
+            "Faça as suas perguntas fixas e registe as respostas com a data. Consulte [como medir a visibilidade em IA](/guide/measure-ai-visibility)"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Exemplo: encontrar visitas de rastreadores nos registos do servidor",
+      "paragraphs": [
+        "Com acesso SSH, este comando encontra os pedidos de rastreadores à página corrigida (por exemplo /price/). A localização e o nome dos ficheiros de registo variam consoante o servidor."
+      ],
+      "code": "grep -E \"OAI-SearchBot|PerplexityBot|bingbot|Googlebot\" access.log | grep \"/price/\" | tail -20",
+      "after": [
+        "Qualquer pessoa pode usar o nome de um rastreador no User-Agent, por isso confirme as visitas reais com os intervalos de IP que cada empresa publica. Em alojamento partilhado sem acesso aos registos, recorra antes aos ecrãs da Search Console e do Bing Webmaster Tools."
+      ]
+    },
+    {
+      "heading": "O que não fazer",
+      "list": [
+        "Mudar apenas a data sem alterar o conteúdo: se o texto é o mesmo, uma data mais recente não faz com que responda melhor, e a própria data pode deixar de ser fiável.",
+        "Carimbar a hora de geração do sitemap no lastmod de todos os URL: tanto a Google como o Bing querem a hora em que o conteúdo mudou de facto.",
+        "Enviar todos os URL ao IndexNow em cada execução: envie apenas os que mudaram.",
+        "Atualizar apenas o ano no título todos os meses de janeiro: se os números e factos do texto são do ano anterior, isso engana leitores e IA da mesma forma.",
+        "Guardar pequenas edições vezes sem conta: no WordPress, cada gravação altera a hora de modificação.",
+        "Acrescentar informação nova deixando na página preços antigos ou campanhas terminadas: nem as pessoas nem a IA sabem o que está em vigor. Remova a informação antiga ou date-a claramente, por exemplo «preços até novembro de 2026»."
+      ]
+    },
+    {
+      "heading": "O que o Nurevo AEO faz e o que não faz",
+      "paragraphs": [
+        "Quando o Nurevo AEO (plugin gratuito para WordPress) publica os dados estruturados de uma página, os artigos são marcados como BlogPosting e as páginas como WebPage, com a última hora de modificação do WordPress como dateModified. O item de diagnóstico «Coerência e atualidade» assinala divergências entre os dados estruturados e o texto da página, bem como a falta de uma data de atualização visível ou de dateModified.",
+        "O /llms.txt lista até 30 artigos e páginas publicados, dos modificados mais recentemente para os mais antigos (as páginas que excluiu do llms.txt ficam de fora). Guardar uma página reconstrói o llms.txt em cache, pelo que uma página que acabou de corrigir passa de imediato para o topo da lista.",
+        "O Nurevo AEO não gera sitemaps nem envia IndexNow. Use o núcleo do WordPress ou o seu plugin de SEO para os sitemaps, e o seu plugin de SEO ou um plugin de IndexNow para o IndexNow. Desde a versão 0.9.1, funciona também em conjunto com o SEO SIMPLE PACK e o VK All in One Expansion Unit sem duplicar dados estruturados.",
+        "Comece pela [verificação gratuita](/check) para ver o estado do que a IA lê (dados estruturados, llms.txt, acesso dos rastreadores de IA). No WordPress, pode [experimentar o Nurevo AEO gratuitamente a partir do WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/)."
+      ]
+    },
+    {
+      "heading": "Lista de verificação",
+      "list": [
+        "Sabe o URL do seu sitemap, e o robots.txt tem uma linha Sitemap",
+        "O sitemap está submetido na Search Console e no Bing Webmaster Tools",
+        "O lastmod da página corrigida corresponde ao momento em que a alterou de facto",
+        "Nem todos os URL têm o mesmo lastmod",
+        "Se usa o IndexNow, o ficheiro da chave abre e as submissões não estão duplicadas",
+        "O IndexNow envia apenas os URL alterados",
+        "A data de última atualização visível coincide com o dateModified dos dados estruturados",
+        "Os factos (preços, horários, morada) coincidem entre o texto da página, os dados estruturados e as fichas externas",
+        "Os rastreadores de IA não estão bloqueados no robots.txt nem nas definições da CDN",
+        "Registou a data, a página e a alteração, e agendou uma verificação das respostas da IA daqui a algumas semanas"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "O IndexNow faz a minha atualização chegar mais depressa ao ChatGPT?",
+      "a": "Não se sabe. Entre os participantes do IndexNow estão o Bing, o Yandex, a Naver, o Seznam.cz, o Yep e a Amazon, e não conseguimos confirmar nos documentos oficiais da OpenAI que o ChatGPT search use o IndexNow ou o índice do Bing. Para o ChatGPT, a base é não bloquear o OAI-SearchBot e manter os factos corretos na página."
+    },
+    {
+      "q": "Como aviso a Google de uma atualização?",
+      "a": "A Google não participa no IndexNow. Publique um lastmod correto no sitemap e submeta o sitemap na Search Console. Para páginas urgentes, use a Inspeção de URL e «Solicitar indexação». O endpoint de ping de sitemaps foi descontinuado em 2023."
+    },
+    {
+      "q": "Um lastmod só com a data é suficiente?",
+      "a": "A publicação do Bing de 2023 aceitava valores só com a data, mas a de 2025 recomenda ISO 8601 com data e hora. O sitemap do núcleo do WordPress já inclui a hora."
+    },
+    {
+      "q": "Corrigir uma gralha altera o lastmod?",
+      "a": "Sim. O WordPress atualiza a hora de modificação sempre que guarda. A Google trata as alterações ao texto principal como significativas, mas mesmo assim é melhor agrupar pequenas correções num único guardar do que guardar muitas vezes."
+    },
+    {
+      "q": "Quanto tempo até as respostas de IA refletirem a minha atualização?",
+      "a": "Não há um prazo fixo. O Bing diz que obtém de imediato um sitemap submetido e que normalmente o volta a ler pelo menos uma vez por dia, mas o momento em que uma atualização chega às respostas de IA depende de cada empresa. Anote a data da correção e acompanhe ao longo de algumas semanas."
+    },
+    {
+      "q": "Devo definir changefreq e priority?",
+      "a": "Tanto a Google como o Bing dizem que não os usam, pelo que não é preciso gastar tempo com eles. Acertar no lastmod é mais importante."
+    },
+    {
+      "q": "O Nurevo AEO consegue enviar IndexNow?",
+      "a": "Não. O Nurevo AEO trata dos dados estruturados (incluindo dateModified), do llms.txt e das definições de rastreadores de IA; os sitemaps e o IndexNow ficam a cargo do núcleo do WordPress, do seu plugin de SEO ou de um plugin dedicado."
+    }
+  ],
+  "relatedHeading": "Guias relacionados",
+  "cta": {
+    "heading": "Primeiro, verifique se a IA consegue ler o seu site",
+    "body": "Uma verificação gratuita e sem registo mostra o estado do que a IA lê: dados estruturados, llms.txt e acesso dos rastreadores de pesquisa com IA. No WordPress, o Nurevo AEO colmata as lacunas gratuitamente.",
+    "label": "Verificar gratuitamente a legibilidade para IA",
+    "href": "/check",
+    "secondary": {
+      "label": "Obter o Nurevo AEO no WordPress.org",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google, Search Console, Microsoft, Bing, Copilot, Bing Webmaster Tools, Bing Places, IndexNow, ChatGPT, OpenAI, Perplexity, Yandex, Naver, Seznam.cz, Yep, Amazon, Ahrefs, Seer Interactive, AIOSEO, WordPress e os respetivos nomes de produtos são marcas dos respetivos proprietários. A Nurevo não está associada a nenhuma delas."
+}

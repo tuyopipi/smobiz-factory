@@ -1,0 +1,318 @@
+{
+  "title": "Brže ažuriranje u AI pretraživanju: lastmod i IndexNow | Nurevo",
+  "description": "Promijenili ste cijene, a AI navodi stare. Kako lastmod u karti web-mjesta, IndexNow i Search Console javljaju promjene, ograničenja ChatGPT-a i koraci za WordPress.",
+  "h1": "Kako brže dovesti ažuriranja web-mjesta u AI pretraživanje: lastmod u karti web-mjesta, IndexNow i koraci u WordPressu",
+  "lead": "Tražilicama promjenu stranice možete javiti na tri glavna načina: objavom točnog lastmod u karti web-mjesta, slanjem promijenjenih URL-ova putem IndexNow (za Bing i druge tražilice koje sudjeluju; Google ne sudjeluje) i traženjem od Googlea ponovnog indeksiranja putem alata Provjera URL-a u Search Consoleu. U službenim dokumentima koje smo pročitali ni ChatGPT ni Perplexity ne objavljuju način da kažete „ova se stranica promijenila, pročitaj je ponovno”. Za svaki AI temelj je isti: ispravite činjenice u tekstu stranice i datum mijenjajte samo kad se sadržaj stvarno promijenio.",
+  "intro": [
+    "Napisano 8. prosinca 2026. (JST). Ponašanje Binga, Googlea i IndexNow provjerili smo toga dana u njihovim službenim blogovima i dokumentaciji. Ponašanje karte web-mjesta u WordPressu provjerili smo u izvornom kodu jezgre WordPressa (razvojna verzija).",
+    "Ovaj se vodič bavi kanalom kojim putuju ažuriranja. Kako odabrati članke za osvježavanje, pročitajte u članku [o usluzi osvježavanja sadržaja](/guide/agency-content-refresh-service), a kako čitati Bingovo izvješće o AI citatima u članku [Bing Webmaster Tools AI Performance](/guide/bing-webmaster-ai-performance).",
+    "Nijedna od ovih metoda ne jamči da će se AI odgovor odmah promijeniti. Svaka tvrtka sama odlučuje kada će ponovno indeksirati stranicu i kada će ažuriranje stići u njezine odgovore, a AI odgovori mijenjaju se iz dana u dan."
+  ],
+  "sections": [
+    {
+      "heading": "Kako ažuriranje putuje: svaki AI nudi drukčije načine obavještavanja",
+      "paragraphs": [
+        "„AI pretraživanje” često se promatra kao jedna stvar, ali način čitanja stranica i ono što možete učiniti da javite ažuriranje razlikuju se od usluge do usluge. Evo cjelokupne slike."
+      ],
+      "table": {
+        "head": [
+          "Odakle dolazi odgovor",
+          "Što čita vaše stranice",
+          "Kako web-mjesto može javiti ažuriranje",
+          "Gdje provjeriti je li stiglo"
+        ],
+        "rows": [
+          [
+            "Google AI Overviews i AI način rada",
+            "Googlebot (indeks Google pretraživanja)",
+            "lastmod u karti web-mjesta; Provjera URL-a u Search Consoleu (Zatraži indeksiranje). Ping karte web-mjesta je ukinut",
+            "Search Console (Karte web-mjesta, Provjera URL-a, izvješće o generativnom AI-ju)"
+          ],
+          [
+            "Microsoft Copilot i Bingovi AI sažeci",
+            "Bingbot (Bingov indeks)",
+            "lastmod u karti web-mjesta; IndexNow",
+            "Bing Webmaster Tools (datum zadnjeg čitanja karte web-mjesta, AI Performance)"
+          ],
+          [
+            "Druge IndexNow tražilice (Yandex, Naver, Seznam.cz, Yep, Amazon)",
+            "Njihovi vlastiti alati za indeksiranje",
+            "IndexNow (pošaljete jednom, dijeli se sa svim sudionicima)",
+            "Alati za webmastere pojedine tražilice"
+          ],
+          [
+            "ChatGPT pretraživanje",
+            "OAI-SearchBot i drugi",
+            "Javnu metodu obavještavanja nismo pronašli. Osnove: ne blokirajte ga u robots.txt i održavajte stranicu čitljivom",
+            "Zapisnici poslužitelja (posjeti OAI-SearchBota), izvori preporuka u analitici"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot i drugi",
+            "Isto kao gore",
+            "Zapisnici poslužitelja (posjeti PerplexityBota), izvori preporuka u analitici"
+          ]
+        ],
+        "caption": "Na temelju Bing Webmaster Bloga (31. 7. 2025.), Google Search Central Bloga (26. 6. 2023.), indexnow.org te stranica OpenAI-ja i Perplexityja o njihovim alatima za indeksiranje."
+      },
+      "after": [
+        "Mnogi članci tvrde da „ChatGPT koristi Bingov indeks pa IndexNow brže stiže do ChatGPT-a”. Dokument OpenAI-ja koji smo pročitali ([OpenAI crawlers](https://developers.openai.com/api/docs/bots)) to ne navodi, pa to ovaj vodič ne pretpostavlja. Za ChatGPT i Perplexity vaše web-mjesto može učiniti ovo: pustiti njihove alate za indeksiranje ([Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)) i pobrinuti se da su na stranici točne činjenice kad dođu. Kako provjeriti da ih ne blokirate, opisuje članak [robots.txt i AI alati za indeksiranje](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Što kažu podaci: citiraju li AI asistenti novije stranice?",
+      "paragraphs": [
+        "Ahrefs je 2025. analizirao oko 17 milijuna URL-ova koje su citirali AI asistenti i izvijestio da su citirane stranice u prosjeku bile 25,7 % novije od Googleovih organskih rezultata (1.064 naspram 1.432 dana od prvog uočavanja) ([Ahrefs](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/)). Datum „objave” trenutak je kada je Ahrefsov alat za indeksiranje prvi put pronašao stranicu, a ne stvarni datum objave. Istraživanje uspoređuje starost citiranih stranica; ne tvrdi da ažuriranje stranice povećava broj citata za 25,7 %.",
+        "Seer Interactive promatrao je od ožujka do lipnja 2026. četiri anonimizirana brenda: od 7.683 stranice s čitljivim datumom koje su ChatGPT, Gemini i Perplexity citirali tri ili više puta, 75 % ažurirano je unutar godine dana. Po tražilicama udio stranica ažuriranih unutar godine iznosio je 78 % za Gemini, 73 % za ChatGPT i 65 % za Perplexity ([Seer Interactive](https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026)). Obuhvaća četiri brenda i broji samo stranice čiji se datum mogao pročitati.",
+        "Oba istraživanja pokazuju korelaciju — nedavno ažurirane stranice često se citiraju —, a ne da noviji datum uzrokuje citate. Pomicanje datuma na stranici sa starim sadržajem ne čini je boljim odgovorom na pitanja. Važno je ispraviti tekst kada se činjenica promijeni i tražilicama olakšati da to ažuriranje uoče."
+      ]
+    },
+    {
+      "heading": "Ispravan lastmod: što kažu Google i Bing",
+      "paragraphs": [
+        "U lipnju 2023. Google je najavio ukidanje krajnje točke za ping karte web-mjesta i objasnio kako koristi lastmod: kao signal za planiranje ponovnog indeksiranja URL-ova koje već poznaje, kojem vjeruje kada se vrijednost dosljedno podudara sa stvarnošću. Promjene glavnog teksta, strukturiranih podataka ili poveznica smatra značajnima; male promjene teksta u bočnoj traci ili podnožju ne. Google ne koristi changefreq ni priority ([Google Search Central Blog](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)).",
+        "U srpnju 2025. Bing je naveo da lastmod „ostaje ključni signal” i za pretraživanje pokretano AI-jem te zatražio format ISO 8601 s datumom i vremenom, postavljen na trenutak stvarne promjene sadržaja stranice — a ne na vrijeme generiranja karte web-mjesta. Isti post navodi 50.000 URL-ova po datoteci, slanje putem robots.txt ili Bing Webmaster Tools, trenutačno preuzimanje nakon slanja i zatim ponovna čitanja obično barem jednom dnevno te da se changefreq i priority zanemaruju ([Bing Webmaster Blog 2025](https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search)).",
+        "Bingov post iz 2023. izvijestio je da 84 % pregledanih karata web-mjesta postavlja lastmod, ali samo 79 % njih ispravno, a 18 % pogrešno. Najčešća pogreška bio je isti datum na svakom URL-u. lastmod koji uvijek pokazuje „sada” može se smatrati sumnjivim i zanemariti ([Bing Webmaster Blog 2023](https://blogs.bing.com/webmaster/february-2023/The-Importance-of-Setting-the-lastmod-Tag-in-Your-Sitemap))."
+      ],
+      "table": {
+        "head": [
+          "Stanje",
+          "Primjer",
+          "Ocjena"
+        ],
+        "rows": [
+          [
+            "Svaki URL nosi vrijeme promjene svojeg sadržaja",
+            "Samo stranica s cjenikom pokazuje 2026-12-08T10:15:00+09:00; ostale zadržavaju ranija vremena",
+            "Dobro"
+          ],
+          [
+            "Svi URL-ovi imaju isto vrijeme",
+            "Svako generiranje karte web-mjesta upisuje današnji datum na sve stranice",
+            "Loše. Može izgubiti povjerenje"
+          ],
+          [
+            "Promjena godine u podnožju ili widgeta označava sve stranice kao ažurirane",
+            "Promjena postavke teme pomiče vrijeme izmjene svake stranice",
+            "Loše. Nije značajna promjena"
+          ],
+          [
+            "Vrijeme u budućnosti",
+            "Pogrešno postavljena zakazana objava",
+            "Loše"
+          ],
+          [
+            "Nema lastmod",
+            "Karte web-mjesta kategorija i oznaka (jezgra WordPressa)",
+            "Samo po sebi nije problem. Provjerite imaju li ga važne stranice"
+          ],
+          [
+            "Pažljivo podešeni changefreq i priority",
+            "daily, 0.8 itd.",
+            "Ni Google ni Bing ih ne koriste. Ne trošite trud"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Kako karta web-mjesta jezgre WordPressa ispisuje lastmod",
+      "paragraphs": [
+        "Jezgra WordPressa poslužuje kartu web-mjesta na /wp-sitemap.xml. U razvojnom kodu svaki URL objave i stranice nosi vrijeme zadnje izmjene (post_modified_gmt) kao lastmod. Kada naslovnica prikazuje najnovije objave, njezin lastmod je najnovije vrijeme izmjene među tim objavama. Karte web-mjesta kategorija, oznaka i autora nemaju lastmod ([izvorni kod WordPressa: karta objava](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/providers/class-wp-sitemaps-posts.php)).",
+        "Svaka karta web-mjesta zadano sadrži 2.000 URL-ova i iznad toga se automatski dijeli ([izvorni kod WordPressa](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps.php)). Ako je u Postavke > Čitanje označeno „Zamoli tražilice da ne indeksiraju ovu web-stranicu”, karta web-mjesta jezgre se ne poslužuje (vraća 404). Kada je web-mjesto javno, u virtualni robots.txt koji WordPress vraća dodaje se redak Sitemap ([izvorni kod WordPressa: karte web-mjesta](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/class-wp-sitemaps.php)).",
+        "Ako SEO dodatak poslužuje vlastitu kartu web-mjesta, tražilice obično dobivaju upravo nju, pa najprije utvrdite koji ste URL (na primjer /sitemap.xml ili /sitemap_index.xml) zapravo poslali, a zatim provedite provjere u nastavku.",
+        "Na jednu stvar treba paziti: WordPress ažurira vrijeme izmjene pri svakom spremanju. Ispravite jednu tipfelersku pogrešku i spremite, i lastmod i dateModified u strukturiranim podacima pomaknut će se na taj trenutak. WordPress ne razlikuje značajnu promjenu od nevažne, pa to riješite načinom rada: male ispravke spojite u jedno spremanje i izbjegavajte ponovno spremanje svih stranica kad se tekst nije promijenio (skupna ponovna spremanja i slično). Već te dvije navike sprječavaju obrazac „isto vrijeme na svakom URL-u”."
+      ]
+    },
+    {
+      "heading": "Kako IndexNow radi i kako ga koristiti",
+      "paragraphs": [
+        "IndexNow vam omogućuje da tražilicama izravno javite koji su URL-ovi dodani, ažurirani ili izbrisani. Tražilice koje sudjeluju dijele primljene URL-ove s ostalim sudionicima, pa je dovoljno poslati ih na jednu krajnju točku. Krajnje točke navedene na indexnow.org su api.indexnow.org, Amazon, Bing, Naver, Seznam.cz, Yandex i Yep. Google nije na popisu ([IndexNow FAQ](https://www.indexnow.org/faq))."
+      ],
+      "table": {
+        "head": [
+          "Stavka",
+          "Pojedinosti"
+        ],
+        "rows": [
+          [
+            "Ključ",
+            "Od 8 do 128 znakova (slova, znamenke, crtice). U korijen web-mjesta postavite .txt datoteku u UTF-8 nazvanu po ključu koja sadrži ključ"
+          ],
+          [
+            "URL-ovi po zahtjevu",
+            "Do 10.000 po jednom POST zahtjevu"
+          ],
+          [
+            "200",
+            "Uspješno poslano"
+          ],
+          [
+            "202",
+            "Primljeno; provjera ključa u tijeku (može se dogoditi pri prvom zahtjevu)"
+          ],
+          [
+            "400",
+            "Nevaljan format"
+          ],
+          [
+            "403",
+            "Ključ nije valjan (datoteka nije pronađena ili se sadržaj ne podudara)"
+          ],
+          [
+            "422",
+            "URL-ovi ne pripadaju hostu ili se ključ ne podudara sa shemom"
+          ],
+          [
+            "429",
+            "Previše zahtjeva (mogući spam)"
+          ]
+        ],
+        "caption": "Izvor: dokumentacija indexnow.org."
+      },
+      "after": [
+        "Šaljite samo URL-ove čiji se sadržaj promijenio (izvor tablice: [dokumentacija IndexNow](https://www.indexnow.org/documentation)); IndexNow FAQ traži da nepromijenjene URL-ove ne šaljete ponovno. Yandexova referentna dokumentacija dodaje da se mogu slati izbrisane stranice (404, 410) i preusmjereni URL-ovi te da isti URL ne treba slati prečesto (po potrebi pričekajte barem 10 minuta) ([Yandexova referenca za IndexNow](https://yandex.com/support/webmaster/indexnow/reference.html)).",
+        "U WordPressu je uobičajeno rješenje SEO dodatak ili namjenski IndexNow dodatak koji automatski šalje pri objavi i ažuriranju. Značajke mogu ovisiti o paketu: primjerice, stranica proizvoda AIOSEO navodi XML kartu web-mjesta kao besplatnu, a IndexNow kao značajku plaćenog paketa ([AIOSEO](https://aioseo.com/ja/speed-up-indexing/)). Provjerite postavke i dokumentaciju svojeg dodatka i pobrinite se da dva dodatka ne šalju iste prijave dvaput.",
+        "Za usporedbu: i ovo web-mjesto (nurevo.jp) nakon svake objave šalje popis svojih stranica u IndexNow."
+      ]
+    },
+    {
+      "heading": "Kad se činjenica promijeni: korak po korak na primjeru promjene cijene",
+      "paragraphs": [
+        "Recimo da frizerski salon od prosinca mijenja cijenu šišanja. Da AI ne bi ponavljao staru cijenu, radite ovim redoslijedom."
+      ],
+      "list": [
+        "Ispravite tekst: ažurirajte cjenik i svaku rečenicu koja spominje cijenu. Navedite od kada vrijedi, na primjer „Od 1. prosinca 2026.: šišanje ¥5,500 (s porezom)”. Na web-mjestu potražite stari iznos i provjerite da nije ostao u objavi na blogu ili u čestim pitanjima.",
+        "Uskladite strukturirane podatke: ako cijene ili radno vrijeme objavljujete kao strukturirane podatke, koristite iste vrijednosti. Kada se tekst i strukturirani podaci razlikuju, ni jednom se ne može pouzdano vjerovati.",
+        "Prikažite datum ažuriranja: na stranici prikažite datum „Zadnje ažuriranje” i pobrinite se da se podudara s dateModified u strukturiranim podacima ([Google: datumi u potpisu](https://developers.google.com/search/docs/appearance/publication-dates)).",
+        "Spremite jednom: izmjene spojite u jedno spremanje kako bi vrijeme izmjene odražavalo stvarnu promjenu.",
+        "Provjerite kartu web-mjesta: otvorite je i potvrdite da lastmod stranice s cjenikom pokazuje današnji datum te da se ostale stranice nisu pomaknule.",
+        "Provjerite IndexNow: ako dodatak vodi zapisnik prijava, potvrdite da je stranica s cjenikom poslana. Ako ne vodi, potvrdite da je IndexNow uključen u dodatku.",
+        "Zamolite Google: provjerite stranicu s cjenikom alatom Provjera URL-a u Search Consoleu i kliknite „Zatraži indeksiranje”.",
+        "Uskladite vanjske unose: istoga dana ažurirajte Google Business Profile, Bing Places, stranice za rezervacije i sva druga mjesta na kojima su navedene vaše cijene ili radno vrijeme.",
+        "Zabilježite i ponovno provjerite: zapišite datum, stranicu i promjenu, a zatim nakon jednog do četiri tjedna pitajte AI o cijeni i zabilježite odgovor. Ako se još ništa nije promijenilo, prije nego što se zabrinete, u zapisnicima poslužitelja provjerite jesu li alati za indeksiranje već posjetili stranicu."
+      ]
+    },
+    {
+      "heading": "Provjera je li ažuriranje stiglo: zasloni, naredbe i zapisnici",
+      "table": {
+        "head": [
+          "Što provjeriti",
+          "Kako"
+        ],
+        "rows": [
+          [
+            "lastmod je ispravan",
+            "Otvorite kartu web-mjesta (na primjer /wp-sitemap-posts-page-1.xml) i pročitajte <lastmod> ispravljene stranice. Ako svi URL-ovi dijele isto vrijeme, preispitajte postavke"
+          ],
+          [
+            "IndexNow ključ je na mjestu",
+            "Otvorite https://vase-mjesto/vas-kljuc.txt i potvrdite da se prikazuje ključ"
+          ],
+          [
+            "Bing je pročitao kartu web-mjesta",
+            "Na zaslonu karata web-mjesta u Bing Webmaster Tools provjerite status, datum zadnjeg čitanja i pogreške"
+          ],
+          [
+            "Google je pročitao kartu web-mjesta",
+            "U izvješću Karte web-mjesta u Search Consoleu provjerite datum zadnjeg čitanja i status; u Provjeri URL-a pogledajte kada je ispravljena stranica indeksirana"
+          ],
+          [
+            "AI alati za indeksiranje posjetili su stranicu",
+            "U zapisnicima poslužitelja potražite zahtjeve OAI-SearchBot, PerplexityBot, Bingbot i Googlebot prema ispravljenoj stranici"
+          ],
+          [
+            "AI odgovor se promijenio",
+            "Postavljajte stalna pitanja i bilježite odgovore s datumima. Pogledajte [mjerenje vidljivosti u AI-ju](/guide/measure-ai-visibility)"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Primjer: pronalaženje posjeta alata za indeksiranje u zapisnicima poslužitelja",
+      "paragraphs": [
+        "Uz SSH pristup ovime ćete pronaći zahtjeve alata za indeksiranje prema ispravljenoj stranici (na primjer /price/). Lokacije i nazivi datoteka zapisnika razlikuju se ovisno o poslužitelju."
+      ],
+      "code": "grep -E \"OAI-SearchBot|PerplexityBot|bingbot|Googlebot\" access.log | grep \"/price/\" | tail -20",
+      "after": [
+        "Svatko može u User-Agentu navesti ime alata za indeksiranje, pa stvarne posjete potvrdite prema rasponima IP adresa koje objavljuje svaka tvrtka. Na dijeljenom hostingu bez pristupa zapisnicima umjesto toga se oslonite na zaslone Search Consolea i Bing Webmaster Tools."
+      ]
+    },
+    {
+      "heading": "Što ne raditi",
+      "list": [
+        "Pomicati samo datum bez promjene sadržaja: ako je tekst isti, noviji datum ne čini ga boljim odgovorom na pitanja, a sam datum može izgubiti povjerenje.",
+        "Upisivati vrijeme generiranja karte web-mjesta u lastmod svakog URL-a: Google i Bing žele vrijeme kada se sadržaj stvarno promijenio.",
+        "Pri svakom pokretanju slati sve URL-ove u IndexNow: šaljite samo one koji su se promijenili.",
+        "Svakog siječnja ažurirati samo godinu u naslovu: ako su brojke i činjenice u tekstu prošlogodišnje, to zavarava i čitatelje i AI.",
+        "Uvijek iznova spremati male izmjene: u WordPressu svako spremanje pomiče vrijeme izmjene.",
+        "Dodavati nove informacije, a na stranici ostavljati stare cijene ili završene akcije: ni ljudi ni AI ne mogu razaznati što vrijedi. Uklonite stare informacije ili ih jasno datirajte, na primjer „cijene do studenoga 2026.”."
+      ]
+    },
+    {
+      "heading": "Što Nurevo AEO radi, a što ne",
+      "paragraphs": [
+        "Ondje gdje Nurevo AEO (besplatni dodatak za WordPress) objavljuje strukturirane podatke stranice, objave se označavaju kao BlogPosting, a stranice kao WebPage, s WordPressovim vremenom zadnje izmjene kao dateModified. Dijagnostička stavka „Dosljednost i svježina” upozorava na neslaganja između strukturiranih podataka i teksta stranice te na nedostatak vidljivog datuma ažuriranja ili dateModified.",
+        "/llms.txt navodi do 30 objavljenih objava i stranica, poredanih od zadnje izmijenjenih (stranice isključene iz llms.txt izostavljaju se). Spremanje stranice ponovno gradi predmemorirani llms.txt, pa se upravo ispravljena stranica odmah pomiče na vrh popisa.",
+        "Nurevo AEO ne izrađuje karte web-mjesta i ne šalje IndexNow. Za karte web-mjesta koristite jezgru WordPressa ili SEO dodatak, a za IndexNow SEO dodatak ili IndexNow dodatak. Od verzije 0.9.1 radi i uz SEO SIMPLE PACK i VK All in One Expansion Unit bez udvostručavanja strukturiranih podataka.",
+        "Započnite [besplatnom provjerom](/check) da vidite stanje onoga što AI čita (strukturirani podaci, llms.txt, pristup AI alata za indeksiranje). Na WordPressu možete [besplatno isprobati Nurevo AEO s WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/)."
+      ]
+    },
+    {
+      "heading": "Kontrolni popis",
+      "list": [
+        "Znate URL svoje karte web-mjesta, a robots.txt sadrži redak Sitemap",
+        "Karta web-mjesta poslana je u Search Console i Bing Webmaster Tools",
+        "lastmod ispravljene stranice podudara se s trenutkom kada ste je stvarno promijenili",
+        "Nemaju svi URL-ovi isti lastmod",
+        "Ako koristite IndexNow, datoteka s ključem se otvara, a prijave se ne udvostručuju",
+        "IndexNow šalje samo promijenjene URL-ove",
+        "Vidljivi datum zadnjeg ažuriranja podudara se s dateModified u strukturiranim podacima",
+        "Činjenice (cijene, radno vrijeme, adresa) slažu se u tekstu stranice, strukturiranim podacima i vanjskim unosima",
+        "AI alati za indeksiranje nisu blokirani u robots.txt ni u postavkama CDN-a",
+        "Zabilježili ste datum, stranicu i promjenu te zakazali provjeru AI odgovora za nekoliko tjedana"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Hoće li IndexNow brže dovesti moje ažuriranje u ChatGPT?",
+      "a": "Nije poznato. Sudionici IndexNow su Bing, Yandex, Naver, Seznam.cz, Yep i Amazon, a iz službenih dokumenata OpenAI-ja nismo mogli potvrditi da ChatGPT pretraživanje koristi IndexNow ili Bingov indeks. Za ChatGPT temelj je ne blokirati OAI-SearchBot i držati točne činjenice na stranici."
+    },
+    {
+      "q": "Kako Googleu javiti ažuriranje?",
+      "a": "Google ne sudjeluje u IndexNow. Objavljujte točan lastmod u karti web-mjesta i pošaljite kartu web-mjesta u Search Consoleu. Za hitne stranice koristite Provjeru URL-a i „Zatraži indeksiranje”. Krajnja točka za ping karte web-mjesta ukinuta je 2023."
+    },
+    {
+      "q": "Je li dovoljan lastmod samo s datumom?",
+      "a": "Bingov post iz 2023. prihvaćao je vrijednosti samo s datumom, ali post iz 2025. preporučuje ISO 8601 s datumom i vremenom. Karta web-mjesta jezgre WordPressa već uključuje vrijeme."
+    },
+    {
+      "q": "Mijenja li ispravak tipfelerske pogreške lastmod?",
+      "a": "Da. WordPress ažurira vrijeme izmjene pri svakom spremanju. Google promjene glavnog teksta smatra značajnima, ali ipak je bolje male ispravke spojiti u jedno spremanje nego spremati mnogo puta."
+    },
+    {
+      "q": "Koliko treba da AI odgovori odraze moje ažuriranje?",
+      "a": "Nema fiksnog vremena. Bing navodi da poslanu kartu web-mjesta preuzima odmah i obično je ponovno čita barem jednom dnevno, ali kada ažuriranje stigne u AI odgovore ovisi o svakoj tvrtki. Zabilježite datum ispravka i pratite nekoliko tjedana."
+    },
+    {
+      "q": "Trebam li postaviti changefreq i priority?",
+      "a": "I Google i Bing navode da ih ne koriste, pa na njih ne trebate trošiti vrijeme. Ispravan lastmod važniji je."
+    },
+    {
+      "q": "Može li Nurevo AEO slati IndexNow?",
+      "a": "Ne. Nurevo AEO brine o strukturiranim podacima (uključujući dateModified), llms.txt i postavkama za AI alate za indeksiranje; karte web-mjesta i IndexNow dolaze iz jezgre WordPressa, SEO dodatka ili namjenskog dodatka."
+    }
+  ],
+  "relatedHeading": "Povezani vodiči",
+  "cta": {
+    "heading": "Najprije provjerite može li AI pročitati vaše web-mjesto",
+    "body": "Besplatna provjera bez registracije pokazuje stanje onoga što AI čita: strukturirane podatke, llms.txt i pristup alata za indeksiranje AI pretraživanja. Na WordPressu Nurevo AEO besplatno popunjava praznine.",
+    "label": "Besplatno provjerite čitljivost za AI",
+    "href": "/check",
+    "secondary": {
+      "label": "Preuzmite Nurevo AEO s WordPress.org",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google, Search Console, Microsoft, Bing, Copilot, Bing Webmaster Tools, Bing Places, IndexNow, ChatGPT, OpenAI, Perplexity, Yandex, Naver, Seznam.cz, Yep, Amazon, Ahrefs, Seer Interactive, AIOSEO, WordPress i nazivi njihovih proizvoda zaštitni su znakovi njihovih vlasnika. Nurevo nije povezan s njima."
+}
