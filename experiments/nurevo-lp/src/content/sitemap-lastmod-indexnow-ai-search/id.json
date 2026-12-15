@@ -1,0 +1,318 @@
+{
+  "title": "Update Situs Lebih Cepat ke Pencarian AI: lastmod, IndexNow | Nurevo",
+  "description": "Harga sudah diubah, tapi AI masih menyebut harga lama? Cara lastmod sitemap, IndexNow, dan Search Console memberi sinyal pembaruan, batasan ChatGPT dan langkah WordPress.",
+  "h1": "Cara agar pembaruan situs lebih cepat masuk ke pencarian AI: lastmod sitemap, IndexNow, dan langkah di WordPress",
+  "lead": "Ada tiga cara utama untuk memberi tahu mesin pencari bahwa sebuah halaman berubah: menerbitkan lastmod sitemap yang akurat, mengirim URL yang berubah lewat IndexNow (untuk Bing dan mesin pencari lain yang berpartisipasi; Google tidak ikut serta), dan meminta Google merayapi ulang melalui Inspeksi URL di Search Console. Dalam dokumen resmi yang kami baca, baik ChatGPT maupun Perplexity tidak memublikasikan cara untuk menyampaikan \"halaman ini sudah berubah, tolong baca lagi\". Untuk AI mana pun, fondasinya sama: perbaiki fakta di teks halaman, dan ubah tanggal hanya jika isinya benar-benar berubah.",
+  "intro": [
+    "Ditulis pada 8 Desember 2026 (JST). Perilaku Bing, Google, dan IndexNow diperiksa pada hari itu berdasarkan blog dan dokumentasi resmi masing-masing. Perilaku sitemap WordPress diperiksa langsung di kode sumber inti WordPress (versi pengembangan).",
+    "Panduan ini membahas jalur penyampaian pembaruan. Untuk memilih artikel mana yang perlu disegarkan, lihat [menjalankan layanan penyegaran konten](/guide/agency-content-refresh-service); untuk membaca laporan kutipan AI dari Bing, lihat [AI Performance di Bing Webmaster Tools](/guide/bing-webmaster-ai-performance).",
+    "Tidak satu pun cara ini menjamin jawaban AI akan langsung berubah. Setiap perusahaan memutuskan sendiri kapan merayapi ulang dan kapan pembaruan masuk ke jawabannya, dan jawaban AI berubah dari hari ke hari."
+  ],
+  "sections": [
+    {
+      "heading": "Bagaimana pembaruan sampai: setiap AI punya cara pemberitahuan yang berbeda",
+      "paragraphs": [
+        "\"Pencarian AI\" sering dianggap satu hal, padahal cara halaman dibaca, dan apa yang bisa Anda lakukan untuk memberi sinyal pembaruan, berbeda menurut layanannya. Berikut gambaran keseluruhannya."
+      ],
+      "table": {
+        "head": [
+          "Sumber jawaban",
+          "Yang membaca halaman Anda",
+          "Cara situs Anda memberi sinyal pembaruan",
+          "Tempat memeriksa apakah sudah sampai"
+        ],
+        "rows": [
+          [
+            "Google AI Overviews dan Mode AI",
+            "Googlebot (indeks Google Penelusuran)",
+            "lastmod sitemap; Inspeksi URL di Search Console (Minta pengindeksan). Ping sitemap sudah dihentikan",
+            "Search Console (Sitemap, Inspeksi URL, laporan AI generatif)"
+          ],
+          [
+            "Microsoft Copilot dan ringkasan AI Bing",
+            "Bingbot (indeks Bing)",
+            "lastmod sitemap; IndexNow",
+            "Bing Webmaster Tools (tanggal terakhir sitemap dibaca, AI Performance)"
+          ],
+          [
+            "Mesin IndexNow lainnya (Yandex, Naver, Seznam.cz, Yep, Amazon)",
+            "Crawler masing-masing",
+            "IndexNow (kirim sekali, dibagikan ke semua peserta)",
+            "Alat webmaster tiap mesin"
+          ],
+          [
+            "Pencarian ChatGPT",
+            "OAI-SearchBot dan lainnya",
+            "Tidak ditemukan cara pemberitahuan publik. Dasarnya: jangan blokir di robots.txt dan pastikan halaman bisa dibaca",
+            "Log server (kunjungan OAI-SearchBot), perujuk di analitik"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot dan lainnya",
+            "Sama seperti di atas",
+            "Log server (kunjungan PerplexityBot), perujuk di analitik"
+          ]
+        ],
+        "caption": "Berdasarkan Bing Webmaster Blog (2025-07-31), Google Search Central Blog (2023-06-26), indexnow.org, serta halaman crawler OpenAI dan Perplexity."
+      },
+      "after": [
+        "Banyak artikel menyebut \"ChatGPT memakai indeks Bing, jadi IndexNow membuat pembaruan lebih cepat sampai ke ChatGPT\". Dokumen OpenAI yang kami baca ([crawler OpenAI](https://developers.openai.com/api/docs/bots)) tidak menyatakan hal itu, jadi panduan ini tidak mengasumsikannya. Yang bisa dilakukan situs Anda untuk ChatGPT dan Perplexity adalah mengizinkan crawler mereka masuk ([crawler Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)) dan memastikan fakta yang benar ada di halaman saat crawler datang. Untuk memastikan Anda tidak memblokirnya, lihat [robots.txt dan crawler AI](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Apa kata data: apakah asisten AI mengutip halaman yang lebih baru?",
+      "paragraphs": [
+        "Pada 2025 Ahrefs menganalisis sekitar 17 juta URL yang dikutip asisten AI dan melaporkan bahwa halaman yang dikutip rata-rata 25,7% lebih baru daripada hasil organik Google (1.064 berbanding 1.432 hari sejak pertama terdeteksi) ([Ahrefs](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/)). Tanggal \"terbit\" di sini adalah saat crawler Ahrefs pertama kali menemukan halaman, bukan tanggal terbit sebenarnya. Studi ini juga membandingkan usia halaman yang dikutip; studi ini tidak mengatakan bahwa memperbarui halaman menaikkan kutipan sebesar 25,7%.",
+        "Seer Interactive meneliti empat merek anonim dari Maret hingga Juni 2026: dari 7.683 halaman bertanggal yang dikutip tiga kali atau lebih oleh ChatGPT, Gemini, dan Perplexity, 75% telah diperbarui dalam setahun terakhir. Per mesin, porsi yang diperbarui dalam setahun adalah 78% untuk Gemini, 73% untuk ChatGPT, dan 65% untuk Perplexity ([Seer Interactive](https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026)). Studi ini hanya mencakup empat merek dan hanya menghitung halaman yang tanggalnya bisa dibaca.",
+        "Keduanya menunjukkan korelasi — halaman yang baru diperbarui sering dikutip — bukan bahwa tanggal yang lebih baru menyebabkan kutipan. Mengubah tanggal di halaman yang isinya lama tidak membuatnya lebih baik dalam menjawab pertanyaan. Yang penting adalah memperbaiki teks saat fakta berubah, dan membuat pembaruan itu mudah ditangkap mesin pencari."
+      ]
+    },
+    {
+      "heading": "Mengatur lastmod dengan benar: apa kata Google dan Bing",
+      "paragraphs": [
+        "Pada Juni 2023 Google mengumumkan penghentian endpoint ping sitemap dan menjelaskan cara memakai lastmod: sebagai sinyal untuk menjadwalkan perayapan ulang URL yang sudah dikenal, dan dipercaya selama nilainya terus sesuai dengan kenyataan. Perubahan pada teks utama, data terstruktur, atau tautan dianggap signifikan; perubahan kecil pada teks sidebar atau footer tidak. Google tidak memakai changefreq maupun priority ([Google Search Central Blog](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)).",
+        "Pada Juli 2025 Bing menyatakan lastmod \"tetap menjadi sinyal utama\" juga untuk pencarian berbasis AI, dan meminta format ISO 8601 dengan tanggal dan waktu, diisi saat isi halaman benar-benar berubah — bukan saat sitemap dibuat. Tulisan yang sama menyebut batas 50.000 URL per file, pengiriman melalui robots.txt atau Bing Webmaster Tools, pengambilan langsung saat dikirim lalu dibaca ulang biasanya minimal sekali sehari, dan bahwa changefreq serta priority diabaikan ([Bing Webmaster Blog 2025](https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search)).",
+        "Tulisan Bing tahun 2023 melaporkan bahwa 84% sitemap yang diperiksa mengisi lastmod, tetapi hanya 79% di antaranya yang benar dan 18% salah. Kesalahan paling umum adalah tanggal yang sama di setiap URL. lastmod yang selalu bernilai \"sekarang\" bisa dianggap mencurigakan dan diabaikan ([Bing Webmaster Blog 2023](https://blogs.bing.com/webmaster/february-2023/The-Importance-of-Setting-the-lastmod-Tag-in-Your-Sitemap))."
+      ],
+      "table": {
+        "head": [
+          "Kondisi",
+          "Contoh",
+          "Penilaian"
+        ],
+        "rows": [
+          [
+            "Setiap URL membawa waktu saat isinya berubah",
+            "Hanya halaman harga yang menunjukkan 2026-12-08T10:15:00+09:00; halaman lain tetap dengan waktu sebelumnya",
+            "Baik"
+          ],
+          [
+            "Semua URL memiliki waktu yang sama",
+            "Setiap kali sitemap dibuat, tanggal hari ini dicap ke semua halaman",
+            "Buruk. Bisa tidak dipercaya lagi"
+          ],
+          [
+            "Perubahan tahun di footer atau widget menandai semua halaman sebagai diperbarui",
+            "Perubahan pengaturan tema menggeser waktu modifikasi semua halaman",
+            "Buruk. Bukan perubahan signifikan"
+          ],
+          [
+            "Waktu di masa depan",
+            "Pos terjadwal yang salah konfigurasi",
+            "Buruk"
+          ],
+          [
+            "Tidak ada lastmod",
+            "Sitemap kategori dan tag (inti WordPress)",
+            "Bukan masalah dengan sendirinya. Pastikan halaman penting Anda memilikinya"
+          ],
+          [
+            "changefreq dan priority diatur dengan cermat",
+            "daily, 0.8, dan sebagainya",
+            "Google maupun Bing tidak memakainya. Tidak perlu repot"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Cara sitemap inti WordPress mengeluarkan lastmod",
+      "paragraphs": [
+        "Inti WordPress menyajikan sitemap di /wp-sitemap.xml. Dalam kode sumber versi pengembangan, setiap URL pos dan halaman membawa waktu modifikasi terakhirnya (post_modified_gmt) sebagai lastmod. Jika halaman depan menampilkan pos terbaru, lastmod-nya adalah waktu modifikasi paling baru di antara pos-pos tersebut. Sitemap kategori, tag, dan penulis tidak membawa lastmod ([Sumber WordPress: sitemap pos](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/providers/class-wp-sitemaps-posts.php)).",
+        "Setiap sitemap secara default memuat 2.000 URL dan otomatis dipecah jika lebih dari itu ([Sumber WordPress](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps.php)). Jika Pengaturan > Membaca > \"Minta mesin pencari untuk tidak mengindeks situs ini\" dicentang, sitemap inti tidak disajikan (mengembalikan 404). Jika situs bersifat publik, baris Sitemap ditambahkan ke robots.txt virtual yang dikembalikan WordPress ([Sumber WordPress: sitemaps](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/class-wp-sitemaps.php)).",
+        "Jika plugin SEO menyajikan sitemap sendiri, biasanya itulah yang diterima mesin pencari. Jadi pastikan dulu URL mana (misalnya /sitemap.xml atau /sitemap_index.xml) yang sebenarnya Anda kirimkan, lalu jalankan pemeriksaan di bawah.",
+        "Satu hal yang perlu diwaspadai: WordPress memperbarui waktu modifikasi setiap kali Anda menyimpan. Perbaiki satu salah ketik lalu simpan, maka lastmod dan dateModified di data terstruktur bergeser ke saat itu. WordPress tidak bisa membedakan perubahan signifikan dari yang sepele, jadi atasi lewat cara kerja: gabungkan perbaikan kecil dalam satu kali simpan, dan hindari menyimpan ulang semua halaman saat teksnya tidak berubah (simpan ulang massal dan sejenisnya). Dua kebiasaan itu saja sudah mencegah pola \"waktu yang sama di setiap URL\"."
+      ]
+    },
+    {
+      "heading": "Cara kerja IndexNow dan cara memakainya",
+      "paragraphs": [
+        "IndexNow memungkinkan Anda memberi tahu mesin pencari secara langsung URL mana yang ditambahkan, diperbarui, atau dihapus. Mesin yang berpartisipasi membagikan URL yang mereka terima ke peserta lain, jadi cukup mengirim ke satu endpoint. Endpoint yang tercantum di indexnow.org adalah api.indexnow.org, Amazon, Bing, Naver, Seznam.cz, Yandex, dan Yep. Google tidak tercantum ([FAQ IndexNow](https://www.indexnow.org/faq))."
+      ],
+      "table": {
+        "head": [
+          "Item",
+          "Rincian"
+        ],
+        "rows": [
+          [
+            "Kunci",
+            "8 sampai 128 karakter (huruf, angka, tanda hubung). Letakkan file .txt UTF-8 bernama sesuai kunci, berisi kunci tersebut, di root situs Anda"
+          ],
+          [
+            "URL per permintaan",
+            "Hingga 10.000 per POST"
+          ],
+          [
+            "200",
+            "Berhasil dikirim"
+          ],
+          [
+            "202",
+            "Diterima; validasi kunci tertunda (bisa terjadi pada permintaan pertama)"
+          ],
+          [
+            "400",
+            "Format tidak valid"
+          ],
+          [
+            "403",
+            "Kunci tidak valid (file tidak ditemukan, atau isinya tidak cocok)"
+          ],
+          [
+            "422",
+            "URL bukan milik host tersebut, atau kunci tidak sesuai skema"
+          ],
+          [
+            "429",
+            "Terlalu banyak permintaan (berpotensi spam)"
+          ]
+        ],
+        "caption": "Sumber: dokumentasi indexnow.org."
+      },
+      "after": [
+        "Kirim hanya URL yang isinya berubah (sumber tabel: [dokumentasi IndexNow](https://www.indexnow.org/documentation)); FAQ IndexNow meminta agar URL yang tidak berubah tidak dikirim ulang. Referensi Yandex menambahkan bahwa halaman yang dihapus (404, 410) dan URL yang dialihkan boleh dikirim, dan bahwa URL yang sama tidak boleh dikirim terlalu sering (beri jeda minimal 10 menit jika perlu) ([referensi IndexNow Yandex](https://yandex.com/support/webmaster/indexnow/reference.html)).",
+        "Di WordPress, pengaturan yang umum adalah plugin SEO atau plugin IndexNow khusus yang mengirim otomatis saat terbit dan diperbarui. Fitur bisa bergantung pada paket: halaman produk AIOSEO, misalnya, mencantumkan sitemap XML sebagai fitur gratis dan IndexNow sebagai fitur paket berbayar ([AIOSEO](https://aioseo.com/ja/speed-up-indexing/)). Periksa pengaturan dan dokumentasi plugin Anda sendiri, dan pastikan tidak ada dua plugin yang mengirim kiriman yang sama dua kali.",
+        "Sebagai referensi, situs ini (nurevo.jp) juga mengirim daftar halamannya ke IndexNow setiap kali selesai menerbitkan."
+      ]
+    },
+    {
+      "heading": "Saat fakta berubah: langkah demi langkah dengan contoh perubahan harga",
+      "paragraphs": [
+        "Misalkan sebuah salon rambut mengubah harga potong rambut mulai Desember. Agar AI tidak terus mengulang harga lama, kerjakan dengan urutan ini."
+      ],
+      "list": [
+        "Perbaiki teks: perbarui tabel harga dan setiap kalimat yang menyebut harga. Sebutkan kapan berlakunya, misalnya \"Mulai 1 Desember 2026: potong rambut ¥5.500 (termasuk pajak)\". Cari angka lama di seluruh situs dan pastikan tidak tertinggal di artikel blog atau FAQ.",
+        "Samakan data terstruktur: jika Anda memublikasikan harga atau jam buka sebagai data terstruktur, gunakan nilai yang sama. Jika teks dan data terstruktur tidak sesuai, keduanya tidak jelas bisa dipercaya.",
+        "Tampilkan tanggal pembaruan: tampilkan tanggal \"Terakhir diperbarui\" di halaman dan samakan dengan dateModified di data terstruktur ([Google: tanggal byline](https://developers.google.com/search/docs/appearance/publication-dates)).",
+        "Simpan sekali: gabungkan suntingan dalam satu kali simpan agar waktu modifikasi mencerminkan perubahan yang sebenarnya.",
+        "Periksa sitemap: buka sitemap dan pastikan lastmod halaman harga menunjukkan hari ini, dan halaman lain tidak ikut bergeser.",
+        "Periksa IndexNow: jika plugin Anda menyimpan log pengiriman, pastikan halaman harga terkirim. Jika tidak ada, pastikan IndexNow aktif di plugin.",
+        "Minta ke Google: periksa halaman harga dengan Inspeksi URL di Search Console dan klik \"Minta pengindeksan\".",
+        "Selaraskan informasi di luar situs: di hari yang sama, perbarui Profil Bisnis Google, Bing Places, situs pemesanan, dan tempat lain yang mencantumkan harga atau jam buka Anda.",
+        "Catat dan periksa ulang: catat tanggal, halaman, dan perubahannya, lalu satu sampai empat minggu kemudian tanyakan harga itu ke AI dan catat jawabannya. Jika belum berubah, periksa log server untuk melihat apakah crawler sudah berkunjung sebelum khawatir."
+      ]
+    },
+    {
+      "heading": "Memastikan pembaruan sudah sampai: layar, perintah, dan log",
+      "table": {
+        "head": [
+          "Yang diperiksa",
+          "Caranya"
+        ],
+        "rows": [
+          [
+            "lastmod sudah benar",
+            "Buka sitemap (misalnya /wp-sitemap-posts-page-1.xml) dan baca <lastmod> halaman yang Anda perbaiki. Jika semua URL berbagi satu waktu, tinjau ulang pengaturan Anda"
+          ],
+          [
+            "Kunci IndexNow sudah terpasang",
+            "Buka https://your-site/your-key.txt dan pastikan kuncinya tampil"
+          ],
+          [
+            "Bing sudah membaca sitemap",
+            "Di layar sitemap Bing Webmaster Tools, periksa status, tanggal terakhir dibaca, dan galat"
+          ],
+          [
+            "Google sudah membaca sitemap",
+            "Di laporan Sitemap Search Console, periksa tanggal terakhir dibaca dan status; gunakan Inspeksi URL untuk melihat kapan halaman yang diperbaiki dirayapi"
+          ],
+          [
+            "Crawler AI sudah berkunjung",
+            "Cari permintaan OAI-SearchBot, PerplexityBot, Bingbot, dan Googlebot ke halaman yang diperbaiki di log server Anda"
+          ],
+          [
+            "Jawaban AI sudah berubah",
+            "Ajukan pertanyaan tetap Anda dan catat jawabannya beserta tanggal. Lihat [mengukur visibilitas AI](/guide/measure-ai-visibility)"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Contoh: menemukan kunjungan crawler di log server",
+      "paragraphs": [
+        "Dengan akses SSH, perintah ini menemukan permintaan crawler ke halaman yang Anda perbaiki (misalnya /price/). Lokasi log dan nama file berbeda-beda tergantung server."
+      ],
+      "code": "grep -E \"OAI-SearchBot|PerplexityBot|bingbot|Googlebot\" access.log | grep \"/price/\" | tail -20",
+      "after": [
+        "Siapa pun bisa mengaku sebagai crawler lewat User-Agent, jadi pastikan kunjungan asli dengan mencocokkannya ke rentang IP yang dipublikasikan tiap perusahaan. Di shared hosting tanpa akses log, andalkan layar Search Console dan Bing Webmaster Tools sebagai gantinya."
+      ]
+    },
+    {
+      "heading": "Yang sebaiknya tidak dilakukan",
+      "list": [
+        "Hanya mengubah tanggal tanpa mengubah isi: jika teksnya sama, tanggal yang lebih baru tidak membuatnya lebih baik menjawab pertanyaan, dan tanggal itu sendiri bisa tidak dipercaya lagi.",
+        "Mencap waktu pembuatan sitemap pada lastmod setiap URL: Google dan Bing sama-sama menginginkan waktu saat isi benar-benar berubah.",
+        "Mengirim semua URL ke IndexNow setiap kali dijalankan: kirim hanya yang berubah.",
+        "Hanya memperbarui tahun di judul setiap Januari: jika angka dan fakta di teks masih milik tahun lalu, hal itu menyesatkan pembaca sekaligus AI.",
+        "Menyimpan suntingan kecil berulang-ulang: di WordPress, setiap penyimpanan menggeser waktu modifikasi.",
+        "Menambahkan informasi baru sambil membiarkan harga lama atau kampanye yang sudah selesai di halaman: baik manusia maupun AI tidak bisa tahu mana yang berlaku. Hapus informasi lama, atau beri tanggal yang jelas, misalnya \"harga hingga November 2026\"."
+      ]
+    },
+    {
+      "heading": "Apa yang dilakukan dan tidak dilakukan Nurevo AEO",
+      "paragraphs": [
+        "Saat Nurevo AEO (plugin WordPress gratis) memublikasikan data terstruktur sebuah halaman, pos ditandai sebagai BlogPosting dan halaman sebagai WebPage, dengan waktu modifikasi terakhir WordPress sebagai dateModified. Item diagnosis \"Konsistensi dan kesegaran\" menandai ketidaksesuaian antara data terstruktur dan teks halaman, serta tidak adanya tanggal pembaruan yang terlihat atau dateModified.",
+        "/llms.txt mencantumkan hingga 30 pos dan halaman yang sudah terbit, diurutkan dari yang terakhir dimodifikasi (halaman yang Anda kecualikan dari llms.txt tidak dicantumkan). Menyimpan halaman akan membangun ulang llms.txt yang di-cache, sehingga halaman yang baru Anda perbaiki langsung naik ke urutan teratas.",
+        "Nurevo AEO tidak membuat sitemap dan tidak mengirim IndexNow. Gunakan inti WordPress atau plugin SEO Anda untuk sitemap, dan plugin SEO atau plugin IndexNow untuk IndexNow. Sejak 0.9.1, plugin ini juga bisa berjalan berdampingan dengan SEO SIMPLE PACK dan VK All in One Expansion Unit tanpa menduplikasi data terstruktur.",
+        "Mulailah dengan [pemeriksaan gratis](/check) untuk melihat kondisi apa yang dibaca AI (data terstruktur, llms.txt, akses crawler AI). Di WordPress, Anda bisa [mencoba Nurevo AEO gratis dari WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/)."
+      ]
+    },
+    {
+      "heading": "Daftar periksa",
+      "list": [
+        "Anda tahu URL sitemap Anda, dan robots.txt memiliki baris Sitemap",
+        "Sitemap sudah dikirim ke Search Console dan Bing Webmaster Tools",
+        "lastmod halaman yang diperbaiki sesuai dengan waktu Anda benar-benar mengubahnya",
+        "Tidak semua URL berbagi lastmod yang sama",
+        "Jika memakai IndexNow, file kunci bisa dibuka dan kiriman tidak terduplikasi",
+        "IndexNow hanya mengirim URL yang berubah",
+        "Tanggal terakhir diperbarui yang terlihat sesuai dengan dateModified di data terstruktur",
+        "Fakta (harga, jam buka, alamat) konsisten di teks halaman, data terstruktur, dan informasi di luar situs",
+        "Crawler AI tidak diblokir di robots.txt atau pengaturan CDN",
+        "Anda sudah mencatat tanggal, halaman, dan perubahan, serta menjadwalkan pemeriksaan jawaban AI dalam beberapa minggu"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Apakah IndexNow membuat pembaruan saya lebih cepat masuk ke ChatGPT?",
+      "a": "Tidak diketahui. Peserta IndexNow meliputi Bing, Yandex, Naver, Seznam.cz, Yep, dan Amazon, dan kami tidak dapat memastikan dari dokumen resmi OpenAI bahwa pencarian ChatGPT memakai IndexNow atau indeks Bing. Untuk ChatGPT, fondasinya adalah tidak memblokir OAI-SearchBot dan menjaga fakta yang benar di halaman."
+    },
+    {
+      "q": "Bagaimana cara memberi tahu Google tentang pembaruan?",
+      "a": "Google tidak ikut serta dalam IndexNow. Terbitkan lastmod sitemap yang akurat dan kirim sitemap di Search Console. Untuk halaman yang mendesak, gunakan Inspeksi URL dan \"Minta pengindeksan\". Endpoint ping sitemap sudah dihentikan pada 2023."
+    },
+    {
+      "q": "Apakah lastmod berisi tanggal saja sudah cukup?",
+      "a": "Tulisan Bing tahun 2023 menerima nilai berisi tanggal saja, tetapi tulisan tahun 2025 merekomendasikan ISO 8601 dengan tanggal dan waktu. Sitemap inti WordPress sudah menyertakan waktu."
+    },
+    {
+      "q": "Apakah memperbaiki salah ketik mengubah lastmod?",
+      "a": "Ya. WordPress memperbarui waktu modifikasi setiap kali disimpan. Google menganggap perubahan teks utama sebagai signifikan, tetapi tetap lebih baik menggabungkan perbaikan kecil dalam satu kali simpan daripada menyimpan berkali-kali."
+    },
+    {
+      "q": "Berapa lama sampai jawaban AI mencerminkan pembaruan saya?",
+      "a": "Tidak ada waktu yang pasti. Bing menyatakan mengambil sitemap yang dikirim secara langsung dan biasanya membacanya ulang minimal sekali sehari, tetapi kapan pembaruan masuk ke jawaban AI bergantung pada tiap perusahaan. Catat tanggal Anda memperbaikinya dan periksa selama beberapa minggu."
+    },
+    {
+      "q": "Perlukah saya mengatur changefreq dan priority?",
+      "a": "Google dan Bing sama-sama menyatakan tidak memakainya, jadi tidak perlu menghabiskan waktu untuk itu. Mengatur lastmod dengan benar jauh lebih penting."
+    },
+    {
+      "q": "Bisakah Nurevo AEO mengirim IndexNow?",
+      "a": "Tidak. Nurevo AEO menangani data terstruktur (termasuk dateModified), llms.txt, dan pengaturan crawler AI; sitemap dan IndexNow berasal dari inti WordPress, plugin SEO Anda, atau plugin khusus."
+    }
+  ],
+  "relatedHeading": "Panduan terkait",
+  "cta": {
+    "heading": "Pertama, periksa apakah AI bisa membaca situs Anda",
+    "body": "Pemeriksaan gratis tanpa pendaftaran menunjukkan kondisi apa yang dibaca AI: data terstruktur, llms.txt, dan akses crawler pencarian AI. Di WordPress, Nurevo AEO menutup kekurangannya secara gratis.",
+    "label": "Periksa keterbacaan AI gratis",
+    "href": "/check",
+    "secondary": {
+      "label": "Dapatkan Nurevo AEO di WordPress.org",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google, Search Console, Microsoft, Bing, Copilot, Bing Webmaster Tools, Bing Places, IndexNow, ChatGPT, OpenAI, Perplexity, Yandex, Naver, Seznam.cz, Yep, Amazon, Ahrefs, Seer Interactive, AIOSEO, WordPress, beserta nama produknya adalah merek dagang dari pemiliknya masing-masing. Nurevo tidak berafiliasi dengan mereka."
+}

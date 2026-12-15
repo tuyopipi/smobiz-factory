@@ -1,0 +1,318 @@
+{
+  "title": "Updates schneller in die KI-Suche: lastmod, IndexNow | Nurevo",
+  "description": "Neue Preise, aber die KI nennt noch die alten? Wie Sitemap-lastmod, IndexNow und Search Console Änderungen melden, Grenzen bei ChatGPT und Schritte für WordPress.",
+  "h1": "Website-Änderungen schneller in die KI-Suche bringen: Sitemap-lastmod, IndexNow und Schritte für WordPress",
+  "lead": "Es gibt drei Hauptwege, Suchmaschinen mitzuteilen, dass sich eine Seite geändert hat: ein korrektes lastmod in der Sitemap veröffentlichen, die geänderten URLs per IndexNow senden (für Bing und die anderen teilnehmenden Suchmaschinen; Google nimmt nicht teil) und Google über die URL-Prüfung der Search Console um ein erneutes Crawlen bitten. In den offiziellen Dokumenten, die wir gelesen haben, veröffentlichen weder ChatGPT noch Perplexity einen Weg, „diese Seite hat sich geändert, bitte neu lesen“ zu melden. Für jede KI ist die Grundlage dieselbe: die Fakten im Seitentext korrigieren und das Datum nur dann ändern, wenn sich der Inhalt wirklich geändert hat.",
+  "intro": [
+    "Verfasst am 8. Dezember 2026 (JST). Das Verhalten von Bing, Google und IndexNow wurde an diesem Tag anhand ihrer offiziellen Blogs und Dokumentationen geprüft. Das Sitemap-Verhalten von WordPress wurde im Quellcode des WordPress-Kerns (Entwicklungsversion) geprüft.",
+    "Dieser Ratgeber behandelt den Übermittlungsweg für Aktualisierungen. Wie Sie auswählen, welche Artikel aufgefrischt werden, lesen Sie unter [Content-Refresh als Dienstleistung](/guide/agency-content-refresh-service); wie Sie Bings Bericht zu KI-Zitaten auswerten, unter [Bing Webmaster Tools AI Performance](/guide/bing-webmaster-ai-performance).",
+    "Keine dieser Methoden verspricht, dass sich eine KI-Antwort sofort ändert. Jedes Unternehmen entscheidet selbst, wann es neu crawlt und wann eine Aktualisierung in seinen Antworten ankommt, und KI-Antworten ändern sich von Tag zu Tag."
+  ],
+  "sections": [
+    {
+      "heading": "Wie eine Aktualisierung ankommt: Jede KI bietet andere Wege der Benachrichtigung",
+      "paragraphs": [
+        "„KI-Suche“ wird oft als eine Sache betrachtet, doch wie Seiten gelesen werden und wie Sie eine Aktualisierung melden können, unterscheidet sich je nach Dienst. Hier das Gesamtbild."
+      ],
+      "table": {
+        "head": [
+          "Woher die Antwort kommt",
+          "Was Ihre Seiten liest",
+          "Wie Ihre Website eine Aktualisierung melden kann",
+          "Wo Sie die Ankunft prüfen"
+        ],
+        "rows": [
+          [
+            "Google AI Overviews und AI Mode",
+            "Googlebot (Google-Suchindex)",
+            "Sitemap-lastmod; URL-Prüfung in der Search Console (Indexierung beantragen). Der Sitemap-Ping wurde eingestellt",
+            "Search Console (Sitemaps, URL-Prüfung, Bericht zu generativer KI)"
+          ],
+          [
+            "Microsoft Copilot und KI-Zusammenfassungen von Bing",
+            "Bingbot (Bing-Index)",
+            "Sitemap-lastmod; IndexNow",
+            "Bing Webmaster Tools (letztes Lesedatum der Sitemap, AI Performance)"
+          ],
+          [
+            "Weitere IndexNow-Suchmaschinen (Yandex, Naver, Seznam.cz, Yep, Amazon)",
+            "Ihre eigenen Crawler",
+            "IndexNow (einmal senden, wird mit allen Teilnehmern geteilt)",
+            "Die Webmaster-Tools der jeweiligen Suchmaschine"
+          ],
+          [
+            "ChatGPT search",
+            "OAI-SearchBot und andere",
+            "Keine öffentliche Benachrichtigungsmethode gefunden. Die Grundlagen: nicht in robots.txt blockieren und die Seite lesbar halten",
+            "Serverlogs (Besuche von OAI-SearchBot), Referrer in der Webanalyse"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot und andere",
+            "Wie oben",
+            "Serverlogs (Besuche von PerplexityBot), Referrer in der Webanalyse"
+          ]
+        ],
+        "caption": "Grundlage: Bing Webmaster Blog (31. Juli 2025), Google Search Central Blog (26. Juni 2023), indexnow.org sowie die Crawler-Seiten von OpenAI und Perplexity."
+      },
+      "after": [
+        "Viele Artikel behaupten: „ChatGPT nutzt den Bing-Index, also erreicht IndexNow ChatGPT schneller.“ Das OpenAI-Dokument, das wir gelesen haben ([OpenAI-Crawler](https://developers.openai.com/api/docs/bots)), sagt das nicht, daher geht dieser Ratgeber nicht davon aus. Was Ihre Website für ChatGPT und Perplexity tun kann: deren Crawler hereinlassen ([Perplexity-Crawler](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)) und sicherstellen, dass die richtigen Fakten auf der Seite stehen, wenn sie kommen. Wie Sie prüfen, dass Sie sie nicht blockieren, lesen Sie unter [robots.txt und KI-Crawler](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Was die Daten sagen: Zitieren KI-Assistenten neuere Seiten?",
+      "paragraphs": [
+        "2025 analysierte Ahrefs rund 17 Millionen URLs, die von KI-Assistenten zitiert wurden, und berichtete, dass zitierte Seiten im Schnitt 25,7 % neuer waren als die organischen Google-Ergebnisse (1.064 gegenüber 1.432 Tagen seit dem ersten Erfassen) ([Ahrefs](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/)). Das „Veröffentlichungsdatum“ ist der Zeitpunkt, an dem der Crawler von Ahrefs die Seite zuerst gefunden hat, nicht das tatsächliche Veröffentlichungsdatum. Zudem vergleicht die Studie das Alter zitierter Seiten; sie sagt nicht, dass eine Aktualisierung die Zitate um 25,7 % steigert.",
+        "Seer Interactive untersuchte von März bis Juni 2026 vier anonymisierte Marken: Von 7.683 datierbaren Seiten, die von ChatGPT, Gemini und Perplexity drei- oder mehrmals zitiert wurden, waren 75 % innerhalb eines Jahres aktualisiert worden. Nach Suchmaschine lag der Anteil der innerhalb eines Jahres aktualisierten Seiten bei 78 % für Gemini, 73 % für ChatGPT und 65 % für Perplexity ([Seer Interactive](https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026)). Die Studie umfasst vier Marken und zählt nur Seiten, deren Datum sich auslesen ließ.",
+        "Beide zeigen eine Korrelation – kürzlich aktualisierte Seiten werden oft zitiert –, nicht dass ein neueres Datum Zitate verursacht. Das Datum einer Seite mit altem Inhalt zu verschieben, macht sie nicht zu einer besseren Antwort. Entscheidend ist, den Text zu korrigieren, wenn sich ein Fakt ändert, und diese Aktualisierung für Suchmaschinen leicht auffindbar zu machen."
+      ]
+    },
+    {
+      "heading": "lastmod richtig setzen: Was Google und Bing sagen",
+      "paragraphs": [
+        "Im Juni 2023 kündigte Google an, den Sitemap-Ping-Endpunkt einzustellen, und erklärte, wie es lastmod nutzt: als Signal für die Planung des erneuten Crawlens bereits bekannter URLs, dem vertraut wird, wenn der Wert dauerhaft mit der Realität übereinstimmt. Änderungen am Haupttext, an strukturierten Daten oder Links gelten als wesentlich; kleine Änderungen am Text von Seitenleiste oder Footer nicht. Google nutzt changefreq und priority nicht ([Google Search Central Blog](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)).",
+        "Im Juli 2025 erklärte Bing, lastmod bleibe auch für KI-gestützte Suche „ein zentrales Signal“, und bat um ISO 8601 mit Datum und Uhrzeit, gesetzt auf den Zeitpunkt, an dem sich der Seiteninhalt tatsächlich geändert hat – nicht auf den Zeitpunkt der Sitemap-Erstellung. Derselbe Beitrag nennt 50.000 URLs pro Datei, die Einreichung über robots.txt oder Bing Webmaster Tools, einen sofortigen Abruf bei Einreichung und danach ein erneutes Lesen in der Regel mindestens einmal täglich, und er sagt, dass changefreq und priority ignoriert werden ([Bing Webmaster Blog 2025](https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search)).",
+        "Laut Bings Beitrag von 2023 setzten 84 % der untersuchten Sitemaps lastmod, doch nur 79 % davon waren korrekt und 18 % falsch. Der häufigste Fehler war dasselbe Datum bei jeder URL. Ein lastmod, das immer „jetzt“ lautet, kann als verdächtig gelten und ignoriert werden ([Bing Webmaster Blog 2023](https://blogs.bing.com/webmaster/february-2023/The-Importance-of-Setting-the-lastmod-Tag-in-Your-Sitemap))."
+      ],
+      "table": {
+        "head": [
+          "Zustand",
+          "Beispiel",
+          "Bewertung"
+        ],
+        "rows": [
+          [
+            "Jede URL trägt den Zeitpunkt, an dem sich ihr Inhalt geändert hat",
+            "Nur die Preisseite zeigt 2026-12-08T10:15:00+09:00; andere behalten frühere Zeitpunkte",
+            "Gut"
+          ],
+          [
+            "Jede URL hat denselben Zeitpunkt",
+            "Jede Sitemap-Erstellung setzt das heutige Datum auf alle Seiten",
+            "Schlecht. Verliert womöglich das Vertrauen"
+          ],
+          [
+            "Eine geänderte Jahreszahl im Footer oder ein Widget markiert jede Seite als aktualisiert",
+            "Eine geänderte Theme-Einstellung verschiebt die Änderungszeit jeder Seite",
+            "Schlecht. Keine wesentliche Änderung"
+          ],
+          [
+            "Ein Zeitpunkt in der Zukunft",
+            "Ein falsch konfigurierter geplanter Beitrag",
+            "Schlecht"
+          ],
+          [
+            "Kein lastmod",
+            "Kategorie- und Schlagwort-Sitemaps (WordPress-Kern)",
+            "An sich kein Problem. Prüfen Sie, ob Ihre wichtigen Seiten es haben"
+          ],
+          [
+            "Sorgfältig abgestimmte changefreq- und priority-Werte",
+            "daily, 0.8 usw.",
+            "Weder Google noch Bing nutzen sie. Sparen Sie sich die Mühe"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Wie die Sitemap des WordPress-Kerns lastmod ausgibt",
+      "paragraphs": [
+        "Der WordPress-Kern stellt unter /wp-sitemap.xml eine Sitemap bereit. Im Entwicklungsquellcode trägt jede Beitrags- und Seiten-URL ihre letzte Änderungszeit (post_modified_gmt) als lastmod. Zeigt die Startseite Ihre neuesten Beiträge, ist ihr lastmod die jüngste Änderungszeit unter diesen Beiträgen. Kategorie-, Schlagwort- und Autoren-Sitemaps enthalten kein lastmod ([WordPress-Quellcode: Beitrags-Sitemap](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/providers/class-wp-sitemaps-posts.php)).",
+        "Jede Sitemap enthält standardmäßig 2.000 URLs und wird darüber hinaus automatisch aufgeteilt ([WordPress-Quellcode](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps.php)). Ist unter Einstellungen > Lesen die Option „Suchmaschinen davon abhalten, diese Website zu indexieren“ aktiviert, wird die Kern-Sitemap nicht ausgeliefert (sie gibt 404 zurück). Ist die Website öffentlich, wird der virtuellen robots.txt, die WordPress ausgibt, eine Sitemap-Zeile hinzugefügt ([WordPress-Quellcode: Sitemaps](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/class-wp-sitemaps.php)).",
+        "Stellt ein SEO-Plugin eine eigene Sitemap bereit, ist meist diese diejenige, die Suchmaschinen erhalten. Prüfen Sie daher zuerst, welche URL (zum Beispiel /sitemap.xml oder /sitemap_index.xml) Sie tatsächlich eingereicht haben, und führen Sie dann die folgenden Prüfungen durch.",
+        "Ein Punkt, auf den Sie achten sollten: WordPress aktualisiert die Änderungszeit bei jedem Speichern. Korrigieren Sie einen einzigen Tippfehler und speichern, verschieben sich sowohl lastmod als auch dateModified in den strukturierten Daten auf diesen Moment. WordPress kann eine wesentliche nicht von einer geringfügigen Änderung unterscheiden, also regeln Sie das über Ihre Arbeitsweise: kleine Korrekturen in einem Speichervorgang bündeln und nicht jede Seite neu speichern, wenn sich der Text nicht geändert hat (Massenspeicherungen und Ähnliches). Allein diese beiden Gewohnheiten verhindern das Muster „derselbe Zeitpunkt bei jeder URL“."
+      ]
+    },
+    {
+      "heading": "Wie IndexNow funktioniert und wie man es nutzt",
+      "paragraphs": [
+        "Mit IndexNow teilen Sie Suchmaschinen direkt mit, welche URLs hinzugefügt, aktualisiert oder gelöscht wurden. Teilnehmende Suchmaschinen geben die empfangenen URLs an die anderen Teilnehmer weiter, daher genügt das Senden an einen Endpunkt. Auf indexnow.org sind als Endpunkte api.indexnow.org, Amazon, Bing, Naver, Seznam.cz, Yandex und Yep aufgeführt. Google ist nicht aufgeführt ([IndexNow-FAQ](https://www.indexnow.org/faq))."
+      ],
+      "table": {
+        "head": [
+          "Punkt",
+          "Details"
+        ],
+        "rows": [
+          [
+            "Schlüssel",
+            "8 bis 128 Zeichen (Buchstaben, Ziffern, Bindestriche). Legen Sie im Stammverzeichnis Ihrer Website eine UTF-8-.txt-Datei ab, die nach dem Schlüssel benannt ist und den Schlüssel enthält"
+          ],
+          [
+            "URLs pro Anfrage",
+            "Bis zu 10.000 pro POST"
+          ],
+          [
+            "200",
+            "Erfolgreich übermittelt"
+          ],
+          [
+            "202",
+            "Empfangen; Schlüsselprüfung ausstehend (kann bei der ersten Anfrage vorkommen)"
+          ],
+          [
+            "400",
+            "Ungültiges Format"
+          ],
+          [
+            "403",
+            "Schlüssel ungültig (Datei nicht gefunden oder Inhalt stimmt nicht überein)"
+          ],
+          [
+            "422",
+            "URLs gehören nicht zum Host, oder der Schlüssel passt nicht zum Schema"
+          ],
+          [
+            "429",
+            "Zu viele Anfragen (möglicher Spam)"
+          ]
+        ],
+        "caption": "Quelle: Dokumentation von indexnow.org."
+      },
+      "after": [
+        "Senden Sie nur URLs, deren Inhalt sich geändert hat (Quelle der Tabelle: [IndexNow-Dokumentation](https://www.indexnow.org/documentation)); die IndexNow-FAQ bittet darum, unveränderte URLs nicht erneut einzureichen. Die Referenz von Yandex ergänzt, dass gelöschte Seiten (404, 410) und weitergeleitete URLs eingereicht werden können und dass Sie dieselbe URL nicht zu oft senden sollten (bei Bedarf mindestens 10 Minuten Abstand lassen) ([Yandex-IndexNow-Referenz](https://yandex.com/support/webmaster/indexnow/reference.html)).",
+        "Unter WordPress ist die übliche Lösung ein SEO-Plugin oder ein eigenes IndexNow-Plugin, das beim Veröffentlichen und Aktualisieren automatisch übermittelt. Funktionen können vom Tarif abhängen: Die Produktseite von AIOSEO etwa führt die XML-Sitemap als kostenlos und IndexNow als Funktion der kostenpflichtigen Tarife ([AIOSEO](https://aioseo.com/ja/speed-up-indexing/)). Prüfen Sie die Einstellungen und Dokumentation Ihres eigenen Plugins und stellen Sie sicher, dass nicht zwei Plugins dieselben Übermittlungen doppelt senden.",
+        "Zur Information: Auch diese Website (nurevo.jp) übermittelt ihre Seitenliste nach jeder Veröffentlichung an IndexNow."
+      ]
+    },
+    {
+      "heading": "Wenn sich ein Fakt ändert: Schritt für Schritt am Beispiel einer Preisänderung",
+      "paragraphs": [
+        "Angenommen, ein Friseursalon ändert ab Dezember seinen Preis für einen Haarschnitt. Damit die KI nicht weiter den alten Preis wiederholt, gehen Sie in dieser Reihenfolge vor."
+      ],
+      "list": [
+        "Den Text korrigieren: die Preistabelle und jeden Satz, der den Preis nennt, aktualisieren. Geben Sie an, ab wann er gilt, etwa „Ab 1. Dezember 2026: Haarschnitt ¥5,500 (inkl. Steuer)“. Durchsuchen Sie die Website nach dem alten Betrag und stellen Sie sicher, dass er nicht in einem Blogbeitrag oder einer FAQ stehen geblieben ist.",
+        "Die strukturierten Daten angleichen: Wenn Sie Preise oder Öffnungszeiten als strukturierte Daten veröffentlichen, verwenden Sie dieselben Werte. Widersprechen sich Text und strukturierte Daten, ist keines von beiden eindeutig vertrauenswürdig.",
+        "Das Aktualisierungsdatum zeigen: ein Datum „Zuletzt aktualisiert“ auf der Seite anzeigen und mit dateModified in den strukturierten Daten abgleichen ([Google: Datumsangaben](https://developers.google.com/search/docs/appearance/publication-dates)).",
+        "Einmal speichern: die Änderungen in einem Speichervorgang bündeln, damit die Änderungszeit die tatsächliche Änderung widerspiegelt.",
+        "Die Sitemap prüfen: Öffnen Sie sie und vergewissern Sie sich, dass das lastmod der Preisseite das heutige Datum zeigt und sich andere Seiten nicht verschoben haben.",
+        "IndexNow prüfen: Führt Ihr Plugin ein Übermittlungsprotokoll, prüfen Sie, ob die Preisseite gesendet wurde. Falls nicht, prüfen Sie, ob IndexNow im Plugin aktiviert ist.",
+        "Google fragen: die Preisseite mit der URL-Prüfung der Search Console prüfen und auf „Indexierung beantragen“ klicken.",
+        "Externe Einträge angleichen: am selben Tag Google Business Profile, Bing Places, Buchungsportale und alle anderen Stellen aktualisieren, die Ihre Preise oder Öffnungszeiten nennen.",
+        "Notieren und nachprüfen: Datum, Seite und Änderung festhalten und ein bis vier Wochen später einer KI die Preisfrage stellen und ihre Antwort notieren. Hat sich noch nichts geändert, prüfen Sie zuerst in Ihren Serverlogs, ob Crawler die Seite besucht haben, bevor Sie sich Sorgen machen."
+      ]
+    },
+    {
+      "heading": "Prüfen, ob die Aktualisierung angekommen ist: Ansichten, Befehle und Logs",
+      "table": {
+        "head": [
+          "Was prüfen",
+          "Wie"
+        ],
+        "rows": [
+          [
+            "lastmod ist korrekt",
+            "Öffnen Sie die Sitemap (zum Beispiel /wp-sitemap-posts-page-1.xml) und lesen Sie das <lastmod> der korrigierten Seite. Haben alle URLs denselben Zeitpunkt, überprüfen Sie Ihre Konfiguration"
+          ],
+          [
+            "Der IndexNow-Schlüssel ist vorhanden",
+            "Öffnen Sie https://your-site/your-key.txt und prüfen Sie, ob der Schlüssel angezeigt wird"
+          ],
+          [
+            "Bing hat die Sitemap gelesen",
+            "In der Sitemap-Ansicht der Bing Webmaster Tools Status, letztes Lesedatum und Fehler prüfen"
+          ],
+          [
+            "Google hat die Sitemap gelesen",
+            "Im Sitemaps-Bericht der Search Console letztes Lesedatum und Status prüfen; mit der URL-Prüfung sehen, wann die korrigierte Seite gecrawlt wurde"
+          ],
+          [
+            "KI-Crawler waren da",
+            "In den Serverlogs nach Anfragen von OAI-SearchBot, PerplexityBot, Bingbot und Googlebot auf die korrigierte Seite suchen"
+          ],
+          [
+            "Die KI-Antwort hat sich geändert",
+            "Stellen Sie Ihre festen Fragen und notieren Sie die Antworten mit Datum. Siehe [KI-Sichtbarkeit messen](/guide/measure-ai-visibility)"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Beispiel: Crawler-Besuche in den Serverlogs finden",
+      "paragraphs": [
+        "Mit SSH-Zugang finden Sie so Crawler-Anfragen auf die korrigierte Seite (zum Beispiel /price/). Speicherort und Dateinamen der Logs unterscheiden sich je nach Server."
+      ],
+      "code": "grep -E \"OAI-SearchBot|PerplexityBot|bingbot|Googlebot\" access.log | grep \"/price/\" | tail -20",
+      "after": [
+        "Jeder kann im User-Agent den Namen eines Crawlers angeben, prüfen Sie echte Besuche daher anhand der IP-Bereiche, die das jeweilige Unternehmen veröffentlicht. Bei Shared Hosting ohne Zugriff auf Logs stützen Sie sich stattdessen auf die Ansichten der Search Console und der Bing Webmaster Tools."
+      ]
+    },
+    {
+      "heading": "Was Sie vermeiden sollten",
+      "list": [
+        "Nur das Datum ändern, ohne den Inhalt zu ändern: Bleibt der Text gleich, macht ein neueres Datum ihn nicht zu einer besseren Antwort, und dem Datum selbst wird womöglich nicht mehr vertraut.",
+        "Die Erstellungszeit der Sitemap als lastmod jeder URL eintragen: Google und Bing wollen beide den Zeitpunkt, an dem sich der Inhalt wirklich geändert hat.",
+        "Bei jedem Lauf alle URLs an IndexNow senden: Senden Sie nur die geänderten.",
+        "Jeden Januar nur die Jahreszahl im Titel aktualisieren: Stammen Zahlen und Fakten im Text aus dem Vorjahr, führt das Leser und KI gleichermaßen in die Irre.",
+        "Kleine Änderungen immer wieder speichern: In WordPress verschiebt jedes Speichern die Änderungszeit.",
+        "Neue Informationen ergänzen, aber alte Preise oder beendete Aktionen auf der Seite lassen: Weder Menschen noch KI erkennen, was aktuell ist. Entfernen Sie die alten Angaben oder datieren Sie sie klar, etwa „Preise bis November 2026“."
+      ]
+    },
+    {
+      "heading": "Was Nurevo AEO leistet und was nicht",
+      "paragraphs": [
+        "Wenn Nurevo AEO (kostenloses WordPress-Plugin) die strukturierten Daten einer Seite ausgibt, werden Beiträge als BlogPosting und Seiten als WebPage ausgezeichnet, mit der letzten Änderungszeit von WordPress als dateModified. Der Diagnosepunkt „Konsistenz und Aktualität“ meldet Widersprüche zwischen strukturierten Daten und Seitentext sowie ein fehlendes sichtbares Aktualisierungsdatum oder dateModified.",
+        "/llms.txt listet bis zu 30 veröffentlichte Beiträge und Seiten auf, die zuletzt geänderten zuerst (Seiten, die Sie von llms.txt ausgeschlossen haben, fehlen). Beim Speichern einer Seite wird die zwischengespeicherte llms.txt neu erstellt, sodass eine gerade korrigierte Seite sofort an die Spitze der Liste rückt.",
+        "Nurevo AEO erstellt keine Sitemaps und sendet kein IndexNow. Verwenden Sie für Sitemaps den WordPress-Kern oder Ihr SEO-Plugin und für IndexNow Ihr SEO-Plugin oder ein IndexNow-Plugin. Seit Version 0.9.1 arbeitet es außerdem mit SEO SIMPLE PACK und VK All in One Expansion Unit zusammen, ohne strukturierte Daten doppelt auszugeben.",
+        "Beginnen Sie mit der [kostenlosen Prüfung](/check), um den Zustand dessen zu sehen, was KI liest (strukturierte Daten, llms.txt, Zugang für KI-Crawler). Unter WordPress können Sie [Nurevo AEO kostenlos von WordPress.org testen](https://wordpress.org/plugins/nurevo-webmcp/)."
+      ]
+    },
+    {
+      "heading": "Checkliste",
+      "list": [
+        "Sie kennen die URL Ihrer Sitemap, und robots.txt enthält eine Sitemap-Zeile",
+        "Die Sitemap ist in der Search Console und in den Bing Webmaster Tools eingereicht",
+        "Das lastmod der korrigierten Seite entspricht dem Zeitpunkt Ihrer tatsächlichen Änderung",
+        "Nicht alle URLs haben dasselbe lastmod",
+        "Wenn Sie IndexNow nutzen, lässt sich die Schlüsseldatei öffnen, und Übermittlungen erfolgen nicht doppelt",
+        "IndexNow sendet nur geänderte URLs",
+        "Das sichtbare Aktualisierungsdatum stimmt mit dateModified in den strukturierten Daten überein",
+        "Fakten (Preise, Öffnungszeiten, Adresse) stimmen in Seitentext, strukturierten Daten und externen Einträgen überein",
+        "KI-Crawler werden weder in robots.txt noch in den CDN-Einstellungen blockiert",
+        "Sie haben Datum, Seite und Änderung notiert und eine Prüfung der KI-Antworten in einigen Wochen eingeplant"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Bringt IndexNow meine Aktualisierung schneller in ChatGPT?",
+      "a": "Unklar. Zu den IndexNow-Teilnehmern gehören Bing, Yandex, Naver, Seznam.cz, Yep und Amazon, und wir konnten in den offiziellen Dokumenten von OpenAI nicht bestätigen, dass ChatGPT search IndexNow oder den Bing-Index nutzt. Für ChatGPT ist die Grundlage, OAI-SearchBot nicht zu blockieren und die richtigen Fakten auf der Seite zu halten."
+    },
+    {
+      "q": "Wie teile ich Google eine Aktualisierung mit?",
+      "a": "Google nimmt nicht an IndexNow teil. Veröffentlichen Sie ein korrektes lastmod in der Sitemap und reichen Sie die Sitemap in der Search Console ein. Für dringende Seiten nutzen Sie die URL-Prüfung und „Indexierung beantragen“. Der Sitemap-Ping-Endpunkt wurde 2023 eingestellt."
+    },
+    {
+      "q": "Reicht ein lastmod nur mit Datum?",
+      "a": "Bings Beitrag von 2023 akzeptierte reine Datumswerte, der Beitrag von 2025 empfiehlt jedoch ISO 8601 mit Datum und Uhrzeit. Die Sitemap des WordPress-Kerns enthält die Uhrzeit bereits."
+    },
+    {
+      "q": "Ändert die Korrektur eines Tippfehlers das lastmod?",
+      "a": "Ja. WordPress aktualisiert die Änderungszeit bei jedem Speichern. Google behandelt Änderungen am Haupttext als wesentlich, dennoch ist es besser, kleine Korrekturen in einem Speichervorgang zu bündeln, statt viele Male zu speichern."
+    },
+    {
+      "q": "Wie lange dauert es, bis KI-Antworten meine Aktualisierung zeigen?",
+      "a": "Es gibt keine feste Dauer. Bing sagt, es rufe eine eingereichte Sitemap sofort ab und lese sie in der Regel mindestens einmal täglich erneut, doch wann eine Aktualisierung in KI-Antworten ankommt, entscheidet jedes Unternehmen selbst. Notieren Sie das Datum der Korrektur und prüfen Sie über einige Wochen."
+    },
+    {
+      "q": "Sollte ich changefreq und priority setzen?",
+      "a": "Google und Bing sagen beide, dass sie diese nicht nutzen, Sie müssen also keine Zeit dafür aufwenden. Ein korrektes lastmod ist wichtiger."
+    },
+    {
+      "q": "Kann Nurevo AEO IndexNow senden?",
+      "a": "Nein. Nurevo AEO kümmert sich um strukturierte Daten (einschließlich dateModified), llms.txt und Einstellungen für KI-Crawler; Sitemaps und IndexNow kommen vom WordPress-Kern, Ihrem SEO-Plugin oder einem eigenen Plugin."
+    }
+  ],
+  "relatedHeading": "Verwandte Ratgeber",
+  "cta": {
+    "heading": "Prüfen Sie zuerst, ob KI Ihre Website lesen kann",
+    "body": "Eine kostenlose Prüfung ohne Anmeldung zeigt den Zustand dessen, was KI liest: strukturierte Daten, llms.txt und Zugang für KI-Such-Crawler. Unter WordPress schließt Nurevo AEO die Lücken kostenlos.",
+    "label": "KI-Lesbarkeit kostenlos prüfen",
+    "href": "/check",
+    "secondary": {
+      "label": "Nurevo AEO auf WordPress.org herunterladen",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google, Search Console, Microsoft, Bing, Copilot, Bing Webmaster Tools, Bing Places, IndexNow, ChatGPT, OpenAI, Perplexity, Yandex, Naver, Seznam.cz, Yep, Amazon, Ahrefs, Seer Interactive, AIOSEO, WordPress und die zugehörigen Produktnamen sind Marken ihrer jeweiligen Inhaber. Nurevo steht in keiner Verbindung zu ihnen."
+}

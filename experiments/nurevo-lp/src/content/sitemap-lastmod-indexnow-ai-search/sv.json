@@ -1,0 +1,318 @@
+{
+  "title": "Få uppdateringar snabbare till AI-sök: lastmod, IndexNow | Nurevo",
+  "description": "Du har ändrat priserna men AI anger fortfarande de gamla. Så signalerar sitemap-lastmod, IndexNow och Search Console ändringar, plus gränser för ChatGPT och WordPress.",
+  "h1": "Så når uppdateringar på din webbplats AI-sök snabbare: sitemap-lastmod, IndexNow och steg i WordPress",
+  "lead": "Det finns tre huvudsakliga sätt att tala om för sökmotorer att en sida har ändrats: publicera en korrekt lastmod i din sitemap, skicka de ändrade URL:erna med IndexNow (till Bing och de andra deltagande sökmotorerna; Google deltar inte) och be Google genomsöka sidan på nytt via URL-granskning i Search Console. I de officiella dokument vi har läst publicerar varken ChatGPT eller Perplexity något sätt att säga ”den här sidan har ändrats, läs den igen”. För alla AI-tjänster är grunden densamma: rätta fakta i sidans text och flytta datumet bara när innehållet verkligen har ändrats.",
+  "intro": [
+    "Skriven 8 december 2026 (JST). Hur Bing, Google och IndexNow fungerar kontrollerades samma dag mot deras officiella bloggar och dokumentation. Hur WordPress hanterar sitemaps kontrollerades i källkoden för WordPress core (utvecklingsversionen).",
+    "Den här guiden handlar om leveranskanalen för uppdateringar. Om hur du väljer vilka artiklar som ska uppdateras, se [att driva en tjänst för innehållsuppdatering](/guide/agency-content-refresh-service); om hur du läser Bings rapport över AI-citeringar, se [Bing Webmaster Tools AI Performance](/guide/bing-webmaster-ai-performance).",
+    "Ingen av metoderna lovar att ett AI-svar ändras direkt. Varje företag bestämmer själv när sidor genomsöks på nytt och när en uppdatering når svaren, och AI-svar ändras från dag till dag."
+  ],
+  "sections": [
+    {
+      "heading": "Så färdas en uppdatering: varje AI erbjuder olika sätt att meddela den",
+      "paragraphs": [
+        "”AI-sök” behandlas ofta som en enda sak, men hur sidor läses, och vad du kan göra för att signalera en uppdatering, skiljer sig mellan tjänsterna. Här är helhetsbilden."
+      ],
+      "table": {
+        "head": [
+          "Varifrån svaret kommer",
+          "Vad som läser dina sidor",
+          "Hur din webbplats kan signalera en uppdatering",
+          "Var du ser att den har kommit fram"
+        ],
+        "rows": [
+          [
+            "Google AI Overviews och AI Mode",
+            "Googlebot (Googles sökindex)",
+            "Sitemap-lastmod; URL-granskning i Search Console (Begär indexering). Sitemap-ping har avvecklats",
+            "Search Console (Webbplatskartor, URL-granskning, rapport om generativ AI)"
+          ],
+          [
+            "Microsoft Copilot och Bings AI-sammanfattningar",
+            "Bingbot (Bings index)",
+            "Sitemap-lastmod; IndexNow",
+            "Bing Webmaster Tools (datum då sitemap senast lästes, AI Performance)"
+          ],
+          [
+            "Andra IndexNow-sökmotorer (Yandex, Naver, Seznam.cz, Yep, Amazon)",
+            "Deras egna sökrobotar",
+            "IndexNow (skicka en gång, delas med alla deltagare)",
+            "Varje sökmotors webmasterverktyg"
+          ],
+          [
+            "ChatGPT search",
+            "OAI-SearchBot med flera",
+            "Ingen offentlig metod för att meddela hittades. Grunderna: blockera den inte i robots.txt och håll sidan läsbar",
+            "Serverloggar (besök från OAI-SearchBot), hänvisningar i webbanalys"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot med flera",
+            "Som ovan",
+            "Serverloggar (besök från PerplexityBot), hänvisningar i webbanalys"
+          ]
+        ],
+        "caption": "Baserat på Bing Webmaster Blog (2025-07-31), Google Search Central Blog (2023-06-26), indexnow.org samt OpenAI:s och Perplexitys sidor om sökrobotar."
+      },
+      "after": [
+        "Många artiklar säger: ”ChatGPT använder Bings index, så IndexNow når ChatGPT snabbare.” Det OpenAI-dokument vi läste ([OpenAI crawlers](https://developers.openai.com/api/docs/bots)) säger inte det, så den här guiden utgår inte från det. Det din webbplats kan göra för ChatGPT och Perplexity är att släppa in deras sökrobotar ([Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)) och se till att rätt fakta finns på sidan när de kommer. Se [robots.txt och AI-sökrobotar](/guide/robots-txt-ai-crawlers) för att kontrollera att du inte blockerar dem."
+      ]
+    },
+    {
+      "heading": "Vad data visar: citerar AI-assistenter nyare sidor?",
+      "paragraphs": [
+        "Under 2025 analyserade Ahrefs omkring 17 miljoner URL:er som citerats av AI-assistenter och rapporterade att citerade sidor i genomsnitt var 25,7 % nyare än Googles organiska resultat (1 064 mot 1 432 dagar sedan de först upptäcktes) ([Ahrefs](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/)). ”Publiceringsdatumet” är när Ahrefs sökrobot först hittade sidan, inte det verkliga publiceringsdatumet. Och studien jämför åldern på citerade sidor; den säger inte att en uppdatering av en sida ökar citeringarna med 25,7 %.",
+        "Seer Interactive granskade fyra anonymiserade varumärken från mars till juni 2026: av 7 683 daterbara sidor som citerats tre eller fler gånger av ChatGPT, Gemini och Perplexity hade 75 % uppdaterats inom ett år. Per tjänst var andelen som uppdaterats inom ett år 78 % för Gemini, 73 % för ChatGPT och 65 % för Perplexity ([Seer Interactive](https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026)). Studien omfattar fyra varumärken och räknar bara sidor vars datum gick att läsa av.",
+        "Båda visar ett samband – nyligen uppdaterade sidor citeras ofta – inte att ett nyare datum orsakar citeringar. Att flytta datumet på en sida med gammalt innehåll gör inte att den besvarar frågor bättre. Det som spelar roll är att rätta texten när ett faktum ändras och att göra uppdateringen lätt för sökmotorerna att fånga upp."
+      ]
+    },
+    {
+      "heading": "Så blir lastmod rätt: vad Google och Bing säger",
+      "paragraphs": [
+        "I juni 2023 meddelade Google att endpointen för sitemap-ping skulle avvecklas och förklarade hur lastmod används: som en signal för att schemalägga ny genomsökning av URL:er som Google redan känner till, och värdet litas på när det gång på gång stämmer med verkligheten. Ändringar i huvudtexten, strukturerade data eller länkar räknas som betydande; små ändringar i text i sidofält eller sidfot gör det inte. Google använder inte changefreq eller priority ([Google Search Central Blog](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)).",
+        "I juli 2025 skrev Bing att lastmod ”fortfarande är en viktig signal” även för AI-driven sökning och bad om ISO 8601 med datum och tid, satt till när sidans innehåll faktiskt ändrades – inte när sitemapen genererades. Samma inlägg anger 50 000 URL:er per fil, inskickning via robots.txt eller Bing Webmaster Tools, en omedelbar hämtning vid inskickning följd av omläsning vanligtvis minst en gång om dagen, och säger att changefreq och priority ignoreras ([Bing Webmaster Blog 2025](https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search)).",
+        "Bings inlägg från 2023 rapporterade att 84 % av de granskade sitemaps angav lastmod, men bara 79 % av dem var korrekta och 18 % var felaktiga. Det vanligaste felet var samma datum på alla URL:er. En lastmod som alltid är ”nu” kan betraktas som misstänkt och bortses från ([Bing Webmaster Blog 2023](https://blogs.bing.com/webmaster/february-2023/The-Importance-of-Setting-the-lastmod-Tag-in-Your-Sitemap))."
+      ],
+      "table": {
+        "head": [
+          "Tillstånd",
+          "Exempel",
+          "Bedömning"
+        ],
+        "rows": [
+          [
+            "Varje URL anger tiden då innehållet ändrades",
+            "Bara prissidan visar 2026-12-08T10:15:00+09:00; övriga behåller tidigare tider",
+            "Bra"
+          ],
+          [
+            "Alla URL:er har samma tid",
+            "Varje generering av sitemapen stämplar dagens datum på alla sidor",
+            "Dåligt. Kan sluta betraktas som tillförlitligt"
+          ],
+          [
+            "Ett årtal i sidfoten eller en ändrad widget markerar alla sidor som uppdaterade",
+            "En ändrad temainställning flyttar ändringstiden för alla sidor",
+            "Dåligt. Ingen betydande ändring"
+          ],
+          [
+            "En tid i framtiden",
+            "Ett felkonfigurerat schemalagt inlägg",
+            "Dåligt"
+          ],
+          [
+            "Ingen lastmod",
+            "Sitemaps för kategorier och etiketter (WordPress core)",
+            "Inget problem i sig. Kontrollera att dina viktiga sidor har den"
+          ],
+          [
+            "Noggrant finjusterade changefreq och priority",
+            "daily, 0.8 osv.",
+            "Varken Google eller Bing använder dem. Spara besväret"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Så anger sitemapen i WordPress core lastmod",
+      "paragraphs": [
+        "WordPress core levererar en sitemap på /wp-sitemap.xml. I utvecklingskällkoden har varje URL för inlägg och sidor sin senaste ändringstid (post_modified_gmt) som lastmod. När startsidan visar dina senaste inlägg är dess lastmod den nyaste ändringstiden bland dessa inlägg. Sitemaps för kategorier, etiketter och författare har ingen lastmod ([WordPress-källkod: sitemap för inlägg](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/providers/class-wp-sitemaps-posts.php)).",
+        "Varje sitemap rymmer som standard 2 000 URL:er och delas automatiskt upp därutöver ([WordPress-källkod](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps.php)). Om Inställningar > Läsa > ”Avråd sökmotorer från att indexera denna webbplats” är ikryssat levereras inte core-sitemapen (den returnerar 404). När webbplatsen är publik läggs en Sitemap-rad till i den virtuella robots.txt som WordPress returnerar ([WordPress-källkod: sitemaps](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/class-wp-sitemaps.php)).",
+        "Om ett SEO-tillägg levererar en egen sitemap är det oftast den som sökmotorerna tar emot. Bekräfta därför först vilken URL (till exempel /sitemap.xml eller /sitemap_index.xml) du faktiskt har skickat in, och gör sedan kontrollerna nedan.",
+        "En sak att se upp med: WordPress uppdaterar ändringstiden varje gång du sparar. Rätta ett enda stavfel och spara, så flyttas både lastmod och de strukturerade datans dateModified till det ögonblicket. WordPress kan inte skilja en betydande ändring från en obetydlig, så hantera det i ditt arbetssätt: samla små rättelser i en enda sparning och undvik att spara om alla sidor när texten inte har ändrats (massparning och liknande). Bara de två vanorna förhindrar mönstret ”samma tid på alla URL:er”."
+      ]
+    },
+    {
+      "heading": "Så fungerar IndexNow och så använder du det",
+      "paragraphs": [
+        "Med IndexNow kan du direkt tala om för sökmotorer vilka URL:er som har lagts till, uppdaterats eller tagits bort. Deltagande sökmotorer delar de URL:er de tar emot med övriga deltagare, så det räcker att skicka till en endpoint. De endpoints som listas på indexnow.org är api.indexnow.org, Amazon, Bing, Naver, Seznam.cz, Yandex och Yep. Google finns inte med ([IndexNow FAQ](https://www.indexnow.org/faq))."
+      ],
+      "table": {
+        "head": [
+          "Punkt",
+          "Detaljer"
+        ],
+        "rows": [
+          [
+            "Nyckel",
+            "8 till 128 tecken (bokstäver, siffror, bindestreck). Placera en UTF-8 .txt-fil som har nyckeln som namn och innehåller nyckeln i webbplatsens rot"
+          ],
+          [
+            "URL:er per begäran",
+            "Upp till 10 000 per POST"
+          ],
+          [
+            "200",
+            "Inskickad"
+          ],
+          [
+            "202",
+            "Mottagen; validering av nyckeln väntar (kan ske vid första begäran)"
+          ],
+          [
+            "400",
+            "Ogiltigt format"
+          ],
+          [
+            "403",
+            "Nyckeln är inte giltig (filen hittades inte, eller innehållet stämmer inte)"
+          ],
+          [
+            "422",
+            "URL:erna hör inte till värden, eller nyckeln stämmer inte med schemat"
+          ],
+          [
+            "429",
+            "För många begäranden (möjlig spam)"
+          ]
+        ],
+        "caption": "Källa: dokumentationen på indexnow.org."
+      },
+      "after": [
+        "Skicka bara URL:er vars innehåll har ändrats (källa till tabellen: [IndexNow-dokumentation](https://www.indexnow.org/documentation)); IndexNows FAQ ber dig att inte skicka in oförändrade URL:er igen. Yandex referens tillägger att borttagna sidor (404, 410) och omdirigerade URL:er kan skickas in, och att du inte ska skicka samma URL för ofta (vänta minst 10 minuter vid behov) ([Yandex IndexNow-referens](https://yandex.com/support/webmaster/indexnow/reference.html)).",
+        "I WordPress är den vanliga lösningen ett SEO-tillägg eller ett särskilt IndexNow-tillägg som skickar in automatiskt vid publicering och uppdatering. Funktionerna kan bero på abonnemanget: AIOSEO:s produktsida anger till exempel XML-sitemapen som gratis och IndexNow som en funktion i betalda abonnemang ([AIOSEO](https://aioseo.com/ja/speed-up-indexing/)). Kontrollera ditt eget tilläggs inställningar och dokumentation, och se till att två tillägg inte skickar samma inskickningar två gånger.",
+        "Som referens skickar även den här webbplatsen (nurevo.jp) in sin sidlista till IndexNow efter varje publicering."
+      ]
+    },
+    {
+      "heading": "När ett faktum ändras: steg för steg med en prisändring som exempel",
+      "paragraphs": [
+        "Säg att en frisersalong ändrar priset för en klippning från december. För att AI inte ska upprepa det gamla priset arbetar du i den här ordningen."
+      ],
+      "list": [
+        "Rätta texten: uppdatera pristabellen och varje mening som nämner priset. Ange när det gäller, till exempel ”Från 1 december 2026: klippning ¥5,500 (inkl. moms)”. Sök på webbplatsen efter det gamla beloppet och se till att det inte finns kvar i ett blogginlägg eller en FAQ.",
+        "Matcha de strukturerade datan: om du publicerar priser eller öppettider som strukturerade data, använd samma värden. När text och strukturerade data inte stämmer överens är ingen av dem tydligt tillförlitlig.",
+        "Visa uppdateringsdatumet: visa ett datum för ”Senast uppdaterad” på sidan och låt det stämma med de strukturerade datans dateModified ([Google: datum i byline](https://developers.google.com/search/docs/appearance/publication-dates)).",
+        "Spara en gång: samla ändringarna i en enda sparning så att ändringstiden speglar den verkliga ändringen.",
+        "Kontrollera sitemapen: öppna den och bekräfta att prissidans lastmod visar dagens datum och att andra sidor inte har flyttats.",
+        "Kontrollera IndexNow: om ditt tillägg för en logg över inskickningar, bekräfta att prissidan har skickats. Om inte, bekräfta att IndexNow är aktiverat i tillägget.",
+        "Be Google: granska prissidan med URL-granskning i Search Console och klicka på ”Begär indexering”.",
+        "Samordna externa listningar: uppdatera samma dag Google Business Profile, Bing Places, bokningssajter och alla andra ställen som visar dina priser eller öppettider.",
+        "Anteckna och kontrollera igen: anteckna datum, sida och ändring, och ställ en till fyra veckor senare prisfrågan till en AI och anteckna svaret. Om inget har ändrats än, kontrollera dina serverloggar för att se om sökrobotar har varit där innan du oroar dig."
+      ]
+    },
+    {
+      "heading": "Kontrollera att uppdateringen har kommit fram: vyer, kommandon och loggar",
+      "table": {
+        "head": [
+          "Vad som ska kontrolleras",
+          "Hur"
+        ],
+        "rows": [
+          [
+            "lastmod är korrekt",
+            "Öppna sitemapen (till exempel /wp-sitemap-posts-page-1.xml) och läs <lastmod> för sidan du rättade. Om alla URL:er delar samma tid, se över din konfiguration"
+          ],
+          [
+            "IndexNow-nyckeln finns på plats",
+            "Öppna https://your-site/your-key.txt och bekräfta att nyckeln visas"
+          ],
+          [
+            "Bing har läst sitemapen",
+            "Kontrollera status, senaste läsdatum och fel i sitemap-vyn i Bing Webmaster Tools"
+          ],
+          [
+            "Google har läst sitemapen",
+            "Kontrollera senaste läsdatum och status i rapporten Webbplatskartor i Search Console; använd URL-granskning för att se när den rättade sidan genomsöktes"
+          ],
+          [
+            "AI-sökrobotar har varit där",
+            "Sök i dina serverloggar efter begäranden från OAI-SearchBot, PerplexityBot, Bingbot och Googlebot till den rättade sidan"
+          ],
+          [
+            "AI-svaret har ändrats",
+            "Ställ dina fasta frågor och anteckna svaren med datum. Se [mäta synlighet i AI](/guide/measure-ai-visibility)"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Exempel: hitta sökrobotbesök i dina serverloggar",
+      "paragraphs": [
+        "Med SSH-åtkomst hittar det här kommandot sökrobotars begäranden till sidan du rättade (till exempel /price/). Loggarnas placering och filnamn varierar mellan servrar."
+      ],
+      "code": "grep -E \"OAI-SearchBot|PerplexityBot|bingbot|Googlebot\" access.log | grep \"/price/\" | tail -20",
+      "after": [
+        "Vem som helst kan ange en sökrobots namn i User-Agent, så bekräfta äkta besök mot de IP-intervall som varje företag publicerar. På delat webbhotell utan åtkomst till loggar får du i stället förlita dig på vyerna i Search Console och Bing Webmaster Tools."
+      ]
+    },
+    {
+      "heading": "Vad du inte ska göra",
+      "list": [
+        "Att bara flytta datumet utan att ändra innehållet: om texten är densamma besvarar den inte frågor bättre med ett nyare datum, och själva datumet kan sluta betraktas som tillförlitligt.",
+        "Att stämpla sitemapens genereringstid som lastmod på alla URL:er: både Google och Bing vill ha tiden då innehållet verkligen ändrades.",
+        "Att skicka alla URL:er till IndexNow vid varje körning: skicka bara de som har ändrats.",
+        "Att bara uppdatera årtalet i titeln varje januari: om siffrorna och fakta i texten är från förra året vilseleder det både läsare och AI.",
+        "Att spara små ändringar om och om igen: i WordPress flyttar varje sparning ändringstiden.",
+        "Att lägga till ny information men låta gamla priser eller avslutade kampanjer stå kvar på sidan: varken människor eller AI kan avgöra vad som gäller. Ta bort den gamla informationen eller datera den tydligt, till exempel ”priser till och med november 2026”."
+      ]
+    },
+    {
+      "heading": "Vad Nurevo AEO gör och inte gör",
+      "paragraphs": [
+        "Där Nurevo AEO (gratis WordPress-tillägg) publicerar en sidas strukturerade data märks inlägg upp som BlogPosting och sidor som WebPage, med WordPress senaste ändringstid som dateModified. Diagnospunkten ”Konsekvens och aktualitet” flaggar avvikelser mellan strukturerade data och sidans text, samt ett saknat synligt uppdateringsdatum eller dateModified.",
+        "/llms.txt listar upp till 30 publicerade inlägg och sidor, med de senast ändrade först (sidor du har exkluderat från llms.txt utelämnas). När du sparar en sida byggs den cachade llms.txt om, så en sida du just har rättat hamnar direkt överst i listan.",
+        "Nurevo AEO bygger inte sitemaps och skickar inte IndexNow. Använd WordPress core eller ditt SEO-tillägg för sitemaps och ditt SEO-tillägg eller ett IndexNow-tillägg för IndexNow. Sedan 0.9.1 fungerar det också tillsammans med SEO SIMPLE PACK och VK All in One Expansion Unit utan att duplicera strukturerade data.",
+        "Börja med den [kostnadsfria kontrollen](/check) för att se tillståndet för det som AI läser (strukturerade data, llms.txt, åtkomst för AI-sökrobotar). På WordPress kan du [prova Nurevo AEO gratis från WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/)."
+      ]
+    },
+    {
+      "heading": "Checklista",
+      "list": [
+        "Du känner till URL:en för din sitemap, och robots.txt har en Sitemap-rad",
+        "Sitemapen är inskickad till Search Console och Bing Webmaster Tools",
+        "Den rättade sidans lastmod stämmer med när du faktiskt ändrade den",
+        "Alla URL:er delar inte samma lastmod",
+        "Om du använder IndexNow går nyckelfilen att öppna och inskickningar sker inte dubbelt",
+        "IndexNow skickar bara ändrade URL:er",
+        "Det synliga datumet för senaste uppdatering stämmer med de strukturerade datans dateModified",
+        "Fakta (priser, öppettider, adress) stämmer överens i sidans text, strukturerade data och externa listningar",
+        "AI-sökrobotar blockeras inte i robots.txt eller CDN-inställningar",
+        "Du har antecknat datum, sida och ändring och planerat en kontroll av AI-svaren om några veckor"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Får IndexNow in min uppdatering snabbare i ChatGPT?",
+      "a": "Det är okänt. Bland IndexNows deltagare finns Bing, Yandex, Naver, Seznam.cz, Yep och Amazon, och vi kunde inte bekräfta i OpenAI:s officiella dokument att ChatGPT search använder IndexNow eller Bings index. För ChatGPT är grunden att inte blockera OAI-SearchBot och att hålla rätt fakta på sidan."
+    },
+    {
+      "q": "Hur berättar jag för Google om en uppdatering?",
+      "a": "Google deltar inte i IndexNow. Publicera en korrekt lastmod i din sitemap och skicka in sitemapen i Search Console. För brådskande sidor kan du använda URL-granskning och ”Begär indexering”. Endpointen för sitemap-ping avvecklades 2023."
+    },
+    {
+      "q": "Räcker en lastmod med bara datum?",
+      "a": "Bings inlägg från 2023 godtog värden med bara datum, men inlägget från 2025 rekommenderar ISO 8601 med datum och tid. Sitemapen i WordPress core innehåller redan tiden."
+    },
+    {
+      "q": "Ändras lastmod om jag rättar ett stavfel?",
+      "a": "Ja. WordPress uppdaterar ändringstiden vid varje sparning. Google betraktar ändringar i huvudtexten som betydande, men det är ändå bättre att samla små rättelser i en sparning än att spara många gånger."
+    },
+    {
+      "q": "Hur lång tid tar det innan AI-svar speglar min uppdatering?",
+      "a": "Det finns ingen fast tid. Bing säger att en inskickad sitemap hämtas direkt och vanligtvis läses om minst en gång om dagen, men när en uppdatering når AI-svaren bestämmer varje företag själv. Anteckna datumet då du rättade och följ upp under några veckor."
+    },
+    {
+      "q": "Ska jag ange changefreq och priority?",
+      "a": "Både Google och Bing säger att de inte använder dem, så det finns ingen anledning att lägga tid på dem. Det är viktigare att få lastmod rätt."
+    },
+    {
+      "q": "Kan Nurevo AEO skicka IndexNow?",
+      "a": "Nej. Nurevo AEO hanterar strukturerade data (inklusive dateModified), llms.txt och inställningar för AI-sökrobotar; sitemaps och IndexNow kommer från WordPress core, ditt SEO-tillägg eller ett särskilt tillägg."
+    }
+  ],
+  "relatedHeading": "Relaterade guider",
+  "cta": {
+    "heading": "Kontrollera först om AI kan läsa din webbplats",
+    "body": "En kostnadsfri kontroll utan registrering visar tillståndet för det som AI läser: strukturerade data, llms.txt och åtkomst för AI-sökrobotar. På WordPress fyller Nurevo AEO luckorna gratis.",
+    "label": "Kontrollera AI-läsbarheten gratis",
+    "href": "/check",
+    "secondary": {
+      "label": "Hämta Nurevo AEO på WordPress.org",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google, Search Console, Microsoft, Bing, Copilot, Bing Webmaster Tools, Bing Places, IndexNow, ChatGPT, OpenAI, Perplexity, Yandex, Naver, Seznam.cz, Yep, Amazon, Ahrefs, Seer Interactive, AIOSEO, WordPress och deras produktnamn är varumärken som tillhör respektive ägare. Nurevo är inte knutet till dem."
+}

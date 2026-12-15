@@ -1,0 +1,318 @@
+{
+  "title": "Päivitykset nopeammin AI-hakuun: lastmod ja IndexNow | Nurevo",
+  "description": "Muutit hinnat, mutta AI kertoo yhä vanhat. Näin sitemapin lastmod, IndexNow ja Search Console viestivät muutoksista – sekä ChatGPT:n rajat ja vaiheet WordPressissä.",
+  "h1": "Näin sivustosi päivitykset päätyvät nopeammin AI-hakuun: sitemapin lastmod, IndexNow ja vaiheet WordPressissä",
+  "lead": "Hakukoneille voi kertoa sivun muuttuneen kolmella päätavalla: julkaise sitemapissa oikea lastmod, lähetä muuttuneet URL-osoitteet IndexNow’lla (Bingille ja muille mukana oleville hakukoneille; Google ei ole mukana) ja pyydä Googlea indeksoimaan sivu uudelleen Search Consolen URL-tarkistuksella. Lukemissamme virallisissa dokumenteissa ei ChatGPT eikä Perplexity kerro tapaa ilmoittaa, että ”tämä sivu on muuttunut, lue se uudelleen”. Kaikille AI-palveluille perusta on sama: korjaa tosiasiat sivun tekstiin ja siirrä päivämäärää vain, kun sisältö on todella muuttunut.",
+  "intro": [
+    "Kirjoitettu 8. joulukuuta 2026 (JST). Bingin, Googlen ja IndexNow’n toiminta tarkistettiin samana päivänä niiden virallisista blogeista ja dokumentaatiosta. WordPressin sitemap-toiminta tarkistettiin WordPress coren lähdekoodista (kehitysversio).",
+    "Tämä opas käsittelee päivitysten välityskanavaa. Päivitettävien artikkelien valinnasta kerrotaan oppaassa [sisällön päivityspalvelun pyörittäminen](/guide/agency-content-refresh-service); Bingin AI-viittausraportin lukemisesta oppaassa [Bing Webmaster Tools AI Performance](/guide/bing-webmaster-ai-performance).",
+    "Mikään näistä keinoista ei lupaa, että AI-vastaus muuttuu heti. Kukin yritys päättää itse, milloin sivut indeksoidaan uudelleen ja milloin päivitys näkyy vastauksissa, ja AI-vastaukset vaihtelevat päivästä toiseen."
+  ],
+  "sections": [
+    {
+      "heading": "Miten päivitys kulkee: jokainen AI tarjoaa eri tavat ilmoittaa siitä",
+      "paragraphs": [
+        "”AI-hakua” käsitellään usein yhtenä asiana, mutta tapa, jolla sivuja luetaan, ja se, mitä voit tehdä päivityksestä ilmoittamiseksi, vaihtelevat palveluittain. Tässä kokonaiskuva."
+      ],
+      "table": {
+        "head": [
+          "Mistä vastaus tulee",
+          "Mikä lukee sivusi",
+          "Miten sivustosi voi ilmoittaa päivityksestä",
+          "Mistä näet, että se on perillä"
+        ],
+        "rows": [
+          [
+            "Google AI Overviews ja AI Mode",
+            "Googlebot (Googlen hakuindeksi)",
+            "Sitemapin lastmod; Search Consolen URL-tarkistus (Pyydä indeksointia). Sitemap-ping on poistettu käytöstä",
+            "Search Console (Sivustokartat, URL-tarkistus, generatiivisen AI:n raportti)"
+          ],
+          [
+            "Microsoft Copilot ja Bingin AI-yhteenvedot",
+            "Bingbot (Bingin indeksi)",
+            "Sitemapin lastmod; IndexNow",
+            "Bing Webmaster Tools (sitemapin viimeisin lukupäivä, AI Performance)"
+          ],
+          [
+            "Muut IndexNow-hakukoneet (Yandex, Naver, Seznam.cz, Yep, Amazon)",
+            "Niiden omat indeksointirobotit",
+            "IndexNow (lähetä kerran, jaetaan kaikille osallistujille)",
+            "Kunkin hakukoneen ylläpitäjätyökalut"
+          ],
+          [
+            "ChatGPT search",
+            "OAI-SearchBot ja muut",
+            "Julkista ilmoitustapaa ei löytynyt. Perusasiat: älä estä sitä robots.txt:ssä ja pidä sivu luettavana",
+            "Palvelinlokit (OAI-SearchBotin käynnit), analytiikan viittaukset"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot ja muut",
+            "Kuten yllä",
+            "Palvelinlokit (PerplexityBotin käynnit), analytiikan viittaukset"
+          ]
+        ],
+        "caption": "Perustuu lähteisiin Bing Webmaster Blog (31. heinäkuuta 2025), Google Search Central Blog (26. kesäkuuta 2023), indexnow.org sekä OpenAI:n ja Perplexityn indeksointirobotteja koskevat sivut."
+      },
+      "after": [
+        "Monissa artikkeleissa sanotaan: ”ChatGPT käyttää Bingin indeksiä, joten IndexNow tavoittaa ChatGPT:n nopeammin.” Lukemamme OpenAI:n dokumentti ([OpenAI crawlers](https://developers.openai.com/api/docs/bots)) ei sano näin, joten tämä opas ei oleta sitä. Sivustosi voi ChatGPT:n ja Perplexityn hyväksi päästää niiden indeksointirobotit sisään ([Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)) ja varmistaa, että oikeat tiedot ovat sivulla, kun ne saapuvat. Tarkista, ettet estä niitä, oppaasta [robots.txt ja AI-indeksointirobotit](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Mitä data kertoo: viittaavatko AI-avustajat uudempiin sivuihin?",
+      "paragraphs": [
+        "Vuonna 2025 Ahrefs analysoi noin 17 miljoonaa AI-avustajien viittaamaa URL-osoitetta ja raportoi, että viitatut sivut olivat keskimäärin 25,7 % uudempia kuin Googlen orgaaniset tulokset (1 064 vs. 1 432 päivää ensimmäisestä havainnosta) ([Ahrefs](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/)). ”Julkaisupäivä” tarkoittaa hetkeä, jolloin Ahrefsin indeksointirobotti löysi sivun ensimmäisen kerran, ei todellista julkaisupäivää. Lisäksi tutkimus vertaa viitattujen sivujen ikää; se ei väitä, että sivun päivittäminen lisäisi viittauksia 25,7 %.",
+        "Seer Interactive tarkasteli neljää anonymisoitua brändiä maaliskuusta kesäkuuhun 2026: niistä 7 683 päivättävissä olevasta sivusta, joihin ChatGPT, Gemini ja Perplexity viittasivat vähintään kolme kertaa, 75 % oli päivitetty vuoden sisällä. Palveluittain vuoden sisällä päivitettyjen osuus oli 78 % Geminillä, 73 % ChatGPT:llä ja 65 % Perplexityllä ([Seer Interactive](https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026)). Tutkimus kattaa neljä brändiä ja laskee mukaan vain sivut, joiden päivämäärä oli luettavissa.",
+        "Molemmat osoittavat yhteyden – äskettäin päivitettyihin sivuihin viitataan usein – eivät sitä, että uudempi päivämäärä aiheuttaisi viittauksia. Päivämäärän siirtäminen sivulla, jonka sisältö on vanha, ei paranna sen kykyä vastata kysymyksiin. Olennaista on korjata teksti, kun jokin tosiasia muuttuu, ja tehdä päivityksestä hakukoneille helposti havaittava."
+      ]
+    },
+    {
+      "heading": "Näin lastmod menee oikein: mitä Google ja Bing sanovat",
+      "paragraphs": [
+        "Kesäkuussa 2023 Google ilmoitti poistavansa sitemap-pingin päätepisteen käytöstä ja selitti, miten se käyttää lastmodia: signaalina jo tuntemiensa URL-osoitteiden uudelleenindeksoinnin ajoittamiseen, ja arvoon luotetaan, kun se vastaa todellisuutta johdonmukaisesti. Muutokset päätekstiin, rakenteisiin tietoihin tai linkkeihin ovat merkittäviä; pienet muutokset sivupalkin tai alatunnisteen tekstiin eivät ole. Google ei käytä changefreq- eikä priority-arvoja ([Google Search Central Blog](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)).",
+        "Heinäkuussa 2025 Bing totesi, että lastmod ”on edelleen keskeinen signaali” myös AI-pohjaisessa haussa, ja pyysi ISO 8601 -muotoa päivämäärällä ja kellonajalla, asetettuna hetkeen, jolloin sivun sisältö todella muuttui – ei siihen, milloin sitemap luotiin. Sama kirjoitus mainitsee 50 000 URL-osoitetta tiedostoa kohden, lähettämisen robots.txt:n tai Bing Webmaster Toolsin kautta, välittömän haun lähetyksen yhteydessä ja sen jälkeen uudelleenluvun tyypillisesti vähintään kerran päivässä, ja sanoo, että changefreq ja priority jätetään huomiotta ([Bing Webmaster Blog 2025](https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search)).",
+        "Bingin vuoden 2023 kirjoituksen mukaan 84 % tarkastelluista sitemapeista asetti lastmodin, mutta niistä vain 79 % oli oikein ja 18 % väärin. Yleisin virhe oli sama päivämäärä kaikilla URL-osoitteilla. Aina ”nyt”-hetkeä näyttävää lastmodia voidaan pitää epäilyttävänä ja jättää huomiotta ([Bing Webmaster Blog 2023](https://blogs.bing.com/webmaster/february-2023/The-Importance-of-Setting-the-lastmod-Tag-in-Your-Sitemap))."
+      ],
+      "table": {
+        "head": [
+          "Tila",
+          "Esimerkki",
+          "Arvio"
+        ],
+        "rows": [
+          [
+            "Jokaisella URL:llä on sisällön muutosaika",
+            "Vain hinnastosivulla näkyy 2026-12-08T10:15:00+09:00; muut säilyttävät aiemmat ajat",
+            "Hyvä"
+          ],
+          [
+            "Kaikilla URL-osoitteilla on sama aika",
+            "Jokainen sitemapin muodostus leimaa kaikkiin sivuihin tämän päivän",
+            "Huono. Siihen voidaan lakata luottamasta"
+          ],
+          [
+            "Alatunnisteen vuosiluku tai widgetin muutos merkitsee kaikki sivut päivitetyiksi",
+            "Teeman asetuksen muutos siirtää kaikkien sivujen muokkausaikaa",
+            "Huono. Ei merkittävä muutos"
+          ],
+          [
+            "Tulevaisuudessa oleva aika",
+            "Väärin määritetty ajastettu julkaisu",
+            "Huono"
+          ],
+          [
+            "Ei lastmodia",
+            "Kategorioiden ja avainsanojen sitemapit (WordPress core)",
+            "Ei itsessään ongelma. Tarkista, että tärkeillä sivuillasi se on"
+          ],
+          [
+            "Huolella hiotut changefreq ja priority",
+            "daily, 0.8 jne.",
+            "Google tai Bing ei käytä niitä. Säästä vaiva"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Miten WordPress coren sitemap antaa lastmodin",
+      "paragraphs": [
+        "WordPress core tarjoaa sitemapin osoitteessa /wp-sitemap.xml. Kehitysversion lähdekoodissa jokaisen artikkelin ja sivun URL saa lastmodiksi viimeisimmän muokkausaikansa (post_modified_gmt). Kun etusivu näyttää uusimmat artikkelisi, sen lastmod on näiden artikkelien uusin muokkausaika. Kategorioiden, avainsanojen ja kirjoittajien sitemapeissa ei ole lastmodia ([WordPressin lähdekoodi: artikkelien sitemap](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/providers/class-wp-sitemaps-posts.php)).",
+        "Kuhunkin sitemapiin mahtuu oletuksena 2 000 URL-osoitetta, ja se jaetaan automaattisesti osiin sen ylittyessä ([WordPressin lähdekoodi](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps.php)). Jos kohdassa Asetukset > Lukeminen on valittu ”Pyydä hakukoneita olemaan indeksoimatta tätä sivustoa”, coren sitemapia ei tarjota (se palauttaa 404). Kun sivusto on julkinen, WordPressin palauttamaan virtuaaliseen robots.txt:hen lisätään Sitemap-rivi ([WordPressin lähdekoodi: sitemaps](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/class-wp-sitemaps.php)).",
+        "Jos SEO-lisäosa tarjoaa oman sitemapinsa, hakukoneet saavat yleensä sen. Varmista siksi ensin, minkä URL-osoitteen (esimerkiksi /sitemap.xml tai /sitemap_index.xml) olet todella lähettänyt, ja tee sitten alla olevat tarkistukset.",
+        "Yksi huomioitava asia: WordPress päivittää muokkausajan aina, kun tallennat. Korjaa yksi kirjoitusvirhe ja tallenna, niin sekä lastmod että rakenteisten tietojen dateModified siirtyvät siihen hetkeen. WordPress ei osaa erottaa merkittävää muutosta vähäpätöisestä, joten hoida asia työtavoilla: kokoa pienet korjaukset yhteen tallennukseen ja vältä kaikkien sivujen uudelleentallentamista, kun teksti ei ole muuttunut (massatallennukset ja vastaavat). Jo nämä kaksi tapaa estävät ”sama aika kaikilla URL-osoitteilla” -kuvion."
+      ]
+    },
+    {
+      "heading": "Miten IndexNow toimii ja miten sitä käytetään",
+      "paragraphs": [
+        "IndexNow’n avulla voit kertoa hakukoneille suoraan, mitkä URL-osoitteet on lisätty, päivitetty tai poistettu. Mukana olevat hakukoneet jakavat saamansa URL-osoitteet muiden osallistujien kanssa, joten yhteen päätepisteeseen lähettäminen riittää. indexnow.org-sivustolla luetellut päätepisteet ovat api.indexnow.org, Amazon, Bing, Naver, Seznam.cz, Yandex ja Yep. Googlea ei ole listalla ([IndexNow FAQ](https://www.indexnow.org/faq))."
+      ],
+      "table": {
+        "head": [
+          "Kohta",
+          "Tiedot"
+        ],
+        "rows": [
+          [
+            "Avain",
+            "8–128 merkkiä (kirjaimia, numeroita, yhdysmerkkejä). Sijoita sivustosi juureen UTF-8-muotoinen .txt-tiedosto, joka on nimetty avaimen mukaan ja sisältää avaimen"
+          ],
+          [
+            "URL-osoitteita pyyntöä kohden",
+            "Enintään 10 000 POST-pyyntöä kohden"
+          ],
+          [
+            "200",
+            "Lähetetty onnistuneesti"
+          ],
+          [
+            "202",
+            "Vastaanotettu; avaimen vahvistus odottaa (voi tapahtua ensimmäisellä pyynnöllä)"
+          ],
+          [
+            "400",
+            "Virheellinen muoto"
+          ],
+          [
+            "403",
+            "Avain ei kelpaa (tiedostoa ei löydy tai sisältö ei täsmää)"
+          ],
+          [
+            "422",
+            "URL-osoitteet eivät kuulu isäntään tai avain ei vastaa skeemaa"
+          ],
+          [
+            "429",
+            "Liikaa pyyntöjä (mahdollinen roskaposti)"
+          ]
+        ],
+        "caption": "Lähde: indexnow.org-dokumentaatio."
+      },
+      "after": [
+        "Lähetä vain URL-osoitteet, joiden sisältö on muuttunut (taulukon lähde: [IndexNow-dokumentaatio](https://www.indexnow.org/documentation)); IndexNow’n FAQ pyytää, ettet lähetä muuttumattomia URL-osoitteita uudelleen. Yandexin ohjeistus lisää, että poistettuja sivuja (404, 410) ja uudelleenohjattuja URL-osoitteita voi lähettää ja että samaa URL-osoitetta ei pidä lähettää liian usein (jätä tarvittaessa vähintään 10 minuutin väli) ([Yandex IndexNow -ohjeistus](https://yandex.com/support/webmaster/indexnow/reference.html)).",
+        "WordPressissä tavallinen ratkaisu on SEO-lisäosa tai erillinen IndexNow-lisäosa, joka lähettää automaattisesti julkaisun ja päivityksen yhteydessä. Ominaisuudet voivat riippua tilauksesta: esimerkiksi AIOSEOn tuotesivulla XML-sitemap on ilmainen ja IndexNow maksullisten tilausten ominaisuus ([AIOSEO](https://aioseo.com/ja/speed-up-indexing/)). Tarkista oman lisäosasi asetukset ja dokumentaatio ja varmista, etteivät kaksi lisäosaa lähetä samoja ilmoituksia kahteen kertaan.",
+        "Tiedoksi: myös tämä sivusto (nurevo.jp) lähettää sivuluettelonsa IndexNow’hun jokaisen julkaisun jälkeen."
+      ]
+    },
+    {
+      "heading": "Kun tosiasia muuttuu: vaihe vaiheelta hinnanmuutoksen esimerkillä",
+      "paragraphs": [
+        "Oletetaan, että kampaamo muuttaa hiustenleikkuun hintaa joulukuusta alkaen. Jotta AI ei toistaisi vanhaa hintaa, toimi tässä järjestyksessä."
+      ],
+      "list": [
+        "Korjaa teksti: päivitä hinnasto ja jokainen lause, jossa hinta mainitaan. Kerro, mistä alkaen hinta on voimassa, esimerkiksi ”1. joulukuuta 2026 alkaen: hiustenleikkuu ¥5,500 (sis. alv)”. Hae sivustolta vanhaa summaa ja varmista, ettei sitä ole jäänyt blogikirjoitukseen tai FAQ-osioon.",
+        "Yhdenmukaista rakenteiset tiedot: jos julkaiset hintoja tai aukioloaikoja rakenteisina tietoina, käytä samoja arvoja. Kun teksti ja rakenteiset tiedot ovat ristiriidassa, kumpikaan ei ole selvästi luotettava.",
+        "Näytä päivityspäivä: näytä sivulla ”Päivitetty viimeksi” -päivämäärä ja pidä se samana kuin rakenteisten tietojen dateModified ([Google: päivämäärät kirjoittajarivillä](https://developers.google.com/search/docs/appearance/publication-dates)).",
+        "Tallenna kerran: kokoa muokkaukset yhteen tallennukseen, jotta muokkausaika kuvastaa todellista muutosta.",
+        "Tarkista sitemap: avaa se ja varmista, että hinnastosivun lastmod näyttää tämän päivän ja etteivät muut sivut ole siirtyneet.",
+        "Tarkista IndexNow: jos lisäosasi pitää lokia lähetyksistä, varmista, että hinnastosivu on lähetetty. Jos ei, varmista, että IndexNow on käytössä lisäosassa.",
+        "Pyydä Googlea: tarkista hinnastosivu Search Consolen URL-tarkistuksella ja napsauta ”Pyydä indeksointia”.",
+        "Yhdenmukaista ulkoiset listaukset: päivitä samana päivänä Google Business Profile, Bing Places, varaussivustot ja kaikki muut paikat, joissa hintasi tai aukioloaikasi näkyvät.",
+        "Kirjaa ja tarkista uudelleen: kirjaa päivämäärä, sivu ja muutos, ja kysy yhdestä neljään viikkoa myöhemmin AI:lta hintakysymys ja kirjaa vastaus. Jos mikään ei ole vielä muuttunut, katso palvelinlokeista, ovatko indeksointirobotit käyneet, ennen kuin huolestut."
+      ]
+    },
+    {
+      "heading": "Tarkista, että päivitys on perillä: näkymät, komennot ja lokit",
+      "table": {
+        "head": [
+          "Mitä tarkistetaan",
+          "Miten"
+        ],
+        "rows": [
+          [
+            "lastmod on oikein",
+            "Avaa sitemap (esimerkiksi /wp-sitemap-posts-page-1.xml) ja lue korjaamasi sivun <lastmod>. Jos kaikilla URL-osoitteilla on sama aika, käy asetukset uudelleen läpi"
+          ],
+          [
+            "IndexNow-avain on paikallaan",
+            "Avaa https://your-site/your-key.txt ja varmista, että avain näkyy"
+          ],
+          [
+            "Bing on lukenut sitemapin",
+            "Tarkista Bing Webmaster Toolsin sitemap-näkymästä tila, viimeisin lukupäivä ja virheet"
+          ],
+          [
+            "Google on lukenut sitemapin",
+            "Tarkista Search Consolen Sivustokartat-raportista viimeisin lukupäivä ja tila; katso URL-tarkistuksella, milloin korjattu sivu indeksoitiin"
+          ],
+          [
+            "AI-indeksointirobotit ovat käyneet",
+            "Hae palvelinlokeista OAI-SearchBotin, PerplexityBotin, Bingbotin ja Googlebotin pyyntöjä korjattuun sivuun"
+          ],
+          [
+            "AI-vastaus on muuttunut",
+            "Esitä vakiokysymyksesi ja kirjaa vastaukset päivämäärineen. Katso [AI-näkyvyyden mittaaminen](/guide/measure-ai-visibility)"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Esimerkki: indeksointirobottien käyntien etsiminen palvelinlokeista",
+      "paragraphs": [
+        "SSH-yhteydellä tämä komento löytää indeksointirobottien pyynnöt korjaamallesi sivulle (esimerkiksi /price/). Lokien sijainti ja tiedostonimet vaihtelevat palvelimittain."
+      ],
+      "code": "grep -E \"OAI-SearchBot|PerplexityBot|bingbot|Googlebot\" access.log | grep \"/price/\" | tail -20",
+      "after": [
+        "Kuka tahansa voi käyttää indeksointirobotin nimeä User-Agentissa, joten varmista aidot käynnit kunkin yrityksen julkaisemia IP-alueita vasten. Jaetussa webhotellissa ilman pääsyä lokeihin nojaa sen sijaan Search Consolen ja Bing Webmaster Toolsin näkymiin."
+      ]
+    },
+    {
+      "heading": "Mitä ei kannata tehdä",
+      "list": [
+        "Päivämäärän siirtäminen muuttamatta sisältöä: jos teksti on sama, uudempi päivämäärä ei paranna vastauksia kysymyksiin, ja itse päivämäärään voidaan lakata luottamasta.",
+        "Sitemapin muodostusajan leimaaminen kaikkien URL-osoitteiden lastmodiksi: sekä Google että Bing haluavat ajan, jolloin sisältö todella muuttui.",
+        "Kaikkien URL-osoitteiden lähettäminen IndexNow’hun joka ajokerralla: lähetä vain muuttuneet.",
+        "Pelkän otsikon vuosiluvun päivittäminen joka tammikuu: jos tekstin luvut ja tosiasiat ovat viime vuodelta, se johtaa harhaan sekä lukijoita että AI:ta.",
+        "Pienten muokkausten tallentaminen yhä uudelleen: WordPressissä jokainen tallennus siirtää muokkausaikaa.",
+        "Uuden tiedon lisääminen niin, että vanhat hinnat tai päättyneet kampanjat jäävät sivulle: ihmiset tai AI eivät pysty päättelemään, mikä on voimassa. Poista vanha tieto tai päivää se selvästi, esimerkiksi ”hinnat marraskuuhun 2026 asti”."
+      ]
+    },
+    {
+      "heading": "Mitä Nurevo AEO tekee ja mitä ei",
+      "paragraphs": [
+        "Kun Nurevo AEO (ilmainen WordPress-lisäosa) julkaisee sivun rakenteiset tiedot, artikkelit merkitään BlogPosting-tyypiksi ja sivut WebPage-tyypiksi, ja dateModified-arvona on WordPressin viimeisin muokkausaika. Diagnoosikohta ”Johdonmukaisuus ja tuoreus” merkitsee ristiriidat rakenteisten tietojen ja sivun tekstin välillä sekä puuttuvan näkyvän päivityspäivän tai dateModified-arvon.",
+        "/llms.txt luettelee enintään 30 julkaistua artikkelia ja sivua viimeksi muokatusta alkaen (llms.txt:stä poissulkemasi sivut jätetään pois). Sivun tallentaminen muodostaa välimuistissa olevan llms.txt:n uudelleen, joten juuri korjaamasi sivu nousee heti listan kärkeen.",
+        "Nurevo AEO ei muodosta sitemapeja eikä lähetä IndexNow-ilmoituksia. Käytä sitemapeihin WordPress corea tai SEO-lisäosaasi ja IndexNow’hun SEO-lisäosaasi tai IndexNow-lisäosaa. Versiosta 0.9.1 alkaen se toimii myös yhdessä SEO SIMPLE PACKin ja VK All in One Expansion Unitin kanssa ilman päällekkäisiä rakenteisia tietoja.",
+        "Aloita [ilmaisella tarkistuksella](/check) nähdäksesi, missä kunnossa AI:n lukema tieto on (rakenteiset tiedot, llms.txt, AI-indeksointirobottien pääsy). WordPressissä voit [kokeilla Nurevo AEO:ta ilmaiseksi WordPress.orgista](https://wordpress.org/plugins/nurevo-webmcp/)."
+      ]
+    },
+    {
+      "heading": "Tarkistuslista",
+      "list": [
+        "Tiedät sitemapisi URL-osoitteen, ja robots.txt:ssä on Sitemap-rivi",
+        "Sitemap on lähetetty Search Consoleen ja Bing Webmaster Toolsiin",
+        "Korjatun sivun lastmod vastaa hetkeä, jolloin todella muutit sitä",
+        "Kaikilla URL-osoitteilla ei ole samaa lastmodia",
+        "Jos käytät IndexNow’ta, avaintiedosto aukeaa eikä ilmoituksia lähetetä kahteen kertaan",
+        "IndexNow lähettää vain muuttuneet URL-osoitteet",
+        "Näkyvä viimeisin päivityspäivä vastaa rakenteisten tietojen dateModified-arvoa",
+        "Tosiasiat (hinnat, aukioloajat, osoite) täsmäävät sivun tekstissä, rakenteisissa tiedoissa ja ulkoisissa listauksissa",
+        "AI-indeksointirobotteja ei ole estetty robots.txt:ssä tai CDN-asetuksissa",
+        "Olet kirjannut päivämäärän, sivun ja muutoksen ja ajoittanut AI-vastausten tarkistuksen muutaman viikon päähän"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Saako IndexNow päivitykseni nopeammin ChatGPT:hen?",
+      "a": "Sitä ei tiedetä. IndexNow’n osallistujia ovat Bing, Yandex, Naver, Seznam.cz, Yep ja Amazon, emmekä pystyneet vahvistamaan OpenAI:n virallisista dokumenteista, että ChatGPT search käyttäisi IndexNow’ta tai Bingin indeksiä. ChatGPT:n kohdalla perusta on olla estämättä OAI-SearchBotia ja pitää oikeat tiedot sivulla."
+    },
+    {
+      "q": "Miten kerron Googlelle päivityksestä?",
+      "a": "Google ei ole mukana IndexNow’ssa. Julkaise sitemapissa oikea lastmod ja lähetä sitemap Search Consoleen. Kiireellisille sivuille käytä URL-tarkistusta ja ”Pyydä indeksointia”. Sitemap-pingin päätepiste poistettiin käytöstä vuonna 2023."
+    },
+    {
+      "q": "Riittääkö pelkkä päivämäärä lastmodissa?",
+      "a": "Bingin vuoden 2023 kirjoitus hyväksyi pelkät päivämäärät, mutta vuoden 2025 kirjoitus suosittelee ISO 8601 -muotoa päivämäärällä ja kellonajalla. WordPress coren sitemap sisältää jo kellonajan."
+    },
+    {
+      "q": "Muuttaako kirjoitusvirheen korjaus lastmodia?",
+      "a": "Kyllä. WordPress päivittää muokkausajan jokaisella tallennuksella. Google pitää päätekstin muutoksia merkittävinä, mutta silti on parempi koota pienet korjaukset yhteen tallennukseen kuin tallentaa monta kertaa."
+    },
+    {
+      "q": "Kuinka kauan kestää, ennen kuin AI-vastaukset heijastavat päivitystäni?",
+      "a": "Kiinteää aikaa ei ole. Bingin mukaan lähetetty sitemap haetaan heti ja luetaan uudelleen tyypillisesti vähintään kerran päivässä, mutta se, milloin päivitys näkyy AI-vastauksissa, on kunkin yrityksen päätettävissä. Kirjaa korjauspäivä ja seuraa tilannetta muutaman viikon ajan."
+    },
+    {
+      "q": "Pitäisikö changefreq ja priority asettaa?",
+      "a": "Sekä Google että Bing sanovat, etteivät ne käytä niitä, joten niihin ei kannata käyttää aikaa. Tärkeämpää on saada lastmod oikein."
+    },
+    {
+      "q": "Voiko Nurevo AEO lähettää IndexNow-ilmoituksia?",
+      "a": "Ei. Nurevo AEO hoitaa rakenteiset tiedot (mukaan lukien dateModified), llms.txt:n ja AI-indeksointirobottien asetukset; sitemapit ja IndexNow tulevat WordPress coresta, SEO-lisäosastasi tai erillisestä lisäosasta."
+    }
+  ],
+  "relatedHeading": "Aiheeseen liittyvät oppaat",
+  "cta": {
+    "heading": "Tarkista ensin, pystyykö AI lukemaan sivustosi",
+    "body": "Ilmainen tarkistus ilman rekisteröitymistä näyttää, missä kunnossa AI:n lukema tieto on: rakenteiset tiedot, llms.txt ja AI-hakurobottien pääsy. WordPressissä Nurevo AEO paikkaa puutteet ilmaiseksi.",
+    "label": "Tarkista AI-luettavuus ilmaiseksi",
+    "href": "/check",
+    "secondary": {
+      "label": "Hae Nurevo AEO WordPress.orgista",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google, Search Console, Microsoft, Bing, Copilot, Bing Webmaster Tools, Bing Places, IndexNow, ChatGPT, OpenAI, Perplexity, Yandex, Naver, Seznam.cz, Yep, Amazon, Ahrefs, Seer Interactive, AIOSEO, WordPress ja niiden tuotenimet ovat omistajiensa tavaramerkkejä. Nurevo ei ole sidoksissa niihin."
+}

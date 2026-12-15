@@ -1,0 +1,318 @@
+{
+  "title": "Yapay zekâ aramasında hızlı güncelleme: lastmod, IndexNow | Nurevo",
+  "description": "Fiyatları değiştirdiniz ama yapay zekâ eskisini söylüyor. lastmod, IndexNow ve Search Console güncellemeyi nasıl bildirir, ChatGPT sınırları ve WordPress adımları.",
+  "h1": "Site güncellemeleri yapay zekâ aramasına nasıl daha hızlı ulaşır: sitemap lastmod, IndexNow ve WordPress adımları",
+  "lead": "Arama motorlarına bir sayfanın değiştiğini bildirmenin üç ana yolu vardır: sitemap'te doğru bir lastmod yayımlamak, değişen URL'leri IndexNow ile göndermek (Bing ve diğer katılımcı motorlar için; Google buna katılmıyor) ve Search Console'un URL Denetimi ile Google'dan yeniden tarama istemek. İncelediğimiz resmî belgelerde ne ChatGPT ne de Perplexity “bu sayfa değişti, yeniden oku” demenin bir yolunu yayımlıyor. Her yapay zekâ için temel aynıdır: sayfa metnindeki bilgileri düzeltin ve tarihi yalnızca içerik gerçekten değiştiğinde değiştirin.",
+  "intro": [
+    "8 Aralık 2026'da (JST) yazıldı. Bing, Google ve IndexNow'ın davranışı aynı gün resmî blogları ve belgeleriyle karşılaştırılarak kontrol edildi. WordPress sitemap davranışı WordPress çekirdeğinin kaynak kodunda (geliştirme sürümü) kontrol edildi.",
+    "Bu rehber, güncellemelerin iletildiği kanalı ele alıyor. Hangi makaleleri yenileyeceğinizi seçmek için [içerik yenileme hizmeti yürütmek](/guide/agency-content-refresh-service) rehberine, Bing'in yapay zekâ alıntı raporunu okumak için [Bing Webmaster Tools AI Performance](/guide/bing-webmaster-ai-performance) rehberine bakın.",
+    "Bu yöntemlerin hiçbiri yapay zekâ yanıtının hemen değişeceğini garanti etmez. Ne zaman yeniden tarayacağına ve bir güncellemenin yanıtlarına ne zaman yansıyacağına her şirket kendisi karar verir; yapay zekâ yanıtları da günden güne değişir."
+  ],
+  "sections": [
+    {
+      "heading": "Bir güncelleme nasıl ilerler: her yapay zekâ farklı bildirim yolları sunar",
+      "paragraphs": [
+        "“Yapay zekâ araması” çoğu zaman tek bir şeymiş gibi ele alınır, ancak sayfaların nasıl okunduğu ve bir güncellemeyi bildirmek için neler yapabileceğiniz hizmete göre değişir. İşte genel tablo."
+      ],
+      "table": {
+        "head": [
+          "Yanıt nereden geliyor",
+          "Sayfalarınızı ne okuyor",
+          "Siteniz güncellemeyi nasıl bildirebilir",
+          "Ulaştığını nerede kontrol edersiniz"
+        ],
+        "rows": [
+          [
+            "Google AI Overviews ve AI Mode",
+            "Googlebot (Google Arama dizini)",
+            "Sitemap lastmod; Search Console URL Denetimi (Dizine eklenmesini iste). Sitemap ping'i kullanımdan kaldırıldı",
+            "Search Console (Site haritaları, URL Denetimi, üretken yapay zekâ raporu)"
+          ],
+          [
+            "Microsoft Copilot ve Bing yapay zekâ özetleri",
+            "Bingbot (Bing dizini)",
+            "Sitemap lastmod; IndexNow",
+            "Bing Webmaster Tools (sitemap'in son okunma tarihi, AI Performance)"
+          ],
+          [
+            "Diğer IndexNow motorları (Yandex, Naver, Seznam.cz, Yep, Amazon)",
+            "Kendi tarayıcıları",
+            "IndexNow (bir kez gönderin, tüm katılımcılarla paylaşılır)",
+            "Her motorun web yöneticisi araçları"
+          ],
+          [
+            "ChatGPT araması",
+            "OAI-SearchBot ve diğerleri",
+            "Herkese açık bir bildirim yöntemi bulunamadı. Temel adımlar: robots.txt'te engellemeyin ve sayfayı okunabilir tutun",
+            "Sunucu günlükleri (OAI-SearchBot ziyaretleri), analitikteki yönlendiren kaynaklar"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot ve diğerleri",
+            "Yukarıdakiyle aynı",
+            "Sunucu günlükleri (PerplexityBot ziyaretleri), analitikteki yönlendiren kaynaklar"
+          ]
+        ],
+        "caption": "Bing Webmaster Blog (2025-07-31), Google Search Central Blog (2023-06-26), indexnow.org ile OpenAI'ın ve Perplexity'nin tarayıcı sayfalarına dayanmaktadır."
+      },
+      "after": [
+        "Pek çok makale “ChatGPT, Bing'in dizinini kullandığı için IndexNow ChatGPT'ye daha hızlı ulaşır” der. İncelediğimiz OpenAI belgesi ([OpenAI tarayıcıları](https://developers.openai.com/api/docs/bots)) bunu söylemiyor; bu yüzden bu rehber bunu varsaymıyor. Sitenizin ChatGPT ve Perplexity için yapabileceği şey, tarayıcılarını içeri almak ([Perplexity tarayıcıları](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)) ve geldiklerinde sayfada doğru bilgilerin bulunmasını sağlamaktır. Onları engellemediğinizi kontrol etmek için [robots.txt ve yapay zekâ tarayıcıları](/guide/robots-txt-ai-crawlers) rehberine bakın."
+      ]
+    },
+    {
+      "heading": "Veriler ne diyor: yapay zekâ asistanları daha yeni sayfaları mı alıntılıyor?",
+      "paragraphs": [
+        "Ahrefs 2025'te yapay zekâ asistanlarının alıntıladığı yaklaşık 17 milyon URL'yi analiz etti ve alıntılanan sayfaların Google'ın organik sonuçlarından ortalama %25,7 daha yeni olduğunu bildirdi (ilk görülmeden bu yana 1.064'e karşı 1.432 gün) ([Ahrefs](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/)). “Yayın” tarihi, Ahrefs tarayıcısının sayfayı ilk bulduğu andır, gerçek yayın tarihi değildir. Ayrıca çalışma alıntılanan sayfaların yaşını karşılaştırıyor; bir sayfayı güncellemenin alıntıları %25,7 artırdığını söylemiyor.",
+        "Seer Interactive, Mart–Haziran 2026 arasında anonimleştirilmiş dört markayı inceledi: ChatGPT, Gemini ve Perplexity tarafından üç veya daha fazla kez alıntılanan, tarihi belirlenebilen 7.683 sayfanın %75'i son bir yıl içinde güncellenmişti. Motorlara göre son bir yıl içinde güncellenenlerin oranı Gemini için %78, ChatGPT için %73 ve Perplexity için %65 oldu ([Seer Interactive](https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026)). Çalışma dört markayı kapsıyor ve yalnızca tarihi okunabilen sayfaları sayıyor.",
+        "Her ikisi de bir korelasyon gösteriyor — yakın zamanda güncellenen sayfalar sık alıntılanıyor —, daha yeni bir tarihin alıntıya yol açtığını değil. İçeriği eski bir sayfada tarihi ileri almak, soruları daha iyi yanıtlamasını sağlamaz. Önemli olan, bir bilgi değiştiğinde metni düzeltmek ve bu güncellemenin arama motorlarınca kolayca fark edilmesini sağlamaktır."
+      ]
+    },
+    {
+      "heading": "lastmod'u doğru ayarlamak: Google ve Bing ne diyor",
+      "paragraphs": [
+        "Google Haziran 2023'te sitemap ping uç noktasını kullanımdan kaldırdığını duyurdu ve lastmod'u nasıl kullandığını açıkladı: zaten bildiği URL'lerin yeniden taranmasını planlamak için bir sinyal olarak; değer sürekli olarak gerçeklikle örtüştüğünde güvenilir kabul edilir. Ana metin, yapılandırılmış veri veya bağlantılardaki değişiklikler önemli sayılır; kenar çubuğu ya da altbilgi metnindeki küçük değişiklikler sayılmaz. Google changefreq ve priority'yi kullanmaz ([Google Search Central Blog](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)).",
+        "Bing Temmuz 2025'te lastmod'un yapay zekâ destekli arama için de “önemli bir sinyal olmaya devam ettiğini” söyledi ve sitemap'in oluşturulduğu zaman değil, sayfa içeriğinin gerçekten değiştiği zamana ayarlanmış, tarih ve saat içeren ISO 8601 biçimini istedi. Aynı yazı dosya başına 50.000 URL'den, robots.txt veya Bing Webmaster Tools üzerinden gönderimden, gönderimde anında alınmadan ve ardından genellikle günde en az bir kez yeniden okunmadan söz ediyor ve changefreq ile priority'nin yok sayıldığını belirtiyor ([Bing Webmaster Blog 2025](https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search)).",
+        "Bing'in 2023 yazısı, incelenen sitemap'lerin %84'ünün lastmod belirttiğini, ancak bunların yalnızca %79'unun doğru, %18'inin yanlış olduğunu bildirdi. En yaygın hata, her URL'de aynı tarihin bulunmasıydı. Her zaman “şimdi” olan bir lastmod şüpheli sayılıp göz ardı edilebilir ([Bing Webmaster Blog 2023](https://blogs.bing.com/webmaster/february-2023/The-Importance-of-Setting-the-lastmod-Tag-in-Your-Sitemap))."
+      ],
+      "table": {
+        "head": [
+          "Durum",
+          "Örnek",
+          "Değerlendirme"
+        ],
+        "rows": [
+          [
+            "Her URL, içeriğinin değiştiği zamanı taşıyor",
+            "Yalnızca fiyat sayfası 2026-12-08T10:15:00+09:00 gösteriyor; diğerleri önceki zamanlarını koruyor",
+            "İyi"
+          ],
+          [
+            "Her URL'de aynı zaman var",
+            "Her sitemap oluşturma işlemi tüm sayfalara bugünün tarihini basıyor",
+            "Kötü. Güvenilirliğini yitirebilir"
+          ],
+          [
+            "Altbilgideki yılın veya bir widget'ın değişmesi tüm sayfaları güncellenmiş gösteriyor",
+            "Bir tema ayarı değişikliği tüm sayfaların değiştirilme zamanını kaydırıyor",
+            "Kötü. Önemli bir değişiklik değil"
+          ],
+          [
+            "Gelecekteki bir zaman",
+            "Yanlış yapılandırılmış zamanlanmış yazı",
+            "Kötü"
+          ],
+          [
+            "lastmod yok",
+            "Kategori ve etiket sitemap'leri (WordPress çekirdeği)",
+            "Kendi başına sorun değil. Önemli sayfalarınızda bulunduğunu kontrol edin"
+          ],
+          [
+            "Özenle ayarlanmış changefreq ve priority",
+            "daily, 0.8 vb.",
+            "Ne Google ne Bing bunları kullanıyor. Zahmete girmeyin"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "WordPress çekirdeğinin sitemap'i lastmod'u nasıl üretir",
+      "paragraphs": [
+        "WordPress çekirdeği /wp-sitemap.xml adresinde bir sitemap sunar. Geliştirme kaynak kodunda her yazı ve sayfa URL'si, son değiştirilme zamanını (post_modified_gmt) lastmod olarak taşır. Ana sayfa en son yazılarınızı gösterdiğinde, lastmod'u bu yazılar arasındaki en yeni değiştirilme zamanıdır. Kategori, etiket ve yazar sitemap'lerinde lastmod yoktur ([WordPress kaynağı: yazı sitemap'i](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/providers/class-wp-sitemaps-posts.php)).",
+        "Her sitemap varsayılan olarak 2.000 URL içerir ve bunu aşınca otomatik olarak bölünür ([WordPress kaynağı](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps.php)). Ayarlar > Okuma bölümünde “Arama motorlarının bu siteyi dizine eklemesini engelle” işaretliyse çekirdek sitemap sunulmaz (404 döner). Site herkese açık olduğunda, WordPress'in döndürdüğü sanal robots.txt'e bir Sitemap satırı eklenir ([WordPress kaynağı: sitemaps](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/class-wp-sitemaps.php)).",
+        "Bir SEO eklentisi kendi sitemap'ini sunuyorsa arama motorlarına genellikle ulaşan odur; bu yüzden önce gerçekte hangi URL'yi (örneğin /sitemap.xml veya /sitemap_index.xml) gönderdiğinizi doğrulayın, ardından aşağıdaki kontrolleri yapın.",
+        "Dikkat edilmesi gereken bir nokta: WordPress her kaydettiğinizde değiştirilme zamanını günceller. Tek bir yazım hatasını düzeltip kaydedin; hem lastmod hem de yapılandırılmış verideki dateModified o ana kayar. WordPress önemli bir değişikliği önemsiz olandan ayırt edemez, bu yüzden bunu çalışma şeklinizle çözün: küçük düzeltmeleri tek bir kayıtta toplayın ve metin değişmediğinde tüm sayfaları yeniden kaydetmekten kaçının (toplu yeniden kaydetme ve benzerleri). Yalnızca bu iki alışkanlık, “her URL'de aynı zaman” örüntüsünü önler."
+      ]
+    },
+    {
+      "heading": "IndexNow nasıl çalışır ve nasıl kullanılır",
+      "paragraphs": [
+        "IndexNow, hangi URL'lerin eklendiğini, güncellendiğini veya silindiğini arama motorlarına doğrudan bildirmenizi sağlar. Katılımcı motorlar aldıkları URL'leri diğer katılımcılarla paylaşır, bu yüzden tek bir uç noktaya göndermek yeterlidir. indexnow.org'da listelenen uç noktalar api.indexnow.org, Amazon, Bing, Naver, Seznam.cz, Yandex ve Yep'tir. Google listede yok ([IndexNow FAQ](https://www.indexnow.org/faq))."
+      ],
+      "table": {
+        "head": [
+          "Öğe",
+          "Ayrıntı"
+        ],
+        "rows": [
+          [
+            "Anahtar",
+            "8 ile 128 karakter arası (harf, rakam, kısa çizgi). Sitenizin kök dizinine, anahtarın adını taşıyan ve anahtarı içeren UTF-8 bir .txt dosyası koyun"
+          ],
+          [
+            "İstek başına URL",
+            "POST başına en fazla 10.000"
+          ],
+          [
+            "200",
+            "Başarıyla gönderildi"
+          ],
+          [
+            "202",
+            "Alındı; anahtar doğrulaması bekliyor (ilk istekte olabilir)"
+          ],
+          [
+            "400",
+            "Geçersiz biçim"
+          ],
+          [
+            "403",
+            "Anahtar geçerli değil (dosya bulunamadı veya içerik eşleşmiyor)"
+          ],
+          [
+            "422",
+            "URL'ler ana makineye ait değil veya anahtar şemayla eşleşmiyor"
+          ],
+          [
+            "429",
+            "Çok fazla istek (olası spam)"
+          ]
+        ],
+        "caption": "Kaynak: indexnow.org belgeleri."
+      },
+      "after": [
+        "Yalnızca içeriği değişen URL'leri gönderin (tablo kaynağı: [IndexNow belgeleri](https://www.indexnow.org/documentation)); IndexNow FAQ değişmemiş URL'leri yeniden göndermemenizi istiyor. Yandex'in başvuru belgesi, silinmiş sayfaların (404, 410) ve yönlendirilen URL'lerin gönderilebileceğini ve aynı URL'yi çok sık göndermemeniz gerektiğini (gerekirse en az 10 dakika bekleyin) ekliyor ([Yandex IndexNow başvurusu](https://yandex.com/support/webmaster/indexnow/reference.html)).",
+        "WordPress'te olağan kurulum, yayımlama ve güncelleme sırasında otomatik gönderim yapan bir SEO eklentisi veya özel bir IndexNow eklentisidir. Özellikler plana bağlı olabilir: örneğin AIOSEO'nun ürün sayfası XML sitemap'i ücretsiz, IndexNow'ı ise ücretli plan özelliği olarak listeliyor ([AIOSEO](https://aioseo.com/ja/speed-up-indexing/)). Kendi eklentinizin ayarlarını ve belgelerini kontrol edin ve iki eklentinin aynı gönderimleri iki kez yapmadığından emin olun.",
+        "Bilgi olarak: bu site (nurevo.jp) de her yayından sonra sayfa listesini IndexNow'a gönderiyor."
+      ]
+    },
+    {
+      "heading": "Bir bilgi değiştiğinde: fiyat değişikliği örneğiyle adım adım",
+      "paragraphs": [
+        "Diyelim ki bir kuaför salonu saç kesimi fiyatını Aralık'tan itibaren değiştiriyor. Yapay zekânın eski fiyatı tekrarlamaması için şu sırayla ilerleyin."
+      ],
+      "list": [
+        "Metni düzeltin: fiyat tablosunu ve fiyattan bahseden her cümleyi güncelleyin. Ne zamandan itibaren geçerli olduğunu belirtin, örneğin “1 Aralık 2026'dan itibaren: saç kesimi ¥5,500 (vergi dahil)”. Eski rakamı sitede arayın ve bir blog yazısında veya SSS'de kalmadığından emin olun.",
+        "Yapılandırılmış veriyi eşleştirin: fiyatları veya çalışma saatlerini yapılandırılmış veri olarak yayımlıyorsanız aynı değerleri kullanın. Metin ile yapılandırılmış veri uyuşmadığında hiçbiri açıkça güvenilir olmaz.",
+        "Güncelleme tarihini gösterin: sayfada bir “Son güncelleme” tarihi gösterin ve bunu yapılandırılmış verideki dateModified ile eşleştirin ([Google: yazar satırı tarihleri](https://developers.google.com/search/docs/appearance/publication-dates)).",
+        "Bir kez kaydedin: değiştirilme zamanının gerçek değişikliği yansıtması için düzenlemeleri tek bir kayıtta toplayın.",
+        "Sitemap'i kontrol edin: açın ve fiyat sayfasının lastmod'unun bugünü gösterdiğini, diğer sayfaların ise kaymadığını doğrulayın.",
+        "IndexNow'ı kontrol edin: eklentiniz bir gönderim günlüğü tutuyorsa fiyat sayfasının gönderildiğini doğrulayın. Tutmuyorsa eklentide IndexNow'ın etkin olduğunu doğrulayın.",
+        "Google'dan isteyin: fiyat sayfasını Search Console'un URL Denetimi ile inceleyin ve “Dizine eklenmesini iste”ye tıklayın.",
+        "Dış listelemeleri eşitleyin: aynı gün Google Business Profile, Bing Places, rezervasyon siteleri ve fiyatlarınızın ya da çalışma saatlerinizin yer aldığı diğer tüm yerleri güncelleyin.",
+        "Kaydedin ve yeniden kontrol edin: tarihi, sayfayı ve değişikliği not edin; bir ila dört hafta sonra bir yapay zekâya fiyat sorusunu sorun ve yanıtını kaydedin. Henüz bir şey değişmediyse endişelenmeden önce tarayıcıların gelip gelmediğini sunucu günlüklerinizden kontrol edin."
+      ]
+    },
+    {
+      "heading": "Güncellemenin ulaştığını kontrol etmek: ekranlar, komutlar ve günlükler",
+      "table": {
+        "head": [
+          "Neyi kontrol etmeli",
+          "Nasıl"
+        ],
+        "rows": [
+          [
+            "lastmod doğru",
+            "Sitemap'i açın (örneğin /wp-sitemap-posts-page-1.xml) ve düzelttiğiniz sayfanın <lastmod> değerini okuyun. Tüm URL'ler aynı zamanı paylaşıyorsa kurulumunuzu gözden geçirin"
+          ],
+          [
+            "IndexNow anahtarı yerinde",
+            "https://your-site/your-key.txt adresini açın ve anahtarın göründüğünü doğrulayın"
+          ],
+          [
+            "Bing sitemap'i okudu",
+            "Bing Webmaster Tools'un sitemap ekranında durumu, son okunma tarihini ve hataları kontrol edin"
+          ],
+          [
+            "Google sitemap'i okudu",
+            "Search Console'un Site haritaları raporunda son okunma tarihini ve durumu kontrol edin; düzeltilen sayfanın ne zaman tarandığını görmek için URL Denetimi'ni kullanın"
+          ],
+          [
+            "Yapay zekâ tarayıcıları ziyaret etti",
+            "Sunucu günlüklerinizde OAI-SearchBot, PerplexityBot, Bingbot ve Googlebot'un düzeltilen sayfaya yaptığı istekleri arayın"
+          ],
+          [
+            "Yapay zekâ yanıtı değişti",
+            "Sabit sorularınızı sorun ve yanıtları tarihleriyle kaydedin. Bkz. [yapay zekâ görünürlüğünü ölçmek](/guide/measure-ai-visibility)"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Örnek: sunucu günlüklerinde tarayıcı ziyaretlerini bulmak",
+      "paragraphs": [
+        "SSH erişiminiz varsa bu komut, düzelttiğiniz sayfaya (örneğin /price/) yapılan tarayıcı isteklerini bulur. Günlüklerin konumu ve dosya adları sunucuya göre değişir."
+      ],
+      "code": "grep -E \"OAI-SearchBot|PerplexityBot|bingbot|Googlebot\" access.log | grep \"/price/\" | tail -20",
+      "after": [
+        "User-Agent'ta herkes bir tarayıcının adını kullanabilir; bu yüzden gerçek ziyaretleri her şirketin yayımladığı IP aralıklarıyla doğrulayın. Günlük erişimi olmayan paylaşımlı barındırmada bunun yerine Search Console ve Bing Webmaster Tools ekranlarına güvenin."
+      ]
+    },
+    {
+      "heading": "Yapılmaması gerekenler",
+      "list": [
+        "İçeriği değiştirmeden yalnızca tarihi ileri almak: metin aynıysa daha yeni bir tarih soruları daha iyi yanıtlamasını sağlamaz ve tarihin kendisi güvenilirliğini yitirebilir.",
+        "Her URL'nin lastmod'una sitemap oluşturma zamanını basmak: hem Google hem Bing içeriğin gerçekten değiştiği zamanı istiyor.",
+        "Her çalıştırmada tüm URL'leri IndexNow'a göndermek: yalnızca değişenleri gönderin.",
+        "Her ocak ayında başlıktaki yılı güncelleyip bırakmak: metindeki rakamlar ve bilgiler geçen yıla aitse bu hem okurları hem yapay zekâyı yanıltır.",
+        "Küçük düzenlemeleri tekrar tekrar kaydetmek: WordPress'te her kayıt değiştirilme zamanını kaydırır.",
+        "Eski fiyatları veya bitmiş kampanyaları sayfada bırakarak yeni bilgi eklemek: ne insanlar ne de yapay zekâ hangisinin güncel olduğunu anlayabilir. Eski bilgiyi kaldırın veya “Kasım 2026'ya kadar geçerli fiyatlar” gibi açıkça tarihlendirin."
+      ]
+    },
+    {
+      "heading": "Nurevo AEO neler yapar, neler yapmaz",
+      "paragraphs": [
+        "Nurevo AEO'nun (ücretsiz WordPress eklentisi) bir sayfanın yapılandırılmış verisini yayımladığı yerlerde yazılar BlogPosting, sayfalar WebPage olarak işaretlenir ve dateModified olarak WordPress'in son değiştirilme zamanı kullanılır. “Tutarlılık ve güncellik” tanılama öğesi, yapılandırılmış veri ile sayfa metni arasındaki uyuşmazlıkları ve görünür bir güncelleme tarihinin veya dateModified'ın eksik olmasını işaretler.",
+        "/llms.txt, en son değiştirilenden başlayarak en fazla 30 yayımlanmış yazı ve sayfayı listeler (llms.txt'ten hariç tuttuğunuz sayfalar dahil edilmez). Bir sayfayı kaydetmek önbellekteki llms.txt'yi yeniden oluşturur, böylece yeni düzelttiğiniz sayfa hemen listenin en üstüne çıkar.",
+        "Nurevo AEO sitemap oluşturmaz ve IndexNow göndermez. Sitemap için WordPress çekirdeğini veya SEO eklentinizi, IndexNow için SEO eklentinizi veya bir IndexNow eklentisini kullanın. 0.9.1 sürümünden beri SEO SIMPLE PACK ve VK All in One Expansion Unit ile birlikte de yapılandırılmış veriyi çoğaltmadan çalışır.",
+        "Yapay zekânın okuduklarının (yapılandırılmış veri, llms.txt, yapay zekâ tarayıcı erişimi) durumunu görmek için [ücretsiz kontrol](/check) ile başlayın. WordPress'te [Nurevo AEO'yu WordPress.org'dan ücretsiz deneyebilirsiniz](https://wordpress.org/plugins/nurevo-webmcp/)."
+      ]
+    },
+    {
+      "heading": "Kontrol listesi",
+      "list": [
+        "Sitemap URL'nizi biliyorsunuz ve robots.txt'te bir Sitemap satırı var",
+        "Sitemap, Search Console'a ve Bing Webmaster Tools'a gönderildi",
+        "Düzeltilen sayfanın lastmod'u, onu gerçekten değiştirdiğiniz zamanla eşleşiyor",
+        "Tüm URL'ler aynı lastmod'u paylaşmıyor",
+        "IndexNow kullanıyorsanız anahtar dosyası açılıyor ve gönderimler yinelenmiyor",
+        "IndexNow yalnızca değişen URL'leri gönderiyor",
+        "Görünür son güncelleme tarihi, yapılandırılmış verideki dateModified ile eşleşiyor",
+        "Bilgiler (fiyatlar, çalışma saatleri, adres) sayfa metninde, yapılandırılmış veride ve dış listelemelerde tutarlı",
+        "Yapay zekâ tarayıcıları robots.txt'te veya CDN ayarlarında engellenmemiş",
+        "Tarihi, sayfayı ve değişikliği kaydettiniz ve birkaç hafta sonra yapay zekâ yanıtlarını kontrol etmeyi planladınız"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "IndexNow güncellememi ChatGPT'ye daha hızlı ulaştırır mı?",
+      "a": "Bilinmiyor. IndexNow katılımcıları arasında Bing, Yandex, Naver, Seznam.cz, Yep ve Amazon var; OpenAI'ın resmî belgelerinden ChatGPT aramasının IndexNow'ı veya Bing'in dizinini kullandığını doğrulayamadık. ChatGPT için temel, OAI-SearchBot'u engellememek ve sayfada doğru bilgileri tutmaktır."
+    },
+    {
+      "q": "Google'a bir güncellemeyi nasıl bildiririm?",
+      "a": "Google IndexNow'a katılmıyor. Sitemap'te doğru bir lastmod yayımlayın ve sitemap'i Search Console'da gönderin. Acil sayfalar için URL Denetimi'ni ve “Dizine eklenmesini iste”yi kullanın. Sitemap ping uç noktası 2023'te kullanımdan kaldırıldı."
+    },
+    {
+      "q": "Yalnızca tarih içeren bir lastmod yeterli mi?",
+      "a": "Bing'in 2023 yazısı yalnızca tarih içeren değerleri kabul ediyordu, ancak 2025 yazısı tarih ve saat içeren ISO 8601'i öneriyor. WordPress çekirdeğinin sitemap'i saati zaten içeriyor."
+    },
+    {
+      "q": "Bir yazım hatasını düzeltmek lastmod'u değiştirir mi?",
+      "a": "Evet. WordPress her kayıtta değiştirilme zamanını günceller. Google ana metin değişikliklerini önemli sayar, ancak birçok kez kaydetmek yerine küçük düzeltmeleri tek bir kayıtta toplamak yine de daha iyidir."
+    },
+    {
+      "q": "Yapay zekâ yanıtlarının güncellememi yansıtması ne kadar sürer?",
+      "a": "Belirli bir süre yok. Bing, gönderilen bir sitemap'i hemen aldığını ve genellikle günde en az bir kez yeniden okuduğunu söylüyor, ancak bir güncellemenin yapay zekâ yanıtlarına ne zaman ulaşacağı her şirkete bağlı. Düzelttiğiniz tarihi kaydedin ve birkaç hafta boyunca kontrol edin."
+    },
+    {
+      "q": "changefreq ve priority ayarlamalı mıyım?",
+      "a": "Hem Google hem Bing bunları kullanmadıklarını söylüyor, dolayısıyla bunlara zaman harcamanıza gerek yok. lastmod'u doğru ayarlamak daha önemli."
+    },
+    {
+      "q": "Nurevo AEO IndexNow gönderebilir mi?",
+      "a": "Hayır. Nurevo AEO yapılandırılmış veriyi (dateModified dahil), llms.txt'yi ve yapay zekâ tarayıcı ayarlarını yönetir; sitemap'ler ve IndexNow WordPress çekirdeğinden, SEO eklentinizden veya özel bir eklentiden gelir."
+    }
+  ],
+  "relatedHeading": "İlgili rehberler",
+  "cta": {
+    "heading": "Önce yapay zekânın sitenizi okuyup okuyamadığını kontrol edin",
+    "body": "Kayıt gerektirmeyen ücretsiz bir kontrol, yapay zekânın okuduklarının durumunu gösterir: yapılandırılmış veri, llms.txt ve yapay zekâ arama tarayıcılarının erişimi. WordPress'te Nurevo AEO eksikleri ücretsiz tamamlar.",
+    "label": "Yapay zekâ okunabilirliğini ücretsiz kontrol edin",
+    "href": "/check",
+    "secondary": {
+      "label": "Nurevo AEO'yu WordPress.org'dan edinin",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google, Search Console, Microsoft, Bing, Copilot, Bing Webmaster Tools, Bing Places, IndexNow, ChatGPT, OpenAI, Perplexity, Yandex, Naver, Seznam.cz, Yep, Amazon, Ahrefs, Seer Interactive, AIOSEO, WordPress ve ürün adları ilgili sahiplerinin ticari markalarıdır. Nurevo bunlarla bağlantılı değildir."
+}

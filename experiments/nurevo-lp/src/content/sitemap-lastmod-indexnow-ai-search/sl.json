@@ -1,0 +1,318 @@
+{
+  "title": "Hitrejše posodobitve v iskanju z UI: lastmod in IndexNow | Nurevo",
+  "description": "Spremenili ste cene, UI pa navaja stare. Kako lastmod v zemljevidu strani, IndexNow in Search Console sporočajo spremembe, omejitve ChatGPT in koraki za WordPress.",
+  "h1": "Kako hitreje spraviti posodobitve strani v iskanje z UI: lastmod v zemljevidu strani, IndexNow in koraki v WordPressu",
+  "lead": "Iskalnikom lahko spremembo strani sporočite na tri glavne načine: z objavo točnega lastmod v zemljevidu strani, s pošiljanjem spremenjenih URL-jev prek IndexNow (za Bing in druge sodelujoče iskalnike; Google ne sodeluje) in s prošnjo Googlu za ponovno pajkanje prek orodja Pregled URL-ja v Search Console. V uradnih dokumentih, ki smo jih prebrali, niti ChatGPT niti Perplexity ne objavljata načina, kako sporočiti »ta stran se je spremenila, preberi jo znova«. Za vse UI velja ista osnova: popravite dejstva v besedilu strani in datum spremenite le, ko se je vsebina res spremenila.",
+  "intro": [
+    "Napisano 8. decembra 2026 (JST). Delovanje Binga, Googla in IndexNow smo isti dan preverili v njihovih uradnih blogih in dokumentaciji. Delovanje zemljevida strani v WordPressu smo preverili v izvorni kodi jedra WordPressa (razvojna različica).",
+    "Ta vodnik obravnava kanal, po katerem potujejo posodobitve. Kako izbrati članke za osvežitev, preberite v članku [o storitvi osveževanja vsebine](/guide/agency-content-refresh-service), kako brati Bingovo poročilo o citatih UI, pa v članku [Bing Webmaster Tools AI Performance](/guide/bing-webmaster-ai-performance).",
+    "Nobena od teh metod ne zagotavlja, da se bo odgovor UI takoj spremenil. Vsako podjetje samo odloča, kdaj bo stran znova prebralo in kdaj bo posodobitev prišla v odgovore, odgovori UI pa se spreminjajo iz dneva v dan."
+  ],
+  "sections": [
+    {
+      "heading": "Kako potuje posodobitev: vsaka UI ponuja drugačne načine obveščanja",
+      "paragraphs": [
+        "»Iskanje z UI« pogosto obravnavamo kot eno stvar, vendar se način branja strani in to, kar lahko storite, da sporočite posodobitev, razlikujeta od storitve do storitve. Tu je celotna slika."
+      ],
+      "table": {
+        "head": [
+          "Od kod prihaja odgovor",
+          "Kaj bere vaše strani",
+          "Kako lahko stran sporoči posodobitev",
+          "Kje preveriti, ali je prispela"
+        ],
+        "rows": [
+          [
+            "Google AI Overviews in način UI",
+            "Googlebot (indeks Iskanja Google)",
+            "lastmod v zemljevidu strani; Pregled URL-ja v Search Console (Zahtevaj indeksiranje). Ping zemljevida strani je ukinjen",
+            "Search Console (Zemljevidi strani, Pregled URL-ja, poročilo o generativni UI)"
+          ],
+          [
+            "Microsoft Copilot in povzetki UI v Bingu",
+            "Bingbot (indeks Binga)",
+            "lastmod v zemljevidu strani; IndexNow",
+            "Bing Webmaster Tools (datum zadnjega branja zemljevida strani, AI Performance)"
+          ],
+          [
+            "Drugi iskalniki IndexNow (Yandex, Naver, Seznam.cz, Yep, Amazon)",
+            "Njihovi lastni pajki",
+            "IndexNow (pošljete enkrat, deli se z vsemi udeleženci)",
+            "Orodja za spletne skrbnike posameznega iskalnika"
+          ],
+          [
+            "Iskanje ChatGPT",
+            "OAI-SearchBot in drugi",
+            "Javnega načina obveščanja nismo našli. Osnova: ne blokirajte ga v robots.txt in poskrbite, da je stran berljiva",
+            "Strežniški dnevniki (obiski OAI-SearchBot), viri napotitev v analitiki"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot in drugi",
+            "Enako kot zgoraj",
+            "Strežniški dnevniki (obiski PerplexityBot), viri napotitev v analitiki"
+          ]
+        ],
+        "caption": "Na podlagi Bing Webmaster Blog (31. 7. 2025), Google Search Central Blog (26. 6. 2023), indexnow.org ter strani OpenAI in Perplexity o njunih pajkih."
+      },
+      "after": [
+        "Veliko člankov trdi, da »ChatGPT uporablja Bingov indeks, zato IndexNow hitreje doseže ChatGPT«. Dokument OpenAI, ki smo ga prebrali ([OpenAI crawlers](https://developers.openai.com/api/docs/bots)), tega ne navaja, zato tega ta vodnik ne predpostavlja. Za ChatGPT in Perplexity lahko vaša stran naredi tole: spusti njune pajke ([Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)) in poskrbi, da so ob njihovem prihodu na strani pravilna dejstva. Kako preverite, da jih ne blokirate, opisuje članek [robots.txt in pajki UI](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Kaj kažejo podatki: ali pomočniki UI citirajo novejše strani?",
+      "paragraphs": [
+        "Ahrefs je leta 2025 analiziral približno 17 milijonov URL-jev, ki so jih citirali pomočniki UI, in poročal, da so bile citirane strani v povprečju za 25,7 % novejše od Googlovih organskih rezultatov (1.064 proti 1.432 dni od prve zaznave) ([Ahrefs](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/)). Datum »objave« je trenutek, ko je pajek Ahrefs stran prvič našel, in ne dejanski datum objave. Študija primerja starost citiranih strani; ne trdi, da posodobitev strani poveča število citatov za 25,7 %.",
+        "Seer Interactive je od marca do junija 2026 opazoval štiri anonimizirane blagovne znamke: od 7.683 strani z berljivim datumom, ki so jih ChatGPT, Gemini in Perplexity citirali trikrat ali večkrat, je bilo 75 % posodobljenih v zadnjem letu. Po iskalnikih je bil delež strani, posodobljenih v enem letu, 78 % pri Gemini, 73 % pri ChatGPT in 65 % pri Perplexity ([Seer Interactive](https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026)). Zajema štiri blagovne znamke in šteje le strani, katerih datum je bilo mogoče prebrati.",
+        "Obe študiji kažeta korelacijo — nedavno posodobljene strani so pogosto citirane —, ne pa tega, da novejši datum povzroča citate. Premik datuma na strani s staro vsebino ne izboljša njenih odgovorov na vprašanja. Pomembno je, da popravite besedilo, ko se spremeni dejstvo, in iskalnikom olajšate, da to posodobitev zaznajo."
+      ]
+    },
+    {
+      "heading": "Pravilen lastmod: kaj pravita Google in Bing",
+      "paragraphs": [
+        "Junija 2023 je Google napovedal ukinitev končne točke za ping zemljevidov strani in pojasnil, kako uporablja lastmod: kot signal za načrtovanje ponovnega pajkanja URL-jev, ki jih že pozna, in mu zaupa, kadar se vrednost dosledno ujema z resničnostjo. Spremembe glavnega besedila, strukturiranih podatkov ali povezav šteje za pomembne; manjših sprememb besedila v stranski vrstici ali nogi pa ne. Google ne uporablja changefreq in priority ([Google Search Central Blog](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)).",
+        "Julija 2025 je Bing zapisal, da lastmod »ostaja ključni signal« tudi za iskanje z UI, in prosil za obliko ISO 8601 z datumom in časom, nastavljeno na trenutek, ko se je vsebina strani dejansko spremenila — ne na čas, ko je bil zemljevid strani ustvarjen. Ista objava navaja 50.000 URL-jev na datoteko, oddajo prek robots.txt ali Bing Webmaster Tools, takojšen prenos ob oddaji in nato ponovna branja običajno vsaj enkrat na dan ter da se changefreq in priority prezrejo ([Bing Webmaster Blog 2025](https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search)).",
+        "Bingova objava iz leta 2023 je poročala, da 84 % pregledanih zemljevidov strani nastavlja lastmod, a le 79 % od teh pravilno, 18 % pa napačno. Najpogostejša napaka je bil enak datum pri vseh URL-jih. lastmod, ki vedno kaže »zdaj«, se lahko šteje za sumljivega in se prezre ([Bing Webmaster Blog 2023](https://blogs.bing.com/webmaster/february-2023/The-Importance-of-Setting-the-lastmod-Tag-in-Your-Sitemap))."
+      ],
+      "table": {
+        "head": [
+          "Stanje",
+          "Primer",
+          "Ocena"
+        ],
+        "rows": [
+          [
+            "Vsak URL nosi čas spremembe svoje vsebine",
+            "Le stran s ceniki kaže 2026-12-08T10:15:00+09:00; druge ohranijo prejšnje čase",
+            "Dobro"
+          ],
+          [
+            "Vsi URL-ji imajo enak čas",
+            "Vsaka gradnja zemljevida strani vpiše današnji datum na vse strani",
+            "Slabo. Lahko izgubi zaupanje"
+          ],
+          [
+            "Sprememba letnice v nogi ali gradnika označi vse strani kot posodobljene",
+            "Sprememba nastavitve teme premakne čas spremembe vseh strani",
+            "Slabo. Ni pomembna sprememba"
+          ],
+          [
+            "Čas v prihodnosti",
+            "Napačno nastavljena načrtovana objava",
+            "Slabo"
+          ],
+          [
+            "Brez lastmod",
+            "Zemljevidi strani za kategorije in oznake (jedro WordPressa)",
+            "Samo po sebi ni težava. Preverite, ali ga imajo pomembne strani"
+          ],
+          [
+            "Skrbno nastavljena changefreq in priority",
+            "daily, 0.8 ipd.",
+            "Ne Google ne Bing ju ne uporabljata. Ni vredno truda"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Kako zemljevid strani v jedru WordPressa izpiše lastmod",
+      "paragraphs": [
+        "Jedro WordPressa ponuja zemljevid strani na /wp-sitemap.xml. V razvojni kodi ima vsak URL prispevka in strani kot lastmod čas zadnje spremembe (post_modified_gmt). Kadar naslovna stran prikazuje najnovejše prispevke, je njen lastmod najnovejši čas spremembe med temi prispevki. Zemljevidi strani za kategorije, oznake in avtorje nimajo lastmod ([izvorna koda WordPressa: zemljevid prispevkov](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/providers/class-wp-sitemaps-posts.php)).",
+        "Vsak zemljevid strani privzeto vsebuje 2.000 URL-jev, nad tem pa se samodejno razdeli ([izvorna koda WordPressa](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps.php)). Če je v Nastavitve > Branje označeno »Odvrni iskalnike od indeksiranja te strani«, se zemljevid strani jedra ne prikaže (vrne 404). Ko je stran javna, se v navidezni robots.txt, ki ga vrne WordPress, doda vrstica Sitemap ([izvorna koda WordPressa: zemljevidi strani](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/class-wp-sitemaps.php)).",
+        "Če vtičnik SEO ponuja svoj zemljevid strani, iskalniki običajno prejmejo tega, zato najprej preverite, kateri URL (na primer /sitemap.xml ali /sitemap_index.xml) ste dejansko oddali, nato pa opravite spodnje preverbe.",
+        "Na eno stvar morate paziti: WordPress ob vsakem shranjevanju posodobi čas spremembe. Popravite eno tipkarsko napako in shranite, pa se lastmod in dateModified v strukturiranih podatkih premakneta na ta trenutek. WordPress ne loči pomembne spremembe od nepomembne, zato to rešite z načinom dela: manjše popravke združite v eno shranjevanje in se izogibajte ponovnemu shranjevanju vseh strani, ko se besedilo ni spremenilo (množična ponovna shranjevanja ipd.). Že ti dve navadi preprečita vzorec »enak čas pri vseh URL-jih«."
+      ]
+    },
+    {
+      "heading": "Kako deluje IndexNow in kako ga uporabljati",
+      "paragraphs": [
+        "IndexNow omogoča, da iskalnikom neposredno sporočite, kateri URL-ji so bili dodani, posodobljeni ali izbrisani. Sodelujoči iskalniki prejete URL-je delijo z drugimi udeleženci, zato je dovolj, da jih pošljete na eno končno točko. Končne točke, navedene na indexnow.org, so api.indexnow.org, Amazon, Bing, Naver, Seznam.cz, Yandex in Yep. Googla ni na seznamu ([IndexNow FAQ](https://www.indexnow.org/faq))."
+      ],
+      "table": {
+        "head": [
+          "Postavka",
+          "Podrobnosti"
+        ],
+        "rows": [
+          [
+            "Ključ",
+            "Od 8 do 128 znakov (črke, števke, vezaji). V koren strani postavite datoteko .txt v UTF-8, poimenovano po ključu, ki vsebuje ključ"
+          ],
+          [
+            "URL-ji na zahtevo",
+            "Do 10.000 na en POST"
+          ],
+          [
+            "200",
+            "Uspešno oddano"
+          ],
+          [
+            "202",
+            "Prejeto; preverjanje ključa še poteka (lahko se zgodi pri prvi zahtevi)"
+          ],
+          [
+            "400",
+            "Neveljavna oblika"
+          ],
+          [
+            "403",
+            "Ključ ni veljaven (datoteke ni mogoče najti ali vsebina se ne ujema)"
+          ],
+          [
+            "422",
+            "URL-ji ne pripadajo gostitelju ali se ključ ne ujema s shemo"
+          ],
+          [
+            "429",
+            "Preveč zahtev (morebitna neželena pošta)"
+          ]
+        ],
+        "caption": "Vir: dokumentacija indexnow.org."
+      },
+      "after": [
+        "Pošiljajte le URL-je, katerih vsebina se je spremenila (vir tabele: [dokumentacija IndexNow](https://www.indexnow.org/documentation)); IndexNow FAQ prosi, da nespremenjenih URL-jev ne oddajate znova. Yandexova referenčna dokumentacija dodaja, da je mogoče oddati izbrisane strani (404, 410) in preusmerjene URL-je ter da istega URL-ja ne pošiljajte prepogosto (po potrebi počakajte vsaj 10 minut) ([Yandexova referenca za IndexNow](https://yandex.com/support/webmaster/indexnow/reference.html)).",
+        "V WordPressu je običajna rešitev vtičnik SEO ali namenski vtičnik za IndexNow, ki samodejno pošilja ob objavi in posodobitvi. Funkcije so lahko odvisne od paketa: stran izdelka AIOSEO na primer navaja zemljevid strani XML kot brezplačen, IndexNow pa kot funkcijo plačljivega paketa ([AIOSEO](https://aioseo.com/ja/speed-up-indexing/)). Preverite nastavitve in dokumentacijo svojega vtičnika in se prepričajte, da dva vtičnika ne pošiljata istih oddaj dvakrat.",
+        "Za referenco: tudi ta stran (nurevo.jp) po vsaki objavi pošlje seznam svojih strani v IndexNow."
+      ]
+    },
+    {
+      "heading": "Ko se spremeni dejstvo: korak za korakom na primeru spremembe cene",
+      "paragraphs": [
+        "Recimo, da frizerski salon od decembra spremeni ceno striženja. Da UI ne bo ponavljala stare cene, delajte v tem vrstnem redu."
+      ],
+      "list": [
+        "Popravite besedilo: posodobite cenik in vsak stavek, ki omenja ceno. Navedite, od kdaj velja, na primer »Od 1. decembra 2026: striženje ¥5,500 (z DDV)«. Na strani poiščite stari znesek in se prepričajte, da ni ostal v objavi na blogu ali v pogostih vprašanjih.",
+        "Uskladite strukturirane podatke: če cene ali delovni čas objavljate kot strukturirane podatke, uporabite enake vrednosti. Ko se besedilo in strukturirani podatki ne ujemajo, nobenemu ni mogoče povsem zaupati.",
+        "Prikažite datum posodobitve: na strani prikažite datum »Zadnja posodobitev« in poskrbite, da se ujema z dateModified v strukturiranih podatkih ([Google: datumi v podpisu](https://developers.google.com/search/docs/appearance/publication-dates)).",
+        "Shranite enkrat: urejanja združite v eno shranjevanje, da čas spremembe odraža dejansko spremembo.",
+        "Preverite zemljevid strani: odprite ga in potrdite, da lastmod strani s ceniki kaže današnji dan in da se druge strani niso premaknile.",
+        "Preverite IndexNow: če vtičnik vodi dnevnik oddaj, potrdite, da je bila stran s ceniki poslana. Če ga ne vodi, potrdite, da je IndexNow v vtičniku vklopljen.",
+        "Prosite Google: stran s ceniki preverite s Pregledom URL-ja v Search Console in kliknite »Zahtevaj indeksiranje«.",
+        "Uskladite zunanje vnose: isti dan posodobite Google Business Profile, Bing Places, spletna mesta za rezervacije in vsa druga mesta, kjer so navedene vaše cene ali delovni čas.",
+        "Zabeležite in znova preverite: zapišite datum, stran in spremembo, nato pa čez en do štiri tedne UI vprašajte po ceni in zabeležite odgovor. Če se še nič ni spremenilo, preden začnete skrbeti, v strežniških dnevnikih preverite, ali so pajki stran že obiskali."
+      ]
+    },
+    {
+      "heading": "Preverjanje, ali je posodobitev prispela: zasloni, ukazi in dnevniki",
+      "table": {
+        "head": [
+          "Kaj preveriti",
+          "Kako"
+        ],
+        "rows": [
+          [
+            "lastmod je pravilen",
+            "Odprite zemljevid strani (na primer /wp-sitemap-posts-page-1.xml) in preberite <lastmod> popravljene strani. Če imajo vsi URL-ji isti čas, znova preglejte nastavitve"
+          ],
+          [
+            "Ključ IndexNow je na mestu",
+            "Odprite https://vasa-stran/vas-kljuc.txt in potrdite, da se prikaže ključ"
+          ],
+          [
+            "Bing je prebral zemljevid strani",
+            "Na zaslonu zemljevidov strani v Bing Webmaster Tools preverite stanje, datum zadnjega branja in napake"
+          ],
+          [
+            "Google je prebral zemljevid strani",
+            "V poročilu Zemljevidi strani v Search Console preverite datum zadnjega branja in stanje; s Pregledom URL-ja preverite, kdaj je bila popravljena stran prepajkana"
+          ],
+          [
+            "Pajki UI so obiskali stran",
+            "V strežniških dnevnikih poiščite zahteve OAI-SearchBot, PerplexityBot, Bingbot in Googlebot za popravljeno stran"
+          ],
+          [
+            "Odgovor UI se je spremenil",
+            "Postavljajte stalna vprašanja in odgovore beležite z datumi. Glejte [merjenje vidnosti v UI](/guide/measure-ai-visibility)"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Primer: iskanje obiskov pajkov v strežniških dnevnikih",
+      "paragraphs": [
+        "Z dostopom SSH s tem najdete zahteve pajkov za popravljeno stran (na primer /price/). Mesta in imena datotek dnevnikov se razlikujejo glede na strežnik."
+      ],
+      "code": "grep -E \"OAI-SearchBot|PerplexityBot|bingbot|Googlebot\" access.log | grep \"/price/\" | tail -20",
+      "after": [
+        "Ime pajka si lahko v User-Agent pripiše kdorkoli, zato prave obiske potrdite glede na obsege IP-naslovov, ki jih objavlja posamezno podjetje. Na deljenem gostovanju brez dostopa do dnevnikov se raje zanesite na zaslone Search Console in Bing Webmaster Tools."
+      ]
+    },
+    {
+      "heading": "Česa ne početi",
+      "list": [
+        "Premikati le datum brez spremembe vsebine: če je besedilo enako, novejši datum ne izboljša odgovorov na vprašanja, sam datum pa lahko izgubi zaupanje.",
+        "V lastmod vsakega URL-ja vpisovati čas gradnje zemljevida strani: Google in Bing želita čas, ko se je vsebina res spremenila.",
+        "Ob vsakem zagonu pošiljati vse URL-je v IndexNow: pošiljajte le tiste, ki so se spremenili.",
+        "Vsak januar posodobiti le letnico v naslovu: če so številke in dejstva v besedilu lanska, to zavaja bralce in UI.",
+        "Vedno znova shranjevati drobne popravke: v WordPressu vsako shranjevanje premakne čas spremembe.",
+        "Dodajati nove informacije, na strani pa pustiti stare cene ali končane akcije: ne ljudje ne UI ne morejo ugotoviti, kaj velja. Stare informacije odstranite ali jih jasno datirajte, na primer »cene do novembra 2026«."
+      ]
+    },
+    {
+      "heading": "Kaj Nurevo AEO naredi in česa ne",
+      "paragraphs": [
+        "Kjer Nurevo AEO (brezplačni vtičnik za WordPress) objavlja strukturirane podatke strani, so prispevki označeni kot BlogPosting, strani pa kot WebPage, s časom zadnje spremembe iz WordPressa kot dateModified. Diagnostična postavka »Doslednost in svežina« opozori na neskladja med strukturiranimi podatki in besedilom strani ter na manjkajoč viden datum posodobitve ali dateModified.",
+        "/llms.txt navaja do 30 objavljenih prispevkov in strani, razvrščenih od nazadnje spremenjenih (strani, izključene iz llms.txt, so izpuščene). Shranjevanje strani znova zgradi predpomnjeni llms.txt, zato se pravkar popravljena stran takoj premakne na vrh seznama.",
+        "Nurevo AEO ne ustvarja zemljevidov strani in ne pošilja IndexNow. Za zemljevide strani uporabite jedro WordPressa ali vtičnik SEO, za IndexNow pa vtičnik SEO ali vtičnik za IndexNow. Od različice 0.9.1 deluje tudi skupaj s SEO SIMPLE PACK in VK All in One Expansion Unit brez podvajanja strukturiranih podatkov.",
+        "Začnite z [brezplačnim preverjanjem](/check) in poglejte stanje tega, kar bere UI (strukturirani podatki, llms.txt, dostop pajkov UI). V WordPressu lahko [Nurevo AEO brezplačno preizkusite z WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/)."
+      ]
+    },
+    {
+      "heading": "Kontrolni seznam",
+      "list": [
+        "Poznate URL svojega zemljevida strani, robots.txt pa vsebuje vrstico Sitemap",
+        "Zemljevid strani je oddan v Search Console in Bing Webmaster Tools",
+        "lastmod popravljene strani se ujema s trenutkom, ko ste jo dejansko spremenili",
+        "Vsi URL-ji nimajo enakega lastmod",
+        "Če uporabljate IndexNow, se datoteka s ključem odpre, oddaje pa se ne podvajajo",
+        "IndexNow pošilja le spremenjene URL-je",
+        "Viden datum zadnje posodobitve se ujema z dateModified v strukturiranih podatkih",
+        "Dejstva (cene, delovni čas, naslov) se ujemajo v besedilu strani, strukturiranih podatkih in zunanjih vnosih",
+        "Pajki UI niso blokirani v robots.txt ali nastavitvah CDN",
+        "Zabeležili ste datum, stran in spremembo ter načrtovali preverjanje odgovorov UI čez nekaj tednov"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Ali bo IndexNow mojo posodobitev hitreje spravil v ChatGPT?",
+      "a": "Ni znano. Udeleženci IndexNow so Bing, Yandex, Naver, Seznam.cz, Yep in Amazon, iz uradnih dokumentov OpenAI pa nismo mogli potrditi, da iskanje ChatGPT uporablja IndexNow ali Bingov indeks. Za ChatGPT je osnova, da ne blokirate OAI-SearchBot in da so na strani pravilna dejstva."
+    },
+    {
+      "q": "Kako Googlu sporočim posodobitev?",
+      "a": "Google ne sodeluje v IndexNow. Objavljajte točen lastmod v zemljevidu strani in zemljevid strani oddajte v Search Console. Za nujne strani uporabite Pregled URL-ja in »Zahtevaj indeksiranje«. Končna točka za ping zemljevidov strani je bila ukinjena leta 2023."
+    },
+    {
+      "q": "Ali zadošča lastmod samo z datumom?",
+      "a": "Bingova objava iz leta 2023 je sprejemala vrednosti samo z datumom, objava iz leta 2025 pa priporoča ISO 8601 z datumom in časom. Zemljevid strani v jedru WordPressa čas že vključuje."
+    },
+    {
+      "q": "Ali popravek tipkarske napake spremeni lastmod?",
+      "a": "Da. WordPress ob vsakem shranjevanju posodobi čas spremembe. Google spremembe glavnega besedila šteje za pomembne, vseeno pa je bolje drobne popravke združiti v eno shranjevanje kot shranjevati večkrat."
+    },
+    {
+      "q": "Koliko časa traja, da odgovori UI upoštevajo mojo posodobitev?",
+      "a": "Določenega časa ni. Bing pravi, da oddani zemljevid strani prenese takoj in ga običajno znova prebere vsaj enkrat na dan, kdaj pa posodobitev pride v odgovore UI, je odvisno od posameznega podjetja. Zabeležite datum popravka in spremljajte nekaj tednov."
+    },
+    {
+      "q": "Ali naj nastavim changefreq in priority?",
+      "a": "Google in Bing pravita, da ju ne uporabljata, zato vam zanju ni treba porabljati časa. Pomembnejši je pravilen lastmod."
+    },
+    {
+      "q": "Ali lahko Nurevo AEO pošilja IndexNow?",
+      "a": "Ne. Nurevo AEO skrbi za strukturirane podatke (vključno z dateModified), llms.txt in nastavitve za pajke UI; zemljevide strani in IndexNow zagotavlja jedro WordPressa, vtičnik SEO ali namenski vtičnik."
+    }
+  ],
+  "relatedHeading": "Sorodni vodniki",
+  "cta": {
+    "heading": "Najprej preverite, ali UI lahko prebere vašo stran",
+    "body": "Brezplačno preverjanje brez registracije pokaže stanje tega, kar bere UI: strukturirane podatke, llms.txt in dostop pajkov iskanja z UI. V WordPressu Nurevo AEO vrzeli zapolni brezplačno.",
+    "label": "Brezplačno preverite berljivost za UI",
+    "href": "/check",
+    "secondary": {
+      "label": "Prenesite Nurevo AEO z WordPress.org",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google, Search Console, Microsoft, Bing, Copilot, Bing Webmaster Tools, Bing Places, IndexNow, ChatGPT, OpenAI, Perplexity, Yandex, Naver, Seznam.cz, Yep, Amazon, Ahrefs, Seer Interactive, AIOSEO, WordPress in imena njihovih izdelkov so blagovne znamke njihovih lastnikov. Nurevo z njimi ni povezan."
+}

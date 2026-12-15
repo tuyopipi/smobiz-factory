@@ -1,0 +1,318 @@
+{
+  "title": "Uuendused kiiremini AI-otsingusse: lastmod ja IndexNow | Nurevo",
+  "description": "Muutsite hindu, kuid AI nimetab ikka vanu. Kuidas sitemap’i lastmod, IndexNow ja Search Console muudatustest teada annavad, ChatGPT piirangud ja sammud WordPressis.",
+  "h1": "Kuidas saada saidi uuendused kiiremini AI-otsingusse: sitemap’i lastmod, IndexNow ja sammud WordPressis",
+  "lead": "Otsingumootoritele saab lehe muutumisest teada anda kolmel peamisel viisil: avaldage sitemap’is täpne lastmod, saatke muutunud URL-id IndexNow’ga (Bingile ja teistele osalevatele otsingumootoritele; Google ei osale) ning paluge Google’il leht uuesti roomata Search Console’i URL-i kontrollimise kaudu. Meie loetud ametlikes dokumentides ei avalda ei ChatGPT ega Perplexity viisi öelda „see leht on muutunud, lugege see uuesti“. Kõigi AI-de puhul on alus sama: parandage faktid lehe tekstis ja nihutage kuupäeva ainult siis, kui sisu on tõesti muutunud.",
+  "intro": [
+    "Kirjutatud 8. detsembril 2026 (JST). Bingi, Google’i ja IndexNow’ käitumist kontrolliti samal päeval nende ametlike blogide ja dokumentatsiooni põhjal. WordPressi sitemap’i käitumist kontrolliti WordPress core’i lähtekoodis (arendusversioon).",
+    "See juhend käsitleb kanalit, mille kaudu uuendused kohale jõuavad. Uuendatavate artiklite valimise kohta vaadake [sisu värskendamise teenuse pakkumine](/guide/agency-content-refresh-service); Bingi AI-viidete aruande lugemise kohta vaadake [Bing Webmaster Tools AI Performance](/guide/bing-webmaster-ai-performance).",
+    "Ükski neist meetoditest ei luba, et AI vastus kohe muutub. Iga ettevõte otsustab ise, millal lehti uuesti roomata ja millal uuendus vastustesse jõuab, ning AI vastused muutuvad päevast päeva."
+  ],
+  "sections": [
+    {
+      "heading": "Kuidas uuendus liigub: iga AI pakub sellest teatamiseks erinevaid viise",
+      "paragraphs": [
+        "„AI-otsingut“ käsitletakse sageli ühe asjana, kuid see, kuidas lehti loetakse ja mida saate uuendusest teatamiseks teha, erineb teenuseti. Siin on üldpilt."
+      ],
+      "table": {
+        "head": [
+          "Kust vastus pärineb",
+          "Mis teie lehti loeb",
+          "Kuidas teie sait saab uuendusest teada anda",
+          "Kust näha, et see on kohale jõudnud"
+        ],
+        "rows": [
+          [
+            "Google AI Overviews ja AI Mode",
+            "Googlebot (Google’i otsinguindeks)",
+            "Sitemap’i lastmod; Search Console’i URL-i kontrollimine (Taotle indekseerimist). Sitemap’i ping on kasutusest kõrvaldatud",
+            "Search Console (Saidiplaanid, URL-i kontrollimine, generatiivse AI aruanne)"
+          ],
+          [
+            "Microsoft Copilot ja Bingi AI-kokkuvõtted",
+            "Bingbot (Bingi indeks)",
+            "Sitemap’i lastmod; IndexNow",
+            "Bing Webmaster Tools (sitemap’i viimase lugemise kuupäev, AI Performance)"
+          ],
+          [
+            "Teised IndexNow’ otsingumootorid (Yandex, Naver, Seznam.cz, Yep, Amazon)",
+            "Nende oma roomajad",
+            "IndexNow (saatke üks kord, jagatakse kõigi osalejatega)",
+            "Iga otsingumootori veebihalduri tööriistad"
+          ],
+          [
+            "ChatGPT search",
+            "OAI-SearchBot jt",
+            "Avalikku teavitusviisi ei leitud. Põhitõed: ärge blokeerige seda failis robots.txt ja hoidke leht loetavana",
+            "Serverilogid (OAI-SearchBoti külastused), analüütika viitajad"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot jt",
+            "Sama mis eespool",
+            "Serverilogid (PerplexityBoti külastused), analüütika viitajad"
+          ]
+        ],
+        "caption": "Põhineb allikatel Bing Webmaster Blog (31. juuli 2025), Google Search Central Blog (26. juuni 2023), indexnow.org ning OpenAI ja Perplexity roomajate lehed."
+      },
+      "after": [
+        "Paljudes artiklites öeldakse: „ChatGPT kasutab Bingi indeksit, seega jõuab IndexNow ChatGPT-ni kiiremini.“ Meie loetud OpenAI dokument ([OpenAI crawlers](https://developers.openai.com/api/docs/bots)) seda ei ütle, seega see juhend sellest ei lähtu. Mida teie sait saab ChatGPT ja Perplexity heaks teha, on lasta nende roomajad sisse ([Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)) ja tagada, et nende saabumisel oleksid lehel õiged faktid. Et kontrollida, et te neid ei blokeeri, vaadake [robots.txt ja AI-roomajad](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Mida andmed näitavad: kas AI-assistendid viitavad uuematele lehtedele?",
+      "paragraphs": [
+        "2025. aastal analüüsis Ahrefs umbes 17 miljonit AI-assistentide viidatud URL-i ja teatas, et viidatud lehed olid keskmiselt 25,7% uuemad kui Google’i orgaanilised tulemused (1064 vs. 1432 päeva esmasest nägemisest) ([Ahrefs](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/)). „Avaldamiskuupäev“ on hetk, mil Ahrefsi roomaja lehe esimest korda leidis, mitte tegelik avaldamiskuupäev. Ja uuring võrdleb viidatud lehtede vanust; see ei ütle, et lehe uuendamine suurendab viidete arvu 25,7%.",
+        "Seer Interactive uuris märtsist juunini 2026 nelja anonümiseeritud brändi: 7683 dateeritavast lehest, millele ChatGPT, Gemini ja Perplexity viitasid kolm või enam korda, oli 75% uuendatud aasta jooksul. Teenuseti oli aasta jooksul uuendatute osakaal Geminil 78%, ChatGPT-l 73% ja Perplexityl 65% ([Seer Interactive](https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026)). Uuring hõlmab nelja brändi ja arvestab ainult lehti, mille kuupäeva sai lugeda.",
+        "Mõlemad näitavad seost – hiljuti uuendatud lehtedele viidatakse sageli –, mitte seda, et uuem kuupäev põhjustaks viiteid. Kuupäeva nihutamine vana sisuga lehel ei pane seda küsimustele paremini vastama. Oluline on parandada teksti, kui fakt muutub, ja teha otsingumootoritel uuenduse märkamine lihtsaks."
+      ]
+    },
+    {
+      "heading": "Kuidas lastmod õigeks saada: mida ütlevad Google ja Bing",
+      "paragraphs": [
+        "2023. aasta juunis teatas Google, et kõrvaldab sitemap’i pingi lõpp-punkti, ja selgitas, kuidas ta lastmod’i kasutab: signaalina juba teadaolevate URL-ide uuesti roomamise ajastamiseks, ning väärtust usaldatakse, kui see vastab järjepidevalt tegelikkusele. Põhiteksti, struktureeritud andmete või linkide muudatused loetakse olulisteks; väikesed muudatused külgriba või jaluse tekstis mitte. Google ei kasuta changefreq’i ega priority’t ([Google Search Central Blog](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)).",
+        "2025. aasta juulis ütles Bing, et lastmod „on endiselt oluline signaal“ ka AI-põhises otsingus, ja palus kasutada ISO 8601 vormingut kuupäeva ja kellaajaga, mis vastab hetkele, mil lehe sisu tegelikult muutus – mitte sellele, millal sitemap loodi. Samas postituses mainitakse 50 000 URL-i faili kohta, esitamist robots.txt või Bing Webmaster Toolsi kaudu, kohest allalaadimist esitamisel ja seejärel uuesti lugemist tavaliselt vähemalt kord päevas ning öeldakse, et changefreq’i ja priority’t eiratakse ([Bing Webmaster Blog 2025](https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search)).",
+        "Bingi 2023. aasta postituse järgi määras 84% vaadeldud sitemap’idest lastmod’i, kuid neist ainult 79% olid õiged ja 18% valed. Kõige sagedasem viga oli sama kuupäev kõigil URL-idel. Alati „praegu“ näitavat lastmod’i võidakse pidada kahtlaseks ja eirata ([Bing Webmaster Blog 2023](https://blogs.bing.com/webmaster/february-2023/The-Importance-of-Setting-the-lastmod-Tag-in-Your-Sitemap))."
+      ],
+      "table": {
+        "head": [
+          "Olukord",
+          "Näide",
+          "Hinnang"
+        ],
+        "rows": [
+          [
+            "Igal URL-il on aeg, mil selle sisu muutus",
+            "Ainult hinnaleht näitab 2026-12-08T10:15:00+09:00; teised säilitavad varasemad ajad",
+            "Hea"
+          ],
+          [
+            "Kõigil URL-idel on sama aeg",
+            "Iga sitemap’i genereerimine märgib kõigile lehtedele tänase kuupäeva",
+            "Halb. Võib usaldusväärsuse kaotada"
+          ],
+          [
+            "Jaluse aastaarv või vidina muudatus märgib kõik lehed uuendatuks",
+            "Teema seadistuse muutmine nihutab kõigi lehtede muutmisaega",
+            "Halb. Pole oluline muudatus"
+          ],
+          [
+            "Tulevikus olev aeg",
+            "Valesti seadistatud ajastatud postitus",
+            "Halb"
+          ],
+          [
+            "Lastmod puudub",
+            "Kategooriate ja siltide sitemap’id (WordPress core)",
+            "Iseenesest pole probleem. Kontrollige, et teie olulistel lehtedel see oleks"
+          ],
+          [
+            "Hoolikalt häälestatud changefreq ja priority",
+            "daily, 0.8 jne",
+            "Ei Google ega Bing kasuta neid. Ärge vaeva nägege"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Kuidas WordPress core’i sitemap lastmod’i väljastab",
+      "paragraphs": [
+        "WordPress core pakub sitemap’i aadressil /wp-sitemap.xml. Arendusversiooni lähtekoodis kannab iga postituse ja lehe URL lastmod’ina oma viimast muutmisaega (post_modified_gmt). Kui avaleht näitab teie viimaseid postitusi, on selle lastmod nende postituste uusim muutmisaeg. Kategooriate, siltide ja autorite sitemap’idel lastmod puudub ([WordPressi lähtekood: postituste sitemap](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/providers/class-wp-sitemaps-posts.php)).",
+        "Iga sitemap mahutab vaikimisi 2000 URL-i ja jagatakse sellest suurema arvu korral automaatselt osadeks ([WordPressi lähtekood](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps.php)). Kui jaotises Seaded > Lugemine on märgitud „Keela otsingumootoritel seda saiti indekseerida“, core’i sitemap’i ei pakuta (see tagastab 404). Kui sait on avalik, lisatakse WordPressi tagastatavasse virtuaalsesse faili robots.txt rida Sitemap ([WordPressi lähtekood: sitemaps](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/class-wp-sitemaps.php)).",
+        "Kui SEO-plugin pakub oma sitemap’i, saavad otsingumootorid tavaliselt just selle. Seega kontrollige esmalt, millise URL-i (näiteks /sitemap.xml või /sitemap_index.xml) te tegelikult esitasite, ja tehke seejärel allolevad kontrollid.",
+        "Üks asi, millele tähelepanu pöörata: WordPress uuendab muutmisaega iga salvestamise korral. Parandage üks trükiviga ja salvestage – nii lastmod kui ka struktureeritud andmete dateModified nihkuvad sellesse hetke. WordPress ei suuda olulist muudatust tühisest eristada, seega lahendage see töökorraldusega: koondage väikesed parandused ühte salvestusse ja vältige kõigi lehtede uuesti salvestamist, kui tekst pole muutunud (hulgisalvestused jms). Juba need kaks harjumust hoiavad ära mustri „sama aeg kõigil URL-idel“."
+      ]
+    },
+    {
+      "heading": "Kuidas IndexNow töötab ja kuidas seda kasutada",
+      "paragraphs": [
+        "IndexNow võimaldab otsingumootoritele otse teada anda, milliseid URL-e on lisatud, uuendatud või kustutatud. Osalevad otsingumootorid jagavad saadud URL-e teiste osalejatega, seega piisab saatmisest ühte lõpp-punkti. indexnow.org-is loetletud lõpp-punktid on api.indexnow.org, Amazon, Bing, Naver, Seznam.cz, Yandex ja Yep. Google’it loetelus ei ole ([IndexNow FAQ](https://www.indexnow.org/faq))."
+      ],
+      "table": {
+        "head": [
+          "Punkt",
+          "Üksikasjad"
+        ],
+        "rows": [
+          [
+            "Võti",
+            "8 kuni 128 märki (tähed, numbrid, sidekriipsud). Paigutage saidi juurkausta UTF-8 .txt-fail, mille nimi on võti ja mis sisaldab võtit"
+          ],
+          [
+            "URL-e päringu kohta",
+            "Kuni 10 000 POST-päringu kohta"
+          ],
+          [
+            "200",
+            "Edukalt esitatud"
+          ],
+          [
+            "202",
+            "Vastu võetud; võtme kinnitamine on ootel (võib juhtuda esimesel päringul)"
+          ],
+          [
+            "400",
+            "Vigane vorming"
+          ],
+          [
+            "403",
+            "Võti ei kehti (faili ei leitud või sisu ei ühti)"
+          ],
+          [
+            "422",
+            "URL-id ei kuulu hostile või võti ei vasta skeemile"
+          ],
+          [
+            "429",
+            "Liiga palju päringuid (võimalik rämpspost)"
+          ]
+        ],
+        "caption": "Allikas: indexnow.org-i dokumentatsioon."
+      },
+      "after": [
+        "Saatke ainult URL-e, mille sisu on muutunud (tabeli allikas: [IndexNow’ dokumentatsioon](https://www.indexnow.org/documentation)); IndexNow’ KKK palub muutmata URL-e mitte uuesti esitada. Yandexi juhend lisab, et kustutatud lehti (404, 410) ja ümbersuunatud URL-e võib esitada ning et sama URL-i ei tohiks saata liiga sageli (vajaduse korral jätke vahele vähemalt 10 minutit) ([Yandexi IndexNow’ juhend](https://yandex.com/support/webmaster/indexnow/reference.html)).",
+        "WordPressis on tavaline lahendus SEO-plugin või eraldi IndexNow’ plugin, mis esitab avaldamisel ja uuendamisel automaatselt. Funktsioonid võivad sõltuda paketist: näiteks AIOSEO tootelehel on XML-sitemap märgitud tasuta ja IndexNow tasulise paketi funktsiooniks ([AIOSEO](https://aioseo.com/ja/speed-up-indexing/)). Kontrollige oma plugina seadeid ja dokumentatsiooni ning veenduge, et kaks pluginat ei saadaks samu esitusi kaks korda.",
+        "Teadmiseks: ka see sait (nurevo.jp) esitab pärast iga avaldamist oma lehtede loendi IndexNow’le."
+      ]
+    },
+    {
+      "heading": "Kui fakt muutub: samm-sammult hinnamuudatuse näitel",
+      "paragraphs": [
+        "Oletame, et juuksur muudab detsembrist juukselõikuse hinda. Et AI vana hinda ei kordaks, tegutsege selles järjekorras."
+      ],
+      "list": [
+        "Parandage tekst: uuendage hinnatabelit ja iga lauset, mis hinda mainib. Märkige, millest alates see kehtib, näiteks „Alates 1. detsembrist 2026: juukselõikus ¥5,500 (sisaldab käibemaksu)“. Otsige saidilt vana summat ja veenduge, et see pole jäänud blogipostitusse ega KKK-sse.",
+        "Ühtlustage struktureeritud andmed: kui avaldate hindu või lahtiolekuaegu struktureeritud andmetena, kasutage samu väärtusi. Kui tekst ja struktureeritud andmed on vastuolus, pole kumbki selgelt usaldusväärne.",
+        "Näidake uuendamise kuupäeva: kuvage lehel kuupäev „Viimati uuendatud“ ja hoidke see kooskõlas struktureeritud andmete dateModified’iga ([Google: kuupäevad autorireal](https://developers.google.com/search/docs/appearance/publication-dates)).",
+        "Salvestage üks kord: koondage muudatused ühte salvestusse, et muutmisaeg peegeldaks tegelikku muudatust.",
+        "Kontrollige sitemap’i: avage see ja veenduge, et hinnalehe lastmod näitab tänast kuupäeva ja et teised lehed pole nihkunud.",
+        "Kontrollige IndexNow’d: kui teie plugin peab esituste logi, veenduge, et hinnaleht on saadetud. Kui mitte, veenduge, et IndexNow on pluginas sisse lülitatud.",
+        "Paluge Google’it: kontrollige hinnalehte Search Console’i URL-i kontrollimisega ja klõpsake „Taotle indekseerimist“.",
+        "Ühtlustage välised kirjed: uuendage samal päeval Google Business Profile’i, Bing Places’i, broneerimissaite ja kõiki muid kohti, kus teie hinnad või lahtiolekuajad on kirjas.",
+        "Pange kirja ja kontrollige uuesti: märkige üles kuupäev, leht ja muudatus ning küsige ühe kuni nelja nädala pärast AI-lt hinna kohta ja pange vastus kirja. Kui midagi pole veel muutunud, vaadake enne muretsemist serverilogidest, kas roomajad on juba külas käinud."
+      ]
+    },
+    {
+      "heading": "Kontrollige, kas uuendus jõudis kohale: vaated, käsud ja logid",
+      "table": {
+        "head": [
+          "Mida kontrollida",
+          "Kuidas"
+        ],
+        "rows": [
+          [
+            "lastmod on õige",
+            "Avage sitemap (näiteks /wp-sitemap-posts-page-1.xml) ja lugege parandatud lehe <lastmod>. Kui kõigil URL-idel on sama aeg, vaadake oma seadistus üle"
+          ],
+          [
+            "IndexNow’ võti on paigas",
+            "Avage https://your-site/your-key.txt ja veenduge, et võti kuvatakse"
+          ],
+          [
+            "Bing on sitemap’i lugenud",
+            "Kontrollige Bing Webmaster Toolsi sitemap’i vaates olekut, viimast lugemiskuupäeva ja vigu"
+          ],
+          [
+            "Google on sitemap’i lugenud",
+            "Kontrollige Search Console’i aruandes Saidiplaanid viimast lugemiskuupäeva ja olekut; vaadake URL-i kontrollimisega, millal parandatud lehte roomati"
+          ],
+          [
+            "AI-roomajad on külas käinud",
+            "Otsige serverilogidest OAI-SearchBoti, PerplexityBoti, Bingboti ja Googleboti päringuid parandatud lehele"
+          ],
+          [
+            "AI vastus on muutunud",
+            "Esitage oma kindlad küsimused ja pange vastused kuupäevaga kirja. Vaadake [AI-nähtavuse mõõtmine](/guide/measure-ai-visibility)"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Näide: roomajate külastuste leidmine serverilogidest",
+      "paragraphs": [
+        "SSH-juurdepääsu korral leiab see käsk roomajate päringud parandatud lehele (näiteks /price/). Logide asukoht ja failinimed erinevad serveriti."
+      ],
+      "code": "grep -E \"OAI-SearchBot|PerplexityBot|bingbot|Googlebot\" access.log | grep \"/price/\" | tail -20",
+      "after": [
+        "Igaüks võib User-Agentis roomaja nime kasutada, seega kontrollige tegelikke külastusi iga ettevõtte avaldatud IP-vahemike põhjal. Jagatud majutuses ilma logidele juurdepääsuta tuginege selle asemel Search Console’i ja Bing Webmaster Toolsi vaadetele."
+      ]
+    },
+    {
+      "heading": "Mida mitte teha",
+      "list": [
+        "Ainult kuupäeva nihutamine sisu muutmata: kui tekst on sama, ei vasta see uuema kuupäevaga küsimustele paremini ja kuupäev ise võib usaldusväärsuse kaotada.",
+        "Sitemap’i genereerimisaja märkimine kõigi URL-ide lastmod’iks: nii Google kui ka Bing tahavad aega, mil sisu tegelikult muutus.",
+        "Kõigi URL-ide saatmine IndexNow’le igal käivitusel: saatke ainult muutunud URL-id.",
+        "Igal jaanuaril ainult pealkirja aastaarvu uuendamine: kui tekstis olevad arvud ja faktid on eelmisest aastast, eksitab see nii lugejaid kui ka AI-d.",
+        "Väikeste muudatuste korduv salvestamine: WordPressis nihutab iga salvestus muutmisaega.",
+        "Uue teabe lisamine nii, et vanad hinnad või lõppenud kampaaniad jäävad lehele: ei inimesed ega AI suuda aru saada, mis kehtib. Eemaldage vana teave või dateerige see selgelt, näiteks „hinnad kuni novembrini 2026“."
+      ]
+    },
+    {
+      "heading": "Mida Nurevo AEO teeb ja mida mitte",
+      "paragraphs": [
+        "Kui Nurevo AEO (tasuta WordPressi plugin) avaldab lehe struktureeritud andmed, märgitakse postitused tüübiga BlogPosting ja lehed tüübiga WebPage ning dateModified’iks on WordPressi viimane muutmisaeg. Diagnostikapunkt „Järjepidevus ja värskus“ märgib vastuolusid struktureeritud andmete ja lehe teksti vahel ning puuduva nähtava uuendamise kuupäeva või dateModified’i.",
+        "/llms.txt loetleb kuni 30 avaldatud postitust ja lehte, alustades viimati muudetutest (lehed, mille olete llms.txt-st välja jätnud, jäetakse kõrvale). Lehe salvestamine ehitab vahemällu salvestatud llms.txt uuesti üles, nii et äsja parandatud leht tõuseb kohe loendi tippu.",
+        "Nurevo AEO ei loo sitemap’e ega saada IndexNow’ teavitusi. Kasutage sitemap’ide jaoks WordPress core’i või oma SEO-pluginat ning IndexNow’ jaoks oma SEO-pluginat või IndexNow’ pluginat. Alates versioonist 0.9.1 töötab see ka koos SEO SIMPLE PACKi ja VK All in One Expansion Unitiga ilma struktureeritud andmeid dubleerimata.",
+        "Alustage [tasuta kontrolliga](/check), et näha, mis seisus on see, mida AI loeb (struktureeritud andmed, llms.txt, AI-roomajate juurdepääs). WordPressis saate [proovida Nurevo AEO-d tasuta WordPress.org-ist](https://wordpress.org/plugins/nurevo-webmcp/)."
+      ]
+    },
+    {
+      "heading": "Kontrollnimekiri",
+      "list": [
+        "Teate oma sitemap’i URL-i ja failis robots.txt on rida Sitemap",
+        "Sitemap on esitatud Search Console’ile ja Bing Webmaster Toolsile",
+        "Parandatud lehe lastmod vastab ajale, mil te seda tegelikult muutsite",
+        "Kõigil URL-idel ei ole sama lastmod",
+        "Kui kasutate IndexNow’d, avaneb võtmefail ja esitusi ei saadeta topelt",
+        "IndexNow saadab ainult muutunud URL-e",
+        "Nähtav viimase uuendamise kuupäev vastab struktureeritud andmete dateModified’ile",
+        "Faktid (hinnad, lahtiolekuajad, aadress) ühtivad lehe tekstis, struktureeritud andmetes ja välistes kirjetes",
+        "AI-roomajaid ei ole blokeeritud failis robots.txt ega CDN-i seadetes",
+        "Panite kirja kuupäeva, lehe ja muudatuse ning ajastasite mõne nädala pärast AI vastuste kontrolli"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Kas IndexNow viib mu uuenduse kiiremini ChatGPT-sse?",
+      "a": "Teadmata. IndexNow’ osalejate hulka kuuluvad Bing, Yandex, Naver, Seznam.cz, Yep ja Amazon ning me ei suutnud OpenAI ametlikest dokumentidest kinnitada, et ChatGPT search kasutab IndexNow’d või Bingi indeksit. ChatGPT puhul on alus see, et OAI-SearchBoti ei blokeerita ja lehel on õiged faktid."
+    },
+    {
+      "q": "Kuidas Google’ile uuendusest teada anda?",
+      "a": "Google ei osale IndexNow’s. Avaldage sitemap’is täpne lastmod ja esitage sitemap Search Console’is. Kiireloomuliste lehtede puhul kasutage URL-i kontrollimist ja nuppu „Taotle indekseerimist“. Sitemap’i pingi lõpp-punkt kõrvaldati kasutusest 2023. aastal."
+    },
+    {
+      "q": "Kas ainult kuupäevaga lastmod on piisav?",
+      "a": "Bingi 2023. aasta postitus aktsepteeris ainult kuupäevaga väärtusi, kuid 2025. aasta postitus soovitab ISO 8601 vormingut kuupäeva ja kellaajaga. WordPress core’i sitemap sisaldab juba kellaaega."
+    },
+    {
+      "q": "Kas trükivea parandamine muudab lastmod’i?",
+      "a": "Jah. WordPress uuendab muutmisaega iga salvestamise korral. Google peab põhiteksti muudatusi oluliseks, kuid siiski on parem koondada väikesed parandused ühte salvestusse kui salvestada mitu korda."
+    },
+    {
+      "q": "Kui kaua läheb aega, enne kui AI vastused mu uuendust kajastavad?",
+      "a": "Kindlat aega pole. Bingi sõnul laaditakse esitatud sitemap kohe alla ja loetakse tavaliselt uuesti vähemalt kord päevas, kuid see, millal uuendus AI vastustesse jõuab, sõltub igast ettevõttest. Pange parandamise kuupäev kirja ja jälgige olukorda mõne nädala jooksul."
+    },
+    {
+      "q": "Kas peaksin määrama changefreq’i ja priority?",
+      "a": "Nii Google kui ka Bing ütlevad, et nad neid ei kasuta, seega pole mõtet neile aega kulutada. Olulisem on saada lastmod õigeks."
+    },
+    {
+      "q": "Kas Nurevo AEO saab IndexNow’d saata?",
+      "a": "Ei. Nurevo AEO tegeleb struktureeritud andmete (sh dateModified), llms.txt ja AI-roomajate seadetega; sitemap’id ja IndexNow tulevad WordPress core’ist, teie SEO-pluginast või eraldi pluginast."
+    }
+  ],
+  "relatedHeading": "Seotud juhendid",
+  "cta": {
+    "heading": "Kõigepealt kontrollige, kas AI suudab teie saiti lugeda",
+    "body": "Tasuta kontroll ilma registreerumiseta näitab, mis seisus on see, mida AI loeb: struktureeritud andmed, llms.txt ja AI-otsingu roomajate juurdepääs. WordPressis täidab Nurevo AEO lüngad tasuta.",
+    "label": "Kontrollige AI-loetavust tasuta",
+    "href": "/check",
+    "secondary": {
+      "label": "Hankige Nurevo AEO WordPress.org-ist",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google, Search Console, Microsoft, Bing, Copilot, Bing Webmaster Tools, Bing Places, IndexNow, ChatGPT, OpenAI, Perplexity, Yandex, Naver, Seznam.cz, Yep, Amazon, Ahrefs, Seer Interactive, AIOSEO, WordPress ja nende tootenimed on nende vastavate omanike kaubamärgid. Nurevo ei ole nendega seotud."
+}

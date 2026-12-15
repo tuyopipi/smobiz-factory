@@ -1,0 +1,318 @@
+{
+  "title": "Rychlejší aktualizace ve vyhledávání AI: lastmod a IndexNow | Nurevo",
+  "description": "Změnili jste ceny, ale AI uvádí staré. Jak lastmod v sitemapě, IndexNow a Search Console hlásí změny, jaké má ChatGPT limity a postup ve WordPressu.",
+  "h1": "Jak rychleji dostat aktualizace webu do vyhledávání AI: lastmod v sitemapě, IndexNow a postup ve WordPressu",
+  "lead": "Vyhledávačům můžete oznámit změnu stránky třemi hlavními způsoby: zveřejňovat přesný lastmod v sitemapě, posílat změněné URL přes IndexNow (pro Bing a další zapojené vyhledávače; Google se neúčastní) a požádat Google o nové procházení přes Kontrolu adresy URL v Search Console. V oficiálních dokumentech, které jsme četli, ChatGPT ani Perplexity nezveřejňují žádný způsob, jak říct „tahle stránka se změnila, načti ji znovu“. Pro všechny AI platí stejný základ: opravit fakta v textu stránky a datum měnit jen tehdy, když se obsah opravdu změnil.",
+  "intro": [
+    "Napsáno 8. prosince 2026 (JST). Chování Bingu, Googlu a IndexNow jsme ten den ověřili v jejich oficiálních blozích a dokumentaci. Chování sitemapy ve WordPressu jsme ověřili ve zdrojovém kódu jádra WordPressu (vývojová verze).",
+    "Tento průvodce se zabývá kanálem, kterým se aktualizace předávají. Jak vybírat články k osvěžení, najdete v článku [o službě osvěžování obsahu](/guide/agency-content-refresh-service), jak číst report citací AI v Bingu, v článku [Bing Webmaster Tools AI Performance](/guide/bing-webmaster-ai-performance).",
+    "Žádná z těchto metod nezaručuje, že se odpověď AI hned změní. Kdy stránku znovu projít a kdy se aktualizace dostane do odpovědí, rozhoduje každá společnost sama, a odpovědi AI se mění ze dne na den."
+  ],
+  "sections": [
+    {
+      "heading": "Jak aktualizace putuje: každá AI nabízí jiné způsoby oznámení",
+      "paragraphs": [
+        "„Vyhledávání AI“ se často bere jako jedna věc, ale způsob, jakým se stránky čtou, i to, co můžete udělat pro oznámení aktualizace, se liší podle služby. Tady je celkový přehled."
+      ],
+      "table": {
+        "head": [
+          "Odkud odpověď pochází",
+          "Co čte vaše stránky",
+          "Jak může web oznámit aktualizaci",
+          "Kde ověřit, že dorazila"
+        ],
+        "rows": [
+          [
+            "Google AI Overviews a režim AI",
+            "Googlebot (index Vyhledávání Google)",
+            "lastmod v sitemapě; Kontrola adresy URL v Search Console (Požádat o indexování). Ping sitemapy byl zrušen",
+            "Search Console (Soubory Sitemap, Kontrola adresy URL, přehled generativní AI)"
+          ],
+          [
+            "Microsoft Copilot a souhrny AI v Bingu",
+            "Bingbot (index Bingu)",
+            "lastmod v sitemapě; IndexNow",
+            "Bing Webmaster Tools (datum posledního načtení sitemapy, AI Performance)"
+          ],
+          [
+            "Další vyhledávače IndexNow (Yandex, Naver, Seznam.cz, Yep, Amazon)",
+            "Jejich vlastní crawlery",
+            "IndexNow (pošlete jednou, sdílí se se všemi účastníky)",
+            "Nástroje pro webmastery daného vyhledávače"
+          ],
+          [
+            "Vyhledávání ChatGPT",
+            "OAI-SearchBot a další",
+            "Veřejnou metodu oznámení jsme nenašli. Základ: neblokovat ho v robots.txt a udržovat stránku čitelnou",
+            "Serverové logy (návštěvy OAI-SearchBot), zdroje návštěv v analytice"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot a další",
+            "Stejné jako výše",
+            "Serverové logy (návštěvy PerplexityBot), zdroje návštěv v analytice"
+          ]
+        ],
+        "caption": "Podle Bing Webmaster Blog (31. 7. 2025), Google Search Central Blog (26. 6. 2023), indexnow.org a stránek OpenAI a Perplexity o jejich crawlerech."
+      },
+      "after": [
+        "Mnoho článků tvrdí, že „ChatGPT používá index Bingu, takže IndexNow se do ChatGPT dostane rychleji“. Dokument OpenAI, který jsme četli ([OpenAI crawlers](https://developers.openai.com/api/docs/bots)), nic takového neuvádí, a tento průvodce s tím proto nepočítá. Pro ChatGPT a Perplexity může váš web udělat toto: pustit dovnitř jejich crawlery ([Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)) a zajistit, aby na stránce byla správná fakta, až přijdou. Jak ověřit, že je neblokujete, popisuje článek [robots.txt a crawlery AI](/guide/robots-txt-ai-crawlers)."
+      ]
+    },
+    {
+      "heading": "Co říkají data: citují asistenti AI novější stránky?",
+      "paragraphs": [
+        "V roce 2025 Ahrefs analyzoval asi 17 milionů URL citovaných asistenty AI a uvedl, že citované stránky byly v průměru o 25,7 % novější než organické výsledky Googlu (1 064 oproti 1 432 dnům od prvního zachycení) ([Ahrefs](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/)). Datum „zveřejnění“ je okamžik, kdy crawler Ahrefs stránku poprvé našel, nikoli skutečné datum zveřejnění. Studie navíc porovnává stáří citovaných stránek; netvrdí, že aktualizace stránky zvýší počet citací o 25,7 %.",
+        "Seer Interactive sledoval od března do června 2026 čtyři anonymizované značky: ze 7 683 stránek s datem, které ChatGPT, Gemini a Perplexity citovaly třikrát či vícekrát, bylo 75 % aktualizováno během posledního roku. Podle vyhledávače činil podíl stránek aktualizovaných během roku 78 % u Gemini, 73 % u ChatGPT a 65 % u Perplexity ([Seer Interactive](https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026)). Studie zahrnuje čtyři značky a počítá jen stránky, u nichž šlo datum přečíst.",
+        "Obě studie ukazují korelaci — nedávno aktualizované stránky bývají často citovány —, nikoli to, že by novější datum citace způsobovalo. Posunutí data u stránky se starým obsahem nijak nezlepší to, jak odpovídá na otázky. Důležité je opravit text, když se změní fakt, a usnadnit vyhledávačům, aby tuto změnu zachytily."
+      ]
+    },
+    {
+      "heading": "Správný lastmod: co říkají Google a Bing",
+      "paragraphs": [
+        "V červnu 2023 Google oznámil zrušení endpointu pro ping sitemap a vysvětlil, jak lastmod používá: jako signál pro plánování opětovného procházení URL, které už zná, a důvěřuje mu, pokud hodnota soustavně odpovídá skutečnosti. Změny hlavního textu, strukturovaných dat nebo odkazů považuje za významné; drobné změny textu v postranním panelu či patičce ne. Google nepoužívá changefreq ani priority ([Google Search Central Blog](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)).",
+        "V červenci 2025 Bing uvedl, že lastmod „zůstává klíčovým signálem“ i pro vyhledávání s AI, a požádal o formát ISO 8601 s datem i časem, nastavený na okamžik skutečné změny obsahu stránky — ne na dobu vygenerování sitemapy. Tentýž příspěvek uvádí 50 000 URL na soubor, odeslání přes robots.txt nebo Bing Webmaster Tools, okamžité stažení po odeslání a následné opětovné načítání obvykle alespoň jednou denně a také to, že changefreq a priority se ignorují ([Bing Webmaster Blog 2025](https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search)).",
+        "Příspěvek Bingu z roku 2023 uvedl, že 84 % zkoumaných sitemap nastavuje lastmod, ale jen 79 % z nich správně a 18 % chybně. Nejčastější chybou bylo stejné datum u všech URL. lastmod, který vždy ukazuje „teď“, může být považován za podezřelý a ignorován ([Bing Webmaster Blog 2023](https://blogs.bing.com/webmaster/february-2023/The-Importance-of-Setting-the-lastmod-Tag-in-Your-Sitemap))."
+      ],
+      "table": {
+        "head": [
+          "Stav",
+          "Příklad",
+          "Hodnocení"
+        ],
+        "rows": [
+          [
+            "Každá URL nese čas změny svého obsahu",
+            "Jen stránka s ceníkem ukazuje 2026-12-08T10:15:00+09:00; ostatní si drží dřívější časy",
+            "Dobře"
+          ],
+          [
+            "Všechny URL mají stejný čas",
+            "Každé sestavení sitemapy vepíše dnešní datum na všechny stránky",
+            "Špatně. Může přestat být důvěryhodný"
+          ],
+          [
+            "Změna roku v patičce nebo widgetu označí všechny stránky jako aktualizované",
+            "Změna nastavení šablony posune čas úpravy všech stránek",
+            "Špatně. Nejde o významnou změnu"
+          ],
+          [
+            "Čas v budoucnosti",
+            "Špatně nastavený naplánovaný příspěvek",
+            "Špatně"
+          ],
+          [
+            "Žádný lastmod",
+            "Sitemapy kategorií a štítků (jádro WordPressu)",
+            "Samo o sobě to není problém. Ověřte, že ho mají důležité stránky"
+          ],
+          [
+            "Pečlivě vyladěné changefreq a priority",
+            "daily, 0.8 apod.",
+            "Google ani Bing je nepoužívají. Nemá smysl se s tím trápit"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Jak sitemapa jádra WordPressu vypisuje lastmod",
+      "paragraphs": [
+        "Jádro WordPressu poskytuje sitemapu na adrese /wp-sitemap.xml. Ve vývojovém kódu nese každá URL příspěvku a stránky jako lastmod čas poslední úpravy (post_modified_gmt). Když titulní stránka zobrazuje nejnovější příspěvky, její lastmod je nejnovější čas úpravy mezi těmito příspěvky. Sitemapy kategorií, štítků a autorů lastmod nemají ([zdrojový kód WordPressu: sitemapa příspěvků](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/providers/class-wp-sitemaps-posts.php)).",
+        "Každá sitemapa pojme ve výchozím nastavení 2 000 URL a nad tento počet se automaticky dělí ([zdrojový kód WordPressu](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps.php)). Pokud je v Nastavení > Čtení zaškrtnuto „Požádat vyhledávače, aby neindexovaly tento web“, sitemapa jádra se neposkytuje (vrací 404). Když je web veřejný, přidá se do virtuálního robots.txt, který WordPress vrací, řádek Sitemap ([zdrojový kód WordPressu: sitemapy](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-includes/sitemaps/class-wp-sitemaps.php)).",
+        "Pokud SEO plugin poskytuje vlastní sitemapu, vyhledávače obvykle dostávají právě tu, proto nejdřív zjistěte, kterou URL (například /sitemap.xml nebo /sitemap_index.xml) jste skutečně odeslali, a pak proveďte kontroly níže.",
+        "Na jednu věc je třeba dávat pozor: WordPress aktualizuje čas úpravy při každém uložení. Opravte jediný překlep, uložte, a lastmod i dateModified ve strukturovaných datech se posunou na tento okamžik. WordPress nerozliší významnou změnu od drobné, takže to musíte řešit způsobem práce: drobné opravy spojujte do jednoho uložení a vyhněte se opětovnému ukládání všech stránek, když se text nezměnil (hromadné uložení apod.). Už tyto dva návyky zabrání vzorci „stejný čas u všech URL“."
+      ]
+    },
+    {
+      "heading": "Jak IndexNow funguje a jak ho používat",
+      "paragraphs": [
+        "IndexNow umožňuje přímo sdělit vyhledávačům, které URL byly přidány, aktualizovány nebo smazány. Zapojené vyhledávače sdílejí přijaté URL s ostatními účastníky, takže stačí poslat je na jeden endpoint. Endpointy uvedené na indexnow.org jsou api.indexnow.org, Amazon, Bing, Naver, Seznam.cz, Yandex a Yep. Google na seznamu není ([IndexNow FAQ](https://www.indexnow.org/faq))."
+      ],
+      "table": {
+        "head": [
+          "Položka",
+          "Podrobnosti"
+        ],
+        "rows": [
+          [
+            "Klíč",
+            "8 až 128 znaků (písmena, číslice, pomlčky). Do kořene webu umístěte soubor .txt v UTF-8 pojmenovaný podle klíče, který klíč obsahuje"
+          ],
+          [
+            "URL na požadavek",
+            "Až 10 000 na jeden POST"
+          ],
+          [
+            "200",
+            "Úspěšně odesláno"
+          ],
+          [
+            "202",
+            "Přijato; ověření klíče probíhá (může nastat u prvního požadavku)"
+          ],
+          [
+            "400",
+            "Neplatný formát"
+          ],
+          [
+            "403",
+            "Neplatný klíč (soubor nenalezen nebo obsah nesouhlasí)"
+          ],
+          [
+            "422",
+            "URL nepatří k hostiteli nebo klíč neodpovídá schématu"
+          ],
+          [
+            "429",
+            "Příliš mnoho požadavků (možný spam)"
+          ]
+        ],
+        "caption": "Zdroj: dokumentace indexnow.org."
+      },
+      "after": [
+        "Posílejte jen URL, jejichž obsah se změnil (zdroj tabulky: [dokumentace IndexNow](https://www.indexnow.org/documentation)); FAQ IndexNow žádá, abyste nezměněné URL znovu neodesílali. Referenční dokumentace Yandexu dodává, že lze odesílat smazané stránky (404, 410) i přesměrované URL a že stejnou URL byste neměli posílat příliš často (v případě potřeby nechte odstup alespoň 10 minut) ([referenční dokumentace IndexNow u Yandexu](https://yandex.com/support/webmaster/indexnow/reference.html)).",
+        "Ve WordPressu se obvykle používá SEO plugin nebo specializovaný plugin pro IndexNow, který při publikování a aktualizaci odesílá automaticky. Funkce se mohou lišit podle tarifu: například produktová stránka AIOSEO uvádí XML sitemapu jako zdarma a IndexNow jako funkci placeného tarifu ([AIOSEO](https://aioseo.com/ja/speed-up-indexing/)). Zkontrolujte nastavení a dokumentaci svého pluginu a ujistěte se, že dva pluginy neodesílají totéž dvakrát.",
+        "Pro zajímavost: i tento web (nurevo.jp) po každém zveřejnění odesílá seznam svých stránek do IndexNow."
+      ]
+    },
+    {
+      "heading": "Když se změní fakt: postup krok za krokem na příkladu změny ceny",
+      "paragraphs": [
+        "Řekněme, že kadeřnictví od prosince mění cenu střihu. Aby AI neopakovala starou cenu, postupujte v tomto pořadí."
+      ],
+      "list": [
+        "Opravte text: aktualizujte ceník a každou větu, která cenu zmiňuje. Uveďte, od kdy platí, například „Od 1. prosince 2026: střih ¥5,500 (vč. daně)“. Vyhledejte na webu starou částku a ujistěte se, že nezůstala v článku na blogu nebo v FAQ.",
+        "Sjednoťte strukturovaná data: pokud zveřejňujete ceny nebo otevírací dobu jako strukturovaná data, použijte stejné hodnoty. Když se text a strukturovaná data liší, ani jednomu nelze jednoznačně věřit.",
+        "Zobrazte datum aktualizace: uveďte na stránce datum „Naposledy aktualizováno“ a zajistěte, aby odpovídalo dateModified ve strukturovaných datech ([Google: data v záhlaví článku](https://developers.google.com/search/docs/appearance/publication-dates)).",
+        "Uložte jednou: spojte úpravy do jednoho uložení, aby čas úpravy odpovídal skutečné změně.",
+        "Zkontrolujte sitemapu: otevřete ji a ověřte, že lastmod stránky s ceníkem ukazuje dnešek a ostatní stránky se neposunuly.",
+        "Zkontrolujte IndexNow: pokud plugin vede záznam odeslání, ověřte, že byla stránka s ceníkem odeslána. Pokud ne, ověřte, že je IndexNow v pluginu zapnutý.",
+        "Požádejte Google: zkontrolujte stránku s ceníkem v Kontrole adresy URL v Search Console a klikněte na „Požádat o indexování“.",
+        "Sjednoťte externí záznamy: ještě týž den aktualizujte Profil firmy na Googlu, Bing Places, rezervační weby a všechna další místa, kde jsou uvedeny vaše ceny nebo otevírací doba.",
+        "Zaznamenejte a znovu ověřte: poznamenejte si datum, stránku a změnu a za jeden až čtyři týdny se AI zeptejte na cenu a zaznamenejte odpověď. Pokud se zatím nic nezměnilo, podívejte se nejdřív do serverových logů, zda už crawlery stránku navštívily, než se začnete znepokojovat."
+      ]
+    },
+    {
+      "heading": "Ověření, že aktualizace dorazila: obrazovky, příkazy a logy",
+      "table": {
+        "head": [
+          "Co ověřit",
+          "Jak"
+        ],
+        "rows": [
+          [
+            "lastmod je správný",
+            "Otevřete sitemapu (například /wp-sitemap-posts-page-1.xml) a přečtěte <lastmod> opravené stránky. Pokud mají všechny URL stejný čas, projděte znovu nastavení"
+          ],
+          [
+            "Klíč IndexNow je na místě",
+            "Otevřete https://vas-web/vas-klic.txt a ověřte, že se zobrazí klíč"
+          ],
+          [
+            "Bing načetl sitemapu",
+            "Na obrazovce sitemap v Bing Webmaster Tools zkontrolujte stav, datum posledního načtení a chyby"
+          ],
+          [
+            "Google načetl sitemapu",
+            "V přehledu Soubory Sitemap v Search Console zkontrolujte datum posledního načtení a stav; v Kontrole adresy URL zjistěte, kdy byla opravená stránka procházena"
+          ],
+          [
+            "Crawlery AI stránku navštívily",
+            "Vyhledejte v serverových logech požadavky OAI-SearchBot, PerplexityBot, Bingbot a Googlebot na opravenou stránku"
+          ],
+          [
+            "Odpověď AI se změnila",
+            "Pokládejte stálé otázky a zaznamenávejte odpovědi s daty. Viz [měření viditelnosti v AI](/guide/measure-ai-visibility)"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Příklad: hledání návštěv crawlerů v serverových logech",
+      "paragraphs": [
+        "S přístupem přes SSH tímto najdete požadavky crawlerů na opravenou stránku (například /price/). Umístění a názvy souborů logů se liší podle serveru."
+      ],
+      "code": "grep -E \"OAI-SearchBot|PerplexityBot|bingbot|Googlebot\" access.log | grep \"/price/\" | tail -20",
+      "after": [
+        "Jméno crawleru si v User-Agent může uvést kdokoli, proto skutečné návštěvy ověřujte podle rozsahů IP adres, které jednotlivé společnosti zveřejňují. Na sdíleném hostingu bez přístupu k logům se místo toho spolehněte na obrazovky Search Console a Bing Webmaster Tools."
+      ]
+    },
+    {
+      "heading": "Co nedělat",
+      "list": [
+        "Posouvat jen datum bez změny obsahu: pokud je text stejný, novější datum z něj neudělá lepší odpověď na otázky a samotné datum může přestat být důvěryhodné.",
+        "Vepisovat čas sestavení sitemapy do lastmod každé URL: Google i Bing chtějí čas, kdy se obsah skutečně změnil.",
+        "Posílat do IndexNow při každém spuštění všechny URL: posílejte jen ty, které se změnily.",
+        "Každý leden měnit jen rok v titulku: pokud jsou čísla a fakta v textu loňská, klame to čtenáře i AI.",
+        "Ukládat drobné úpravy znovu a znovu: ve WordPressu každé uložení posune čas úpravy.",
+        "Přidávat nové informace a nechávat na stránce staré ceny nebo skončené akce: lidé ani AI nepoznají, co platí. Staré informace odstraňte, nebo je jasně datujte, například „ceny do listopadu 2026“."
+      ]
+    },
+    {
+      "heading": "Co Nurevo AEO dělá a co ne",
+      "paragraphs": [
+        "Tam, kde Nurevo AEO (bezplatný plugin pro WordPress) zveřejňuje strukturovaná data stránky, označuje příspěvky jako BlogPosting a stránky jako WebPage, s časem poslední úpravy z WordPressu jako dateModified. Položka diagnostiky „Konzistence a aktuálnost“ upozorní na nesoulad mezi strukturovanými daty a textem stránky a na chybějící viditelné datum aktualizace nebo dateModified.",
+        "/llms.txt uvádí až 30 zveřejněných příspěvků a stránek, seřazených od naposledy upravených (stránky vyloučené z llms.txt se vynechají). Uložení stránky znovu sestaví llms.txt v mezipaměti, takže právě opravená stránka se hned přesune na začátek seznamu.",
+        "Nurevo AEO nevytváří sitemapy ani neodesílá IndexNow. Pro sitemapy použijte jádro WordPressu nebo SEO plugin, pro IndexNow SEO plugin nebo plugin pro IndexNow. Od verze 0.9.1 také funguje vedle SEO SIMPLE PACK a VK All in One Expansion Unit bez duplikování strukturovaných dat.",
+        "Začněte [bezplatnou kontrolou](/check) a podívejte se, v jakém stavu je to, co AI čte (strukturovaná data, llms.txt, přístup crawlerů AI). Ve WordPressu můžete [vyzkoušet Nurevo AEO zdarma z WordPress.org](https://wordpress.org/plugins/nurevo-webmcp/)."
+      ]
+    },
+    {
+      "heading": "Kontrolní seznam",
+      "list": [
+        "Znáte URL své sitemapy a robots.txt obsahuje řádek Sitemap",
+        "Sitemapa je odeslána do Search Console a Bing Webmaster Tools",
+        "lastmod opravené stránky odpovídá okamžiku, kdy jste ji skutečně změnili",
+        "Ne všechny URL mají stejný lastmod",
+        "Pokud používáte IndexNow, soubor s klíčem se otevře a odeslání se neduplikují",
+        "IndexNow posílá jen změněné URL",
+        "Viditelné datum poslední aktualizace odpovídá dateModified ve strukturovaných datech",
+        "Fakta (ceny, otevírací doba, adresa) souhlasí v textu stránky, strukturovaných datech i externích záznamech",
+        "Crawlery AI nejsou blokovány v robots.txt ani v nastavení CDN",
+        "Zaznamenali jste datum, stránku a změnu a naplánovali kontrolu odpovědí AI za několik týdnů"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Dostane IndexNow moji aktualizaci do ChatGPT rychleji?",
+      "a": "Není známo. Účastníky IndexNow jsou Bing, Yandex, Naver, Seznam.cz, Yep a Amazon a z oficiálních dokumentů OpenAI se nám nepodařilo potvrdit, že vyhledávání ChatGPT používá IndexNow nebo index Bingu. U ChatGPT je základem neblokovat OAI-SearchBot a mít na stránce správná fakta."
+    },
+    {
+      "q": "Jak dát Googlu vědět o aktualizaci?",
+      "a": "Google se IndexNow neúčastní. Zveřejňujte přesný lastmod v sitemapě a odešlete sitemapu v Search Console. U naléhavých stránek použijte Kontrolu adresy URL a „Požádat o indexování“. Endpoint pro ping sitemap byl zrušen v roce 2023."
+    },
+    {
+      "q": "Stačí lastmod jen s datem?",
+      "a": "Příspěvek Bingu z roku 2023 přijímal hodnoty jen s datem, ale příspěvek z roku 2025 doporučuje ISO 8601 s datem i časem. Sitemapa jádra WordPressu čas už obsahuje."
+    },
+    {
+      "q": "Změní oprava překlepu lastmod?",
+      "a": "Ano. WordPress aktualizuje čas úpravy při každém uložení. Google považuje změny hlavního textu za významné, přesto je lepší drobné opravy spojit do jednoho uložení než ukládat mnohokrát."
+    },
+    {
+      "q": "Jak dlouho trvá, než se aktualizace projeví v odpovědích AI?",
+      "a": "Pevná doba neexistuje. Bing uvádí, že odeslanou sitemapu stáhne okamžitě a obvykle ji znovu načte alespoň jednou denně, ale kdy se aktualizace dostane do odpovědí AI, záleží na každé společnosti. Zaznamenejte si datum opravy a sledujte to několik týdnů."
+    },
+    {
+      "q": "Mám nastavovat changefreq a priority?",
+      "a": "Google i Bing uvádějí, že je nepoužívají, takže jim není třeba věnovat čas. Důležitější je správný lastmod."
+    },
+    {
+      "q": "Umí Nurevo AEO odesílat IndexNow?",
+      "a": "Ne. Nurevo AEO se stará o strukturovaná data (včetně dateModified), llms.txt a nastavení pro crawlery AI; sitemapy a IndexNow zajišťuje jádro WordPressu, SEO plugin nebo specializovaný plugin."
+    }
+  ],
+  "relatedHeading": "Související průvodce",
+  "cta": {
+    "heading": "Nejdřív ověřte, zda AI dokáže váš web přečíst",
+    "body": "Bezplatná kontrola bez registrace ukáže stav toho, co AI čte: strukturovaná data, llms.txt a přístup crawlerů vyhledávání AI. Ve WordPressu Nurevo AEO mezery zdarma doplní.",
+    "label": "Zkontrolovat čitelnost pro AI zdarma",
+    "href": "/check",
+    "secondary": {
+      "label": "Získat Nurevo AEO na WordPress.org",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google, Search Console, Microsoft, Bing, Copilot, Bing Webmaster Tools, Bing Places, IndexNow, ChatGPT, OpenAI, Perplexity, Yandex, Naver, Seznam.cz, Yep, Amazon, Ahrefs, Seer Interactive, AIOSEO, WordPress a názvy jejich produktů jsou ochranné známky příslušných vlastníků. Nurevo s nimi není nijak spojeno."
+}
