@@ -1120,3 +1120,13 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-15 17時 | business-name-variations-ai-search | 会社名・店名の表記ゆれをそろえる手順：登記名・看板の名前・英語表記をAI検索に同じ会社だと伝える（全業種。company-profile-page-ai-search〔会社概要ページ全体〕・fix-business-listings-ai-search〔掲載情報の間違い〕・multilingual-site-ai-search〔言語版〕とは分け、「名前」だけに絞る）：ゆれの5分類、場所ごとの公式ルールの表（登記〔法務省〕・Googleビジネスプロフィール・サイト名〔2026-12-09更新〕・Organization・法人番号公表サイト）、正式名・表示名・別名の台帳、結ぶ文の例、Nurevoの照合プログラムを架空の店名で動かした結果の表（ja/en 各10行）、name・alternateName・legalName の JSON-LD、WordPressの入力欄の表（Yoast・Rank Math・Nurevo）、フィルターのコード、WP-CLI の dry-run、5つの質問、チェックリスト10、FAQ 7問。上位記事17本を読んだ。ja/en のみ | 全業種 | content/daily-20261215-17 |
+メモ：2026-12-15 17時の回は、AIの各社が表記ゆれをどう判断するか（公式の説明なし）、alternateName がAIの回答に与える影響、割合の数字は書いていない。照合の表は worker/aeo-sov.mjs の buildBrandProfile・mentionsBrand の実行結果で、AIの判断ではないと明記した。本文の製品名は readme の現行名 Nurevo AIO。main から分岐したため、未マージの #232〜#270 の行は含まない。
+メモ（重要）：12-09 以降の記事PR（#232〜）は plugin-check の「Tested up to: 7.1 < 7.2」で止まったまま。readme の値を上げる判断はオーナー待ち。
+翻訳の残り（8時台で補完）：#270 の一覧に business-name-variations-ai-search を追加（ja/en のみ）
+次の候補：
+1. 成年後見・任意後見の相談を受ける事務所のAI検索対策（相談窓口の案内に絞る）【業種別】
+2. グループホーム（障害者の共同生活援助）のAI検索対策（住まいの側に絞る）【業種別】
+3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
+4. 社名変更・ブランド変更のときのAI検索対策：告知ページ・転送・掲載先の順番（今回の表記ゆれと分け、変更の当日前後の作業に絞る）【全業種】
+5. 次の月曜（12-21）の書き直し候補：llms-txt（llms.txtの書き方）
