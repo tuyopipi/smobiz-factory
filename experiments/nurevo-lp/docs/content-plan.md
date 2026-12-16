@@ -1120,3 +1120,13 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-16 20時 | who-its-for-not-for-ai-search | 「向いている人・向いていない人」の書き方：条件＋理由＋代わりの案（自社のサービスのページの対象・対象外の文章に絞る：comparison-pages-ai-search〔他社・プランとの比較表と比較広告〕・pricing-page-ai-search〔金額〕・未マージ #200 service-area-pages〔地域〕・choose-ai-search-optimization-provider〔依頼主の側〕とは分ける）：条件つきの質問の表〔Google 2026-05-19：AIモードは従来の3倍の長さ〕、根拠の表〔Journal of Consumer Research の8実験／HBS 銀行の約40万人〕と言えないこと、断った相談10件から条件を拾う手順、ぼんやり→確かめられる条件の書き換え表、実例4社〔Visor・Kaizen CPAs・FreshBooks・Cone〕、文例、業種別6つ、書いてはいけない線引き〔ja：障害者差別解消法・応招義務の通知／en：28 CFR 36.301・24 CFR 100.75・HUD〕、置く場所、WordPress 6手順、audience / BusinessAudience のJSON-LD、Nurevo 自身の向き不向き、3人になって聞く確かめ方、チェックリスト10、FAQ 7問。解説記事20本（日本語8・英語12）を読んだ。ja/en のみ | 全業種 | content/daily-20261216-20 |
+メモ：2026-12-16 20時の回は、Google の creating-helpful-content と schema.org/PeopleAudience が取得の許可待ちで読めず、machibun.co.jp は取得できなかったため使っていない。Science Says の「48%」は有料部分で条件を確かめられず書いていない。研究2本は論文ではなく大学の紹介記事で確かめたと本文に明記した。main から分岐したため、未マージPRの行は含まない。今日は8時・11時・17時が業種別、14時が制作会社向け、20時が全業種。
+メモ（重要）：12-09 以降の記事PR（#232〜）は plugin-check の「Tested up to: 7.1 < 7.2」で止まったまま。readme の値を上げる判断はオーナー待ち。
+翻訳の残り（8時台で補完）：who-its-for-not-for-ai-search を一覧の最後に追加（ja/en のみ）。
+次の候補：
+1. 家族信託の相談を受ける事務所のAI検索対策（未マージ #274 の成年後見と分ける）【業種別】
+2. 計画相談支援・障害児相談支援の事業所のAI検索対策（受け入れ状況と担当地域に絞る）【業種別】
+3. 制作会社向け：お客様の問い合わせの通知メールが届かないときの調べ方【制作会社向け】
+4. 保証・返金・キャンセルの条件をAIに正しく読ませる書き方（agency-time-limited-facts-review・pricing-page と分ける）【全業種】
+5. 次の月曜（12-21）の書き直し候補：llms-txt（llms.txtの書き方）
