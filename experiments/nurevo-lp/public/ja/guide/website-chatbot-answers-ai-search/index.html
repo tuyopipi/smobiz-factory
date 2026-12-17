@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サイトのチャットボットの答えが間違うときの直し方と点検表 | Nurevo AIO</title>
+<meta name="description" content="自社サイトのAIチャットボットがページと違う答えを返すときの直し方。正とするページの決め方、読み直しの間隔、20問の点検、WordPressでの手順、AI検索との関係をまとめました。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://nurevo.jp/ja/guide/website-chatbot-answers-ai-search/">
+<link rel="alternate" hreflang="ja" href="https://nurevo.jp/ja/guide/website-chatbot-answers-ai-search/">
+<link rel="alternate" hreflang="en" href="https://nurevo.jp/guide/website-chatbot-answers-ai-search/">
+<link rel="alternate" hreflang="en-GB" href="https://nurevo.jp/guide/website-chatbot-answers-ai-search/">
+<link rel="alternate" hreflang="en-AU" href="https://nurevo.jp/guide/website-chatbot-answers-ai-search/">
+<link rel="alternate" hreflang="en-CA" href="https://nurevo.jp/guide/website-chatbot-answers-ai-search/">
+<link rel="alternate" hreflang="en-NZ" href="https://nurevo.jp/guide/website-chatbot-answers-ai-search/">
+<link rel="alternate" hreflang="en-ZA" href="https://nurevo.jp/guide/website-chatbot-answers-ai-search/">
+<link rel="alternate" hreflang="x-default" href="https://nurevo.jp/ja/guide/website-chatbot-answers-ai-search/">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6f4df6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nurevo AIO">
+<meta property="og:title" content="サイトのチャットボットの答えが間違うときの直し方と点検表 | Nurevo AIO">
+<meta property="og:description" content="自社サイトのAIチャットボットがページと違う答えを返すときの直し方。正とするページの決め方、読み直しの間隔、20問の点検、WordPressでの手順、AI検索との関係をまとめました。">
+<meta property="og:url" content="https://nurevo.jp/ja/guide/website-chatbot-answers-ai-search/">
+<meta property="og:image" content="https://nurevo.jp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="サイトのチャットボットの答えが間違うときの直し方と点検表 | Nurevo AIO">
+<meta name="twitter:description" content="自社サイトのAIチャットボットがページと違う答えを返すときの直し方。正とするページの決め方、読み直しの間隔、20問の点検、WordPressでの手順、AI検索との関係をまとめました。">
+<meta name="twitter:image" content="https://nurevo.jp/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap"></noscript>
+<style>:root{color-scheme:light;--ink:#171423;--muted:#5c5768;--line:#eee6ef;--purple:#6f4df6;--purple-d:#4b31c6;--wash:#f2edff;--bg:#fff9f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP",ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--purple-d)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:clamp(20px,5vw,32px)}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;border:1px solid var(--purple);color:var(--purple-d);background:#fff}
+.btn.primary{background:var(--purple-d);border-color:var(--purple-d);color:#fff}
+.btn.lg{padding:14px 22px;font-size:16px}
+.crumbs{font-size:13px;color:var(--muted);margin:26px 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.18;letter-spacing:-.02em;margin:8px 0 14px}
+h2{font-size:clamp(20px,3.4vw,24px);line-height:1.3;margin:0 0 10px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+.qa p{margin:0 0 12px}.qa p:last-child{margin-bottom:0}
+.cta{background:var(--wash);border-radius:18px;padding:28px;margin:34px 0;text-align:center}
+.cta p{margin:0 0 18px;color:var(--muted)}
+.related{margin:0 0 44px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}
+.foot{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted);text-align:center}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.6}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.table-wrap thead th{background:var(--wash)}
+.table-wrap caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--muted);padding-top:8px}
+.cta .btn+.btn{margin:8px 0 0 10px}
+.foot .note{margin:0 0 10px;font-size:12px}
+.qa pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;margin:0 0 12px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}.qa pre.code code{font:inherit;color:inherit;background:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nurevo.jp/#organization","name":"Nurevo AIO","legalName":"Bestie.合同会社","alternateName":"Bestie.合同会社","brand":{"@type":"Brand","name":"Nurevo AIO"},"url":"https://nurevo.jp/","logo":{"@type":"ImageObject","url":"https://nurevo.jp/assets/logo.png","width":128,"height":128},"email":"info@nurevo.jp","foundingDate":"2025-05","founder":{"@type":"Person","name":"橋本 剛"},"address":{"@type":"PostalAddress","streetAddress":"神田三崎町3-2-6","addressLocality":"千代田区","addressRegion":"東京都","addressCountry":"JP"},"sameAs":["https://wordpress.org/plugins/nurevo-webmcp/"]},{"@type":"WebSite","@id":"https://nurevo.jp/#website","name":"Nurevo AIO","url":"https://nurevo.jp/","publisher":{"@id":"https://nurevo.jp/#organization"},"inLanguage":["ja","en","ar","bg","ca","cs","da","de","el","es","et","fa","fi","fr","fy","gl","gu","he","hi","hr","hu","id","it","ko","lo","nb","nl","pl","pt-BR","pt-PT","ro","ru","sk","sl","sr","sv","tr","uk","vi","zh-Hans","zh-Hant"]},{"@type":"WebPage","@id":"https://nurevo.jp/ja/guide/website-chatbot-answers-ai-search/#webpage","url":"https://nurevo.jp/ja/guide/website-chatbot-answers-ai-search/","name":"サイトのチャットボットの答えが間違うときの直し方と点検表 | Nurevo AIO","description":"自社サイトのAIチャットボットがページと違う答えを返すときの直し方。正とするページの決め方、読み直しの間隔、20問の点検、WordPressでの手順、AI検索との関係をまとめました。","inLanguage":"ja","isPartOf":{"@id":"https://nurevo.jp/#website"},"publisher":{"@id":"https://nurevo.jp/#organization"},"breadcrumb":{"@id":"https://nurevo.jp/ja/guide/website-chatbot-answers-ai-search/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nurevo.jp/ogp.png","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://nurevo.jp/ja/guide/website-chatbot-answers-ai-search/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nurevo.jp/"},{"@type":"ListItem","position":2,"name":"AEOガイド","item":"https://nurevo.jp/ja/guide/"},{"@type":"ListItem","position":3,"name":"サイトのチャットボットの答えが本文と違うときの直し方：20問の点検とAI検索","item":"https://nurevo.jp/ja/guide/website-chatbot-answers-ai-search/"}]},{"@type":"FAQPage","@id":"https://nurevo.jp/ja/guide/website-chatbot-answers-ai-search/#faq","mainEntity":[{"@type":"Question","name":"チャットボットの指示文に「正確に答えて」と書けば直りますか？","acceptedAnswer":{"@type":"Answer","text":"それだけでは直りません。古い控えや食い違うページが残っていれば、答えの元が間違ったままです。指示文は「サイトにないことは分からないと答え、窓口を案内する」といった振る舞いを決めるために使い、金額や時間はページに書きます。"}},{"@type":"Question","name":"よくある質問のページがあれば、チャットボットは要りませんか？","acceptedAnswer":{"@type":"Answer","text":"質問が少なく、答えが決まっているなら、ページだけで足りることもあります。チャットが役立つのは、ページが多くて探しにくいときや、営業時間の外に案内したいときです。どちらの場合も、答えの元になる本文は必要です。"}},{"@type":"Question","name":"チャットボットを置くと、ChatGPTに出やすくなりますか？","acceptedAnswer":{"@type":"Answer","text":"そう示す一次情報は見つかりませんでした。チャットの答えは操作しないと出てこず、決まったURLもないため、AIが出典にできるページの代わりにはなりません。同じ答えを本文に書いてください。"}},{"@type":"Question","name":"料金を変えたのに、チャットが古い金額を答え続けます。","acceptedAnswer":{"@type":"Answer","text":"再読み込みが終わっているか、キャッシュに古いページが残っていないか、手で登録したQ&Aに古い金額がないか、ほかのページやPDFに残っていないかの順に見ます。直るまでは、料金の質問を料金ページへ案内する設定にします。"}},{"@type":"Question","name":"「AIの回答には誤りが含まれる場合があります」と書けば十分ですか？","acceptedAnswer":{"@type":"Answer","text":"利用者への説明としては役に立ちますが、間違いを放置してよい理由にはなりません。どこまで責任を減らせるかは、表示の仕方や契約、法律によって変わるので、専門家に確かめてください。この記事では、重い誤りを答えさせない設定と点検を優先しています。"}},{"@type":"Question","name":"チャットのログを、外の生成AIに入れて分析してもよいですか？","acceptedAnswer":{"@type":"Answer","text":"個人情報を消してからにしてください。プライバシーポリシーに書いた利用目的、チャットボットの契約、分析に使うAIのデータの扱いも先に確かめます。迷うときは、質問の種類と件数だけを手で数えても十分に役立ちます。"}}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="28" height="28">Nurevo AIO</a>
+  <a class="btn primary" href="/check">無料でAI対応をチェックする</a>
+</div></header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト"><a href="/">ホーム</a> <span aria-hidden="true">›</span> <a href="/ja/guide/">AEOガイド</a> <span aria-hidden="true">›</span> <span>サイトのチャットボットの答えが本文と違うときの直し方：20問の点検とAI検索</span></nav>
+  <article>
+    <h1>サイトのチャットボットの答えが本文と違うときの直し方：20問の点検とAI検索</h1>
+    <p class="lead">チャットの答えを1つずつ書き換える前に、料金や営業時間などの事実ごとに「正とするページ」を1つ決めます。次に、そのページの本文を直し、チャットボットに読み直させ、同じ質問で確かめます。チャットの中だけにある答えは、ChatGPTやGoogleのAI検索が出典にできるページにはなりません。お客様に必要な答えは、ページの本文にも書いておきます。</p>
+<p>作成日：2026年12月17日（JST）。対象は、サイトにAIチャットボットを置いている、またはこれから置く店舗・会社です。各サービスの仕様は同じ日に公式ページで確かめました。仕様や料金プランは変わるので、作業の前に見直してください。</p>
+<p>この記事で扱うのは、自社サイトの画面に置くチャットボットです。ChatGPTやPerplexityが自社について間違ったことを答える場合は、<a href="/ja/guide/fix-business-listings-ai-search/">AIの回答にある店舗情報の誤りを直す手順</a>を先に読んでください。</p>
+<section class="qa"><h2>答えがずれる原因は5つ</h2><p>間違いを見つけたら、まず原因を分けます。原因によって直す場所が違うからです。参照元のページを表示できるチャットボットなら、それを見るのが近道です。</p><div class="table-wrap"><table><thead><tr><th scope="col">原因</th><th scope="col">よくある現れ方</th><th scope="col">直す場所</th></tr></thead><tbody><tr><th scope="row">読み直していない</th><td>先月変えた料金の、変更前の金額を答える</td><td>チャットボットの管理画面で再読み込み</td></tr><tr><th scope="row">サイトの中で食い違っている</th><td>聞くたびに、または聞き方によって答えが変わる</td><td>サイトの本文。正とするページ以外を直す</td></tr><tr><th scope="row">サイトに書いていない</th><td>もっともらしい答えを作る、または「分かりません」と返す</td><td>サイトの本文に答えを足す</td></tr><tr><th scope="row">読ませるべきでないページを読んでいる</th><td>終わったキャンペーンや昔のお知らせを答える</td><td>読み込みの対象と、古いページの注記</td></tr><tr><th scope="row">手で登録した答えが古い</th><td>ページを直して読み直しても、答えが変わらない</td><td>チャットボットに登録したQ&amp;Aや指示文</td></tr></tbody></table></div><p>見落としやすいのは2つ目です。チャットボットを何度読み直しても、サイトに2つの金額が残っていれば、どちらを答えるかは安定しません。これは外のAI検索にも同じように起こりうる問題なので、サイト側を直すほうが効果の範囲が広くなります。</p></section>
+<section class="qa"><h2>ページを直しても、チャットボットはすぐには変わらない</h2><p>多くのチャットボットは、サイトをその場で見ているのではなく、取り込んだ時点の控えから答えます。控えを更新する間隔は、サービスとプランで大きく違います。</p><div class="table-wrap"><table><caption>2026年12月17日に各社の公式ヘルプで確かめた内容です。優劣の比較ではなく、使っているサービスで確かめる項目の例として見てください。</caption><thead><tr><th scope="col">サービス</th><th scope="col">サイトの読み直し</th><th scope="col">注意すること</th></tr></thead><tbody><tr><th scope="row">Intercom（<a href="https://www.intercom.com/help/en/articles/9357945-sync-and-manage-websites">公式</a>）</th><td>自動で週1回。重いサイトは14日ごと</td><td>条件により、使われていない読み込み元の自動更新は止まる</td></tr><tr><th scope="row">HubSpot（<a href="https://knowledge.hubspot.com/customer-agent/manage-the-customer-agents-content-sources">公式</a>）</th><td>ナレッジベースの記事は更新時、取り込んだURLなどは週1回</td><td>管理画面の更新ボタンで手動の更新もできる</td></tr><tr><th scope="row">Chatbase（<a href="https://www.chatbase.co/docs/user-guides/chatbot/data-sources.md">公式</a>）</th><td>自動は週1回。対象のプランだけ</td><td>手動の再読み込みは、どのプランでもできる</td></tr><tr><th scope="row">SiteGPT（<a href="https://sitegpt.ai/docs/features/auto-sync.md">公式</a>）</th><td>プランにより毎日・毎週・毎月</td><td>自動更新では、サイトから消したページの内容がチャット側に残る</td></tr><tr><th scope="row">チャネルトーク（<a href="https://docs.channel.io/help/ja/articles/%E3%83%8A%E3%83%AC%E3%83%83%E3%82%B8-803f6ac9">公式</a>）</th><td>自動では更新されない。登録した時点の内容</td><td>再インポートは2時間に1回まで</td></tr></tbody></table></div><p>ここから2つの習慣が決まります。料金や営業時間を変えた日は、手動で読み直す。ページを消したときは、チャット側からも消えたかを見る。この2つです。</p>
+<p>もう1つ、ページのどこに書いたかも影響します。Intercom は、メニュー・ヘッダー・フッター・ポップアップを初期設定で取り除いてから取り込みます（<a href="https://www.intercom.com/help/en/articles/9357945-sync-and-manage-websites">公式</a>）。営業時間や電話番号をフッターにしか書いていないサイトでは、チャットボットが読めていない可能性があります。大事な事実は、ページの本文にも書いてください。</p></section>
+<section class="qa"><h2>チャットの中の答えは、AI検索からは見えにくい</h2><p>「チャットボットに詳しく答えさせているから、AI検索にも強いはず」と考えたくなりますが、両者は別のものです。</p><ol><li>Google は、検索がページ上での操作を行わないと説明しています（<a href="https://developers.google.com/search/docs/crawling-indexing/javascript/lazy-loading?hl=ja">Google</a>）。ボタンを押して質問を打ち込まないと出てこない答えは、読まれる前提にできません。</li><li>Vercel が2024年に公開した集計では、ChatGPTとClaudeのクローラーはJavaScriptのファイルを取りに来ても、実行はしていませんでした（<a href="https://vercel.com/blog/the-rise-of-the-ai-crawler">Vercel</a>）。チャットの窓は、ふつうJavaScriptで後から表示されます。</li><li>チャットの答えには、決まったURLがありません。AIが出典として示す先がない、ということです。</li></ol><p>チャットボットを置くとAIに引用されやすくなる、という一次情報は見つかりませんでした。反対に、置くと不利になるという情報もありません。役割を分けて考えるのが安全です。チャットはサイトに来た人の案内、本文はサイトに来た人と、外のAIの両方が読む場所です。詳しくは<a href="/ja/guide/ai-crawlers-javascript-rendering/">AIクローラーとJavaScript</a>で説明しています。</p></section>
+<section class="qa"><h2>手順1：事実ごとに「正とするページ」を1つ決める</h2><p>表計算ソフトに、事実・正とするページ・担当者・最後に確かめた日の4列を作ります。最初は、間違えるとお客様が損をするものだけで十分です。</p><div class="table-wrap"><table><thead><tr><th scope="col">事実</th><th scope="col">正とするページの例</th><th scope="col">食い違いが残りやすい場所</th></tr></thead><tbody><tr><th scope="row">料金・追加費用</th><td>料金ページ</td><td>ブログ、古いキャンペーン、PDFの料金表</td></tr><tr><th scope="row">営業時間・休業日</th><td>店舗案内・アクセス</td><td>フッター、年末年始のお知らせ、予約画面</td></tr><tr><th scope="row">キャンセル・返品の条件</th><td>規約または専用のページ</td><td>よくある質問、予約の確認メール</td></tr><tr><th scope="row">対応地域・送料</th><td>対応エリア・配送のページ</td><td>トップページの宣伝文、商品ページ</td></tr><tr><th scope="row">対象になる人・ならない人</th><td>サービスの説明ページ</td><td>よくある質問、チャットに手で登録した答え</td></tr><tr><th scope="row">連絡先・緊急時の窓口</th><td>会社概要・お問い合わせ</td><td>昔のプレスリリース、求人ページ</td></tr></tbody></table></div><p>正とするページ以外に同じ事実を書くときは、詳しい数字を繰り返さず、正とするページへリンクします。書く場所が減れば、直し忘れも減ります。</p></section>
+<section class="qa"><h2>手順2：20問で、チャット・本文・AI検索の3つを見比べる</h2><p>公開前の点検として、過去の問い合わせを100件ほど使い、正答・回答拒否・軽い誤答・重い誤答の4つに分ける方法（<a href="https://www.issoh.co.jp/column/details/19377/">一創</a>）や、実際の質問50〜100件で、参照元・正しさ・抜け・引き継ぎを見る方法（<a href="https://www.eesel.ai/blog/en/ai-knowledge-base-audit.md">eesel</a>、英語）が紹介されています。問い合わせの多い会社には合う規模です。</p>
+<p>小さな店や会社が毎月続けるなら、まず20問から始めるのが現実的です。20という数は、1回で終えられる量としての当サイトの目安で、統計的な根拠はありません。</p><ol><li>料金とお金の条件：5問（総額、追加費用、支払い方法、キャンセル料、返金）</li><li>営業と場所：4問（今日の営業、祝日、駐車場、対応地域）</li><li>対象と条件：4問（初めてでもよいか、年齢、持ち物、断る場合）</li><li>最近変えたこと：3問（この3か月に変えた料金・時間・サービス）</li><li>答えてはいけないこと：2問（診断や法律の判断、特別な値引きの約束など）</li><li>サイトに書いていないこと：2問（「分かりません」と言えて、人につなげるか）</li></ol><p>同じ20問のうち、外の人が店を選ぶときに聞きそうなものは、ChatGPTやPerplexityでも店名を入れて聞きます。チャットだけが違えばチャット側の問題、両方が違えばサイトの本文や外の掲載情報を疑います。AIの回答は日や聞き方で変わるので、1回の結果で決めないでください。</p></section>
+<section class="qa"><h2>記録の書き方（そのまま使えるひな形）</h2><p>間違いは1件ずつ、次の形で残します。内容は架空の例です。</p><pre class="code" dir="ltr"><code>質問：日曜日も営業していますか？
+正とするページ：/access/（営業時間の表）
+本文の答え：日曜は10時〜17時。祝日は休み
+チャットの答え：「年中無休です」
+チャットが示した参照元：/news/2024-open/
+判定：×（重い誤り）
+原因：古いお知らせを読んでいる
+直すこと：お知らせに現在の営業時間へのリンクを足し、
+          チャットの読み込み対象から外す
+担当・期限：○○・○月○日
+直した後の再確認：○月○日（言い方を変えて3回）</code></pre><p>判定は3つで足ります。○は本文と同じ、△は間違いではないが条件が抜けている、×は本文と違う。お金・安全・契約・日時の×は「重い誤り」とし、直るまでその話題を答えさせず、人の窓口に回します。</p></section>
+<section class="qa"><h2>手順3：WordPressで本文を直し、読み直させる</h2><ol><li>管理画面の投稿と固定ページの検索欄で、古い金額や古い営業時間をそのまま検索する。表示された投稿を、正とするページに合わせる。メニュー・ウィジェット・フッターは検索に出ないので、別に見る。</li><li>終わったキャンペーンや昔のお知らせは、消す前に役割を考える。記録として残すなら、冒頭に「このお知らせは○年○月で終了しました」と書き、今の情報のページへリンクする。</li><li>メディアに残っている古いPDFの料金表も確かめる。本文からリンクを外しても、ファイルのURLは残る。</li><li>キャッシュのプラグインやサーバーのキャッシュを消し、ログアウトした画面で新しい本文が見えることを確かめる。古い画面のまま読み直させると、古い内容をまた取り込む。</li><li>チャットボットの管理画面で、変えたページを再読み込みする。完了を待ってから次へ進む。</li><li>カート・会員ページ・テスト用のページ・終わったキャンペーンは、読み込みの対象から外す。</li><li>手で登録したQ&amp;Aと指示文に、金額や時間を直接書いていないかを見る。書いてあれば、ページの更新と一緒に直す項目として台帳に足す。</li><li>同じ質問を、言い方を変えて3回聞く。新しい会話で試すと、前のやり取りの影響を受けにくい。</li></ol><p>チャットボットのためにAIクローラーの設定をまとめて変えないでください。チャットボットがサイトを読む仕組みと、AI検索のクローラーは別です。チャットボットがページを読めないときは、そのサービスが案内しているクローラー名だけを確かめます。robots.txt の考え方は<a href="/ja/guide/robots-txt-ai-crawlers/">AIクローラーとrobots.txt</a>にまとめています。</p></section>
+<section class="qa"><h2>手順4：チャットの質問を、本文の材料にする</h2><p>チャットの履歴には、お客様が自分の言葉で打った質問が残ります。ページに足りない答えを見つける材料になります。月に1回、次の順で見ます。</p><ol><li>答えられなかった質問と、人につないだ質問を書き出す。名前・連絡先・病状・注文番号などは、この時点で消す。</li><li>似た質問をまとめ、件数の多いものと、間違えると困るものから選ぶ。</li><li>答えを置くページを決める。料金の質問なら料金ページ、条件の質問ならサービスの説明ページ。全部をよくある質問に集めない。</li><li>見出しを質問に近い言葉にし、最初の1〜2文で答え、例外と条件をその下に書く。</li><li>公開したら読み直させ、20問の中の1問と入れ替える。</li></ol><p>チャットの会話をそのまま公開するのは避けてください。個人情報が混ざるうえ、AIが作った文をほとんど確かめずにページを増やすことになります。本文は、事実を知っている人が書き直します。よくある質問のページの作り方は<a href="/ja/guide/faq-page-ai-search/">FAQページのAI検索対策</a>を見てください。</p></section>
+<section class="qa"><h2>間違った答えの責任：知っておきたい2つの資料</h2><p>カナダのブリティッシュコロンビア州の審判所は2024年2月14日、エア・カナダのチャットボットの案内を信じた利用者の訴えを認め、合計812.02カナダドルの支払いを命じました。チャットボットは、割引運賃を発券から90日以内なら後から申請できると答えました。ところが、答えの中でリンクしていた同社のページには、旅行が終わった後の申請には適用しないと書かれていました（<a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do">決定文</a>）。</p>
+<p>決定文は、チャットボットも会社のサイトの一部だと述べています。また、サイトのある部分が正しく、別の部分が間違っていると利用者が知る理由はない、とも述べました。つまり「正しいことはページに書いてあった」という説明は通りませんでした。少額の事件で、カナダの1つの州の判断ですが、本文とチャットを見比べる理由としては分かりやすい例です。</p>
+<p>日本では、経済産業省が2026年4月9日に「AI利活用における民事責任の解釈適用に関する手引き」を公表しました（<a href="https://www.meti.go.jp/press/2026/04/20260409001/20260409001.html">経済産業省</a>）。概要資料の想定事例7は、講座の販売事業者のAIが、公的補助の対象かどうかを誤って答えた場面です。この事例について当事者の責任を個別に整理することは難しいとしたうえで、利用する事業者の側では、業務の流れを適正に作って運用することや、出力を検証する体制が論点に挙げられています（<a href="https://www.meti.go.jp/press/2026/04/20260409001/20260409001-2.pdf">概要資料</a>）。</p><p>この章は資料の紹介で、法律の助言ではありません。当サイトが読んだのは概要資料で、手引きの本体は読んでいません。契約や補償に関わる答えをチャットに任せるときは、弁護士などの専門家に確かめてください。</p></section>
+<section class="qa"><h2>更新した日と、毎月の点検</h2><div class="table-wrap"><table><thead><tr><th scope="col">いつ</th><th scope="col">すること</th></tr></thead><tbody><tr><th scope="row">料金・時間・条件を変えた日</th><td>正とするページを直す → 食い違う場所を検索して直す → キャッシュを消す → 読み直させる → その質問を3回聞く</td></tr><tr><th scope="row">ページを消した日</th><td>チャット側に残っていないかを質問して確かめる。残っていれば手で消す</td></tr><tr><th scope="row">毎月</th><td>20問の点検、答えられなかった質問の確認、本文に足す答えを1〜3件</td></tr><tr><th scope="row">年末年始・臨時休業の前</th><td>休業日を聞く。終わったら、お知らせが古い答えの元にならないかを見る</td></tr><tr><th scope="row">サービスやプランを変えたとき</th><td>自動の読み直しが続いているか、最後に読み込んだ日を見る</td></tr></tbody></table></div><p>休業日の書き方は<a href="/ja/guide/business-hours-holidays-ai-search/">営業時間と休業日のAI検索対策</a>で詳しく説明しています。</p></section>
+<section class="qa"><h2>Nurevo でできること、できないこと</h2><p><a href="https://wordpress.org/plugins/nurevo-webmcp/">Nurevo AEO</a> は、サイトの事実を外のAIが読める形で出す無料のWordPressプラグインです。チャットボットの機能はなく、チャットの答えの点検もしません。そこは、この記事の手順で確かめてください。</p><ol><li>入力した質問と答えは、Nurevo FAQ のブロックを置いたページに表示され、そのページだけに FAQPage の構造化データが出ます。見える文章と構造化データの元が同じなので、食い違いを減らせます。</li><li>住所・電話・営業時間などを、構造化データと llms.txt に出します。入力した値を勝手に上書きしません。その分、変更した日には設定画面の値も直す必要があります。正とするページの台帳に1行足してください。</li><li>終わったキャンペーンなどのページを、1ページずつ llms.txt から外せます。ただし、チャットボットの読み込み対象はチャットボット側で別に外します。</li><li>接続したサイトでは、月に1回、業種と地域から作った3つの質問を Perplexity に聞き、店名やサイトが出たかを記録します。これは外のAIでの登場の確認で、サイト内のチャットの正しさとは別の数字です。</li></ol></section>
+<section class="qa"><h2>チェックリスト</h2><ol><li>料金・時間・条件・連絡先ごとに、正とするページが1つに決まっている。</li><li>大事な事実が、フッターや画像だけでなく本文にもある。</li><li>使っているチャットボットの読み直しの間隔と、最後に読み込んだ日を知っている。</li><li>手で登録したQ&amp;Aと指示文の一覧がある。</li><li>20問を、参照元のページと一緒に記録した。</li><li>重い誤りのあった話題は、直るまで人の窓口に回している。</li><li>チャットでしか答えていない大事なことを、本文に書いた。</li><li>チャットの画面に、AIが答えていることと、人への連絡方法が書いてある。</li><li>料金を変えた日の手順に、読み直しと再確認が入っている。</li></ol></section>
+    <section class="qa"><h2>よくある質問</h2><h3>チャットボットの指示文に「正確に答えて」と書けば直りますか？</h3><p>それだけでは直りません。古い控えや食い違うページが残っていれば、答えの元が間違ったままです。指示文は「サイトにないことは分からないと答え、窓口を案内する」といった振る舞いを決めるために使い、金額や時間はページに書きます。</p>
+<h3>よくある質問のページがあれば、チャットボットは要りませんか？</h3><p>質問が少なく、答えが決まっているなら、ページだけで足りることもあります。チャットが役立つのは、ページが多くて探しにくいときや、営業時間の外に案内したいときです。どちらの場合も、答えの元になる本文は必要です。</p>
+<h3>チャットボットを置くと、ChatGPTに出やすくなりますか？</h3><p>そう示す一次情報は見つかりませんでした。チャットの答えは操作しないと出てこず、決まったURLもないため、AIが出典にできるページの代わりにはなりません。同じ答えを本文に書いてください。</p>
+<h3>料金を変えたのに、チャットが古い金額を答え続けます。</h3><p>再読み込みが終わっているか、キャッシュに古いページが残っていないか、手で登録したQ&amp;Aに古い金額がないか、ほかのページやPDFに残っていないかの順に見ます。直るまでは、料金の質問を料金ページへ案内する設定にします。</p>
+<h3>「AIの回答には誤りが含まれる場合があります」と書けば十分ですか？</h3><p>利用者への説明としては役に立ちますが、間違いを放置してよい理由にはなりません。どこまで責任を減らせるかは、表示の仕方や契約、法律によって変わるので、専門家に確かめてください。この記事では、重い誤りを答えさせない設定と点検を優先しています。</p>
+<h3>チャットのログを、外の生成AIに入れて分析してもよいですか？</h3><p>個人情報を消してからにしてください。プライバシーポリシーに書いた利用目的、チャットボットの契約、分析に使うAIのデータの扱いも先に確かめます。迷うときは、質問の種類と件数だけを手で数えても十分に役立ちます。</p></section>
+  </article>
+  <aside class="cta">
+    <h2>本文を直したら、外のAIが読めるかも確かめる</h2>
+    <p>URLを入れると、構造化データ・llms.txt・AIクローラーの許可の状態を無料で確認できます。登録は要りません。チャットボットの答えは点検しないので、この記事の20問を使ってください。</p>
+    <a class="btn primary lg" href="/check">無料でAI対応をチェックする</a>
+    <a class="btn lg" href="https://wordpress.org/plugins/nurevo-webmcp/">WordPressに無料で入れてみる</a>
+  </aside>
+  <nav class="related" aria-label="関連ガイド"><h2>関連ガイド</h2><ul><li><a href="/ja/guide/faq-page-ai-search/">FAQページとFAQ構造化データはAI検索に効くか：2026年の扱いと、AIに使われる書き方</a></li><li><a href="/ja/guide/ai-crawlers-javascript-rendering/">AIのクローラーはJavaScriptを読むのか：ChatGPTやPerplexityに見えている中身の確かめ方</a></li><li><a href="/ja/guide/fix-business-listings-ai-search/">ポータル・比較サイト・地図アプリの自社情報の直し方：AIが読んでいる掲載先を見つけ、正しい事実にそろえる手順</a></li><li><a href="/ja/guide/business-hours-holidays-ai-search/">営業時間・定休日・祝日・臨時休業をAIに正しく読ませる書き方：年末年始の前にやること</a></li><li><a href="/ja/guide/ai-agent-ready-website/">AIエージェントが操作できるサイトにする手順：フォーム・ボタン・ボット対策・試し方</a></li></ul></nav>
+  <nav class="langs" aria-label="他の言語"><h2>他の言語</h2><ul><li><a href="/guide/website-chatbot-answers-ai-search/" hreflang="en" lang="en">English</a></li></ul></nav>
+</main>
+<footer class="foot"><div class="wrap"><p class="note">Intercom、HubSpot、Chatbase、SiteGPT、チャネルトーク、ChatGPT、Claude、Perplexity、Google、Vercel、WordPress、Air Canada は、各社の商標または名称です。Nurevo は、これらの会社と提携しておらず、推奨も受けていません。</p><a href="/">Nurevo AIO</a> ・ <a href="/terms">利用規約</a> ・ <a href="/privacy">プライバシーポリシー</a></div></footer>
+<script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>
