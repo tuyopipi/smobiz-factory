@@ -1,0 +1,319 @@
+{
+ "title": "Onko FAQ-sivuista hyötyä tekoälyhaussa vuonna 2026? | Nurevo",
+ "description": "Google lopetti FAQ-rikastulosten näyttämisen toukokuussa 2026. Kannattaako FAQPage poistaa, millaisia kysymyksiä tekoäly käyttää, WordPress-vaiheet ja mittaus.",
+ "h1": "Onko FAQ-sivuista ja FAQ:n rakenteisesta datasta hyötyä tekoälyhaussa? Tilanne vuonna 2026 ja miten kirjoitat FAQ:n, jota tekoäly voi käyttää",
+ "lead": "Googlen FAQ-rikastulosten (hakutuloksissa avattavina riveinä näkyvien kysymysten ja vastausten) kerrottiin poistuneen näkyvistä 7. toukokuuta 2026. FAQPage on silti edelleen voimassa oleva schema.org-tyyppi, joten olemassa olevaa merkintää ei tarvitse kiirehtiä poistamaan. Toisaalta emme löytäneet virallista dokumentaatiota, jonka mukaan FAQPage lisäisi todennäköisyyttä, että ChatGPT, Perplexity tai Googlen AI Overviews valitsee sivun lähteeksi. Tekoälyhaussa auttaa itse FAQ: lyhyet ja täsmälliset vastaukset sivun tekstissä kysymyksiin, joita ihmiset todella esittävät. Merkintä on toissijainen.",
+ "intro": [
+  "Kirjoitettu 19. marraskuuta 2026 (JST). Blogikirjoituksia käsittelimme oppaassa [miten saat blogiartikkelit tekoälyn lähteiksi](/guide/blog-articles-ai-citations) ja yritysten rakenteista dataa yleisesti oppaassa [SEO-lisäosat ja paikallisyrityksen skeema](/guide/local-business-schema-seo-plugins). Tämä opas koskee vain FAQ:ta: mitä Googlen muutos muutti ja mitä ei, mitkä kysymykset kannattaa ottaa mukaan, miten niihin vastataan niin, että tekoäly voi käyttää vastauksia, sekä miten ne julkaistaan ja tarkistetaan WordPressissä.",
+  "Tekoälyn vastaukset vaihtelevat päivän, sanamuodon ja palvelun mukaan. Tämän oppaan vaiheet auttavat tekemään FAQ:n, josta tekoäly löytää vastaukset, ja mittaamaan sen vaikutusta kunnolla. Ne eivät takaa, että näyt missään vastauksessa."
+ ],
+ "sections": [
+  {
+   "heading": "Lyhyesti: mikä muuttui vuonna 2026 ja mikä ei",
+   "table": {
+    "head": [
+     "Asia",
+     "Nykytilanne",
+     "Lähde"
+    ],
+    "rows": [
+     [
+      "FAQ-rikastulokset Google-haussa",
+      "Ei ole näytetty 7. toukokuuta 2026 lähtien. Elokuusta 2023 alkaen ne oli rajattu tunnettuihin viranomais- ja terveyssivustoihin",
+      "[Search Engine Journal (2026-05-10)](https://www.searchenginejournal.com/google-drops-faq-rich-results-from-search/574429/), [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993)"
+     ],
+     [
+      "Search Consolen FAQ-raportti ja Rich Results Test",
+      "Googlen dokumentaatiossa ilmoitettiin niiden poistuvan kesäkuussa 2026 ja Search Console API -tuen elokuussa 2026 (tarkista nykytilanne kustakin työkalusta)",
+      "Googlen ilmoitus [TechWysen (2026-05-11)](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026) lainaamana"
+     ],
+     [
+      "FAQPage-tyyppi",
+      "Edelleen voimassa oleva schema.org-tyyppi. Merkinnän jättämisen paikalleen ei kerrota aiheuttavan ongelmia",
+      "[schema.org/FAQPage](https://schema.org/FAQPage), SEJ, TechWyse"
+     ],
+     [
+      "Google AI Overviews ja AI Mode",
+      "Tekoälyominaisuudet eivät vaadi erityistä rakenteista dataa. Rakenteisen datan on vastattava näkyvää tekstiä",
+      "[Tekoälyominaisuudet ja sivustosi](https://developers.google.com/search/docs/appearance/ai-features) (tarkistettu 2026-11-18)"
+     ],
+     [
+      "ChatGPT, Perplexity, Claude",
+      "Emme löytäneet tämän oppaan taustatyössä virallista dokumentaatiota, jonka mukaan ne käyttäisivät FAQPage-tietoja lähteiden valintaan",
+      "—"
+     ],
+     [
+      "Itse FAQ-teksti",
+      "Jokainen tekoäly lukee sivun tekstin. Tässä mikään ei ole muuttunut",
+      "—"
+     ]
+    ]
+   },
+   "after": [
+    "Sekä SEJ että TechWyse huomauttavat, ettei Google julkaissut muutoksesta blogikirjoitusta eikä perustellut sitä. Tarkista uusin tilanne [Googlen FAQ-dokumentaatiosta](https://developers.google.com/search/docs/appearance/structured-data/faqpage) ja vuoden 2023 [tiedotteesta](https://developers.google.com/search/blog/2023/08/howto-faq-changes). (Emme saaneet Googlen dokumentaatiosivuja suoraan auki tätä kirjoittaessamme, joten ilmoitus kuvataan sellaisena kuin uutisartikkelit sitä lainasivat.)"
+   ]
+  },
+  {
+   "heading": "Kärkiartikkelien yleiset väitteet ja niiden näytön vahvuus",
+   "paragraphs": [
+    "Luimme neljä kärkisijoille sijoittunutta japaninkielistä ja neljä englanninkielistä artikkelia hauista kuten ”FAQ schema AI search 2026” ja ”FAQ 構造化データ AI検索”. Kahdeksasta neljä (yksi japanin- ja kolme englanninkielistä) ei maininnut toukokuun 2026 muutosta, ja yksi asetti yhä FAQPagen tärkeimmäksi toimeksi. Yksi muutoksen maininnut artikkeli suositteli silti Rich Results Testiä tarkistustavaksi, vaikka kertoi samassa artikkelissa testin olevan poistumassa. Yksikään ei antanut sekä konkreettisia WordPress-vaiheita että tapaa tarkistaa tekoälyn vastauksia."
+   ],
+   "table": {
+    "head": [
+     "Yleinen väite",
+     "Näytön vahvuus",
+     "Miten tämä opas suhtautuu siihen"
+    ],
+    "rows": [
+     [
+      "”FAQPage tuo x-kertaisesti lähdeviittauksia tekoälyltä”",
+      "Enimmäkseen kirjoittajan omia laskelmia tai lukuja, joiden alkuperää ei voi jäljittää; kertoimet vaihtelevat artikkeleittain",
+      "Ei käytetä"
+     ],
+     [
+      "”Vastausten pitäisi olla 40–60 sanaa”",
+      "Esitetään nyrkkisääntönä ilman tutkimusta",
+      "Pituuden sijaan käytämme ohjetta ”vastaa ensimmäisessä virkkeessä”"
+     ],
+     [
+      "”Poista FAQ-merkintäsi heti”",
+      "Google ei ole poistanut tyyppiä käytöstä, ja sen jättämisen kerrotaan olevan harmitonta",
+      "Ei tarvitse poistaa. Korjaa piilossa olevat kysymykset ja kaksoiskappaleet"
+     ],
+     [
+      "”FAQ-merkintä on nyt turha”",
+      "Google ei enää näytä sitä, mutta tyyppi on voimassa. Ei ole julkistettu, käyttääkö tekoäly sitä",
+      "Harmiton lisä, kun se vastaa sivua"
+     ],
+     [
+      "”Tekoäly suosii tuoretta sisältöä”",
+      "Virallista lausuntoa ei löytynyt",
+      "Päivämäärien tehtävä on pitää tiedot oikeina"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Valitse kysymyksiä, joita tekoäly todennäköisesti käyttää",
+   "paragraphs": [
+    "FAQ:hun kuuluvat kysymykset, joita asiakkaat todella esittävät, eivät ne, joihin itse haluaisit vastata. Tekoälyltä kysyvät samat ihmiset, joilla on samat epäilykset, joten kysymykset ovat suurelta osin samoja. Näistä paikoista niitä kannattaa kerätä:"
+   ],
+   "list": [
+    "Kysymykset, jotka ovat tulleet viimeisten kolmen kuukauden aikana vähintään kahdesti puhelimitse, sähköpostitse, yhteydenottolomakkeella tai chatissa",
+    "Mitä ihmiset kysyvät juuri ennen varaamista tai ostamista (mitä hintaan sisältyy, peruutus, maksaminen, pysäköinti, kauanko se kestää)",
+    "Search Consolen tehokkuusraportin hakutermit, joilla sivustosi näkyy ”voinko”-, ”paljonko”- tai ”mitä eroa” -kysymyksissä",
+    "Asiat, jotka henkilöstösi selittää joka kerta suullisesti (miten ensimmäinen käynti etenee, mitä ottaa mukaan, mikä ei kuulu palveluun)",
+    "Väärinkäsitykset arvosteluissa ja hakemistosivustoilla (palvelut, joita ette tarjoa, vanhat hinnat)"
+   ],
+   "after": [
+    "Jätä pois mainoskysymykset, joita kukaan ei esitä, kuten ”Mikä tekee meistä erityisiä?”. FAQPagea ei pidä käyttää mainontaan tai myynninedistämiseen, kuten Googlekin on todennut (tiivistelmä: [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993))."
+   ]
+  },
+  {
+   "heading": "Näin kirjoitat vastaukset: vastaa ensimmäisessä virkkeessä, lisää ehdot sen jälkeen",
+   "paragraphs": [
+    "Tekoäly koostaa vastauksensa poimimalla sivulta kysymystä vastaavat kohdat. Pitkä johdanto vaikeuttaa vastauksen löytämistä. Kolme sääntöä: kerro vastaus (kyllä tai ei, hinta, aika) ensimmäisessä virkkeessä. Kirjoita ehdot ja poikkeukset sen jälkeen. Jätä pitkä selitys toiselle sivulle ja linkitä siihen."
+   ],
+   "table": {
+    "head": [
+     "Kysymys",
+     "Vastaus, jota tekoäly tuskin käyttää",
+     "Vastaus, jota tekoäly voi käyttää"
+    ],
+    "rows": [
+     [
+      "Oletteko auki lauantaisin?",
+      "Pyrimme joustamaan, jotta voimme sovittaa palvelumme asiakkaidemme aikatauluihin.",
+      "Kyllä. Lauantaisin olemme auki 9:00–13:00. Sunnuntaisin ja pyhäpäivinä olemme kiinni."
+     ],
+     [
+      "Paljonko se maksaa?",
+      "Hinta riippuu työstä, joten ota yhteyttä.",
+      "Peruspaketti maksaa $80 sisältäen veron. Käynti kaupungin ulkopuolella maksaa $15 lisää."
+     ],
+     [
+      "Peritäänkö peruutusmaksu?",
+      "Katso peruutusehtomme.",
+      "Peruutus on maksuton edelliseen päivään asti. Samana päivänä tehdystä peruutuksesta veloitetaan 50 % hinnasta."
+     ],
+     [
+      "Hoidatteko asian X?",
+      "Vastaamme monenlaisiin tarpeisiin.",
+      "Emme hoida asiaa X. Lähin tarjoamamme palvelu on Y."
+     ]
+    ]
+   },
+   "after": [
+    "Taulukon hinnat ja ehdot ovat esimerkkejä sanamuodoista. Käytä omia todellisia arvojasi. Tärkeää on myös sanoa selvästi, mitä ette tee: jos et sano sitä, tekoäly voi täyttää aukon toisen yrityksen tiedoilla tai vanhalla tiedolla.",
+    "Kun muutat vastausta, päivitä samana päivänä kaikki muutkin sivut, joilla sama tieto on (hinnasto, yritysesittely, varaussivu). Jos sivut ovat ristiriidassa, kukaan ei tiedä, mitä arvoa tekoäly käyttää."
+   ]
+  },
+  {
+   "heading": "Mihin FAQ sijoitetaan: yhdelle FAQ-sivulle vai kullekin sivulle",
+   "table": {
+    "head": [
+     "Paikka",
+     "Sopii parhaiten",
+     "Huomioitavaa"
+    ],
+    "rows": [
+     [
+      "Erillinen FAQ-sivu (/faq/ tms.)",
+      "Koko yritystä koskevat kysymykset (aukioloajat, maksaminen, varaaminen, toiminta-alue)",
+      "Jos kysymyksiä on yli noin 50, ryhmittele ne otsikoiden alle. Yksi aihe vastausta kohden"
+     ],
+     [
+      "Palvelu- tai tuotesivut",
+      "Vain kyseistä palvelua koskevat kysymykset (kesto, kenelle se sopii, mitä siihen sisältyy)",
+      "Jos sama kysymys on myös FAQ-sivulla, käytä täsmälleen samaa vastausta"
+     ],
+     [
+      "Hinnastosivu",
+      "Lisämaksut, peruutus, maksutavat",
+      "Kerro aina, sisältävätkö hinnat veron"
+     ],
+     [
+      "Blogikirjoitukset",
+      "Mitä lukijat kysyvät seuraavaksi kirjoituksen aiheesta",
+      "Kun kirjoitus vanhenee, päivitä tai poista myös sen FAQ"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Säännöt FAQPagen lisäämiseen",
+   "paragraphs": [
+    "Jos lisäät sen, muistettavaa ei ole paljon. Tärkein sääntö on, että merkinnän kysymykset ja vastaukset ovat samaa tekstiä kuin sivulla näkyvä. Kysymysten lisääminen pelkkään merkintään on Googlen sääntöjen vastaista. Myös tekoälyominaisuuksissa Google pyytää, että rakenteinen data vastaa näkyvää tekstiä ([Tekoälyominaisuudet ja sivustosi](https://developers.google.com/search/docs/appearance/ai-features))."
+   ],
+   "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Oletteko auki lauantaisin?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Kyllä. Lauantaisin olemme auki 9:00–13:00 (viimeinen sisäänkirjautuminen 12:30). Sunnuntaisin ja pyhäpäivinä olemme kiinni.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Onko teillä pysäköintipaikkoja?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Rakennuksen takana on 3 maksutonta paikkaa. Jos ne ovat täynnä, käytä kadun toisella puolella olevaa maksullista pysäköintialuetta.\"\n      }\n    }\n  ]\n}\n</script>\n<!-- Kysymysten ja vastausten on oltava samaa tekstiä kuin sivulla näkyvä -->",
+   "after": [
+    "Jos samalla sivulla on kaksi FAQPagea, jää epäselväksi, kumpi on oikea. Valitse yksi tapa tuottaa FAQ: SEO-lisäosan FAQ-lohko, teeman toiminto tai käsin kirjoitettu koodi."
+   ]
+  },
+  {
+   "heading": "Pitäisikö nykyinen FAQ-merkintä poistaa?",
+   "paragraphs": [
+    "Ei. Vain rikastulos on poistunut; FAQPage-tyyppiä ei ole poistettu käytöstä, eikä sen jättämisen kerrota aiheuttavan Search Console -virheitä ([TechWyse](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026)). Korjaa samalla kolme asiaa:"
+   ],
+   "list": [
+    "Merkinnässä on kysymyksiä, joita sivulla ei näytetä (lisätty vain rikastulosta varten) → näytä ne sivulla tai poista ne merkinnästä",
+    "Samalla sivulla on kaksi FAQPagea tai useampia → säilytä yksi lähde",
+    "Vanhentuneet vastaukset (hinnat, aukioloajat tai henkilöstö muuttuneet) → korjaa teksti ja merkintä yhdessä"
+   ],
+   "after": [
+    "Itse FAQ-tekstin poistaminen rikastuloksen katoamisen vuoksi olisi sen sijaan menetys. Tekstin lukevat sekä asiakkaat että tekoäly."
+   ]
+  },
+  {
+   "heading": "Vaiheet WordPressissä (Nurevo AIO)",
+   "paragraphs": [
+    "[Nurevo AIO (ilmainen, aiemmin nimellä Nurevo AEO)](https://wordpress.org/plugins/nurevo-webmcp/) julkaisee FAQ:si FAQPagena vain niillä sivuilla, joilla se näytetään. Kysymyksiä, jotka eivät ole millään sivulla, ei julkaista."
+   ],
+   "list": [
+    "Syötä koko sivustoa koskevat kysymykset ja vastaukset kohtaan Nurevo AIO > Asetukset",
+    "Lisää ”Nurevo AIO FAQ” -lohko (tai lyhytkoodi [nurevo_faq]) sivulle, jolla FAQ:n pitää näkyä. Kysymykset näytetään avattavina kohtina, ja FAQPage julkaistaan vain kyseisellä sivulla",
+    "Syötä yhtä sivua koskevat kysymykset editorin oikean reunan Nurevo AIO -paneeliin ja valitse lohkon asetukseksi ”Tämän sivun omat kysymykset” (lyhytkoodi: [nurevo_faq source=\"post\"])",
+    "Jos käytössä on Yoast SEO, Rank Math, All in One SEO tai Slim SEO, Nurevo lisää kysymyksensä SEO-lisäosan rakenteiseen dataan ja ohittaa siellä jo olevat kysymykset. SEO SIMPLE PACK ei julkaise rakenteista dataa, joten silloin Nurevo julkaisee FAQPagen",
+    "Hae julkaisun jälkeen sivun lähdekoodista application/ld+json ja tarkista, että FAQPageja on täsmälleen yksi ja että sen kysymykset ja vastaukset vastaavat sivua. Myös [Schema Markup Validator](https://validator.schema.org/) tarkistaa rakenteen"
+   ],
+   "after": [
+    "Nurevon julkaisema FAQPage on yksinkertainen: kysymys (Question name) ja vastaus (acceptedAnswer Answer text) täsmälleen syöttämässäsi muodossa. Se ei lisää tekstiisi mitään eikä tiivistä sitä."
+   ]
+  },
+  {
+   "heading": "Näin mittaat: esitä samat kysymykset ennen ja jälkeen",
+   "paragraphs": [
+    "Kun FAQ-rikastulokset ovat poistuneet, Search Consolen näyttökerrat eivät enää kerro, mitä FAQ:si saa aikaan. Vaikutuksen tekoälyhaussa näet kysymällä tekoälyltä FAQ:si kysymykset ilman yrityksesi nimeä ja kirjaamalla, onko URL-osoitteesi lähteiden joukossa, ennen ja jälkeen samoissa olosuhteissa."
+   ],
+   "table": {
+    "head": [
+     "Mitä kirjataan",
+     "Miksi"
+    ],
+    "rows": [
+     [
+      "5–10 kysymystä FAQ:stasi ilman nimeäsi mutta alueesi kanssa (esim. ”Mikä hammaslääkäri [kaupunki] on auki lauantaisin?”)",
+      "Jos nimesi on kysymyksessä, näkyminen ei todista mitään"
+     ],
+     [
+      "Päivämäärä, mikä tekoäly, kirjautuneena vai ei",
+      "Vastaukset muuttuvat, kun olosuhteet muuttuvat"
+     ],
+     [
+      "Näkyikö nimesi, oliko URL-osoitteesi lähteenä ja oliko se FAQ-sivu vai jokin muu sivu",
+      "Käytetty sivu kertoo, mihin korjaukset kannattaa tehdä"
+     ],
+     [
+      "Esitä jokainen kysymys 2 tai 3 kertaa",
+      "Yksittäinen tulos voi olla sattumaa"
+     ],
+     [
+      "Päivä, jona julkaisit tai päivitit FAQ:n",
+      "Jotta ennen ja jälkeen -tilanteita voi verrata"
+     ]
+    ]
+   },
+   "after": [
+    "Nurevon Free- ja Standard-tilauksissa Nurevo-palvelu esittää kerran kuukaudessa Perplexitylle kolme brändiä mainitsematonta kysymystä, jotka on muodostettu toimialasi ja alueesi perusteella, ja näyttää, näkyikö nimesi ja viitattiinko sivustoosi. Pro (alkaen $99/kk, beta) mittaa enintään 20 kysymystä Perplexityssä (ChatGPT:ssä, kun se on otettu käyttöön). Googlea ei mitata, joten kirjaa se käsin. Lue lisää oppaasta [tekoälynäkyvyyden mittaaminen](/guide/measure-ai-visibility).",
+    "Kun Nurevo tarkasteli 62 yritystä lokakuussa 2026, sivuston omien pisteiden (rakenteinen data ja vastaavat) ja Perplexityn vastauksissa näkymisen välillä ei ollut selvää yhteyttä (järjestyskorrelaatio 0,03; [tutkimuksen tiedot](/guide/aeo-signals-ai-answers-study)). Älä odota, että pelkkä merkintä muuttaa tuloksia, vaan vertaa kysymysten valintaa ja vastausten sisältöä."
+   ]
+  },
+  {
+   "heading": "Tarkistuslista",
+   "list": [
+    "FAQ:n kysymykset on valittu asiakkaiden todella esittämistä kysymyksistä",
+    "Jokainen vastaus kertoo vastauksen ensimmäisessä virkkeessä (kyllä tai ei, hinta, aika)",
+    "Olet kirjoittanut myös, mitä ette tee tai mikä ei kuulu palveluun",
+    "Hinnoissa kerrotaan, sisältyykö vero",
+    "Saman kysymyksen vastaukset ovat sanasta sanaan samat joka sivulla",
+    "Merkinnän kysymykset ja vastaukset vastaavat sivun tekstiä",
+    "Sivua kohden on vain yksi FAQPage",
+    "Kysymykset, joita sivulla ei näytetä, on poistettu merkinnästä",
+    "Kirjasit tekoälyn vastaukset brändiä mainitsemattomiin kysymyksiin ennen FAQ:n lisäämistä",
+    "Kun hinnat tai aukioloajat muuttuvat, FAQ päivitetään samana päivänä"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Milloin Googlen FAQ-rikastulokset päättyivät?",
+   "a": "Niiden kerrottiin poistuneen näkyvistä 7. toukokuuta 2026. Elokuusta 2023 alkaen ne oli rajattu tunnettuihin viranomais- ja terveyssivustoihin. Googlen dokumentaatiossa ilmoitettiin, että Search Consolen FAQ-raportti ja Rich Results Test -tuki päättyvät kesäkuussa 2026 ja Search Console API -tuki elokuussa 2026."
+  },
+  {
+   "q": "Pitäisikö FAQ:n rakenteinen data poistaa?",
+   "a": "Ei tarvitse. FAQPage on edelleen voimassa oleva schema.org-tyyppi, eikä sen jättämisen kerrota aiheuttavan ongelmia. Korjaa se vain, jos siinä on kysymyksiä, joita sivulla ei näytetä, tai jos se on samalla sivulla kahdesti."
+  },
+  {
+   "q": "Lisääkö FAQPage todennäköisyyttä, että ChatGPT tai Perplexity viittaa minuun?",
+   "a": "Emme löytäneet tämän oppaan taustatyössä virallista dokumentaatiota, joka niin sanoisi. Tekoäly lukee sivun tekstin, joten paranna ensin sivun kysymyksiä ja vastauksia ja pidä samansisältöistä merkintää lisänä."
+  },
+  {
+   "q": "Tarvitsenko FAQ-merkinnän näkyäkseni Googlen AI Overviews -tiivistelmissä?",
+   "a": "Googlen mukaan tekoälyominaisuudet eivät vaadi erityistä rakenteista dataa. Jos käytät rakenteista dataa, Google pyytää, että se vastaa näkyvää tekstiä."
+  },
+  {
+   "q": "Montako kysymystä FAQ:ssa pitäisi olla?",
+   "a": "Kiinteää määrää ei ole. Ota mukaan kaikki kysymykset, joita asiakkaat esittävät toistuvasti, ja jätä pois mainoskysymykset, joita kukaan ei esitä. Jos kysymyksiä on paljon, ryhmittele ne otsikoiden alle."
+  },
+  {
+   "q": "Pitäisikö FAQ:n olla yhdellä FAQ-sivulla vai jokaisella palvelusivulla?",
+   "a": "Koko yritystä koskevat kysymykset kuuluvat FAQ-sivulle ja yhtä palvelua koskevat kyseisen palvelun sivulle. Jos kysymys on molemmissa paikoissa, käytä samaa vastausta. Jos arvot eroavat, kukaan ei tiedä, kumpaa tekoäly käyttää."
+  },
+  {
+   "q": "Jos päivitän FAQ:n, muuttuvatko tekoälyn vastaukset heti?",
+   "a": "Mikään tekoälypalvelu ei kerro julkisesti, kauanko se kestää. Merkitse muutospäivä muistiin ja tarkista uudelleen muutaman päivän tai muutaman viikon kuluttua samoilla kysymyksillä ja samoissa olosuhteissa. Tekoäly päättää, valitaanko sinut lähteeksi, eikä sitä voi taata."
+  }
+ ],
+ "relatedHeading": "Aiheeseen liittyvät oppaat",
+ "cta": {
+  "heading": "Katso, pystyykö tekoäly lukemaan sivustosi",
+  "body": "Ilmainen tarkistus ei vaadi rekisteröitymistä: syötä URL, niin näet tekoälyindeksoijien pääsyn, rakenteisen datan ja llms.txt-tiedoston tilan. WordPressissä ilmainen lisäosa julkaisee FAQPagena vain sivulla näkyvän FAQ:n ilman päällekkäisyyttä SEO-lisäosasi kanssa.",
+  "label": "Tarkista tekoälyvalmiutesi ilmaiseksi",
+  "href": "/check",
+  "secondary": {
+   "label": "Kokeile ilmaista WordPress-lisäosaa",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "Google, Google Search ja Search Console ovat Google LLC:n, ChatGPT OpenAI:n, Perplexity Perplexity AI:n ja Claude Anthropic, PBC:n tavaramerkkejä. WordPress, Yoast SEO, Rank Math, All in One SEO, Slim SEO ja SEO SIMPLE PACK ovat omistajiensa tavaramerkkejä tai rekisteröityjä tavaramerkkejä. Nurevo ei ole sidoksissa mihinkään näistä yrityksistä eikä mikään niistä ole hyväksynyt sitä."
+}

@@ -1,0 +1,319 @@
+{
+ "title": "Hjælper FAQ-sider i AI-søgning? FAQ-skema i 2026 | Nurevo",
+ "description": "Google viser ikke længere udvidede FAQ-resultater siden maj 2026. Om du skal fjerne FAQPage, hvilke spørgsmål AI kan bruge, trin til WordPress og måling.",
+ "h1": "Hjælper FAQ-sider og strukturerede FAQ-data i AI-søgning? Status i 2026, og hvordan du skriver FAQ'er, AI kan bruge",
+ "lead": "Googles udvidede FAQ-resultater (spørgsmål og svar vist som rækker, der kan foldes ud i søgeresultaterne) er ifølge omtaler ikke blevet vist siden den 7. maj 2026. FAQPage er dog stadig en gyldig schema.org-type, så der er ingen grund til at skynde sig at fjerne den markup, du allerede har. Samtidig fandt vi ingen officiel dokumentation for, at FAQPage øger sandsynligheden for, at ChatGPT, Perplexity eller Googles AI Overviews vælger en side som kilde. Det, der hjælper i AI-søgning, er selve FAQ'en: korte, korrekte svar i sidens tekst på spørgsmål, folk faktisk stiller. Markuppen kommer i anden række.",
+ "intro": [
+  "Skrevet den 19. november 2026 (JST). Vi har behandlet blogindlæg i [sådan bliver blogartikler citeret af AI](/guide/blog-articles-ai-citations) og strukturerede virksomhedsdata generelt i [SEO-plugins og skema for lokale virksomheder](/guide/local-business-schema-seo-plugins). Denne guide handler kun om FAQ'er: hvad Googles ændring ændrede og ikke ændrede, hvilke spørgsmål du skal tage med, hvordan du besvarer dem, så AI kan bruge dem, og hvordan du udgiver og tjekker dem på WordPress.",
+  "AI-svar ændrer sig med dagen, ordlyden og tjenesten. Trinene her hjælper dig med at lave FAQ'er, hvor AI kan finde svar, og med at måle dem ordentligt. De garanterer ikke, at du vises i et svar."
+ ],
+ "sections": [
+  {
+   "heading": "Det korte svar: hvad der ændrede sig i 2026, og hvad der ikke gjorde",
+   "table": {
+    "head": [
+     "Punkt",
+     "Aktuel status",
+     "Kilde"
+    ],
+    "rows": [
+     [
+      "Udvidede FAQ-resultater i Google Søgning",
+      "Ikke vist siden den 7. maj 2026. Siden august 2023 havde de været begrænset til kendte offentlige websteder og sundhedswebsteder",
+      "[Search Engine Journal (2026-05-10)](https://www.searchenginejournal.com/google-drops-faq-rich-results-from-search/574429/), [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993)"
+     ],
+     [
+      "FAQ-rapporten i Search Console og testen af udvidede resultater",
+      "Googles dokumentation varslede, at de fjernes i juni 2026, og understøttelsen i Search Console API i august 2026 (tjek den aktuelle status i hvert værktøj)",
+      "Googles meddelelse som citeret af [TechWyse (2026-05-11)](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026)"
+     ],
+     [
+      "Typen FAQPage",
+      "Stadig en gyldig schema.org-type. Det giver ifølge omtaler ingen problemer at lade markuppen stå",
+      "[schema.org/FAQPage](https://schema.org/FAQPage), SEJ, TechWyse"
+     ],
+     [
+      "Google AI Overviews og AI Mode",
+      "AI-funktioner kræver ingen særlige strukturerede data. Strukturerede data skal svare til den synlige tekst",
+      "[AI-funktioner og dit websted](https://developers.google.com/search/docs/appearance/ai-features) (tjekket 2026-11-18)"
+     ],
+     [
+      "ChatGPT, Perplexity, Claude",
+      "I vores research til denne guide fandt vi ingen officiel dokumentation for, at de bruger FAQPage til at vælge kilder",
+      "—"
+     ],
+     [
+      "Selve FAQ-teksten",
+      "Al AI læser sidens tekst. Her er intet ændret",
+      "—"
+     ]
+    ]
+   },
+   "after": [
+    "SEJ og TechWyse bemærker begge, at Google ikke udgav noget blogindlæg og ikke gav nogen begrundelse for ændringen. Se den nyeste status i [Googles FAQ-dokumentation](https://developers.google.com/search/docs/appearance/structured-data/faqpage) og [meddelelsen](https://developers.google.com/search/blog/2023/08/howto-faq-changes) fra 2023. (Vi kunne ikke åbne Googles dokumentationssider direkte, mens vi skrev dette, så meddelelsen er beskrevet, som nyhedsartiklerne citerede den.)"
+   ]
+  },
+  {
+   "heading": "Udbredte påstande i topartikler, og hvor stærkt belægget er",
+   "paragraphs": [
+    "Vi læste de fire højest placerede japanske og fire engelske artikler for søgninger som »FAQ schema AI search 2026« og »FAQ 構造化データ AI検索«. Fire af de otte (én japansk, tre engelske) nævnte ikke ændringen i maj 2026, og én satte stadig FAQPage som højeste prioritet. En artikel, der nævnte ændringen, anbefalede alligevel testen af udvidede resultater som kontrol, selvom den i samme artikel skrev, at testen blev trukket tilbage. Ingen gav både konkrete WordPress-trin og en måde at tjekke AI-svar på."
+   ],
+   "table": {
+    "head": [
+     "Udbredt påstand",
+     "Belæggets styrke",
+     "Sådan behandler guiden den"
+    ],
+    "rows": [
+     [
+      "»FAQPage giver dig x gange flere AI-citationer«",
+      "Oftest forfatterens egne optællinger eller tal, der ikke kan spores; faktoren varierer fra artikel til artikel",
+      "Ikke brugt"
+     ],
+     [
+      "»Svar bør være på 40 til 60 ord«",
+      "Fremsat som en tommelfingerregel uden en undersøgelse bag",
+      "Vi bruger »svar i første sætning« i stedet for en længde"
+     ],
+     [
+      "»Fjern din FAQ-markup nu«",
+      "Google har ikke afskaffet typen, og det er ifølge omtaler uskadeligt at lade den stå",
+      "Ingen grund til at fjerne den. Ret skjulte spørgsmål og dubletter"
+     ],
+     [
+      "»FAQ-markup er nu nytteløst«",
+      "Google viser det ikke længere, men typen er gyldig. Det er ikke offentliggjort, om AI bruger den",
+      "Et uskadeligt supplement, når det passer til siden"
+     ],
+     [
+      "»AI foretrækker nyt indhold«",
+      "Ingen officiel udtalelse fundet",
+      "Datoer er til for at holde oplysninger korrekte"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Vælg spørgsmål, AI sandsynligvis vil bruge",
+   "paragraphs": [
+    "I en FAQ hører de spørgsmål hjemme, kunderne faktisk stiller, ikke dem, du gerne vil besvare. Spørgsmålene til AI kommer fra de samme mennesker med den samme tvivl, så de overlapper i høj grad. Her er gode steder at samle dem:"
+   ],
+   "list": [
+    "Spørgsmål, der er kommet mindst to gange i de seneste tre måneder via telefon, e-mail, kontaktformular eller chat",
+    "Det, folk spørger om lige før booking eller køb (hvad prisen omfatter, afbestilling, betaling, parkering, hvor lang tid det tager)",
+    "Søgeord i Search Consoles effektivitetsrapport, hvor dit websted vises for spørgsmål med »kan jeg«, »hvor meget« eller »forskellen på«",
+    "Ting, medarbejderne forklarer mundtligt hver gang (hvad der sker ved første besøg, hvad man skal medbringe, hvad der ikke er omfattet)",
+    "Misforståelser i anmeldelser og på oversigtssider (ydelser, du ikke tilbyder, gamle priser)"
+   ],
+   "after": [
+    "Udelad reklamespørgsmål, som ingen stiller, f.eks. »Hvad gør os særlige?«. FAQPage bør ikke bruges til annoncering eller reklame, en pointe Google selv har fremført (som opsummeret af [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993))."
+   ]
+  },
+  {
+   "heading": "Sådan skriver du svar: svar i første sætning, og tilføj så betingelser",
+   "paragraphs": [
+    "AI bygger sit svar ved at trække de dele af en side ud, der passer til spørgsmålet. En lang indledning gør svaret sværere at finde. Tre regler: Giv svaret (ja eller nej, en pris, et tidspunkt) i første sætning. Sæt betingelser og undtagelser bagefter. Lad den lange forklaring stå på en anden side, og link til den."
+   ],
+   "table": {
+    "head": [
+     "Spørgsmål",
+     "Svar, AI næppe bruger",
+     "Svar, AI kan bruge"
+    ],
+    "rows": [
+     [
+      "Har I åbent om lørdagen?",
+      "Vi bestræber os på at være fleksible, så vi kan tilpasse os kundernes kalender.",
+      "Ja. Om lørdagen har vi åbent kl. 9.00-13.00. Vi holder lukket på søndage og helligdage."
+     ],
+     [
+      "Hvad koster det?",
+      "Det afhænger af opgaven, så kontakt os gerne.",
+      "Basispakken koster 80 USD inkl. moms. Besøg uden for byen koster 15 USD ekstra."
+     ],
+     [
+      "Er der et afbestillingsgebyr?",
+      "Se venligst vores afbestillingsvilkår.",
+      "Det er gratis at afbestille til og med dagen før. Ved afbestilling samme dag opkræves 50 % af prisen."
+     ],
+     [
+      "Laver I X?",
+      "Vi opfylder mange forskellige behov.",
+      "Nej, vi laver ikke X. Det nærmeste, vi tilbyder, er Y."
+     ]
+    ]
+   },
+   "after": [
+    "Priserne og betingelserne i tabellen er eksempler på formuleringer. Brug dine egne, rigtige oplysninger. Det er også vigtigt at skrive klart, hvad du ikke gør: Skriver du det ikke, kan AI udfylde hullet med en anden virksomheds oplysninger eller gamle oplysninger.",
+    "Når du ændrer et svar, så opdater samme dag alle andre sider med den samme oplysning (prisliste, om os-side, bookingside). Er siderne uenige, kan man ikke vide, hvilken værdi AI bruger."
+   ]
+  },
+  {
+   "heading": "Hvor FAQ'er skal stå: én FAQ-side eller på hver side",
+   "table": {
+    "head": [
+     "Placering",
+     "Bedst til",
+     "Vær opmærksom på"
+    ],
+    "rows": [
+     [
+      "En særskilt FAQ-side (/faq/ osv.)",
+      "Spørgsmål om hele virksomheden (åbningstider, betaling, hvordan booking fungerer, dækningsområde)",
+      "Ved mere end cirka 50 spørgsmål bør de grupperes under overskrifter. Ét emne pr. svar"
+     ],
+     [
+      "Ydelses- eller produktsider",
+      "Spørgsmål kun om den ydelse (varighed, hvem den er til, hvad der er inkluderet)",
+      "Står samme spørgsmål også på FAQ-siden, så brug præcis det samme svar"
+     ],
+     [
+      "Prisside",
+      "Ekstra gebyrer, afbestilling, betalingsmåder",
+      "Skriv altid, om priserne er inklusive moms"
+     ],
+     [
+      "Blogindlæg",
+      "Det, læserne spørger om som det næste om indlæggets emne",
+      "Når indlægget bliver forældet, så opdater eller fjern også dets FAQ"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Regler for at tilføje FAQPage",
+   "paragraphs": [
+    "Tilføjer du den, er der ikke meget at huske. Den vigtigste regel er, at spørgsmål og svar i markuppen er den samme tekst, som vises på siden. Det er i strid med Googles regler kun at lægge spørgsmål i markuppen. Også for AI-funktioner beder Google om, at strukturerede data svarer til den synlige tekst ([AI-funktioner og dit websted](https://developers.google.com/search/docs/appearance/ai-features))."
+   ],
+   "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Har I åbent om lørdagen?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Ja. Om lørdagen har vi åbent kl. 9.00-13.00 (sidste ankomst kl. 12.30). Vi holder lukket på søndage og helligdage.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Er der parkering?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Der er 3 gratis pladser bag bygningen. Er de optaget, kan du bruge betalingsparkeringen på den anden side af gaden.\"\n      }\n    }\n  ]\n}\n</script>\n<!-- Spørgsmål og svar skal være den samme tekst, som vises på siden -->",
+   "after": [
+    "To FAQPage-elementer på én side gør det uklart, hvilket der er det rigtige. Vælg ét sted, FAQ'en udskrives fra: SEO-pluginets FAQ-blok, temaets funktion eller håndskrevet kode."
+   ]
+  },
+  {
+   "heading": "Skal du fjerne den FAQ-markup, du allerede har?",
+   "paragraphs": [
+    "Nej. Kun det udvidede resultat er væk; typen FAQPage er ikke afskaffet, og det giver ifølge omtaler ingen fejl i Search Console at lade den stå ([TechWyse](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026)). Brug lejligheden til at rette tre ting:"
+   ],
+   "list": [
+    "Spørgsmål i markuppen, der ikke vises på siden (kun tilføjet for det udvidede resultats skyld) → vis dem på siden, eller tag dem ud af markuppen",
+    "To eller flere FAQPage-elementer på samme side → behold én kilde",
+    "Forældede svar (ændrede priser, åbningstider eller medarbejdere) → ret tekst og markup samtidig"
+   ],
+   "after": [
+    "Det ville derimod være et tab at slette selve FAQ-teksten, fordi det udvidede resultat er væk. Både kunder og AI læser teksten."
+   ]
+  },
+  {
+   "heading": "Trin til WordPress (med Nurevo AIO)",
+   "paragraphs": [
+    "[Nurevo AIO (gratis, tidligere vist som Nurevo AEO)](https://wordpress.org/plugins/nurevo-webmcp/) udgiver kun din FAQ som FAQPage på de sider, hvor den vises. Spørgsmål, der ikke står på nogen side, udgives ikke."
+   ],
+   "list": [
+    "Indtast spørgsmål og svar for hele webstedet under Nurevo AIO > Indstillinger",
+    "Tilføj blokken »Nurevo AIO FAQ« (eller shortcoden [nurevo_faq]) på den side, hvor FAQ'en skal vises. Spørgsmålene vises som punkter, der kan foldes ud, og FAQPage udgives kun på den side",
+    "Spørgsmål om en enkelt side indtaster du i Nurevo AIO-panelet til højre i editoren, og du indstiller blokken til »Denne sides egne spørgsmål« (shortcode: [nurevo_faq source=\"post\"])",
+    "Med Yoast SEO, Rank Math, All in One SEO eller Slim SEO føjer Nurevo sine spørgsmål til SEO-pluginets strukturerede data og springer spørgsmål over, der allerede er der. SEO SIMPLE PACK udgiver ingen strukturerede data, så dér udgiver Nurevo FAQPage",
+    "Søg efter udgivelsen i sidekilden efter application/ld+json, og tjek, at der er præcis én FAQPage, og at dens spørgsmål og svar svarer til siden. [Schema Markup Validator](https://validator.schema.org/) tjekker også strukturen"
+   ],
+   "after": [
+    "Den FAQPage, Nurevo udgiver, er enkel: spørgsmålet (Question name) og svaret (acceptedAnswer Answer text) med præcis den tekst, du har indtastet. Den tilføjer ikke noget til din tekst og opsummerer den ikke."
+   ]
+  },
+  {
+   "heading": "Sådan måler du: stil de samme spørgsmål før og efter",
+   "paragraphs": [
+    "Nu hvor de udvidede FAQ-resultater er væk, kan visninger i Search Console ikke længere vise, hvad din FAQ gør. Vil du se effekten i AI-søgning, så stil AI spørgsmålene fra din FAQ uden dit firmanavn, og notér før og efter, under samme forhold, om din URL er blandt kilderne."
+   ],
+   "table": {
+    "head": [
+     "Hvad du skal notere",
+     "Hvorfor"
+    ],
+    "rows": [
+     [
+      "5 til 10 spørgsmål fra din FAQ uden dit navn, men med dit område (f.eks. »Hvilken tandlæge i [by] har åbent om lørdagen?«)",
+      "Står dit navn i spørgsmålet, beviser det ikke noget, at du vises"
+     ],
+     [
+      "Dato, hvilken AI, logget ind eller ej",
+      "Svarene ændrer sig, når forholdene ændrer sig"
+     ],
+     [
+      "Om dit navn blev vist, om din URL var en kilde, og om det var FAQ-siden eller en anden side",
+      "Den side, der blev brugt, viser dig, hvor du skal rette"
+     ],
+     [
+      "Stil hvert spørgsmål 2 eller 3 gange",
+      "Ét resultat kan være en tilfældighed"
+     ],
+     [
+      "Datoen, hvor du udgav eller opdaterede FAQ'en",
+      "For at kunne sammenligne før og efter"
+     ]
+    ]
+   },
+   "after": [
+    "På Nurevos planer Free og Standard stiller Nurevo-tjenesten en gang om måneden Perplexity tre spørgsmål uden virksomhedsnavn ud fra din virksomhedstype og dit område og viser, om dit navn blev vist, og om dit websted blev citeret. Pro (fra 99 USD/måned, beta) måler op til 20 spørgsmål på Perplexity (ChatGPT, når det er konfigureret). Google måles ikke, så notér det selv. Se [måling af AI-synlighed](/guide/measure-ai-visibility) for mere.",
+    "Da Nurevo så på 62 virksomheder i oktober 2026, var der ingen klar sammenhæng mellem et websteds on-site-score (strukturerede data og lignende) og hvor ofte det blev vist i Perplexitys svar (rangkorrelation 0,03; [detaljer om undersøgelsen](/guide/aeo-signals-ai-answers-study)). Forvent ikke, at markup alene ændrer resultaterne; sammenlign i stedet valget af spørgsmål og svarenes indhold."
+   ]
+  },
+  {
+   "heading": "Tjekliste",
+   "list": [
+    "FAQ-spørgsmålene er valgt blandt spørgsmål, kunder faktisk har stillet",
+    "Hvert svar giver svaret i første sætning (ja eller nej, en pris, et tidspunkt)",
+    "Du har også skrevet, hvad du ikke gør eller ikke dækker",
+    "Det fremgår, om priser er inklusive moms",
+    "Svar på samme spørgsmål er ordret ens på alle sider",
+    "Spørgsmål og svar i markuppen svarer til teksten på siden",
+    "Der er kun én FAQPage pr. side",
+    "Spørgsmål, der ikke vises på siden, er taget ud af markuppen",
+    "Du noterede AI-svar på spørgsmål uden dit navn, før du tilføjede FAQ'en",
+    "Når priser eller åbningstider ændres, opdateres FAQ'en samme dag"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Hvornår stoppede Googles udvidede FAQ-resultater?",
+   "a": "De er ifølge omtaler ikke blevet vist siden den 7. maj 2026. Siden august 2023 havde de været begrænset til kendte offentlige websteder og sundhedswebsteder. Googles dokumentation varslede, at FAQ-rapporten i Search Console og understøttelsen i testen af udvidede resultater ville ophøre i juni 2026, og understøttelsen i Search Console API i august 2026."
+  },
+  {
+   "q": "Skal jeg fjerne mine strukturerede FAQ-data?",
+   "a": "Det er ikke nødvendigt. FAQPage er stadig en gyldig schema.org-type, og det giver ifølge omtaler ingen problemer at lade den stå. Ret den kun, hvis den indeholder spørgsmål, der ikke vises på siden, eller optræder to gange på samme side."
+  },
+  {
+   "q": "Gør FAQPage det mere sandsynligt, at ChatGPT eller Perplexity citerer mig?",
+   "a": "I vores research til denne guide fandt vi ingen officiel dokumentation, der siger det. AI læser sidens tekst, så forbedr først spørgsmål og svar på siden, og betragt markup med samme indhold som et supplement."
+  },
+  {
+   "q": "Skal jeg have FAQ-markup for at blive vist i Googles AI Overviews?",
+   "a": "Google siger, at AI-funktioner ikke kræver særlige strukturerede data. Bruger du strukturerede data, beder Google om, at de svarer til den synlige tekst."
+  },
+  {
+   "q": "Hvor mange spørgsmål bør en FAQ have?",
+   "a": "Der er ikke noget fast antal. Tag alle spørgsmål med, som kunder stiller igen og igen, og udelad reklamespørgsmål, som ingen stiller. Er der mange, så grupper dem under overskrifter."
+  },
+  {
+   "q": "Skal FAQ'er stå på én FAQ-side eller på hver ydelsesside?",
+   "a": "Spørgsmål om hele virksomheden hører til på FAQ-siden, og spørgsmål om én ydelse hører til på ydelsens side. Står et spørgsmål begge steder, så brug det samme svar. Er værdierne forskellige, kan man ikke vide, hvilken AI bruger."
+  },
+  {
+   "q": "Ændrer AI-svarene sig med det samme, hvis jeg opdaterer FAQ'en?",
+   "a": "Ingen AI-tjeneste oplyser, hvor lang tid det tager. Notér datoen for ændringen, og tjek igen nogle dage til nogle uger senere med de samme spørgsmål og forhold. Om du vælges som kilde, er op til AI'en og kan ikke garanteres."
+  }
+ ],
+ "relatedHeading": "Relaterede guides",
+ "cta": {
+  "heading": "Se, om AI kan læse dit websted",
+  "body": "Det gratis tjek kræver ingen tilmelding: indtast en URL for at se adgang for AI-crawlere, strukturerede data og llms.txt. På WordPress udgiver det gratis plugin kun de FAQ'er, der vises på en side, som FAQPage uden at dublere dit SEO-plugins output.",
+  "label": "Tjek din AI-parathed gratis",
+  "href": "/check",
+  "secondary": {
+   "label": "Prøv det gratis WordPress-plugin",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "Google, Google Search og Search Console er varemærker tilhørende Google LLC, ChatGPT tilhørende OpenAI, Perplexity tilhørende Perplexity AI og Claude tilhørende Anthropic, PBC. WordPress, Yoast SEO, Rank Math, All in One SEO, Slim SEO og SEO SIMPLE PACK er varemærker eller registrerede varemærker tilhørende deres respektive ejere. Nurevo er ikke tilknyttet eller godkendt af nogen af disse virksomheder."
+}
