@@ -1,0 +1,319 @@
+{
+ "title": "¿Sirven las FAQ en la búsqueda con IA? FAQPage en 2026 | Nurevo",
+ "description": "Google dejó de mostrar los resultados enriquecidos de FAQ en mayo de 2026. Si conviene quitar FAQPage, qué preguntas elegir, pasos en WordPress y cómo medir.",
+ "h1": "¿Ayudan las páginas de FAQ y sus datos estructurados en la búsqueda con IA? La situación en 2026 y cómo redactar FAQ que la IA pueda usar",
+ "lead": "Según se informó, los resultados enriquecidos de FAQ de Google (preguntas y respuestas en filas desplegables dentro de los resultados) dejaron de aparecer el 7 de mayo de 2026. Aun así, FAQPage sigue siendo un tipo válido de schema.org, por lo que no hay prisa por quitar el marcado que ya tenga. Al mismo tiempo, no encontramos documentación oficial que diga que FAQPage aumenta la probabilidad de que ChatGPT, Perplexity o las AI Overviews de Google elijan una página como fuente. Lo que ayuda en la búsqueda con IA son las propias FAQ: respuestas breves y exactas, en el texto de la página, a preguntas que la gente hace de verdad. El marcado viene después.",
+ "intro": [
+  "Redactado el 19 de noviembre de 2026 (JST). Los artículos de blog se tratan en [cómo lograr que la IA cite los artículos del blog](/guide/blog-articles-ai-citations) y los datos estructurados de negocio en general, en [plugins de SEO y schema para negocios locales](/guide/local-business-schema-seo-plugins). Esta guía trata solo de las FAQ: qué cambió y qué no con la decisión de Google, qué preguntas incluir y cómo responderlas para que la IA pueda usarlas, y cómo publicarlas y comprobarlas en WordPress.",
+  "Las respuestas de la IA cambian según el día, la formulación y el servicio. Los pasos de esta guía le ayudan a crear FAQ en las que la IA pueda encontrar respuestas y a medirlas correctamente. No garantizan que aparezca en ninguna respuesta."
+ ],
+ "sections": [
+  {
+   "heading": "En resumen: qué cambió en 2026 y qué no",
+   "table": {
+    "head": [
+     "Elemento",
+     "Situación actual",
+     "Fuente"
+    ],
+    "rows": [
+     [
+      "Resultados enriquecidos de FAQ en la Búsqueda de Google",
+      "No se muestran desde el 7 de mayo de 2026. Desde agosto de 2023 estaban limitados a sitios conocidos de organismos públicos y de salud",
+      "[Search Engine Journal (2026-05-10)](https://www.searchenginejournal.com/google-drops-faq-rich-results-from-search/574429/), [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993)"
+     ],
+     [
+      "Informe de FAQ de Search Console y prueba de resultados enriquecidos",
+      "La documentación de Google anunció su retirada en junio de 2026, y la de la compatibilidad con la API de Search Console en agosto de 2026 (compruebe el estado actual en cada herramienta)",
+      "Aviso de Google citado por [TechWyse (2026-05-11)](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026)"
+     ],
+     [
+      "El tipo FAQPage",
+      "Sigue siendo un tipo válido de schema.org. Según se informa, dejar el marcado no causa problemas",
+      "[schema.org/FAQPage](https://schema.org/FAQPage), SEJ, TechWyse"
+     ],
+     [
+      "AI Overviews y AI Mode de Google",
+      "Las funciones de IA no necesitan datos estructurados especiales. Los datos estructurados deben coincidir con el texto visible",
+      "[Funciones de IA y su sitio web](https://developers.google.com/search/docs/appearance/ai-features) (consultado el 2026-11-18)"
+     ],
+     [
+      "ChatGPT, Perplexity, Claude",
+      "Al investigar para esta guía no encontramos documentación oficial que diga que usan FAQPage para elegir fuentes",
+      "—"
+     ],
+     [
+      "El propio texto de las FAQ",
+      "Todas las IA leen el texto de la página. Aquí no ha cambiado nada",
+      "—"
+     ]
+    ]
+   },
+   "after": [
+    "SEJ y TechWyse señalan que Google no publicó ninguna entrada de blog ni explicó el motivo del cambio. Consulte la situación más reciente en la [documentación de Google sobre FAQ](https://developers.google.com/search/docs/appearance/structured-data/faqpage) y en el [anuncio](https://developers.google.com/search/blog/2023/08/howto-faq-changes) de 2023. (No pudimos abrir directamente las páginas de documentación de Google mientras escribíamos esto, por lo que describimos el aviso tal como lo citaron los artículos de prensa)."
+   ]
+  },
+  {
+   "heading": "Afirmaciones habituales en los artículos mejor posicionados y qué pruebas las respaldan",
+   "paragraphs": [
+    "Leímos los cuatro primeros artículos en japonés y los cuatro primeros en inglés para búsquedas como \"FAQ schema AI search 2026\" y \"FAQ 構造化データ AI検索\". Cuatro de los ocho (uno en japonés y tres en inglés) no mencionaban el cambio de mayo de 2026, y uno todavía situaba FAQPage como máxima prioridad. Un artículo que sí mencionaba el cambio seguía recomendando la prueba de resultados enriquecidos como método de comprobación, aunque en el mismo texto informaba de que esa prueba se iba a retirar. Ninguno ofrecía a la vez pasos concretos en WordPress y una forma de comprobar las respuestas de la IA."
+   ],
+   "table": {
+    "head": [
+     "Afirmación habitual",
+     "Solidez de las pruebas",
+     "Cómo la trata esta guía"
+    ],
+    "rows": [
+     [
+      "«FAQPage consigue x veces más citas de la IA»",
+      "Casi siempre son recuentos del propio autor o cifras cuyo origen no se puede rastrear; los multiplicadores varían de un artículo a otro",
+      "No se usa"
+     ],
+     [
+      "«Las respuestas deben tener entre 40 y 60 palabras»",
+      "Se presenta como regla general, sin ningún estudio que la respalde",
+      "En lugar de una longitud, usamos «responder en la primera frase»"
+     ],
+     [
+      "«Quite ya el marcado de FAQ»",
+      "Google no ha retirado el tipo y, según se informa, dejarlo no perjudica",
+      "No hace falta quitarlo. Corrija las preguntas ocultas y los duplicados"
+     ],
+     [
+      "«El marcado de FAQ ya no sirve para nada»",
+      "Google ya no lo muestra, pero el tipo es válido. No se ha publicado si la IA lo usa",
+      "Un complemento inofensivo cuando coincide con la página"
+     ],
+     [
+      "«La IA prefiere el contenido reciente»",
+      "No encontramos ninguna declaración oficial",
+      "Las fechas sirven para mantener los datos correctos"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Cómo elegir preguntas que la IA pueda usar",
+   "paragraphs": [
+    "Las preguntas que deben figurar en las FAQ son las que los clientes hacen de verdad, no las que a usted le gustaría responder. Las preguntas que se hacen a la IA vienen de las mismas personas con las mismas dudas, así que coinciden en gran medida. Estos son buenos lugares para reunirlas:"
+   ],
+   "list": [
+    "Preguntas que han llegado al menos dos veces en los últimos tres meses por teléfono, correo electrónico, formulario de contacto o chat",
+    "Lo que se pregunta justo antes de reservar o comprar (qué incluye el precio, cancelación, pago, aparcamiento, cuánto se tarda)",
+    "Términos de búsqueda del informe de rendimiento de Search Console que muestran su sitio en preguntas con «se puede», «cuánto cuesta» o «diferencia entre»",
+    "Lo que su personal explica de viva voz cada vez (qué ocurre en la primera visita, qué hay que llevar, qué no está incluido)",
+    "Malentendidos en reseñas y directorios (servicios que no ofrece, precios antiguos)"
+   ],
+   "after": [
+    "Deje fuera las preguntas promocionales que nadie hace, como «¿Qué nos hace especiales?». FAQPage no debe usarse para publicidad ni promoción, algo que Google ha señalado (según el resumen de [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993))."
+   ]
+  },
+  {
+   "heading": "Cómo redactar las respuestas: responda en la primera frase y añada después las condiciones",
+   "paragraphs": [
+    "La IA construye su respuesta extrayendo las partes de la página que encajan con la pregunta. Un preámbulo largo hace que la respuesta sea más difícil de encontrar. Tres reglas: dé la respuesta (sí o no, un precio, una hora) en la primera frase. Ponga las condiciones y excepciones a continuación. Deje la explicación larga para otra página y enlácela."
+   ],
+   "table": {
+    "head": [
+     "Pregunta",
+     "Respuesta que la IA difícilmente usará",
+     "Respuesta que la IA puede usar"
+    ],
+    "rows": [
+     [
+      "¿Abren los sábados?",
+      "Procuramos ser flexibles para adaptarnos a la agenda de nuestros clientes.",
+      "Sí. Los sábados abrimos de 9:00 a 13:00. Cerramos los domingos y festivos."
+     ],
+     [
+      "¿Cuánto cuesta?",
+      "Depende del trabajo; póngase en contacto con nosotros.",
+      "El plan básico cuesta 80 USD, impuestos incluidos. Las visitas fuera de la ciudad tienen un suplemento de 15 USD."
+     ],
+     [
+      "¿Se cobra por cancelar?",
+      "Consulte nuestra política de cancelación.",
+      "Cancelar hasta el día anterior es gratis. Las cancelaciones en el mismo día tienen un cargo del 50 % del precio."
+     ],
+     [
+      "¿Se ocupan de X?",
+      "Atendemos una amplia variedad de necesidades.",
+      "No, no nos ocupamos de X. Lo más parecido que ofrecemos es Y."
+     ]
+    ]
+   },
+   "after": [
+    "Los precios y condiciones de la tabla son ejemplos de redacción. Use sus propios valores reales. También importa decir con claridad lo que no hace: si no lo dice, la IA puede llenar el hueco con datos de otro negocio o con información antigua.",
+    "Cuando cambie una respuesta, actualice el mismo día todas las demás páginas que contengan ese dato (lista de precios, página «Quiénes somos», página de reservas). Si las páginas no coinciden, no hay forma de saber qué valor usará la IA."
+   ]
+  },
+  {
+   "heading": "Dónde poner las FAQ: en una sola página o en cada página",
+   "table": {
+    "head": [
+     "Ubicación",
+     "Indicada para",
+     "Qué vigilar"
+    ],
+    "rows": [
+     [
+      "Una página dedicada a las FAQ (/faq/, etc.)",
+      "Preguntas sobre el negocio en general (horario, pago, cómo funcionan las reservas, zona de servicio)",
+      "A partir de unas 50 preguntas, agrúpelas por encabezados. Un solo tema por respuesta"
+     ],
+     [
+      "Páginas de servicio o de producto",
+      "Preguntas sobre ese servicio en concreto (duración, para quién es, qué incluye)",
+      "Si la misma pregunta está también en la página de FAQ, use exactamente la misma respuesta"
+     ],
+     [
+      "Página de precios",
+      "Suplementos, cancelación, formas de pago",
+      "Indique siempre si los precios incluyen impuestos"
+     ],
+     [
+      "Artículos de blog",
+      "Lo que los lectores preguntan a continuación sobre el tema del artículo",
+      "Cuando el artículo quede desfasado, actualice o elimine también sus FAQ"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Reglas para añadir FAQPage",
+   "paragraphs": [
+    "Si lo añade, no hay mucho que recordar. La regla más importante es que las preguntas y respuestas del marcado sean el mismo texto que se muestra en la página. Poner preguntas solo en el marcado va contra las reglas de Google. También para las funciones de IA, Google pide que los datos estructurados coincidan con el texto visible ([Funciones de IA y su sitio web](https://developers.google.com/search/docs/appearance/ai-features))."
+   ],
+   "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"¿Abren los sábados?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Sí. Los sábados abrimos de 9:00 a 13:00 (última admisión a las 12:30). Cerramos los domingos y festivos.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"¿Hay aparcamiento?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Hay 3 plazas gratuitas detrás del edificio. Si están ocupadas, utilice el aparcamiento de pago de enfrente.\"\n      }\n    }\n  ]\n}\n</script>\n<!-- Las preguntas y respuestas deben ser el mismo texto que se muestra en la página -->",
+   "after": [
+    "Dos elementos FAQPage en una misma página impiden saber cuál es el correcto. Elija una sola vía para generar las FAQ: el bloque de FAQ de su plugin de SEO, la función de su tema o código escrito a mano."
+   ]
+  },
+  {
+   "heading": "¿Debe quitar el marcado de FAQ que ya tiene?",
+   "paragraphs": [
+    "No. Solo ha desaparecido el resultado enriquecido; el tipo FAQPage no se ha retirado y, según se informa, dejarlo no genera errores en Search Console ([TechWyse](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026)). Aproveche para corregir tres cosas:"
+   ],
+   "list": [
+    "Preguntas del marcado que no se muestran en la página (añadidas solo para el resultado enriquecido) → muéstrelas en la página o quítelas del marcado",
+    "Dos o más elementos FAQPage en la misma página → deje un solo origen",
+    "Respuestas desfasadas (han cambiado los precios, el horario o el personal) → corrija a la vez el texto y el marcado"
+   ],
+   "after": [
+    "En cambio, borrar el propio texto de las FAQ porque ya no hay resultado enriquecido sería una pérdida. Tanto los clientes como la IA leen el texto."
+   ]
+  },
+  {
+   "heading": "Pasos en WordPress (con Nurevo AIO)",
+   "paragraphs": [
+    "[Nurevo AIO (gratis; antes aparecía como Nurevo AEO)](https://wordpress.org/plugins/nurevo-webmcp/) publica sus FAQ como FAQPage solo en las páginas donde se muestran. Las preguntas que no están en ninguna página no se publican."
+   ],
+   "list": [
+    "Introduzca las preguntas y respuestas comunes del sitio en Nurevo AIO > Ajustes",
+    "Añada el bloque «FAQ de Nurevo» (o el shortcode [nurevo_faq]) a la página donde deban aparecer las FAQ. Las preguntas se muestran como elementos desplegables y FAQPage se publica solo en esa página",
+    "Para preguntas sobre una sola página, introdúzcalas en el panel de Nurevo AIO, a la derecha del editor, y configure el bloque con «Preguntas propias de esta página» (shortcode: [nurevo_faq source=\"post\"])",
+    "Con Yoast SEO, Rank Math, All in One SEO o Slim SEO, Nurevo añade sus preguntas a los datos estructurados del plugin de SEO y omite las que ya están. SEO SIMPLE PACK no publica datos estructurados, así que es Nurevo quien publica FAQPage",
+    "Después de publicar, busque application/ld+json en el código fuente de la página y compruebe que hay exactamente un FAQPage y que sus preguntas y respuestas coinciden con la página. El [Schema Markup Validator](https://validator.schema.org/) también comprueba la estructura"
+   ],
+   "after": [
+    "El FAQPage que publica Nurevo es sencillo: la pregunta (name de Question) y la respuesta (text de Answer en acceptedAnswer), con el texto exacto que usted introdujo. No añade nada a su texto ni lo resume."
+   ]
+  },
+  {
+   "heading": "Cómo medir: haga las mismas preguntas antes y después",
+   "paragraphs": [
+    "Sin resultados enriquecidos de FAQ, las impresiones de Search Console ya no pueden mostrar qué aportan sus FAQ. Para ver el efecto en la búsqueda con IA, haga a la IA las preguntas de sus FAQ sin el nombre de su negocio y anote si su URL está entre las fuentes, antes y después, en las mismas condiciones."
+   ],
+   "table": {
+    "head": [
+     "Qué anotar",
+     "Por qué"
+    ],
+    "rows": [
+     [
+      "De 5 a 10 preguntas de sus FAQ, sin su nombre pero con su zona (p. ej., «¿Qué dentista de [ciudad] abre los sábados?»)",
+      "Si su nombre está en la pregunta, aparecer no demuestra nada"
+     ],
+     [
+      "Fecha, qué IA, con sesión iniciada o no",
+      "Las respuestas cambian cuando cambian las condiciones"
+     ],
+     [
+      "Si apareció su nombre, si su URL fue una fuente y si fue la página de FAQ u otra",
+      "Saber qué página se usó le indica dónde corregir"
+     ],
+     [
+      "Haga cada pregunta 2 o 3 veces",
+      "Un solo resultado puede ser casualidad"
+     ],
+     [
+      "La fecha en que publicó o actualizó las FAQ",
+      "Para comparar el antes y el después"
+     ]
+    ]
+   },
+   "after": [
+    "En los planes Free y Standard de Nurevo, el servicio hace una vez al mes a Perplexity tres preguntas sin marca creadas a partir de su tipo de negocio y su zona, y muestra si apareció su nombre y si se citó su sitio. Pro (desde 99 USD al mes, beta) mide hasta 20 preguntas en Perplexity (y en ChatGPT una vez configurado). Google no se mide, así que anótelo a mano. Más información en [medir la visibilidad en la IA](/guide/measure-ai-visibility).",
+    "Cuando Nurevo analizó 62 negocios en octubre de 2026, no había una relación clara entre la puntuación interna de un sitio (datos estructurados y elementos similares) y la frecuencia con que aparecía en las respuestas de Perplexity (correlación de rangos de 0,03; [detalles del estudio](/guide/aeo-signals-ai-answers-study)). No espere que el marcado por sí solo cambie los resultados; compare la elección de preguntas y el contenido de las respuestas."
+   ]
+  },
+  {
+   "heading": "Lista de comprobación",
+   "list": [
+    "Las preguntas de las FAQ se eligieron entre las que los clientes hicieron de verdad",
+    "Todas las respuestas dan la respuesta en la primera frase (sí o no, un precio, una hora)",
+    "También ha escrito lo que no hace o no cubre",
+    "Los precios indican si incluyen impuestos",
+    "Las respuestas a una misma pregunta son idénticas, palabra por palabra, en todas las páginas",
+    "Las preguntas y respuestas del marcado coinciden con el texto de la página",
+    "Hay un solo FAQPage por página",
+    "Las preguntas que no se muestran en la página no están en el marcado",
+    "Ha anotado las respuestas de la IA a preguntas sin marca antes de añadir las FAQ",
+    "Cuando cambian los precios o el horario, las FAQ se actualizan el mismo día"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "¿Cuándo terminaron los resultados enriquecidos de FAQ de Google?",
+   "a": "Según se informó, dejaron de aparecer el 7 de mayo de 2026. Desde agosto de 2023 estaban limitados a sitios conocidos de organismos públicos y de salud. La documentación de Google anunció que el informe de FAQ de Search Console y la compatibilidad con la prueba de resultados enriquecidos terminarían en junio de 2026, y la compatibilidad con la API de Search Console, en agosto de 2026."
+  },
+  {
+   "q": "¿Debo quitar los datos estructurados de FAQ?",
+   "a": "No hace falta. FAQPage sigue siendo un tipo válido de schema.org y, según se informa, dejarlo no causa problemas. Corríjalo solo si contiene preguntas que no se muestran en la página o si aparece dos veces en la misma página."
+  },
+  {
+   "q": "¿Hace FAQPage que ChatGPT o Perplexity me citen más?",
+   "a": "Al investigar para esta guía no encontramos documentación oficial que lo diga. La IA lee el texto de la página, así que mejore primero las preguntas y respuestas de la página y considere el marcado con el mismo contenido como un complemento."
+  },
+  {
+   "q": "¿Necesito marcado de FAQ para aparecer en las AI Overviews de Google?",
+   "a": "Google dice que las funciones de IA no necesitan datos estructurados especiales. Si los usa, Google pide que coincidan con el texto visible."
+  },
+  {
+   "q": "¿Cuántas preguntas deben tener las FAQ?",
+   "a": "No hay un número fijo. Incluya todas las preguntas que los clientes repiten y deje fuera las promocionales que nadie hace. Cuando sean muchas, agrúpelas por encabezados."
+  },
+  {
+   "q": "¿Las FAQ deben ir en una sola página o en la de cada servicio?",
+   "a": "Las preguntas sobre el negocio en general van en la página de FAQ; las que tratan de un servicio, en la página de ese servicio. Si una pregunta está en ambos lugares, use la misma respuesta. Si los valores difieren, no hay forma de saber cuál usará la IA."
+  },
+  {
+   "q": "Si actualizo las FAQ, ¿cambiarán enseguida las respuestas de la IA?",
+   "a": "Ningún servicio de IA publica cuánto tarda. Anote la fecha del cambio y vuelva a comprobarlo entre unos días y unas semanas después, con las mismas preguntas y condiciones. Que le elijan como fuente depende de la IA y no se puede garantizar."
+  }
+ ],
+ "relatedHeading": "Guías relacionadas",
+ "cta": {
+  "heading": "Compruebe si la IA puede leer su sitio",
+  "body": "La comprobación gratuita no requiere registro: introduzca una URL para ver el acceso de los rastreadores de IA, los datos estructurados y llms.txt. En WordPress, el plugin gratuito publica como FAQPage solo las FAQ que se muestran en una página, sin duplicar lo que genera su plugin de SEO.",
+  "label": "Hacer la comprobación gratuita de legibilidad para IA",
+  "href": "/check",
+  "secondary": {
+   "label": "Probar el plugin gratuito para WordPress",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "Google, la Búsqueda de Google y Search Console son marcas comerciales de Google LLC; ChatGPT, de OpenAI; Perplexity, de Perplexity AI, y Claude, de Anthropic, PBC. WordPress, Yoast SEO, Rank Math, All in One SEO, Slim SEO y SEO SIMPLE PACK son marcas comerciales o marcas registradas de sus respectivos propietarios. Nurevo no está afiliado a ninguna de estas empresas ni cuenta con su respaldo."
+}

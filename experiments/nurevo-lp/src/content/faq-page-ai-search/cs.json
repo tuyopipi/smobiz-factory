@@ -1,0 +1,319 @@
+{
+ "title": "Pomáhají stránky FAQ v AI vyhledávání? FAQ schema 2026 | Nurevo",
+ "description": "Google v květnu 2026 přestal zobrazovat rozšířené výsledky FAQ. Zda odstranit FAQPage, jak vybírat otázky a psát odpovědi pro AI, postup ve WordPressu a měření.",
+ "h1": "Pomáhají stránky FAQ a strukturovaná data FAQ v AI vyhledávání? Stav v roce 2026 a jak psát FAQ, které AI může využít",
+ "lead": "Rozšířené výsledky FAQ v Googlu (otázky a odpovědi zobrazené ve výsledcích vyhledávání jako rozbalovací řádky) se podle zpráv přestaly zobrazovat 7. května 2026. FAQPage je však stále platný typ schema.org, takže není důvod spěchat s odstraněním značkování, které už máte. Zároveň jsme nenašli žádnou oficiální dokumentaci, podle níž by FAQPage zvyšoval pravděpodobnost, že stránku vyberou jako zdroj ChatGPT, Perplexity nebo Google AI Overviews. V AI vyhledávání pomáhá samotné FAQ: krátké a přesné odpovědi v textu stránky na otázky, které lidé opravdu kladou. Značkování je až na druhém místě.",
+ "intro": [
+  "Napsáno 19. listopadu 2026 (JST). Blogovým článkům jsme se věnovali v průvodci [jak dosáhnout toho, aby AI citovala články z blogu](/guide/blog-articles-ai-citations) a strukturovaným datům firmy obecně v průvodci [SEO pluginy a schema místní firmy](/guide/local-business-schema-seo-plugins). Tento průvodce je jen o FAQ: co změna u Googlu změnila a co ne, které otázky zařadit a jak na ně odpovídat, aby je AI mohla využít, a jak FAQ zveřejnit a zkontrolovat ve WordPressu.",
+  "Odpovědi AI se mění podle dne, formulace i služby. Uvedené kroky vám pomohou vytvořit FAQ, ve kterých AI najde odpovědi, a správně je měřit. Nezaručují, že se v jakékoli odpovědi objevíte."
+ ],
+ "sections": [
+  {
+   "heading": "Stručná odpověď: co se v roce 2026 změnilo a co ne",
+   "table": {
+    "head": [
+     "Položka",
+     "Současný stav",
+     "Zdroj"
+    ],
+    "rows": [
+     [
+      "Rozšířené výsledky FAQ ve Vyhledávání Google",
+      "Od 7. května 2026 se nezobrazují. Od srpna 2023 byly omezeny na známé vládní a zdravotnické weby",
+      "[Search Engine Journal (2026-05-10)](https://www.searchenginejournal.com/google-drops-faq-rich-results-from-search/574429/), [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993)"
+     ],
+     [
+      "Přehled FAQ v Search Console a test rozšířených výsledků (Rich Results Test)",
+      "Dokumentace Googlu oznámila jejich odstranění v červnu 2026 a konec podpory v Search Console API v srpnu 2026 (aktuální stav ověřte v jednotlivých nástrojích)",
+      "Oznámení Googlu, jak je cituje [TechWyse (2026-05-11)](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026)"
+     ],
+     [
+      "Typ FAQPage",
+      "Stále platný typ schema.org. Ponechání značkování podle zpráv nezpůsobuje žádné problémy",
+      "[schema.org/FAQPage](https://schema.org/FAQPage), SEJ, TechWyse"
+     ],
+     [
+      "Google AI Overviews a AI Mode",
+      "Funkce AI nevyžadují žádná zvláštní strukturovaná data. Strukturovaná data se musí shodovat s viditelným textem",
+      "[Funkce AI a váš web](https://developers.google.com/search/docs/appearance/ai-features) (ověřeno 2026-11-18)"
+     ],
+     [
+      "ChatGPT, Perplexity, Claude",
+      "Při přípravě tohoto průvodce jsme nenašli oficiální dokumentaci, podle níž by k výběru zdrojů používaly FAQPage",
+      "—"
+     ],
+     [
+      "Samotný text FAQ",
+      "Každá AI čte text stránky. Tady se nic nezměnilo",
+      "—"
+     ]
+    ]
+   },
+   "after": [
+    "SEJ i TechWyse upozorňují, že Google ke změně nevydal článek na blogu ani neuvedl důvod. Nejnovější stav ověřte v [dokumentaci Googlu k FAQ](https://developers.google.com/search/docs/appearance/structured-data/faqpage) a v [oznámení](https://developers.google.com/search/blog/2023/08/howto-faq-changes) z roku 2023. (Při psaní se nám stránky dokumentace Googlu nepodařilo otevřít přímo, oznámení proto popisujeme tak, jak ho citovaly zpravodajské články.)"
+   ]
+  },
+  {
+   "heading": "Častá tvrzení v předních článcích a jak pevné jsou důkazy",
+   "paragraphs": [
+    "Přečetli jsme čtyři nejlépe umístěné japonské a čtyři anglické články pro dotazy jako „FAQ schema AI search 2026“ a „FAQ 構造化データ AI検索“. Čtyři z osmi (jeden japonský, tři anglické) změnu z května 2026 nezmínily a jeden stále uváděl FAQPage jako nejvyšší prioritu. Jeden článek, který změnu zmínil, přesto doporučoval ke kontrole Rich Results Test, ačkoli sám psal o jeho ukončení. Žádný neuváděl zároveň konkrétní postup ve WordPressu a způsob, jak zkontrolovat odpovědi AI."
+   ],
+   "table": {
+    "head": [
+     "Časté tvrzení",
+     "Síla důkazů",
+     "Jak s ním zachází tento průvodce"
+    ],
+    "rows": [
+     [
+      "„S FAQPage získáte x× víc citací v AI“",
+      "Většinou vlastní počty autora nebo čísla, jejichž původ nelze dohledat; násobky se v článcích liší",
+      "Nepoužíváme"
+     ],
+     [
+      "„Odpovědi mají mít 40 až 60 slov“",
+      "Uvádí se jako orientační pravidlo, bez studie, která by ho podložila",
+      "Místo délky používáme „odpověď v první větě“"
+     ],
+     [
+      "„FAQ značkování hned odstraňte“",
+      "Google tento typ nezrušil a jeho ponechání podle zpráv neškodí",
+      "Odstraňovat netřeba. Opravte skryté otázky a duplicity"
+     ],
+     [
+      "„FAQ značkování už nemá smysl“",
+      "Google ho už nezobrazuje, ale typ je platný. Zda ho AI používá, není zveřejněno",
+      "Neškodný doplněk, pokud odpovídá stránce"
+     ],
+     [
+      "„AI dává přednost čerstvému obsahu“",
+      "Oficiální vyjádření jsme nenašli",
+      "Data slouží k udržení správných údajů"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Jak vybrat otázky, které AI pravděpodobně využije",
+   "paragraphs": [
+    "Do FAQ patří otázky, které zákazníci skutečně kladou, ne ty, na které byste rádi odpověděli. Otázky kladené AI pocházejí od stejných lidí se stejnými pochybnostmi, takže se z velké části překrývají. Dobrá místa, kde je sbírat:"
+   ],
+   "list": [
+    "Otázky, které za poslední tři měsíce přišly alespoň dvakrát telefonem, e-mailem, kontaktním formulářem nebo chatem",
+    "Na co se lidé ptají těsně před rezervací nebo nákupem (co cena zahrnuje, storno, platba, parkování, jak dlouho to trvá)",
+    "Dotazy v přehledu výkonu v Search Console, u nichž se váš web zobrazuje na otázky typu „je možné“, „kolik stojí“ nebo „rozdíl mezi“",
+    "Co vaši zaměstnanci pokaždé vysvětlují ústně (průběh první návštěvy, co si přinést, co není zahrnuto)",
+    "Nedorozumění v recenzích a na katalogových portálech (služby, které nenabízíte, staré ceny)"
+   ],
+   "after": [
+    "Vynechte propagační otázky, které nikdo neklade, například „Čím jsme výjimeční?“. FAQPage se nemá používat k reklamě ani propagaci, na což upozornil i Google (podle shrnutí [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993))."
+   ]
+  },
+  {
+   "heading": "Jak psát odpovědi: odpověď v první větě, pak podmínky",
+   "paragraphs": [
+    "AI skládá odpověď z částí stránky, které odpovídají otázce. V dlouhém úvodu se odpověď hůře hledá. Tři pravidla: odpověď (ano nebo ne, cenu, čas) uveďte v první větě. Podmínky a výjimky dejte až za ni. Dlouhé vysvětlení nechte na jiné stránce a odkažte na ni."
+   ],
+   "table": {
+    "head": [
+     "Otázka",
+     "Odpověď, kterou AI spíše nevyužije",
+     "Odpověď, kterou AI využít může"
+    ],
+    "rows": [
+     [
+      "Máte otevřeno v sobotu?",
+      "Snažíme se být flexibilní a přizpůsobit se časovým možnostem zákazníků.",
+      "Ano. V sobotu máme otevřeno 9:00–13:00. V neděli a o svátcích máme zavřeno."
+     ],
+     [
+      "Kolik to stojí?",
+      "Záleží na zakázce, proto nás prosím kontaktujte.",
+      "Základní balíček stojí 80 USD včetně daně. Výjezd mimo město je za příplatek 15 USD."
+     ],
+     [
+      "Účtujete storno poplatek?",
+      "Podívejte se prosím na naše storno podmínky.",
+      "Zrušení nejpozději den předem je zdarma. Při zrušení v den termínu účtujeme 50 % ceny."
+     ],
+     [
+      "Děláte X?",
+      "Vyhovíme široké škále potřeb.",
+      "Ne, X neděláme. Z naší nabídky je tomu nejblíže Y."
+     ]
+    ]
+   },
+   "after": [
+    "Ceny a podmínky v tabulce jsou příklady formulací. Použijte vlastní skutečné hodnoty. Důležité je také jasně napsat, co neděláte: pokud to neuvedete, AI může mezeru vyplnit údaji jiné firmy nebo starými informacemi.",
+    "Když odpověď změníte, aktualizujte týž den všechny ostatní stránky se stejným údajem (ceník, stránku o firmě, rezervační stránku). Pokud se stránky rozcházejí, nelze říct, kterou hodnotu AI použije."
+   ]
+  },
+  {
+   "heading": "Kam FAQ umístit: na jednu stránku FAQ, nebo na jednotlivé stránky",
+   "table": {
+    "head": [
+     "Umístění",
+     "Pro co se hodí",
+     "Na co si dát pozor"
+    ],
+    "rows": [
+     [
+      "Samostatná stránka FAQ (/faq/ apod.)",
+      "Otázky k celé firmě (otevírací doba, platba, průběh rezervace, oblast působení)",
+      "Nad zhruba 50 otázek je seskupte pod nadpisy. Jedno téma na odpověď"
+     ],
+     [
+      "Stránky služeb nebo produktů",
+      "Otázky jen k dané službě (délka, pro koho je, co zahrnuje)",
+      "Pokud je stejná otázka i na stránce FAQ, použijte přesně stejnou odpověď"
+     ],
+     [
+      "Ceník",
+      "Příplatky, storno, způsoby platby",
+      "Vždy uveďte, zda ceny zahrnují daň"
+     ],
+     [
+      "Blogové články",
+      "Na co se čtenáři k tématu článku zeptají dál",
+      "Když článek zastará, aktualizujte nebo odstraňte i jeho FAQ"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Pravidla pro přidání FAQPage",
+   "paragraphs": [
+    "Pokud ho přidáte, není toho k zapamatování mnoho. Nejdůležitější pravidlo je, že otázky a odpovědi ve značkování jsou stejný text, jaký je vidět na stránce. Dávat otázky jen do značkování je v rozporu s pravidly Googlu. Také u funkcí AI Google žádá, aby se strukturovaná data shodovala s viditelným textem ([Funkce AI a váš web](https://developers.google.com/search/docs/appearance/ai-features))."
+   ],
+   "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Máte otevřeno v sobotu?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Ano. V sobotu máme otevřeno 9:00–13:00 (poslední příjem ve 12:30). V neděli a o svátcích máme zavřeno.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Je u vás parkoviště?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Za budovou jsou 3 bezplatná místa. Pokud jsou obsazená, využijte placené parkoviště přes ulici.\"\n      }\n    }\n  ]\n}\n</script>\n<!-- Otázky a odpovědi musí být stejný text, jaký je vidět na stránce -->",
+   "after": [
+    "Dva prvky FAQPage na jedné stránce znamenají, že není jasné, který je správný. Vyberte jediné místo, které FAQ vypisuje: blok FAQ ve vašem SEO pluginu, funkci šablony, nebo ručně psaný kód."
+   ]
+  },
+  {
+   "heading": "Máte odstranit FAQ značkování, které už máte?",
+   "paragraphs": [
+    "Ne. Zmizel jen rozšířený výsledek; typ FAQPage zrušen nebyl a jeho ponechání podle zpráv nevyvolává chyby v Search Console ([TechWyse](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026)). Využijte příležitost a opravte tři věci:"
+   ],
+   "list": [
+    "Otázky ve značkování, které na stránce nejsou vidět (přidané jen kvůli rozšířenému výsledku) → zobrazte je na stránce, nebo je ze značkování odstraňte",
+    "Dva nebo více prvků FAQPage na stejné stránce → ponechte jeden zdroj",
+    "Neaktuální odpovědi (změna cen, otevírací doby nebo personálu) → opravte text i značkování současně"
+   ],
+   "after": [
+    "Naopak smazat samotný text FAQ jen proto, že rozšířený výsledek zmizel, by byla škoda. Text čtou zákazníci i AI."
+   ]
+  },
+  {
+   "heading": "Postup ve WordPressu (s Nurevo AIO)",
+   "paragraphs": [
+    "[Nurevo AIO (zdarma, dříve zobrazovaný jako Nurevo AEO)](https://wordpress.org/plugins/nurevo-webmcp/) zveřejňuje vaše FAQ jako FAQPage jen na stránkách, kde je FAQ zobrazeno. Otázky, které nejsou na žádné stránce, se nezveřejňují."
+   ],
+   "list": [
+    "Otázky a odpovědi pro celý web zadejte v Nurevo AIO > Settings (Nastavení)",
+    "Na stránku, kde se má FAQ objevit, přidejte blok „Nurevo AIO FAQ“ (nebo shortcode [nurevo_faq]). Otázky se zobrazí jako rozbalovací položky a FAQPage se zveřejní jen na této stránce",
+    "Otázky k jedné stránce zadejte v panelu Nurevo AIO vpravo v editoru a blok nastavte na „This page's own questions“ (vlastní otázky této stránky; shortcode: [nurevo_faq source=\"post\"])",
+    "S Yoast SEO, Rank Math, All in One SEO nebo Slim SEO přidá Nurevo své otázky do strukturovaných dat SEO pluginu a přeskočí ty, které tam už jsou. SEO SIMPLE PACK strukturovaná data nezveřejňuje, FAQPage proto zveřejní Nurevo",
+    "Po zveřejnění vyhledejte ve zdrojovém kódu stránky application/ld+json a ověřte, že je tam právě jeden FAQPage a že se jeho otázky a odpovědi shodují se stránkou. Strukturu zkontroluje také [Schema Markup Validator](https://validator.schema.org/)"
+   ],
+   "after": [
+    "FAQPage, který Nurevo zveřejňuje, je jednoduchý: otázka (name v Question) a odpověď (text v acceptedAnswer Answer), přesně v podobě, v jaké jste je zadali. K vašemu textu nic nepřidává ani ho nezkracuje."
+   ]
+  },
+  {
+   "heading": "Jak měřit: ptejte se stejně před změnou i po ní",
+   "paragraphs": [
+    "Když rozšířené výsledky FAQ skončily, zobrazení v Search Console už neukážou, co vaše FAQ přináší. Chcete-li vidět účinek v AI vyhledávání, položte AI otázky ze svého FAQ bez názvu firmy a zapište, zda je vaše URL mezi zdroji, před změnou i po ní a za stejných podmínek."
+   ],
+   "table": {
+    "head": [
+     "Co zaznamenat",
+     "Proč"
+    ],
+    "rows": [
+     [
+      "5 až 10 otázek z vašeho FAQ, bez názvu firmy, ale s oblastí (např. „Který zubař v [město] ordinuje v sobotu?“)",
+      "Když je v otázce váš název, jeho výskyt nic nedokazuje"
+     ],
+     [
+      "Datum, která AI, po přihlášení, nebo bez něj",
+      "Odpovědi se mění s podmínkami"
+     ],
+     [
+      "Zda se objevil váš název, zda byla zdrojem vaše URL a zda šlo o stránku FAQ, nebo jinou",
+      "Použitá stránka napoví, kde dělat úpravy"
+     ],
+     [
+      "Každou otázku položte 2krát nebo 3krát",
+      "Jeden výsledek může být náhoda"
+     ],
+     [
+      "Datum zveřejnění nebo aktualizace FAQ",
+      "Pro porovnání stavu před a po"
+     ]
+    ]
+   },
+   "after": [
+    "V tarifech Free a Standard položí služba Nurevo jednou měsíčně službě Perplexity tři dotazy bez názvu firmy, sestavené z vašeho typu podnikání a oblasti, a ukáže, zda se objevil váš název a zda byl citován váš web. Pro (od $99/měsíc, beta) měří až 20 dotazů v Perplexity (ChatGPT po nastavení). Google se neměří, zaznamenávejte ho proto ručně. Více v průvodci [měření viditelnosti v AI](/guide/measure-ai-visibility).",
+    "Když se Nurevo v říjnu 2026 podívalo na 62 firem, nebyla patrná jasná souvislost mezi skóre webu (strukturovaná data a podobně) a tím, jak často se objevoval v odpovědích Perplexity (pořadová korelace 0,03; [podrobnosti studie](/guide/aeo-signals-ai-answers-study)). Nečekejte, že výsledky změní samotné značkování; porovnávejte raději výběr otázek a obsah odpovědí."
+   ]
+  },
+  {
+   "heading": "Kontrolní seznam",
+   "list": [
+    "Otázky ve FAQ byly vybrány z těch, které zákazníci skutečně položili",
+    "Každá odpověď uvádí to podstatné v první větě (ano nebo ne, cena, čas)",
+    "Napsali jste i to, co neděláte nebo co není zahrnuto",
+    "U cen je uvedeno, zda zahrnují daň",
+    "Odpovědi na stejnou otázku jsou na všech stránkách do slova stejné",
+    "Otázky a odpovědi ve značkování se shodují s textem na stránce",
+    "Na každé stránce je jen jeden FAQPage",
+    "Otázky, které na stránce nejsou vidět, nejsou ani ve značkování",
+    "Před přidáním FAQ jste zaznamenali odpovědi AI na otázky bez názvu firmy",
+    "Při změně cen nebo otevírací doby se FAQ aktualizuje týž den"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Kdy skončily rozšířené výsledky FAQ v Googlu?",
+   "a": "Podle zpráv se přestaly zobrazovat 7. května 2026. Od srpna 2023 byly omezeny na známé vládní a zdravotnické weby. Dokumentace Googlu oznámila, že přehled FAQ v Search Console a podpora v Rich Results Test skončí v červnu 2026 a podpora v Search Console API v srpnu 2026."
+  },
+  {
+   "q": "Mám odstranit strukturovaná data FAQ?",
+   "a": "Není to potřeba. FAQPage je stále platný typ schema.org a jeho ponechání podle zpráv nezpůsobuje problémy. Opravte ho jen tehdy, pokud obsahuje otázky, které na stránce nejsou vidět, nebo je na stejné stránce dvakrát."
+  },
+  {
+   "q": "Bude mě ChatGPT nebo Perplexity díky FAQPage citovat častěji?",
+   "a": "Při přípravě tohoto průvodce jsme nenašli oficiální dokumentaci, která by to tvrdila. AI čte text stránky, proto nejprve vylepšete otázky a odpovědi na stránce a značkování se stejným obsahem berte jako doplněk."
+  },
+  {
+   "q": "Potřebuji FAQ značkování, abych se objevil v Google AI Overviews?",
+   "a": "Google uvádí, že funkce AI nevyžadují žádná zvláštní strukturovaná data. Pokud je používáte, žádá, aby se shodovala s viditelným textem."
+  },
+  {
+   "q": "Kolik otázek má FAQ obsahovat?",
+   "a": "Pevný počet neexistuje. Zařaďte každou otázku, kterou zákazníci kladou opakovaně, a vynechte propagační otázky, které nikdo neklade. Když je jich hodně, seskupte je pod nadpisy."
+  },
+  {
+   "q": "Mají být FAQ na jedné stránce, nebo na stránce každé služby?",
+   "a": "Otázky k celé firmě patří na stránku FAQ, otázky k jedné službě na stránku této služby. Pokud je otázka na obou místech, použijte stejnou odpověď. Pokud se hodnoty liší, nelze říct, kterou AI použije."
+  },
+  {
+   "q": "Změní se odpovědi AI hned, když FAQ aktualizuji?",
+   "a": "Žádná služba AI nezveřejňuje, jak dlouho to trvá. Zapište si datum změny a zkontrolujte odpovědi znovu po několika dnech až týdnech, se stejnými otázkami a za stejných podmínek. O tom, zda budete vybráni jako zdroj, rozhoduje AI a nelze to zaručit."
+  }
+ ],
+ "relatedHeading": "Související průvodce",
+ "cta": {
+  "heading": "Zjistěte, zda AI dokáže přečíst váš web",
+  "body": "Bezplatná kontrola nevyžaduje registraci: zadejte URL a uvidíte přístup AI crawlerů, strukturovaná data a llms.txt. Ve WordPressu zveřejní bezplatný plugin jako FAQPage jen FAQ zobrazená na stránce, aniž by zdvojoval výstup vašeho SEO pluginu.",
+  "label": "Zkontrolovat zdarma připravenost na AI",
+  "href": "/check",
+  "secondary": {
+   "label": "Vyzkoušet bezplatný plugin pro WordPress",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "Google, Google Search a Search Console jsou ochranné známky společnosti Google LLC, ChatGPT společnosti OpenAI, Perplexity společnosti Perplexity AI a Claude společnosti Anthropic, PBC. WordPress, Yoast SEO, Rank Math, All in One SEO, Slim SEO a SEO SIMPLE PACK jsou ochranné známky nebo registrované ochranné známky příslušných vlastníků. Nurevo není s žádnou z těchto společností spojeno ani jimi není doporučováno."
+}

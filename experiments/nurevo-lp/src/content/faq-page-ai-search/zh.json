@@ -1,0 +1,319 @@
+{
+ "title": "FAQ 页面对 AI 搜索有用吗？2026 年的 FAQ 结构化数据 | Nurevo",
+ "description": "Google 已于 2026 年 5 月停止显示 FAQ 富媒体搜索结果。要不要删除 FAQPage、如何挑选和撰写 AI 能用的问题、WordPress 步骤以及测量方法。",
+ "h1": "FAQ 页面和 FAQ 结构化数据对 AI 搜索有帮助吗？2026 年的现状，以及如何写出 AI 能用的 FAQ",
+ "lead": "据报道，Google 的 FAQ 富媒体搜索结果（在搜索结果中以可展开行显示的问答）已于 2026 年 5 月 7 日停止显示。不过，FAQPage 仍是有效的 schema.org 类型，因此不必急着删除已有的标记。与此同时，我们没有找到任何官方文档说明 FAQPage 会让页面更容易被 ChatGPT、Perplexity 或 Google 的 AI Overviews 选为来源。在 AI 搜索中真正有帮助的是 FAQ 本身：在页面正文中，对人们真正会问的问题给出简短、准确的回答。标记是其次的。",
+ "intro": [
+  "撰写于 2026 年 11 月 19 日（日本时间）。博客文章请参阅[如何让博客文章被 AI 引用](/guide/blog-articles-ai-citations)，商家结构化数据的总体说明请参阅[SEO 插件与本地商家 schema](/guide/local-business-schema-seo-plugins)。本指南只谈 FAQ：Google 的变更改变了什么、没有改变什么，应收录哪些问题、如何回答才能让 AI 使用，以及如何在 WordPress 上发布和检查。",
+  "AI 的回答会因日期、措辞和服务而变化。这里的步骤帮助您制作 AI 能从中找到答案的 FAQ，并正确地加以测量，但不保证您会出现在任何回答中。"
+ ],
+ "sections": [
+  {
+   "heading": "简短回答：2026 年变了什么，没变什么",
+   "table": {
+    "head": [
+     "项目",
+     "现状",
+     "来源"
+    ],
+    "rows": [
+     [
+      "Google 搜索中的 FAQ 富媒体搜索结果",
+      "自 2026 年 5 月 7 日起不再显示。自 2023 年 8 月起，已仅限知名的政府和健康类网站",
+      "[Search Engine Journal（2026-05-10）](https://www.searchenginejournal.com/google-drops-faq-rich-results-from-search/574429/)、[Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993)"
+     ],
+     [
+      "Search Console 的 FAQ 报告和富媒体搜索结果测试",
+      "Google 的文档宣布二者将于 2026 年 6 月移除，Search Console API 的支持将于 2026 年 8 月移除（当前状态请查看各工具）",
+      "[TechWyse（2026-05-11）](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026)所引述的 Google 通知"
+     ],
+     [
+      "FAQPage 类型",
+      "仍是有效的 schema.org 类型。据报道，保留标记不会造成问题",
+      "[schema.org/FAQPage](https://schema.org/FAQPage)、SEJ、TechWyse"
+     ],
+     [
+      "Google AI Overviews 和 AI Mode",
+      "AI 功能不需要特殊的结构化数据。结构化数据必须与可见文字一致",
+      "[AI 功能与您的网站](https://developers.google.com/search/docs/appearance/ai-features)（查阅于 2026-11-18）"
+     ],
+     [
+      "ChatGPT、Perplexity、Claude",
+      "在为本指南所做的调查中，我们没有找到说明它们会用 FAQPage 来选择来源的官方文档",
+      "—"
+     ],
+     [
+      "FAQ 正文本身",
+      "所有 AI 都会读取页面正文。这一点没有变化",
+      "—"
+     ]
+    ]
+   },
+   "after": [
+    "SEJ 和 TechWyse 都指出，Google 没有发布博客文章，也没有说明变更的理由。最新状态请查看 [Google 的 FAQ 文档](https://developers.google.com/search/docs/appearance/structured-data/faqpage)和 2023 年的[公告](https://developers.google.com/search/blog/2023/08/howto-faq-changes)。（撰写本文时我们无法直接打开 Google 的文档页面，因此通知内容依据新闻文章的引述。）"
+   ]
+  },
+  {
+   "heading": "排名靠前文章的常见说法，以及证据有多充分",
+   "paragraphs": [
+    "我们以“FAQ schema AI search 2026”和“FAQ 構造化データ AI検索”等关键词搜索，阅读了排名前四的日文文章和前四的英文文章。八篇中有四篇（一篇日文、三篇英文）没有提到 2026 年 5 月的变更，还有一篇仍把 FAQPage 列为首要任务。有一篇提到了变更的文章，仍推荐用富媒体搜索结果测试来检查，而同一篇文章又报道该测试正在被撤下。没有一篇同时给出具体的 WordPress 步骤和检查 AI 回答的方法。"
+   ],
+   "table": {
+    "head": [
+     "常见说法",
+     "证据强度",
+     "本指南的处理方式"
+    ],
+    "rows": [
+     [
+      "“FAQPage 能让 AI 引用增加 x 倍”",
+      "多为作者自己的统计或无法溯源的数字；各篇文章的倍数也不同",
+      "不采用"
+     ],
+     [
+      "“回答应为 40 到 60 个词”",
+      "作为经验法则提出，背后没有研究",
+      "我们采用“在第一句话里回答”，而不是规定长度"
+     ],
+     [
+      "“立即删除 FAQ 标记”",
+      "Google 并未停用该类型，据报道保留也无害",
+      "无需删除。修正隐藏的问题和重复项即可"
+     ],
+     [
+      "“FAQ 标记现在毫无意义”",
+      "Google 不再显示它，但该类型仍然有效。AI 是否使用它并未公开",
+      "与页面内容一致时，是无害的补充"
+     ],
+     [
+      "“AI 偏好新内容”",
+      "未找到官方说明",
+      "日期是为了保证事实正确"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "挑选 AI 可能会用到的问题",
+   "paragraphs": [
+    "FAQ 中应收录客户真正会问的问题，而不是您想回答的问题。向 AI 提问的也是同一批人，抱有同样的疑虑，所以两者有很大重合。以下是收集问题的好去处："
+   ],
+   "list": [
+    "过去三个月内，通过电话、邮件、联系表单或在线聊天至少收到过两次的问题",
+    "人们在预约或购买前一刻会问的内容（价格包含什么、取消、付款、停车、需要多长时间）",
+    "在 Search Console 的效果报告中，让您的网站出现在“可以……吗”“多少钱”“……有什么区别”等问题中的搜索词",
+    "员工每次都要口头说明的事情（首次到访的流程、需要带什么、哪些不包括在内）",
+    "评论和信息平台上的误解（您不提供的服务、旧价格）"
+   ],
+   "after": [
+    "请去掉没人会问的宣传性问题，例如“我们有什么特别之处？”。FAQPage 不应用于广告或推广，这是 Google 明确说过的（据 [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993) 的总结）。"
+   ]
+  },
+  {
+   "heading": "如何写回答：第一句给出答案，再补充条件",
+   "paragraphs": [
+    "AI 会从页面中抽取与问题相符的部分来组织回答。冗长的开场白会让答案更难被找到。三条规则：在第一句话里写出答案（是或否、价格、时间）；把条件和例外放在后面；长篇说明留给另一个页面，并链接过去。"
+   ],
+   "table": {
+    "head": [
+     "问题",
+     "AI 不太会用的回答",
+     "AI 能用的回答"
+    ],
+    "rows": [
+     [
+      "周六营业吗？",
+      "我们力求灵活，配合客户的时间安排。",
+      "营业。周六的营业时间为 9:00 至 13:00。周日和公共假日休息。"
+     ],
+     [
+      "费用是多少？",
+      "视具体情况而定，请与我们联系。",
+      "基础方案为 80 美元（含税）。市外上门另加 15 美元。"
+     ],
+     [
+      "取消要收费吗？",
+      "请参阅我们的取消政策。",
+      "前一天及之前取消免费。当天取消收取价格的 50%。"
+     ],
+     [
+      "你们做 X 吗？",
+      "我们能满足多种需求。",
+      "不做，我们不提供 X。最接近的服务是 Y。"
+     ]
+    ]
+   },
+   "after": [
+    "表中的价格和条件只是措辞示例，请使用您自己的真实数值。明确写出不做什么也很重要：如果不写，AI 可能会用其他商家的信息或旧信息来填补空白。",
+    "修改回答时，请在同一天更新所有写有同一事实的页面（价目表、关于我们、预约页）。如果页面之间不一致，就无法预知 AI 会用哪个数值。"
+   ]
+  },
+  {
+   "heading": "FAQ 放在哪里：集中在一个 FAQ 页面，还是放在各个页面",
+   "table": {
+    "head": [
+     "位置",
+     "适合的内容",
+     "注意事项"
+    ],
+    "rows": [
+     [
+      "专门的 FAQ 页面（/faq/ 等）",
+      "有关整个商家的问题（营业时间、付款、预约流程、服务区域）",
+      "超过约 50 个问题时，请用标题分组。每个回答只讲一个主题"
+     ],
+     [
+      "服务或商品页面",
+      "仅与该服务有关的问题（时长、适合人群、包含内容）",
+      "如果同一问题也在 FAQ 页面上，请使用完全相同的回答"
+     ],
+     [
+      "价格页",
+      "附加费用、取消、付款方式",
+      "务必写明价格是否含税"
+     ],
+     [
+      "博客文章",
+      "读者看完文章主题后接着会问的问题",
+      "文章过时后，其中的 FAQ 也要更新或删除"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "添加 FAQPage 的规则",
+   "paragraphs": [
+    "如果要添加，需要记住的并不多。最重要的规则是：标记中的问题和答案必须与页面上显示的文字相同。只在标记中放问题违反 Google 的规则。对于 AI 功能，Google 同样要求结构化数据与可见文字一致（[AI 功能与您的网站](https://developers.google.com/search/docs/appearance/ai-features)）。"
+   ],
+   "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"周六营业吗？\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"营业。周六的营业时间为 9:00 至 13:00（最晚 12:30 到店）。周日和公共假日休息。\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"有停车位吗？\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"楼后有 3 个免费车位。如已停满，请使用马路对面的收费停车场。\"\n      }\n    }\n  ]\n}\n</script>\n<!-- 问题和答案必须与页面上显示的文字相同 -->",
+   "after": [
+    "同一页面上有两个 FAQPage，就无法判断哪一个正确。请只选一种方式输出 FAQ：SEO 插件的 FAQ 区块、主题自带功能，或手写代码。"
+   ]
+  },
+  {
+   "heading": "要不要删除已有的 FAQ 标记？",
+   "paragraphs": [
+    "不需要。消失的只是富媒体搜索结果；FAQPage 类型并未停用，据报道保留它也不会在 Search Console 中产生错误（[TechWyse](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026)）。可以借此机会修正三件事："
+   ],
+   "list": [
+    "标记中有、但页面上没有显示的问题（只为富媒体搜索结果而加）→ 在页面上显示，或从标记中移除",
+    "同一页面上有两个或更多 FAQPage → 只保留一个来源",
+    "过时的回答（价格、营业时间或人员已变）→ 同时修正正文和标记"
+   ],
+   "after": [
+    "反过来，如果因为富媒体搜索结果没有了就删除 FAQ 正文，那就是损失。客户和 AI 都会阅读正文。"
+   ]
+  },
+  {
+   "heading": "WordPress 步骤（使用 Nurevo AIO）",
+   "paragraphs": [
+    "[Nurevo AIO（免费，曾显示为 Nurevo AEO）](https://wordpress.org/plugins/nurevo-webmcp/)只在显示 FAQ 的页面上将其发布为 FAQPage。没有出现在任何页面上的问题不会被发布。"
+   ],
+   "list": [
+    "在 Nurevo AIO > 设置 中输入适用于全站的问题和答案",
+    "在需要显示 FAQ 的页面上添加“Nurevo 常见问题”区块（或 [nurevo_faq] 短代码）。问题会以可展开的形式显示，FAQPage 也只在该页面发布",
+    "只与某一页面有关的问题，请在编辑器右侧的 Nurevo AIO 面板中输入，并将区块设为“此页面专属问题”（短代码：[nurevo_faq source=\"post\"]）",
+    "使用 Yoast SEO、Rank Math、All in One SEO 或 Slim SEO 时，Nurevo 会把问题添加到 SEO 插件的结构化数据中，并跳过其中已有的问题。SEO SIMPLE PACK 不发布结构化数据，因此由 Nurevo 发布 FAQPage",
+    "发布后，在网页源代码中搜索 application/ld+json，确认 FAQPage 恰好只有一个，并且其中的问题和答案与页面一致。[Schema Markup Validator](https://validator.schema.org/) 也可以检查结构"
+   ],
+   "after": [
+    "Nurevo 发布的 FAQPage 很简单：问题（Question 的 name）和答案（acceptedAnswer 中 Answer 的 text），完全使用您输入的文字，不会增添或概括。"
+   ]
+  },
+  {
+   "heading": "如何测量：在前后用同样的问题提问",
+   "paragraphs": [
+    "FAQ 富媒体搜索结果消失后，Search Console 的展示次数已无法反映 FAQ 的作用。要了解在 AI 搜索中的效果，请用 FAQ 中的问题向 AI 提问（不带商家名称），并在前后以相同条件记录您的 URL 是否在来源之中。"
+   ],
+   "table": {
+    "head": [
+     "记录什么",
+     "为什么"
+    ],
+    "rows": [
+     [
+      "从 FAQ 中选 5 到 10 个问题，不带名称但带上地区（例如“[城市]哪家牙科周六营业？”）",
+      "问题里带有您的名称时，出现了也说明不了什么"
+     ],
+     [
+      "日期、哪个 AI、是否登录",
+      "条件变了，回答也会变"
+     ],
+     [
+      "是否出现您的名称、您的 URL 是否为来源，以及来源是 FAQ 页面还是其他页面",
+      "用了哪个页面，就知道该改哪里"
+     ],
+     [
+      "每个问题问 2 到 3 次",
+      "单次结果可能只是偶然"
+     ],
+     [
+      "发布或更新 FAQ 的日期",
+      "用于前后对比"
+     ]
+    ]
+   },
+   "after": [
+    "在 Nurevo 的 Free 和 Standard 方案中，Nurevo 服务每月一次根据您的业务类型和地区生成三个不带品牌名的问题向 Perplexity 提问，并显示是否出现您的名称、是否引用了您的网站。Pro（$99/月起，测试版）最多可在 Perplexity 上测量 20 个问题（配置后也支持 ChatGPT）。Google 不在测量范围内，请手动记录。详情请参阅[测量 AI 可见度](/guide/measure-ai-visibility)。",
+    "Nurevo 在 2026 年 10 月调查了 62 家商家，发现网站的站内分数（结构化数据等）与其在 Perplexity 回答中出现的频率之间没有明显关联（等级相关系数 0.03；[调查详情](/guide/aeo-signals-ai-answers-study)）。不要指望仅靠标记就能改变结果，请转而比较问题的选择和回答的内容。"
+   ]
+  },
+  {
+   "heading": "检查清单",
+   "list": [
+    "FAQ 的问题选自客户真正问过的问题",
+    "每个回答都在第一句话里给出答案（是或否、价格、时间）",
+    "也写明了不做或不包括的内容",
+    "价格注明了是否含税",
+    "同一问题的回答在每个页面上都一字不差",
+    "标记中的问题和答案与页面上的文字一致",
+    "每个页面只有一个 FAQPage",
+    "页面上没有显示的问题已从标记中移除",
+    "在添加 FAQ 之前，已记录 AI 对不带品牌名问题的回答",
+    "价格或营业时间变更时，FAQ 当天更新"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Google 的 FAQ 富媒体搜索结果是什么时候结束的？",
+   "a": "据报道，它们于 2026 年 5 月 7 日停止显示。自 2023 年 8 月起，已仅限知名的政府和健康类网站。Google 的文档宣布，Search Console 的 FAQ 报告和富媒体搜索结果测试的支持将于 2026 年 6 月结束，Search Console API 的支持将于 2026 年 8 月结束。"
+  },
+  {
+   "q": "我应该删除 FAQ 结构化数据吗？",
+   "a": "没有必要。FAQPage 仍是有效的 schema.org 类型，据报道保留它不会造成问题。只有当其中包含页面上没有显示的问题，或在同一页面上出现两次时，才需要修正。"
+  },
+  {
+   "q": "FAQPage 会让 ChatGPT 或 Perplexity 更容易引用我吗？",
+   "a": "在为本指南所做的调查中，我们没有找到这样说的官方文档。AI 读取的是页面正文，所以请先改进页面上的问题和答案，把内容相同的标记当作补充。"
+  },
+  {
+   "q": "要出现在 Google 的 AI Overviews 中，需要 FAQ 标记吗？",
+   "a": "Google 表示，AI 功能不需要特殊的结构化数据。如果您使用结构化数据，Google 要求它与可见文字一致。"
+  },
+  {
+   "q": "FAQ 应该有多少个问题？",
+   "a": "没有固定数量。收录客户反复询问的每个问题，去掉没人会问的宣传性问题。数量较多时，请用标题分组。"
+  },
+  {
+   "q": "FAQ 应该放在一个 FAQ 页面上，还是放在各个服务页面上？",
+   "a": "有关整个商家的问题放在 FAQ 页面，有关某项服务的问题放在该服务的页面。如果某个问题两处都有，请使用相同的回答。如果数值不同，就无法预知 AI 会用哪一个。"
+  },
+  {
+   "q": "更新 FAQ 后，AI 的回答会马上改变吗？",
+   "a": "没有任何 AI 服务公布需要多长时间。请记下修改日期，几天到几周后用相同的问题和条件再检查一次。是否被选为来源由 AI 决定，无法保证。"
+  }
+ ],
+ "relatedHeading": "相关指南",
+ "cta": {
+  "heading": "看看 AI 能否读懂您的网站",
+  "body": "免费检测无需注册：输入 URL 即可查看 AI 爬虫的访问情况、结构化数据和 llms.txt。在 WordPress 上，免费插件只把页面上显示的 FAQ 发布为 FAQPage，且不会与 SEO 插件的输出重复。",
+  "label": "免费检测 AI 就绪度",
+  "href": "/check",
+  "secondary": {
+   "label": "试用免费的 WordPress 插件",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "Google、Google 搜索和 Search Console 是 Google LLC 的商标，ChatGPT 是 OpenAI 的商标，Perplexity 是 Perplexity AI 的商标，Claude 是 Anthropic, PBC 的商标。WordPress、Yoast SEO、Rank Math、All in One SEO、Slim SEO 和 SEO SIMPLE PACK 是其各自所有者的商标或注册商标。Nurevo 与上述公司均无关联，也未获得其认可。"
+}

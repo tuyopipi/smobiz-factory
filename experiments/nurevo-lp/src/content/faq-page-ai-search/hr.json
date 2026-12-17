@@ -1,0 +1,319 @@
+{
+ "title": "Pomaže li FAQ u AI pretraživanju? FAQ shema u 2026. | Nurevo",
+ "description": "Google je u svibnju 2026. prestao prikazivati FAQ obogaćene rezultate. Treba li ukloniti FAQPage, kako pisati pitanja korisna AI-ju, koraci za WordPress, mjerenje.",
+ "h1": "Pomažu li FAQ stranice i FAQ strukturirani podaci u AI pretraživanju? Stanje u 2026. i kako pisati FAQ koji AI može iskoristiti",
+ "lead": "Googleovi FAQ obogaćeni rezultati (pitanja i odgovori prikazani kao proširivi redci u rezultatima pretraživanja) prema izvješćima se ne prikazuju od 7. svibnja 2026. FAQPage je ipak i dalje valjan tip na schema.org, pa nema potrebe žurno uklanjati oznake koje već imate. Istodobno nismo pronašli službenu dokumentaciju prema kojoj bi FAQPage povećao vjerojatnost da ChatGPT, Perplexity ili Googleov AI Overviews stranicu odaberu kao izvor. U AI pretraživanju pomaže sam FAQ: kratki, točni odgovori u tekstu stranice na pitanja koja ljudi doista postavljaju. Oznake su na drugom mjestu.",
+ "intro": [
+  "Napisano 19. studenoga 2026. (JST). O objavama na blogu pisali smo u vodiču [kako postići da AI citira članke s bloga](/guide/blog-articles-ai-citations), a o strukturiranim podacima tvrtke općenito u vodiču [SEO dodaci i shema za lokalne tvrtke](/guide/local-business-schema-seo-plugins). Ovaj vodič govori samo o FAQ-u: što je Googleova promjena promijenila, a što nije, koja pitanja uvrstiti i kako na njih odgovoriti da ih AI može iskoristiti te kako FAQ objaviti i provjeriti u WordPressu.",
+  "AI odgovori mijenjaju se ovisno o danu, formulaciji i usluzi. Ovi koraci pomažu vam izraditi FAQ u kojem AI može pronaći odgovore i pravilno mjeriti učinak. Ne jamče da ćete se pojaviti u bilo kojem odgovoru."
+ ],
+ "sections": [
+  {
+   "heading": "Ukratko: što se u 2026. promijenilo, a što nije",
+   "table": {
+    "head": [
+     "Stavka",
+     "Trenutačno stanje",
+     "Izvor"
+    ],
+    "rows": [
+     [
+      "FAQ obogaćeni rezultati u Google pretraživanju",
+      "Ne prikazuju se od 7. svibnja 2026. Od kolovoza 2023. bili su ograničeni na poznata državna i zdravstvena web-mjesta",
+      "[Search Engine Journal (2026-05-10)](https://www.searchenginejournal.com/google-drops-faq-rich-results-from-search/574429/), [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993)"
+     ],
+     [
+      "FAQ izvješće u Search Consoleu i test obogaćenih rezultata (Rich Results Test)",
+      "Googleova dokumentacija najavila je njihovo uklanjanje za lipanj 2026., a ukidanje podrške u API-ju Search Consolea za kolovoz 2026. (trenutačno stanje provjerite u svakom alatu)",
+      "Googleova obavijest kako je navodi [TechWyse (2026-05-11)](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026)"
+     ],
+     [
+      "Tip FAQPage",
+      "I dalje valjan tip na schema.org. Prema izvješćima, zadržavanje oznaka ne uzrokuje probleme",
+      "[schema.org/FAQPage](https://schema.org/FAQPage), SEJ, TechWyse"
+     ],
+     [
+      "Google AI Overviews i AI Mode",
+      "Za AI značajke nisu potrebni posebni strukturirani podaci. Strukturirani podaci moraju odgovarati vidljivom tekstu",
+      "[AI značajke i vaše web-mjesto](https://developers.google.com/search/docs/appearance/ai-features) (provjereno 2026-11-18)"
+     ],
+     [
+      "ChatGPT, Perplexity, Claude",
+      "U istraživanju za ovaj vodič nismo pronašli službenu dokumentaciju prema kojoj bi FAQPage koristili za odabir izvora",
+      "—"
+     ],
+     [
+      "Sam tekst FAQ-a",
+      "Svaki AI čita tekst stranice. Tu se ništa nije promijenilo",
+      "—"
+     ]
+    ]
+   },
+   "after": [
+    "I SEJ i TechWyse napominju da Google nije objavio članak na blogu ni naveo razlog promjene. Najnovije stanje provjerite u [Googleovoj dokumentaciji o FAQ-u](https://developers.google.com/search/docs/appearance/structured-data/faqpage) i u [objavi](https://developers.google.com/search/blog/2023/08/howto-faq-changes) iz 2023. (Tijekom pisanja nismo uspjeli izravno otvoriti Googleove stranice s dokumentacijom, pa je obavijest opisana onako kako su je naveli novinski članci.)"
+   ]
+  },
+  {
+   "heading": "Česte tvrdnje u vodećim člancima i koliko su čvrsti dokazi",
+   "paragraphs": [
+    "Pročitali smo četiri vodeća japanska i četiri vodeća engleska članka za upite poput „FAQ schema AI search 2026“ i „FAQ 構造化データ AI検索“ (FAQ strukturirani podaci, AI pretraživanje). Četiri od osam (jedan japanski, tri engleska) nisu spomenula promjenu iz svibnja 2026., a jedan je FAQPage i dalje navodio kao najveći prioritet. Jedan članak koji jest spomenuo promjenu i dalje je za provjeru preporučivao test obogaćenih rezultata, iako je u istom tekstu izvijestio da se taj test ukida. Nijedan nije dao i konkretne korake za WordPress i način provjere AI odgovora."
+   ],
+   "table": {
+    "head": [
+     "Česta tvrdnja",
+     "Snaga dokaza",
+     "Kako je ovaj vodič tretira"
+    ],
+    "rows": [
+     [
+      "„FAQPage donosi x puta više AI citata“",
+      "Uglavnom vlastita brojanja autora ili brojke kojima se ne može ući u trag; množitelji se razlikuju od članka do članka",
+      "Ne koristimo je"
+     ],
+     [
+      "„Odgovori trebaju imati 40 do 60 riječi“",
+      "Navodi se kao iskustveno pravilo, bez istraživanja koje bi ga poduprlo",
+      "Umjesto duljine koristimo pravilo „odgovor u prvoj rečenici“"
+     ],
+     [
+      "„Odmah uklonite FAQ oznake“",
+      "Google nije ukinuo taj tip, a zadržavanje je prema izvješćima bezopasno",
+      "Ne treba ih uklanjati. Ispravite skrivena pitanja i duplikate"
+     ],
+     [
+      "„FAQ oznake sada su besmislene“",
+      "Google ih više ne prikazuje, ali tip je valjan. Koristi li ih AI, nije objavljeno",
+      "Bezopasan dodatak kad odgovara stranici"
+     ],
+     [
+      "„AI daje prednost svježem sadržaju“",
+      "Nije pronađena službena izjava",
+      "Datumi služe tomu da podaci ostanu točni"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Odabir pitanja koja će AI vjerojatno iskoristiti",
+   "paragraphs": [
+    "U FAQ spadaju pitanja koja kupci stvarno postavljaju, a ne ona na koja biste vi htjeli odgovoriti. Pitanja upućena AI-ju postavljaju isti ljudi s istim nedoumicama, pa se uvelike preklapaju. Dobra mjesta za prikupljanje pitanja su:"
+   ],
+   "list": [
+    "Pitanja koja su u posljednja tri mjeseca barem dvaput stigla telefonom, e-poštom, putem kontaktnog obrasca ili chata",
+    "Ono što ljudi pitaju neposredno prije rezervacije ili kupnje (što cijena uključuje, otkazivanje, plaćanje, parkiranje, koliko traje)",
+    "Pojmovi za pretraživanje u izvješću o uspješnosti u Search Consoleu koji prikazuju vaše web-mjesto za pitanja poput „mogu li“, „koliko košta“ ili „razlika između“",
+    "Ono što vaše osoblje svaki put objašnjava usmeno (kako izgleda prvi dolazak, što ponijeti, što nije obuhvaćeno)",
+    "Nesporazumi u recenzijama i imenicima (usluge koje ne nudite, stare cijene)"
+   ],
+   "after": [
+    "Izostavite promotivna pitanja koja nitko ne postavlja, poput „Po čemu smo posebni?“. FAQPage se ne smije koristiti za oglašavanje ni promociju, što je naglasio i Google (prema sažetku portala [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993))."
+   ]
+  },
+  {
+   "heading": "Kako pisati odgovore: odgovor u prvoj rečenici, zatim uvjeti",
+   "paragraphs": [
+    "AI odgovor sastavlja izvlačenjem dijelova stranice koji odgovaraju pitanju. Dug uvod otežava pronalaženje odgovora. Tri pravila: odgovor (da ili ne, cijenu, vrijeme) navedite u prvoj rečenici. Uvjete i iznimke stavite iza njega. Dugo objašnjenje ostavite za drugu stranicu i dodajte poveznicu."
+   ],
+   "table": {
+    "head": [
+     "Pitanje",
+     "Odgovor koji AI teško može iskoristiti",
+     "Odgovor koji AI može iskoristiti"
+    ],
+    "rows": [
+     [
+      "Radite li subotom?",
+      "Trudimo se biti fleksibilni i prilagoditi se rasporedu naših kupaca.",
+      "Da. Subotom radimo od 9:00 do 13:00. Nedjeljom i blagdanima ne radimo."
+     ],
+     [
+      "Koliko to košta?",
+      "Ovisi o poslu, pa nam se slobodno javite.",
+      "Osnovni paket stoji 80 USD s porezom. Za dolazak izvan grada doplata je 15 USD."
+     ],
+     [
+      "Naplaćuje li se otkazivanje?",
+      "Pogledajte naša pravila otkazivanja.",
+      "Otkazivanje zaključno s danom prije termina je besplatno. Za otkazivanje isti dan naplaćujemo 50 % cijene."
+     ],
+     [
+      "Radite li X?",
+      "Odgovaramo na širok raspon potreba.",
+      "Ne, X ne radimo. Najbliže što nudimo je Y."
+     ]
+    ]
+   },
+   "after": [
+    "Cijene i uvjeti u tablici primjeri su formulacije. Upišite svoje stvarne vrijednosti. Važno je i jasno reći što ne radite: ako to ne navedete, AI prazninu može popuniti podacima druge tvrtke ili starim informacijama.",
+    "Kad promijenite odgovor, isti dan ažurirajte sve druge stranice s istim podatkom (cjenik, stranicu o nama, stranicu za rezervacije). Ako se stranice razlikuju, ne može se znati koju će vrijednost AI upotrijebiti."
+   ]
+  },
+  {
+   "heading": "Gdje staviti FAQ: na jednu FAQ stranicu ili na svaku stranicu",
+   "table": {
+    "head": [
+     "Mjesto",
+     "Najprikladnije za",
+     "Na što paziti"
+    ],
+    "rows": [
+     [
+      "Zasebna FAQ stranica (/faq/ i sl.)",
+      "Pitanja o cijeloj tvrtki (radno vrijeme, plaćanje, kako se rezervira, područje rada)",
+      "Kad pitanja bude više od pedesetak (50), grupirajte ih pod naslove. Jedna tema po odgovoru"
+     ],
+     [
+      "Stranice usluga ili proizvoda",
+      "Pitanja samo o toj usluzi (trajanje, kome je namijenjena, što uključuje)",
+      "Ako je isto pitanje i na FAQ stranici, upotrijebite potpuno isti odgovor"
+     ],
+     [
+      "Stranica s cijenama",
+      "Dodatne naknade, otkazivanje, načini plaćanja",
+      "Uvijek navedite je li porez uključen u cijene"
+     ],
+     [
+      "Objave na blogu",
+      "Ono što čitatelji sljedeće pitaju o temi objave",
+      "Kad objava zastari, ažurirajte ili uklonite i njezin FAQ"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Pravila za dodavanje tipa FAQPage",
+   "paragraphs": [
+    "Ako ga dodajete, ne treba puno toga pamtiti. Najvažnije je pravilo da su pitanja i odgovori u oznakama isti tekst koji je prikazan na stranici. Stavljanje pitanja samo u oznake protivno je Googleovim pravilima. I za AI značajke Google traži da strukturirani podaci odgovaraju vidljivom tekstu ([AI značajke i vaše web-mjesto](https://developers.google.com/search/docs/appearance/ai-features))."
+   ],
+   "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Radite li subotom?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Da. Subotom radimo od 9:00 do 13:00 (zadnji prijam u 12:30). Nedjeljom i blagdanima ne radimo.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Imate li parkiralište?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Iza zgrade su 3 besplatna mjesta. Ako su zauzeta, koristite plaćeno parkiralište preko puta.\"\n      }\n    }\n  ]\n}\n</script>\n<!-- Pitanja i odgovori moraju biti isti tekst koji je prikazan na stranici -->",
+   "after": [
+    "Ako su na jednoj stranici dvije stavke FAQPage, nejasno je koja je ispravna. Odaberite samo jedan način ispisa FAQ-a: FAQ blok SEO dodatka, značajku teme ili ručno napisani kod."
+   ]
+  },
+  {
+   "heading": "Treba li ukloniti FAQ oznake koje već imate?",
+   "paragraphs": [
+    "Ne. Nestao je samo obogaćeni rezultat; tip FAQPage nije ukinut, a prema izvješćima njegovo zadržavanje ne stvara pogreške u Search Consoleu ([TechWyse](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026)). Iskoristite priliku i ispravite tri stvari:"
+   ],
+   "list": [
+    "Pitanja u oznakama koja se ne prikazuju na stranici (dodana samo radi obogaćenog rezultata) → prikažite ih na stranici ili ih uklonite iz oznaka",
+    "Dvije ili više stavki FAQPage na istoj stranici → zadržite jedan izvor",
+    "Zastarjeli odgovori (promijenjene cijene, radno vrijeme ili osoblje) → ispravite tekst i oznake zajedno"
+   ],
+   "after": [
+    "S druge strane, šteta bi bilo izbrisati sam tekst FAQ-a zato što obogaćenog rezultata više nema. Tekst čitaju i kupci i AI."
+   ]
+  },
+  {
+   "heading": "Koraci za WordPress (uz Nurevo AIO)",
+   "paragraphs": [
+    "[Nurevo AIO (besplatan, ranije prikazan kao Nurevo AEO)](https://wordpress.org/plugins/nurevo-webmcp/) objavljuje vaš FAQ kao FAQPage samo na stranicama na kojima je prikazan. Pitanja koja nisu ni na jednoj stranici ne objavljuju se."
+   ],
+   "list": [
+    "Pitanja i odgovore za cijelo web-mjesto unesite u Nurevo AIO > Postavke",
+    "Na stranicu na kojoj se FAQ treba pojaviti dodajte blok „Nurevo AIO FAQ“ (ili kratki kod [nurevo_faq]). Pitanja se prikazuju kao proširive stavke, a FAQPage se objavljuje samo na toj stranici",
+    "Pitanja o jednoj stranici unesite u Nurevo AIO ploču s desne strane uređivača i blok postavite na „Vlastita pitanja ove stranice“ (kratki kod: [nurevo_faq source=\"post\"])",
+    "Uz Yoast SEO, Rank Math, All in One SEO ili Slim SEO Nurevo svoja pitanja dodaje u strukturirane podatke SEO dodatka i preskače ona koja su već ondje. SEO SIMPLE PACK ne objavljuje strukturirane podatke, pa FAQPage objavljuje Nurevo",
+    "Nakon objave u izvornom kodu stranice potražite application/ld+json i provjerite postoji li točno jedan FAQPage te odgovaraju li njegova pitanja i odgovori stranici. Strukturu provjerava i [Schema Markup Validator](https://validator.schema.org/)"
+   ],
+   "after": [
+    "FAQPage koji objavljuje Nurevo jednostavan je: pitanje (Question name) i odgovor (acceptedAnswer Answer text), točno s tekstom koji ste unijeli. Vašem tekstu ništa ne dodaje i ne sažima ga."
+   ]
+  },
+  {
+   "heading": "Kako mjeriti: postavite ista pitanja prije i poslije",
+   "paragraphs": [
+    "Otkad FAQ obogaćenih rezultata nema, pojavljivanja u Search Consoleu više ne mogu pokazati što vaš FAQ donosi. Da biste vidjeli učinak u AI pretraživanju, postavite AI-ju pitanja iz svojeg FAQ-a bez naziva tvrtke i zabilježite je li vaš URL među izvorima, prije i poslije, u istim uvjetima."
+   ],
+   "table": {
+    "head": [
+     "Što bilježiti",
+     "Zašto"
+    ],
+    "rows": [
+     [
+      "5 do 10 pitanja iz vašeg FAQ-a, bez vašeg imena, ali s područjem (npr. „Koji stomatolog u [grad] radi subotom?“)",
+      "Ako je vaše ime u pitanju, pojavljivanje ništa ne dokazuje"
+     ],
+     [
+      "Datum, koji AI, jeste li prijavljeni",
+      "Odgovori se mijenjaju kad se promijene uvjeti"
+     ],
+     [
+      "Je li se pojavilo vaše ime, je li vaš URL bio izvor i je li to bila FAQ stranica ili neka druga",
+      "Stranica koja je upotrijebljena govori vam gdje treba ispravljati"
+     ],
+     [
+      "Svako pitanje postavite 2 ili 3 puta",
+      "Jedan rezultat može biti slučajnost"
+     ],
+     [
+      "Datum objave ili ažuriranja FAQ-a",
+      "Radi usporedbe prije i poslije"
+     ]
+    ]
+   },
+   "after": [
+    "U Nurevo paketima Free i Standard usluga Nurevo jednom mjesečno postavlja Perplexityju tri pitanja bez naziva tvrtke, sastavljena prema vrsti i području vaše djelatnosti, i pokazuje je li se pojavilo vaše ime i je li citirano vaše web-mjesto. Pro (od 99 USD mjesečno, beta) mjeri do 20 pitanja na Perplexityju (i na ChatGPT-u nakon konfiguracije). Google se ne mjeri, pa ga bilježite ručno. Više u vodiču [mjerenje AI vidljivosti](/guide/measure-ai-visibility).",
+    "Kad je Nurevo u listopadu 2026. pregledao 62 tvrtke, nije bilo jasne veze između ocjene samog web-mjesta (strukturirani podaci i slično) i učestalosti pojavljivanja u Perplexityjevim odgovorima (korelacija rangova 0,03; [pojedinosti istraživanja](/guide/aeo-signals-ai-answers-study)). Ne očekujte da će same oznake promijeniti rezultate; umjesto toga uspoređujte odabir pitanja i sadržaj odgovora."
+   ]
+  },
+  {
+   "heading": "Kontrolni popis",
+   "list": [
+    "Pitanja za FAQ odabrana su među pitanjima koja su kupci stvarno postavili",
+    "Svaki odgovor već u prvoj rečenici daje odgovor (da ili ne, cijenu, vrijeme)",
+    "Napisali ste i što ne radite ili ne obuhvaćate",
+    "Uz cijene piše je li porez uključen",
+    "Odgovori na isto pitanje od riječi do riječi isti su na svakoj stranici",
+    "Pitanja i odgovori u oznakama odgovaraju tekstu na stranici",
+    "Na svakoj je stranici samo jedan FAQPage",
+    "Pitanja koja se ne prikazuju na stranici uklonjena su iz oznaka",
+    "Prije dodavanja FAQ-a zabilježili ste AI odgovore na pitanja bez naziva tvrtke",
+    "Kad se promijene cijene ili radno vrijeme, FAQ se ažurira isti dan"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Kada su prestali Googleovi FAQ obogaćeni rezultati?",
+   "a": "Prema izvješćima ne prikazuju se od 7. svibnja 2026. Od kolovoza 2023. bili su ograničeni na poznata državna i zdravstvena web-mjesta. Googleova dokumentacija najavila je da FAQ izvješće u Search Consoleu i podrška u testu obogaćenih rezultata prestaju u lipnju 2026., a podrška u API-ju Search Consolea u kolovozu 2026."
+  },
+  {
+   "q": "Trebam li ukloniti FAQ strukturirane podatke?",
+   "a": "Nema potrebe. FAQPage je i dalje valjan tip na schema.org, a prema izvješćima njegovo zadržavanje ne uzrokuje probleme. Ispravite ga samo ako sadrži pitanja koja se ne prikazuju na stranici ili se na istoj stranici pojavljuje dvaput."
+  },
+  {
+   "q": "Povećava li FAQPage vjerojatnost da me ChatGPT ili Perplexity citira?",
+   "a": "U istraživanju za ovaj vodič nismo pronašli službenu dokumentaciju koja to tvrdi. AI čita tekst stranice, pa najprije poboljšajte pitanja i odgovore na stranici, a oznake s istim sadržajem smatrajte dodatkom."
+  },
+  {
+   "q": "Trebaju li mi FAQ oznake da bih se pojavio u Googleovu AI Overviewsu?",
+   "a": "Google kaže da za AI značajke nisu potrebni posebni strukturirani podaci. Ako ih koristite, Google traži da odgovaraju vidljivom tekstu."
+  },
+  {
+   "q": "Koliko pitanja treba imati FAQ?",
+   "a": "Nema propisanog broja. Uvrstite svako pitanje koje kupci stalno postavljaju, a izostavite promotivna pitanja koja nitko ne postavlja. Kad ih je mnogo, grupirajte ih pod naslove."
+  },
+  {
+   "q": "Treba li FAQ biti na jednoj FAQ stranici ili na stranici svake usluge?",
+   "a": "Pitanja o cijeloj tvrtki idu na FAQ stranicu, a pitanja o jednoj usluzi na stranicu te usluge. Ako je pitanje na oba mjesta, upotrijebite isti odgovor. Ako se vrijednosti razlikuju, ne može se znati koju će AI upotrijebiti."
+  },
+  {
+   "q": "Ako ažuriram FAQ, hoće li se AI odgovori odmah promijeniti?",
+   "a": "Nijedna AI usluga ne objavljuje koliko to traje. Zabilježite datum promjene i nakon nekoliko dana do nekoliko tjedana ponovno provjerite istim pitanjima i u istim uvjetima. Hoćete li biti odabrani kao izvor, odlučuje AI i to se ne može jamčiti."
+  }
+ ],
+ "relatedHeading": "Povezani vodiči",
+ "cta": {
+  "heading": "Provjerite može li AI čitati vaše web-mjesto",
+  "body": "Za besplatnu provjeru ne treba registracija: unesite URL i pogledajte pristup AI pretraživačkih botova, strukturirane podatke i llms.txt. U WordPressu besplatni dodatak kao FAQPage objavljuje samo FAQ prikazan na stranici, bez udvostručivanja onoga što ispisuje vaš SEO dodatak.",
+  "label": "Besplatno provjerite spremnost za AI",
+  "href": "/check",
+  "secondary": {
+   "label": "Isprobajte besplatni dodatak za WordPress",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "Google, Google Search i Search Console žigovi su tvrtke Google LLC, ChatGPT tvrtke OpenAI, Perplexity tvrtke Perplexity AI, a Claude tvrtke Anthropic, PBC. WordPress, Yoast SEO, Rank Math, All in One SEO, Slim SEO i SEO SIMPLE PACK žigovi su ili registrirani žigovi svojih vlasnika. Nurevo nije povezan ni s jednom od tih tvrtki niti ga one podržavaju."
+}

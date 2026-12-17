@@ -1,0 +1,319 @@
+{
+ "title": "Segít a GYIK-oldal az AI-keresésben? GYIK-séma 2026 | Nurevo",
+ "description": "A Google 2026 májusában megszüntette a GYIK bővített találatait. Kell-e törölni a FAQPage-et, milyen kérdések és válaszok jók az AI-nak, WordPress-lépések, mérés.",
+ "h1": "Segítenek a GYIK-oldalak és a GYIK strukturált adatai az AI-keresésben? A 2026-os helyzet, és hogyan írjon az AI által használható GYIK-et",
+ "lead": "A Google GYIK-hoz tartozó bővített találatai (a találati listán lenyitható sorokként megjelenő kérdések és válaszok) a beszámolók szerint 2026. május 7-én tűntek el. A FAQPage ugyanakkor továbbra is érvényes schema.org-típus, ezért nem kell sietve eltávolítani a meglévő jelölést. Nem találtunk viszont olyan hivatalos dokumentációt, amely szerint a FAQPage növelné az esélyét, hogy a ChatGPT, a Perplexity vagy a Google AI Overviews forrásként válasszon egy oldalt. Az AI-keresésben maga a GYIK segít: rövid, pontos válaszok az oldal szövegében olyan kérdésekre, amelyeket az emberek valóban feltesznek. A jelölés csak ezután következik.",
+ "intro": [
+  "Írva: 2026. november 19. (JST). A blogbejegyzésekről a [hogyan érje el, hogy az AI hivatkozzon a blogcikkeire](/guide/blog-articles-ai-citations), a vállalkozások strukturált adatairól általában a [SEO-bővítmények és a helyi vállalkozás sémája](/guide/local-business-schema-seo-plugins) című útmutató szól. Ez az útmutató csak a GYIK-kel foglalkozik: min változtatott a Google lépése és min nem, mely kérdéseket érdemes felvenni, hogyan válaszoljon rájuk úgy, hogy az AI használni tudja, és hogyan tegye közzé és ellenőrizze őket WordPressben.",
+  "Az AI-válaszok a naptól, a megfogalmazástól és a szolgáltatástól függően változnak. Az itt leírt lépések segítenek olyan GYIK-et készíteni, amelyben az AI választ talál, és megfelelően mérni a hatását. Azt nem garantálják, hogy bármelyik válaszban megjelenik."
+ ],
+ "sections": [
+  {
+   "heading": "Röviden: mi változott 2026-ban, és mi nem",
+   "table": {
+    "head": [
+     "Tétel",
+     "Jelenlegi helyzet",
+     "Forrás"
+    ],
+    "rows": [
+     [
+      "GYIK bővített találatok a Google Keresőben",
+      "2026. május 7. óta nem jelennek meg. 2023 augusztusától már csak ismert kormányzati és egészségügyi webhelyeknél látszottak",
+      "[Search Engine Journal (2026-05-10)](https://www.searchenginejournal.com/google-drops-faq-rich-results-from-search/574429/), [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993)"
+     ],
+     [
+      "A Search Console GYIK-jelentése és a Rich Results Test",
+      "A Google dokumentációja 2026 júniusára jelentette be a megszüntetésüket, a Search Console API támogatásáét pedig 2026 augusztusára (az aktuális állapotot az egyes eszközökben ellenőrizze)",
+      "A Google közleménye a [TechWyse (2026-05-11)](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026) idézetében"
+     ],
+     [
+      "A FAQPage típus",
+      "Továbbra is érvényes schema.org-típus. A beszámolók szerint a jelölés meghagyása nem okoz gondot",
+      "[schema.org/FAQPage](https://schema.org/FAQPage), SEJ, TechWyse"
+     ],
+     [
+      "Google AI Overviews és AI Mode",
+      "Az AI-funkciókhoz nem kell külön strukturált adat. A strukturált adatoknak egyezniük kell a látható szöveggel",
+      "[Az AI-funkciók és az Ön webhelye](https://developers.google.com/search/docs/appearance/ai-features) (ellenőrizve: 2026-11-18)"
+     ],
+     [
+      "ChatGPT, Perplexity, Claude",
+      "Az útmutatóhoz végzett kutatás során nem találtunk olyan hivatalos dokumentációt, amely szerint a FAQPage alapján választanának forrást",
+      "—"
+     ],
+     [
+      "Maga a GYIK szövege",
+      "Minden AI olvassa az oldal szövegét. Ebben semmi sem változott",
+      "—"
+     ]
+    ]
+   },
+   "after": [
+    "A SEJ és a TechWyse is megjegyzi, hogy a Google nem tett közzé blogbejegyzést, és nem indokolta a változást. A legfrissebb állapotot a [Google GYIK-dokumentációjában](https://developers.google.com/search/docs/appearance/structured-data/faqpage) és a 2023-as [bejelentésben](https://developers.google.com/search/blog/2023/08/howto-faq-changes) nézze meg. (Az útmutató írásakor nem tudtuk közvetlenül megnyitni a Google dokumentációs oldalait, ezért a közleményt a hírcikkek idézetei alapján ismertetjük.)"
+   ]
+  },
+  {
+   "heading": "Gyakori állítások a vezető cikkekben, és hogy mennyire megalapozottak",
+   "paragraphs": [
+    "Elolvastuk a négy legelső japán és a négy legelső angol nyelvű cikket olyan keresésekre, mint a „FAQ schema AI search 2026” és a „FAQ 構造化データ AI検索”. A nyolcból négy (egy japán, három angol) nem említette a 2026. májusi változást, egy pedig továbbra is a FAQPage-et tette az első helyre. Az egyik cikk, amely megemlítette a változást, továbbra is a Rich Results Testet javasolta ellenőrzésre, miközben ugyanott arról számolt be, hogy a tesztet kivezetik. Egyik sem adott egyszerre konkrét WordPress-lépéseket és módszert az AI-válaszok ellenőrzésére."
+   ],
+   "table": {
+    "head": [
+     "Gyakori állítás",
+     "Mennyire megalapozott",
+     "Hogyan kezeli ez az útmutató"
+    ],
+    "rows": [
+     [
+      "„A FAQPage x-szer több AI-hivatkozást hoz”",
+      "Többnyire a szerző saját számlálása vagy visszakövethetetlen adat; a szorzó cikkenként eltér",
+      "Nem használjuk"
+     ],
+     [
+      "„A válaszok 40–60 szóból álljanak”",
+      "Ökölszabályként közlik, vizsgálat nem áll mögötte",
+      "Hossz helyett a „válasz az első mondatban” elvet követjük"
+     ],
+     [
+      "„Azonnal távolítsa el a GYIK-jelölést”",
+      "A Google nem vonta vissza a típust, és a beszámolók szerint ártalmatlan meghagyni",
+      "Nem kell eltávolítani. A rejtett kérdéseket és a duplikátumokat javítsa"
+     ],
+     [
+      "„A GYIK-jelölésnek már nincs értelme”",
+      "A Google már nem jeleníti meg, de a típus érvényes. Hogy az AI használja-e, azt nem hozták nyilvánosságra",
+      "Ártalmatlan kiegészítés, ha egyezik az oldallal"
+     ],
+     [
+      "„Az AI a friss tartalmat részesíti előnyben”",
+      "Nem találtunk hivatalos nyilatkozatot",
+      "A dátumok arra valók, hogy a tények helyesek maradjanak"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Olyan kérdések kiválasztása, amelyeket az AI valószínűleg használ",
+   "paragraphs": [
+    "A GYIK-be azok a kérdések valók, amelyeket az ügyfelek ténylegesen feltesznek, nem azok, amelyekre Ön szívesen válaszolna. Az AI-t ugyanazok az emberek kérdezik ugyanazokkal a kételyekkel, ezért a kérdések nagyrészt átfedik egymást. Ezekről a helyekről érdemes összegyűjteni őket:"
+   ],
+   "list": [
+    "Azok a kérdések, amelyek az elmúlt három hónapban legalább kétszer érkeztek telefonon, e-mailben, kapcsolatfelvételi űrlapon vagy csevegésben",
+    "Amit közvetlenül foglalás vagy vásárlás előtt kérdeznek (mit tartalmaz az ár, lemondás, fizetés, parkolás, mennyi ideig tart)",
+    "A Search Console teljesítményjelentésének azon keresőkifejezései, amelyeknél a webhelye „lehet-e”, „mennyibe kerül” vagy „mi a különbség” típusú kérdésekre jelenik meg",
+    "Amit a munkatársai minden alkalommal szóban elmagyaráznak (mi történik az első látogatáskor, mit kell hozni, mi nem tartozik bele)",
+    "Félreértések az értékelésekben és a cégjegyzék-oldalakon (nem kínált szolgáltatások, régi árak)"
+   ],
+   "after": [
+    "Hagyja ki azokat a reklámkérdéseket, amelyeket senki sem tesz fel, például: „Mitől vagyunk különlegesek?”. A FAQPage nem használható hirdetésre vagy promócióra, erre a Google is rámutatott (a [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993) összefoglalója szerint)."
+   ]
+  },
+  {
+   "heading": "Hogyan írjon válaszokat: válaszoljon az első mondatban, utána jöjjenek a feltételek",
+   "paragraphs": [
+    "Az AI úgy állítja össze a válaszát, hogy kiemeli az oldal kérdéshez illő részeit. A hosszú bevezető megnehezíti a válasz megtalálását. Három szabály: az első mondatban adja meg a választ (igen vagy nem, ár, időpont). A feltételeket és kivételeket utána írja. A hosszú magyarázatot hagyja egy másik oldalra, és linkeljen rá."
+   ],
+   "table": {
+    "head": [
+     "Kérdés",
+     "Válasz, amelyet az AI aligha használ",
+     "Válasz, amelyet az AI használni tud"
+    ],
+    "rows": [
+     [
+      "Nyitva vannak szombaton?",
+      "Igyekszünk rugalmasak lenni, hogy alkalmazkodjunk ügyfeleink időbeosztásához.",
+      "Igen. Szombaton 9:00–13:00 között vagyunk nyitva. Vasárnap és ünnepnapokon zárva tartunk."
+     ],
+     [
+      "Mennyibe kerül?",
+      "Ez a munkától függ, ezért kérjük, vegye fel velünk a kapcsolatot.",
+      "Az alapcsomag ára $80, adóval együtt. A városon kívüli kiszállás $15 felárral jár."
+     ],
+     [
+      "Van lemondási díj?",
+      "Kérjük, olvassa el a lemondási feltételeinket.",
+      "Az előző napig díjmentes a lemondás. Aznapi lemondásnál az ár 50%-át számítjuk fel."
+     ],
+     [
+      "Foglalkoznak X-szel?",
+      "Igények széles körét elégítjük ki.",
+      "Nem, X-szel nem foglalkozunk. A hozzá legközelebb álló szolgáltatásunk Y."
+     ]
+    ]
+   },
+   "after": [
+    "A táblázatban szereplő árak és feltételek a megfogalmazás példái. A saját valós adatait használja. Az is fontos, hogy világosan leírja, mit nem vállal: ha ezt nem teszi meg, az AI egy másik vállalkozás adataival vagy régi információval töltheti ki a hiányt.",
+    "Amikor módosít egy választ, még aznap frissítse az összes többi oldalt is, ahol ugyanaz az adat szerepel (árlista, bemutatkozó oldal, foglalási oldal). Ha az oldalak ellentmondanak egymásnak, nem lehet tudni, melyik értéket használja az AI."
+   ]
+  },
+  {
+   "heading": "Hova kerüljön a GYIK: egyetlen GYIK-oldalra vagy az egyes oldalakra",
+   "table": {
+    "head": [
+     "Hely",
+     "Mire a legjobb",
+     "Mire figyeljen"
+    ],
+    "rows": [
+     [
+      "Külön GYIK-oldal (/faq/ stb.)",
+      "Az egész vállalkozásra vonatkozó kérdések (nyitvatartás, fizetés, a foglalás menete, kiszolgált terület)",
+      "Körülbelül 50 kérdés felett csoportosítsa őket címsorok alá. Egy válasz egy témáról szóljon"
+     ],
+     [
+      "Szolgáltatás- vagy termékoldalak",
+      "Csak az adott szolgáltatásra vonatkozó kérdések (időtartam, kinek való, mit tartalmaz)",
+      "Ha ugyanaz a kérdés a GYIK-oldalon is szerepel, pontosan ugyanazt a választ használja"
+     ],
+     [
+      "Árlistaoldal",
+      "Felárak, lemondás, fizetési módok",
+      "Mindig írja oda, hogy az árak tartalmazzák-e az adót"
+     ],
+     [
+      "Blogbejegyzések",
+      "Amit az olvasók a bejegyzés témájáról következőként kérdeznek",
+      "Ha a bejegyzés elavul, a GYIK-jét is frissítse vagy távolítsa el"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "A FAQPage hozzáadásának szabályai",
+   "paragraphs": [
+    "Ha hozzáadja, nem sok mindent kell megjegyeznie. A legfontosabb szabály, hogy a jelölésben lévő kérdések és válaszok szövege azonos legyen az oldalon megjelenővel. Ha kérdéseket csak a jelölésbe ír be, az ellentétes a Google szabályaival. A Google az AI-funkcióknál is azt kéri, hogy a strukturált adatok egyezzenek a látható szöveggel ([Az AI-funkciók és az Ön webhelye](https://developers.google.com/search/docs/appearance/ai-features))."
+   ],
+   "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Nyitva vannak szombaton?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Igen. Szombaton 9:00–13:00 között vagyunk nyitva (utolsó bejelentkezés: 12:30). Vasárnap és ünnepnapokon zárva tartunk.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Van parkolási lehetőség?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Az épület mögött 3 ingyenes hely van. Ha ezek megteltek, használja az utca túloldalán lévő fizetős parkolót.\"\n      }\n    }\n  ]\n}\n</script>\n<!-- A kérdések és válaszok szövegének azonosnak kell lennie az oldalon megjelenővel -->",
+   "after": [
+    "Ha egy oldalon két FAQPage van, nem egyértelmű, melyik a helyes. Egyetlen megoldást válasszon a GYIK kiírására: a SEO-bővítmény GYIK-blokkját, a sablon funkcióját vagy a kézzel írt kódot."
+   ]
+  },
+  {
+   "heading": "Eltávolítsa a már meglévő GYIK-jelölést?",
+   "paragraphs": [
+    "Nem. Csak a bővített találat szűnt meg; a FAQPage típust nem vonták vissza, és a beszámolók szerint a meghagyása nem okoz hibát a Search Console-ban ([TechWyse](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026)). Használja ki az alkalmat három dolog kijavítására:"
+   ],
+   "list": [
+    "A jelölésben olyan kérdések vannak, amelyek az oldalon nem látszanak (csak a bővített találat miatt kerültek be) → jelenítse meg őket az oldalon, vagy vegye ki őket a jelölésből",
+    "Ugyanazon az oldalon két vagy több FAQPage van → egyetlen forrást tartson meg",
+    "Elavult válaszok (megváltozott árak, nyitvatartás vagy munkatársak) → a szöveget és a jelölést együtt javítsa"
+   ],
+   "after": [
+    "Magát a GYIK szövegét törölni azért, mert a bővített találat megszűnt, viszont veszteség lenne. A szöveget az ügyfelek és az AI is olvassák."
+   ]
+  },
+  {
+   "heading": "Lépések WordPressben (a Nurevo AIO-val)",
+   "paragraphs": [
+    "A [Nurevo AIO (ingyenes, korábban Nurevo AEO néven szerepelt)](https://wordpress.org/plugins/nurevo-webmcp/) csak azokon az oldalakon teszi közzé FAQPage-ként a GYIK-et, ahol az meg is jelenik. Az egyik oldalon sem szereplő kérdéseket nem teszi közzé."
+   ],
+   "list": [
+    "Az egész webhelyre vonatkozó kérdéseket és válaszokat a Nurevo AIO > Beállítások alatt adja meg",
+    "Helyezze el a „Nurevo AIO FAQ” blokkot (vagy a [nurevo_faq] rövidkódot) azon az oldalon, ahol a GYIK-nek meg kell jelennie. A kérdések lenyitható elemekként látszanak, és a FAQPage csak azon az oldalon kerül közzétételre",
+    "Az egyetlen oldalra vonatkozó kérdéseket a szerkesztő jobb oldalán lévő Nurevo AIO panelen adja meg, és a blokknál válassza „Az oldal saját kérdései” beállítást (rövidkód: [nurevo_faq source=\"post\"])",
+    "Yoast SEO, Rank Math, All in One SEO vagy Slim SEO mellett a Nurevo a SEO-bővítmény strukturált adataihoz adja hozzá a kérdéseit, és kihagyja a már ott lévőket. A SEO SIMPLE PACK nem tesz közzé strukturált adatot, ezért ott a Nurevo teszi közzé a FAQPage-et",
+    "Közzététel után keressen rá az oldal forrásában az application/ld+json kifejezésre, és ellenőrizze, hogy pontosan egy FAQPage van-e, és hogy a kérdései és válaszai egyeznek-e az oldallal. A szerkezetet a [Schema Markup Validator](https://validator.schema.org/) is ellenőrzi"
+   ],
+   "after": [
+    "A Nurevo által közzétett FAQPage egyszerű: a kérdés (Question name) és a válasz (acceptedAnswer Answer text), pontosan az Ön által megadott szöveggel. Nem egészíti ki és nem foglalja össze a szövegét."
+   ]
+  },
+  {
+   "heading": "Hogyan mérjen: tegye fel ugyanazokat a kérdéseket előtte és utána",
+   "paragraphs": [
+    "A GYIK bővített találatainak megszűnésével a Search Console megjelenési adatai már nem mutatják, mit ér a GYIK-je. Ha az AI-keresésben elért hatást szeretné látni, tegye fel az AI-nak a GYIK kérdéseit a vállalkozása neve nélkül, és jegyezze fel, hogy az URL-je a források között van-e, előtte és utána, azonos körülmények között."
+   ],
+   "table": {
+    "head": [
+     "Mit jegyezzen fel",
+     "Miért"
+    ],
+    "rows": [
+     [
+      "5–10 kérdés a GYIK-ből, a neve nélkül, de a területével (pl. „Melyik fogorvos van nyitva szombaton itt: [város]?”)",
+      "Ha a neve benne van a kérdésben, a megjelenés semmit sem bizonyít"
+     ],
+     [
+      "Dátum, melyik AI, bejelentkezve vagy sem",
+      "Ha a körülmények változnak, a válaszok is változnak"
+     ],
+     [
+      "Megjelent-e a neve, forrás volt-e az URL-je, és a GYIK-oldal vagy egy másik oldal volt-e az",
+      "A felhasznált oldal megmutatja, hol kell javítani"
+     ],
+     [
+      "Minden kérdést tegyen fel 2-3 alkalommal",
+      "Egyetlen eredmény véletlen is lehet"
+     ],
+     [
+      "A GYIK közzétételének vagy frissítésének dátuma",
+      "Hogy össze tudja hasonlítani az előtte és az utána állapotot"
+     ]
+    ]
+   },
+   "after": [
+    "A Nurevo Free és Standard csomagjában a Nurevo szolgáltatás havonta egyszer feltesz a Perplexitynek három márkanév nélküli kérdést, amelyeket a vállalkozás típusából és a környékből állít össze, és megmutatja, megjelent-e a neve, és hivatkoztak-e a webhelyére. A Pro (havi $99-tól, béta) legfeljebb 20 kérdést mér a Perplexityn (a ChatGPT-n, amint beállításra kerül). A Google-t nem méri, azt kézzel jegyezze fel. Bővebben: [az AI-láthatóság mérése](/guide/measure-ai-visibility).",
+    "Amikor a Nurevo 2026 októberében 62 vállalkozást vizsgált meg, nem volt egyértelmű összefüggés a webhelyen belüli pontszám (strukturált adatok és hasonlók) és aközött, hogy milyen gyakran jelent meg a webhely a Perplexity válaszaiban (rangkorreláció: 0,03; [a vizsgálat részletei](/guide/aeo-signals-ai-answers-study)). Ne várja, hogy a jelölés önmagában megváltoztatja az eredményeket; inkább a kérdések kiválasztását és a válaszok tartalmát hasonlítsa össze."
+   ]
+  },
+  {
+   "heading": "Ellenőrzőlista",
+   "list": [
+    "A GYIK kérdéseit az ügyfelek által ténylegesen feltett kérdésekből választotta ki",
+    "Minden válasz az első mondatban adja meg a választ (igen vagy nem, ár, időpont)",
+    "Azt is leírta, mit nem végeznek, vagy mi nem tartozik bele",
+    "Az áraknál szerepel, hogy tartalmazzák-e az adót",
+    "Ugyanarra a kérdésre minden oldalon szóról szóra azonos a válasz",
+    "A jelölésben lévő kérdések és válaszok egyeznek az oldal szövegével",
+    "Oldalanként csak egy FAQPage van",
+    "Az oldalon nem látható kérdések nincsenek a jelölésben",
+    "A GYIK hozzáadása előtt feljegyezte a márkanév nélküli kérdésekre adott AI-válaszokat",
+    "Ha változnak az árak vagy a nyitvatartás, a GYIK még aznap frissül"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Mikor szűntek meg a Google GYIK bővített találatai?",
+   "a": "A beszámolók szerint 2026. május 7-én tűntek el. 2023 augusztusától már csak ismert kormányzati és egészségügyi webhelyeknél jelentek meg. A Google dokumentációja szerint a Search Console GYIK-jelentése és a Rich Results Test támogatása 2026 júniusában, a Search Console API támogatása 2026 augusztusában ér véget."
+  },
+  {
+   "q": "Távolítsam el a GYIK strukturált adatait?",
+   "a": "Nem szükséges. A FAQPage továbbra is érvényes schema.org-típus, és a beszámolók szerint a meghagyása nem okoz gondot. Csak akkor javítsa, ha az oldalon nem látható kérdéseket tartalmaz, vagy kétszer szerepel ugyanazon az oldalon."
+  },
+  {
+   "q": "A FAQPage miatt nagyobb eséllyel hivatkozik rám a ChatGPT vagy a Perplexity?",
+   "a": "Az útmutatóhoz végzett kutatás során nem találtunk ezt állító hivatalos dokumentációt. Az AI az oldal szövegét olvassa, ezért először az oldalon lévő kérdéseket és válaszokat javítsa, az azonos tartalmú jelölést pedig tekintse kiegészítésnek."
+  },
+  {
+   "q": "Kell GYIK-jelölés ahhoz, hogy megjelenjek a Google AI Overviewsban?",
+   "a": "A Google szerint az AI-funkciókhoz nem kell külön strukturált adat. Ha használ strukturált adatokat, a Google azt kéri, hogy egyezzenek a látható szöveggel."
+  },
+  {
+   "q": "Hány kérdés legyen egy GYIK-ben?",
+   "a": "Nincs meghatározott szám. Vegyen fel minden olyan kérdést, amelyet az ügyfelek ismételten feltesznek, és hagyja ki azokat a reklámkérdéseket, amelyeket senki sem tesz fel. Ha sok kérdés van, csoportosítsa őket címsorok alá."
+  },
+  {
+   "q": "Egyetlen GYIK-oldalra vagy az egyes szolgáltatásoldalakra kerüljön a GYIK?",
+   "a": "Az egész vállalkozásra vonatkozó kérdések a GYIK-oldalra, az egy szolgáltatásra vonatkozók az adott szolgáltatás oldalára valók. Ha egy kérdés mindkét helyen szerepel, ugyanazt a választ használja. Ha az adatok eltérnek, nem lehet tudni, melyiket használja az AI."
+  },
+  {
+   "q": "Ha frissítem a GYIK-et, azonnal megváltoznak az AI-válaszok?",
+   "a": "Egyetlen AI-szolgáltatás sem teszi közzé, mennyi ideig tart. Jegyezze fel a módosítás dátumát, és néhány nap vagy néhány hét múlva ellenőrizze újra ugyanazokkal a kérdésekkel, azonos körülmények között. Hogy forrásként választják-e, azt az AI dönti el, és nem garantálható."
+  }
+ ],
+ "relatedHeading": "Kapcsolódó útmutatók",
+ "cta": {
+  "heading": "Nézze meg, el tudja-e olvasni az AI a webhelyét",
+  "body": "Az ingyenes ellenőrzéshez nem kell regisztrálni: adjon meg egy URL-t, és megtudja, milyen az AI-robotok hozzáférése, a strukturált adatok és az llms.txt állapota. WordPressen az ingyenes bővítmény csak az oldalon megjelenő GYIK-et teszi közzé FAQPage-ként, a SEO-bővítménye kimenetének duplázása nélkül.",
+  "label": "Ellenőrizze ingyen az AI-felkészültségét",
+  "href": "/check",
+  "secondary": {
+   "label": "Próbálja ki az ingyenes WordPress-bővítményt",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "A Google, a Google Search és a Search Console a Google LLC, a ChatGPT az OpenAI, a Perplexity a Perplexity AI, a Claude pedig az Anthropic, PBC védjegye. A WordPress, a Yoast SEO, a Rank Math, az All in One SEO, a Slim SEO és a SEO SIMPLE PACK a megfelelő tulajdonosaik védjegyei vagy bejegyzett védjegyei. A Nurevo nem áll kapcsolatban ezen cégek egyikével sem, és azok nem támogatják."
+}

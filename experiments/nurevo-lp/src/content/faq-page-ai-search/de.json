@@ -1,0 +1,319 @@
+{
+ "title": "Helfen FAQ-Seiten in der KI-Suche? FAQ-Schema 2026 | Nurevo",
+ "description": "Google zeigt seit Mai 2026 keine FAQ-Rich-Results mehr. Ob Sie FAQPage entfernen sollten, welche Fragen KI nutzt, WordPress-Schritte und Erfolgsmessung.",
+ "h1": "Helfen FAQ-Seiten und strukturierte FAQ-Daten in der KI-Suche? Der Stand 2026 und wie Sie FAQs schreiben, die KI nutzen kann",
+ "lead": "Googles FAQ-Rich-Results (Fragen und Antworten als aufklappbare Zeilen in den Suchergebnissen) werden Berichten zufolge seit dem 7. Mai 2026 nicht mehr angezeigt. FAQPage ist aber weiterhin ein gültiger schema.org-Typ, Sie müssen vorhandenes Markup also nicht überstürzt entfernen. Zugleich haben wir keine offizielle Dokumentation gefunden, nach der FAQPage die Chance erhöht, dass ChatGPT, Perplexity oder Googles AI Overviews eine Seite als Quelle wählen. Was in der KI-Suche hilft, ist die FAQ selbst: kurze, korrekte Antworten im Seitentext auf Fragen, die Menschen wirklich stellen. Das Markup kommt an zweiter Stelle.",
+ "intro": [
+  "Verfasst am 19. November 2026 (JST). Blogbeiträge haben wir in [So werden Blogartikel von KI zitiert](/guide/blog-articles-ai-citations) behandelt, strukturierte Unternehmensdaten allgemein in [SEO-Plugins und Schema für lokale Unternehmen](/guide/local-business-schema-seo-plugins). In diesem Leitfaden geht es nur um FAQs: was sich durch Googles Änderung geändert hat und was nicht, welche Fragen hineingehören, wie Sie sie so beantworten, dass KI sie nutzen kann, und wie Sie sie unter WordPress veröffentlichen und prüfen.",
+  "KI-Antworten ändern sich je nach Tag, Wortlaut und Dienst. Die Schritte hier helfen Ihnen, FAQs aufzubauen, in denen KI Antworten findet, und deren Wirkung sauber zu messen. Sie garantieren nicht, dass Sie in einer Antwort erscheinen."
+ ],
+ "sections": [
+  {
+   "heading": "Kurz gesagt: was sich 2026 geändert hat und was nicht",
+   "table": {
+    "head": [
+     "Punkt",
+     "Aktueller Stand",
+     "Quelle"
+    ],
+    "rows": [
+     [
+      "FAQ-Rich-Results in der Google Suche",
+      "Seit dem 7. Mai 2026 nicht mehr angezeigt. Seit August 2023 waren sie auf bekannte Behörden- und Gesundheitswebsites beschränkt",
+      "[Search Engine Journal (2026-05-10)](https://www.searchenginejournal.com/google-drops-faq-rich-results-from-search/574429/), [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993)"
+     ],
+     [
+      "FAQ-Bericht in der Search Console und Test für Rich-Suchergebnisse",
+      "Googles Dokumentation kündigte die Abschaffung für Juni 2026 an, das Ende der Unterstützung in der Search Console API für August 2026 (den aktuellen Stand bitte im jeweiligen Tool prüfen)",
+      "Googles Hinweis, zitiert von [TechWyse (2026-05-11)](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026)"
+     ],
+     [
+      "Der Typ FAQPage",
+      "Weiterhin ein gültiger schema.org-Typ. Das Markup stehen zu lassen, verursacht Berichten zufolge keine Probleme",
+      "[schema.org/FAQPage](https://schema.org/FAQPage), SEJ, TechWyse"
+     ],
+     [
+      "Google AI Overviews und KI-Modus",
+      "Für KI-Funktionen sind keine besonderen strukturierten Daten nötig. Strukturierte Daten müssen mit dem sichtbaren Text übereinstimmen",
+      "[KI-Funktionen und Ihre Website](https://developers.google.com/search/docs/appearance/ai-features) (geprüft am 2026-11-18)"
+     ],
+     [
+      "ChatGPT, Perplexity, Claude",
+      "Bei der Recherche für diesen Leitfaden fanden wir keine offizielle Dokumentation, nach der sie FAQPage zur Auswahl von Quellen nutzen",
+      "—"
+     ],
+     [
+      "Der FAQ-Text selbst",
+      "Jede KI liest den Seitentext. Hier hat sich nichts geändert",
+      "—"
+     ]
+    ]
+   },
+   "after": [
+    "SEJ und TechWyse weisen beide darauf hin, dass Google keinen Blogbeitrag veröffentlicht und keinen Grund für die Änderung genannt hat. Den neuesten Stand finden Sie in [Googles FAQ-Dokumentation](https://developers.google.com/search/docs/appearance/structured-data/faqpage) und der [Ankündigung](https://developers.google.com/search/blog/2023/08/howto-faq-changes) von 2023. (Wir konnten Googles Dokumentationsseiten beim Schreiben nicht direkt öffnen; der Hinweis ist daher so wiedergegeben, wie ihn die Nachrichtenartikel zitierten.)"
+   ]
+  },
+  {
+   "heading": "Verbreitete Behauptungen in Top-Artikeln und wie gut sie belegt sind",
+   "paragraphs": [
+    "Wir haben die vier bestplatzierten japanischen und vier englische Artikel zu Suchanfragen wie „FAQ schema AI search 2026“ und „FAQ 構造化データ AI検索“ gelesen. Vier der acht (ein japanischer, drei englische) erwähnten die Änderung vom Mai 2026 nicht, und einer führte FAQPage noch als oberste Priorität. Ein Artikel, der die Änderung erwähnte, empfahl trotzdem den Test für Rich-Suchergebnisse zur Prüfung, obwohl er im selben Text von dessen Abschaffung berichtete. Keiner bot sowohl konkrete WordPress-Schritte als auch eine Methode, KI-Antworten zu prüfen."
+   ],
+   "table": {
+    "head": [
+     "Verbreitete Behauptung",
+     "Wie gut belegt",
+     "Umgang in diesem Leitfaden"
+    ],
+    "rows": [
+     [
+      "„FAQPage bringt x-mal mehr KI-Zitate“",
+      "Meist eigene Zählungen der Autoren oder nicht nachvollziehbare Zahlen; die Faktoren unterscheiden sich von Artikel zu Artikel",
+      "Nicht verwendet"
+     ],
+     [
+      "„Antworten sollten 40 bis 60 Wörter lang sein“",
+      "Als Faustregel dargestellt, ohne Studie dahinter",
+      "Wir setzen auf „Antwort im ersten Satz“ statt auf eine Länge"
+     ],
+     [
+      "„Entfernen Sie Ihr FAQ-Markup jetzt“",
+      "Google hat den Typ nicht abgeschafft, und ihn stehen zu lassen gilt Berichten zufolge als unschädlich",
+      "Entfernen nicht nötig. Verborgene Fragen und Doppelungen beheben"
+     ],
+     [
+      "„FAQ-Markup ist jetzt sinnlos“",
+      "Google zeigt es nicht mehr an, der Typ ist aber gültig. Ob KI es nutzt, ist nicht veröffentlicht",
+      "Eine unschädliche Ergänzung, sofern es zur Seite passt"
+     ],
+     [
+      "„KI bevorzugt aktuelle Inhalte“",
+      "Keine offizielle Aussage gefunden",
+      "Datumsangaben dienen dazu, Fakten korrekt zu halten"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Fragen auswählen, die KI wahrscheinlich nutzt",
+   "paragraphs": [
+    "In eine FAQ gehören die Fragen, die Kunden wirklich stellen, nicht die, die Sie gern beantworten würden. Die Fragen an KI kommen von denselben Menschen mit denselben Zweifeln und überschneiden sich daher stark. Gute Fundorte sind:"
+   ],
+   "list": [
+    "Fragen, die in den letzten drei Monaten mindestens zweimal per Telefon, E-Mail, Kontaktformular oder Chat kamen",
+    "Was Menschen kurz vor Buchung oder Kauf fragen (was im Preis enthalten ist, Stornierung, Bezahlung, Parken, Dauer)",
+    "Suchbegriffe im Leistungsbericht der Search Console, bei denen Ihre Website zu Fragen wie „kann ich“, „wie viel“ oder „Unterschied zwischen“ erscheint",
+    "Was Ihr Team jedes Mal mündlich erklärt (Ablauf beim ersten Besuch, was mitzubringen ist, was nicht abgedeckt ist)",
+    "Missverständnisse in Bewertungen und auf Verzeichnisseiten (Leistungen, die Sie nicht anbieten, alte Preise)"
+   ],
+   "after": [
+    "Lassen Sie Werbefragen weg, die niemand stellt, etwa „Was macht uns besonders?“. FAQPage soll nicht für Werbung oder Verkaufsförderung genutzt werden, worauf Google selbst hingewiesen hat (zusammengefasst von [Search Engine Land](https://searchengineland.com/faq-schema-rise-fall-seo-today-463993))."
+   ]
+  },
+  {
+   "heading": "Antworten schreiben: erst die Antwort im ersten Satz, dann die Bedingungen",
+   "paragraphs": [
+    "KI baut ihre Antwort aus den Teilen einer Seite, die zur Frage passen. Eine lange Einleitung macht die Antwort schwerer auffindbar. Drei Regeln: Nennen Sie die Antwort (ja oder nein, einen Preis, eine Uhrzeit) im ersten Satz. Stellen Sie Bedingungen und Ausnahmen dahinter. Überlassen Sie die lange Erklärung einer anderen Seite und verlinken Sie darauf."
+   ],
+   "table": {
+    "head": [
+     "Frage",
+     "Antwort, die KI kaum nutzen wird",
+     "Antwort, die KI nutzen kann"
+    ],
+    "rows": [
+     [
+      "Haben Sie samstags geöffnet?",
+      "Wir bemühen uns um Flexibilität, damit wir uns nach dem Zeitplan unserer Kunden richten können.",
+      "Ja. Samstags haben wir von 9:00 bis 13:00 Uhr geöffnet. An Sonn- und Feiertagen ist geschlossen."
+     ],
+     [
+      "Was kostet das?",
+      "Das hängt vom Auftrag ab, bitte melden Sie sich bei uns.",
+      "Das Basispaket kostet 80 USD inklusive Steuern. Für Termine außerhalb der Stadt kommen 15 USD hinzu."
+     ],
+     [
+      "Gibt es eine Stornogebühr?",
+      "Bitte beachten Sie unsere Stornobedingungen.",
+      "Bis zum Vortag ist die Stornierung kostenlos. Bei Stornierung am selben Tag berechnen wir 50 % des Preises."
+     ],
+     [
+      "Machen Sie auch X?",
+      "Wir erfüllen die unterschiedlichsten Wünsche.",
+      "Nein, X machen wir nicht. Am nächsten kommt dem unser Angebot Y."
+     ]
+    ]
+   },
+   "after": [
+    "Preise und Bedingungen in der Tabelle sind Formulierungsbeispiele. Setzen Sie Ihre echten Werte ein. Wichtig ist auch, klar zu sagen, was Sie nicht tun: Fehlt diese Angabe, füllt KI die Lücke womöglich mit Angaben eines anderen Unternehmens oder veralteten Informationen.",
+    "Wenn Sie eine Antwort ändern, aktualisieren Sie am selben Tag jede andere Seite mit derselben Angabe (Preisliste, Über-uns-Seite, Buchungsseite). Widersprechen sich Seiten, ist nicht vorhersehbar, welchen Wert KI verwendet."
+   ]
+  },
+  {
+   "heading": "Wohin mit den FAQs: eine FAQ-Seite oder auf jede Seite",
+   "table": {
+    "head": [
+     "Ort",
+     "Am besten für",
+     "Worauf zu achten ist"
+    ],
+    "rows": [
+     [
+      "Eine eigene FAQ-Seite (/faq/ usw.)",
+      "Fragen zum gesamten Unternehmen (Öffnungszeiten, Bezahlung, Buchungsablauf, Einzugsgebiet)",
+      "Ab etwa 50 Fragen unter Überschriften gruppieren. Ein Thema pro Antwort"
+     ],
+     [
+      "Leistungs- oder Produktseiten",
+      "Fragen nur zu dieser Leistung (Dauer, für wen sie geeignet ist, was enthalten ist)",
+      "Steht dieselbe Frage auch auf der FAQ-Seite, exakt dieselbe Antwort verwenden"
+     ],
+     [
+      "Preisseite",
+      "Zusatzkosten, Stornierung, Zahlungsarten",
+      "Immer angeben, ob Preise Steuern enthalten"
+     ],
+     [
+      "Blogbeiträge",
+      "Was Leser zum Thema des Beitrags als Nächstes fragen",
+      "Veraltet der Beitrag, auch seine FAQ aktualisieren oder entfernen"
+     ]
+    ]
+   }
+  },
+  {
+   "heading": "Regeln für den Einsatz von FAQPage",
+   "paragraphs": [
+    "Wenn Sie es einsetzen, gibt es nicht viel zu beachten. Die wichtigste Regel: Fragen und Antworten im Markup sind derselbe Text, der auch auf der Seite angezeigt wird. Fragen nur ins Markup zu setzen, verstößt gegen Googles Regeln. Auch für KI-Funktionen verlangt Google, dass strukturierte Daten mit dem sichtbaren Text übereinstimmen ([KI-Funktionen und Ihre Website](https://developers.google.com/search/docs/appearance/ai-features))."
+   ],
+   "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Haben Sie samstags geöffnet?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Ja. Samstags haben wir von 9:00 bis 13:00 Uhr geöffnet (letzte Anmeldung 12:30 Uhr). An Sonn- und Feiertagen ist geschlossen.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Gibt es Parkplätze?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Hinter dem Gebäude gibt es 3 kostenlose Stellplätze. Sind sie belegt, nutzen Sie bitte den kostenpflichtigen Parkplatz gegenüber.\"\n      }\n    }\n  ]\n}\n</script>\n<!-- Fragen und Antworten müssen derselbe Text sein, der auf der Seite angezeigt wird -->",
+   "after": [
+    "Zwei FAQPage-Elemente auf einer Seite lassen offen, welches gilt. Legen Sie sich auf eine Quelle für die FAQ-Ausgabe fest: den FAQ-Block Ihres SEO-Plugins, die Funktion Ihres Themes oder selbst geschriebenen Code."
+   ]
+  },
+  {
+   "heading": "Sollten Sie vorhandenes FAQ-Markup entfernen?",
+   "paragraphs": [
+    "Nein. Nur das Rich Result ist weggefallen; der Typ FAQPage wurde nicht abgeschafft, und ihn stehen zu lassen erzeugt Berichten zufolge keine Fehler in der Search Console ([TechWyse](https://www.techwyse.com/news/ai-search/google-faq-rich-results-deprecated-2026)). Nutzen Sie die Gelegenheit, um drei Dinge in Ordnung zu bringen:"
+   ],
+   "list": [
+    "Fragen im Markup, die nicht auf der Seite stehen (nur für das Rich Result ergänzt) → auf der Seite anzeigen oder aus dem Markup nehmen",
+    "Zwei oder mehr FAQPage-Elemente auf derselben Seite → nur eine Quelle behalten",
+    "Veraltete Antworten (Preise, Öffnungszeiten oder Personal geändert) → Text und Markup gemeinsam korrigieren"
+   ],
+   "after": [
+    "Den FAQ-Text selbst zu löschen, weil das Rich Result weg ist, wäre dagegen ein Verlust. Kunden und KI lesen beide den Text."
+   ]
+  },
+  {
+   "heading": "WordPress-Schritte (mit Nurevo AIO)",
+   "paragraphs": [
+    "[Nurevo AIO (kostenlos, früher als Nurevo AEO angezeigt)](https://wordpress.org/plugins/nurevo-webmcp/) veröffentlicht Ihre FAQ nur auf den Seiten als FAQPage, auf denen sie angezeigt wird. Fragen, die auf keiner Seite stehen, werden nicht veröffentlicht."
+   ],
+   "list": [
+    "Geben Sie websiteweite Fragen und Antworten unter Nurevo AIO > Einstellungen ein",
+    "Fügen Sie den Block „Nurevo AIO FAQ“ (oder den Shortcode [nurevo_faq]) auf der Seite ein, auf der die FAQ erscheinen soll. Die Fragen werden als aufklappbare Einträge angezeigt, und FAQPage wird nur auf dieser Seite veröffentlicht",
+    "Fragen zu einer einzelnen Seite geben Sie im Nurevo-AIO-Bereich rechts im Editor ein und stellen den Block auf „Eigene Fragen dieser Seite“ (Shortcode: [nurevo_faq source=\"post\"])",
+    "Bei Yoast SEO, Rank Math, All in One SEO oder Slim SEO ergänzt Nurevo seine Fragen in den strukturierten Daten des SEO-Plugins und überspringt bereits vorhandene Fragen. SEO SIMPLE PACK gibt keine strukturierten Daten aus, daher veröffentlicht Nurevo die FAQPage",
+    "Suchen Sie nach der Veröffentlichung im Seitenquelltext nach application/ld+json und prüfen Sie, ob es genau eine FAQPage gibt und ihre Fragen und Antworten mit der Seite übereinstimmen. Auch der [Schema Markup Validator](https://validator.schema.org/) prüft die Struktur"
+   ],
+   "after": [
+    "Die von Nurevo veröffentlichte FAQPage ist einfach gehalten: die Frage (Question name) und die Antwort (acceptedAnswer Answer text), genau mit dem Text, den Sie eingegeben haben. Ihr Text wird weder ergänzt noch zusammengefasst."
+   ]
+  },
+  {
+   "heading": "So messen Sie: dieselben Fragen vorher und nachher stellen",
+   "paragraphs": [
+    "Ohne FAQ-Rich-Results zeigen Impressionen in der Search Console nicht mehr, was Ihre FAQ bewirkt. Um die Wirkung in der KI-Suche zu sehen, stellen Sie KI die Fragen aus Ihrer FAQ ohne Ihren Firmennamen und notieren Sie vorher und nachher unter denselben Bedingungen, ob Ihre URL unter den Quellen ist."
+   ],
+   "table": {
+    "head": [
+     "Was Sie festhalten",
+     "Warum"
+    ],
+    "rows": [
+     [
+      "5 bis 10 Fragen aus Ihrer FAQ, ohne Ihren Namen, aber mit Ihrem Ort (z. B. „Welcher Zahnarzt in [Stadt] hat samstags geöffnet?“)",
+      "Steht Ihr Name in der Frage, beweist ein Erscheinen nichts"
+     ],
+     [
+      "Datum, welche KI, angemeldet oder nicht",
+      "Antworten ändern sich mit den Bedingungen"
+     ],
+     [
+      "Ob Ihr Name erschien, ob Ihre URL eine Quelle war und ob es die FAQ-Seite oder eine andere Seite war",
+      "Die verwendete Seite zeigt Ihnen, wo Sie nachbessern müssen"
+     ],
+     [
+      "Jede Frage 2- oder 3-mal stellen",
+      "Ein einzelnes Ergebnis kann Zufall sein"
+     ],
+     [
+      "Datum der Veröffentlichung oder Aktualisierung der FAQ",
+      "Für den Vorher-nachher-Vergleich"
+     ]
+    ]
+   },
+   "after": [
+    "In den Nurevo-Tarifen Free und Standard stellt der Nurevo-Dienst Perplexity einmal im Monat drei Fragen ohne Markennamen, gebildet aus Ihrer Branche und Region, und zeigt, ob Ihr Name erschien und Ihre Website zitiert wurde. Pro (ab 99 USD/Monat, Beta) misst bis zu 20 Fragen auf Perplexity (ChatGPT nach Einrichtung). Google wird nicht gemessen; halten Sie das von Hand fest. Mehr dazu unter [KI-Sichtbarkeit messen](/guide/measure-ai-visibility).",
+    "Als Nurevo im Oktober 2026 62 Unternehmen untersuchte, zeigte sich kein klarer Zusammenhang zwischen dem Onsite-Score einer Website (strukturierte Daten und Ähnliches) und der Häufigkeit, mit der sie in Perplexity-Antworten erschien (Rangkorrelation 0,03; [Details zur Studie](/guide/aeo-signals-ai-answers-study)). Erwarten Sie nicht, dass Markup allein die Ergebnisse ändert; vergleichen Sie stattdessen die Auswahl der Fragen und den Inhalt der Antworten."
+   ]
+  },
+  {
+   "heading": "Checkliste",
+   "list": [
+    "Die FAQ-Fragen stammen aus Fragen, die Kunden wirklich gestellt haben",
+    "Jede Antwort nennt das Ergebnis im ersten Satz (ja oder nein, einen Preis, eine Uhrzeit)",
+    "Auch was Sie nicht tun oder nicht abdecken, steht da",
+    "Bei Preisen steht, ob Steuern enthalten sind",
+    "Antworten auf dieselbe Frage sind auf jeder Seite wortgleich",
+    "Fragen und Antworten im Markup entsprechen dem Text auf der Seite",
+    "Es gibt nur eine FAQPage pro Seite",
+    "Fragen, die nicht auf der Seite stehen, sind aus dem Markup entfernt",
+    "Sie haben KI-Antworten auf Fragen ohne Ihren Namen festgehalten, bevor Sie die FAQ ergänzten",
+    "Ändern sich Preise oder Öffnungszeiten, wird die FAQ am selben Tag aktualisiert"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Wann endeten Googles FAQ-Rich-Results?",
+   "a": "Berichten zufolge werden sie seit dem 7. Mai 2026 nicht mehr angezeigt. Seit August 2023 waren sie auf bekannte Behörden- und Gesundheitswebsites beschränkt. Googles Dokumentation kündigte an, dass der FAQ-Bericht der Search Console und die Unterstützung im Test für Rich-Suchergebnisse im Juni 2026 enden, die Unterstützung in der Search Console API im August 2026."
+  },
+  {
+   "q": "Sollte ich meine strukturierten FAQ-Daten entfernen?",
+   "a": "Das ist nicht nötig. FAQPage ist weiterhin ein gültiger schema.org-Typ, und es stehen zu lassen verursacht Berichten zufolge keine Probleme. Korrigieren Sie es nur, wenn es Fragen enthält, die nicht auf der Seite stehen, oder doppelt auf derselben Seite vorkommt."
+  },
+  {
+   "q": "Zitieren mich ChatGPT oder Perplexity mit FAQPage eher?",
+   "a": "Bei der Recherche für diesen Leitfaden fanden wir keine offizielle Dokumentation, die das sagt. KI liest den Seitentext; verbessern Sie also zuerst die Fragen und Antworten auf der Seite und behandeln Sie Markup mit demselben Inhalt als Ergänzung."
+  },
+  {
+   "q": "Brauche ich FAQ-Markup, um in Googles AI Overviews zu erscheinen?",
+   "a": "Google sagt, dass für KI-Funktionen keine besonderen strukturierten Daten nötig sind. Wenn Sie strukturierte Daten verwenden, sollen sie laut Google mit dem sichtbaren Text übereinstimmen."
+  },
+  {
+   "q": "Wie viele Fragen sollte eine FAQ haben?",
+   "a": "Es gibt keine feste Zahl. Nehmen Sie jede Frage auf, die Kunden wiederholt stellen, und lassen Sie Werbefragen weg, die niemand stellt. Sind es viele, gruppieren Sie sie unter Überschriften."
+  },
+  {
+   "q": "Gehören FAQs auf eine FAQ-Seite oder auf jede Leistungsseite?",
+   "a": "Fragen zum gesamten Unternehmen gehören auf die FAQ-Seite, Fragen zu einer Leistung auf deren Seite. Steht eine Frage an beiden Stellen, verwenden Sie dieselbe Antwort. Weichen die Werte ab, ist nicht vorhersehbar, welchen KI verwendet."
+  },
+  {
+   "q": "Ändern sich KI-Antworten sofort, wenn ich die FAQ aktualisiere?",
+   "a": "Kein KI-Dienst veröffentlicht, wie lange das dauert. Notieren Sie das Datum der Änderung und prüfen Sie einige Tage bis einige Wochen später mit denselben Fragen und Bedingungen erneut. Ob Sie als Quelle gewählt werden, entscheidet die KI und lässt sich nicht garantieren."
+  }
+ ],
+ "relatedHeading": "Verwandte Leitfäden",
+ "cta": {
+  "heading": "Prüfen Sie, ob KI Ihre Website lesen kann",
+  "body": "Der kostenlose Check braucht keine Registrierung: Geben Sie eine URL ein und sehen Sie den Zugriff von KI-Crawlern, strukturierte Daten und llms.txt. Unter WordPress veröffentlicht das kostenlose Plugin nur die auf einer Seite angezeigten FAQs als FAQPage, ohne die Ausgabe Ihres SEO-Plugins zu doppeln.",
+  "label": "KI-Bereitschaft kostenlos prüfen",
+  "href": "/check",
+  "secondary": {
+   "label": "Kostenloses WordPress-Plugin testen",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "Google, Google Search und Search Console sind Marken von Google LLC, ChatGPT von OpenAI, Perplexity von Perplexity AI und Claude von Anthropic, PBC. WordPress, Yoast SEO, Rank Math, All in One SEO, Slim SEO und SEO SIMPLE PACK sind Marken oder eingetragene Marken ihrer jeweiligen Inhaber. Nurevo steht in keiner Verbindung zu diesen Unternehmen und wird von ihnen weder unterstützt noch empfohlen."
+}
