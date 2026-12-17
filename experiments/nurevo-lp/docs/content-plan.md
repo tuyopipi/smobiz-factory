@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-17 20時 | old-pages-discontinued-services-ai-search | 終わったサービス・廃番・古いお知らせのページを残す・転送する・消すの決め方（全業種、事業者本人向け。未マージの campaign-pages-ai-search〔期間の決まったセール〕・website-chatbot-answers-ai-search〔自社サイトのチャット〕、agency-content-refresh-service〔制作会社の記事見直し〕・agency-time-limited-facts-review〔制作会社の期限の台帳〕・site-renewal-ai-search〔リニューアル〕と分ける）。上位15本（日本語5・英語10）と比べ、終了の注記の文例、転送で説明が消える問題、WordPressの3つの落とし穴（推測による転送・固定ページは旧URLの自動転送の対象外・保存で更新日が新しくなり llms.txt に入る）、状態番号の確かめ方、記録のひな形を加えた | ja/en |
+メモ：2026-12-17 20時の回は、OpenAI の Publishers and Developers FAQ、Google の product snippet、aisearchdock.pro（旧 stellagent.ai）の2本が取得の許可待ち、jinrai.co.jp が robots.txt の不達で読めなかった。ChatGPT が noindex をどう扱うか、schema.org/Discontinued の扱いは書いていない。iMark Infotech の数字は人づてなので、その旨を本文に書いた。main から分岐したため、未マージの #232〜#283 の行は含まない。
+翻訳の残り（8時台で補完）：old-pages-discontinued-services-ai-search を一覧の最後に追加（ja/en のみ）。次は pricing-page-ai-search、その次に robots-txt-ai-crawlers。
+次の候補：
+1. 計画相談支援・障害児相談支援の事業所のAI検索対策（受け入れ状況と担当地域に絞る）【業種別】
+2. 社会福祉士・FPなど、資格の名前で探される個人事務所のAI検索対策【業種別】
+3. 制作会社向け：お客様のドメイン・サーバー・各種アカウントの名義を整理する手順【制作会社向け】
+4. 404ページの作り方：AIのリンクから来た人を行き止まりにしない（今回の続き。アクセス解析での見つけ方に絞る）【全業種】
+5. 次の月曜（12-21）の書き直し候補：llms-txt（llms.txtの書き方）
