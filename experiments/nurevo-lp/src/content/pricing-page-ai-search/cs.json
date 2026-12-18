@@ -1,0 +1,319 @@
+{
+  "title": "Jak napsat ceník, který AI přečte správně | Nurevo",
+  "description": "Proč AI uvádí staré nebo chybné ceny a jak to napravit: šest údajů u každé ceny, práce na zakázku, slevy, změny cen, schema a postup ve WordPressu.",
+  "h1": "Jak napsat ceník, který AI přečte správně: daň, podmínky a změny cen",
+  "lead": "Aby AI uváděla vaše ceny správně, pište je jako text HTML, ne jako obrázky nebo PDF, a ke každé částce na stejný řádek uveďte šest údajů: částku, zda zahrnuje daň, za co cena je (za návštěvu, za měsíc, za osobu), co zahrnuje, jaké platí podmínky a od kdy platí. Pokud pracujete na zakázku, nekončete u „kontaktujte nás“: uveďte cenu od, co cenu ovlivňuje a modelové příklady. Když se ceny mění, aktualizujte týž den každou stránku i všechna strukturovaná data, která je obsahují, a nikde nenechávejte staré ceny.",
+  "intro": [
+    "Napsáno 20. listopadu 2026 (JST). Údaje, které potřebuje ceník firmy B2B nebo SaaS, popisuje průvodce [AI vyhledávání pro B2B a SaaS](/guide/b2b-saas-ai-search) a psaní FAQ průvodce [Stránky FAQ a AI vyhledávání](/guide/faq-page-ai-search). Tento průvodce se týká samotného zápisu cen pro jakýkoli typ podnikání: obchody, salony a studia, odborné služby, e-shopy i B2B.",
+    "Odpovědi AI se mění podle dne, formulace dotazu i služby. Zde popsané kroky vám pomohou vytvořit stránku, jejíž ceny AI méně často přečte chybně, a ukážou, jak to ověřit; nezaručují, že se v odpovědi objevíte ani že cena bude uvedena správně."
+  ],
+  "sections": [
+    {
+      "heading": "Stručně: pět důvodů, proč AI uvádí ceny chybně, a řešení každého z nich",
+      "table": {
+        "head": [
+          "Příčina",
+          "Co se děje v odpovědích AI",
+          "Řešení"
+        ],
+        "rows": [
+          [
+            "Ceny jsou v obrázku, v PDF nebo na záložce",
+            "AI je nepřečte a odpoví „obraťte se na firmu“ nebo „ceny se liší“",
+            "Pište ceny jako text a tabulky HTML. PDF ponechte jako doplněk"
+          ],
+          [
+            "Chybí informace, zda je v ceně daň",
+            "Cena bez daně se uvádí jako konečná, nebo naopak",
+            "Hned vedle každé částky uveďte „vč. DPH“ nebo „bez DPH“"
+          ],
+          [
+            "Chybí jednotka",
+            "Měsíční poplatek se uvádí jako jednorázový, cena za osobu jako celková",
+            "Na stejný řádek uveďte „za návštěvu“, „za měsíc“, „za osobu“"
+          ],
+          [
+            "Na jiných stránkách zůstaly staré ceny",
+            "Uvádí se cena před změnou",
+            "Sepište všechny stránky s cenami a aktualizujte je týž den"
+          ],
+          [
+            "Váš web a katalogy firem se neshodují",
+            "AI může uvést kteroukoli hodnotu a nelze říct kterou",
+            "Berte svůj web jako referenční zdroj a externí záznamy aktualizujte týž den"
+          ]
+        ]
+      },
+      "after": [
+        "Jak často AI vyhledávání skutečně využívá vlastní ceník firmy? Společnost Profound, která měří AI vyhledávání, analyzovala přibližně 7 600 odpovědí šesti AI nástrojů na dotazy na ceny 100 cloudových firem. Ceník dané firmy byl citován v 46 % odpovědí a jako první zdroj ve 12 %; ostatní se opíraly o srovnávací weby, fóra a podobně ([Profound, 2026-09-03](https://www.tryprofound.com/blog/what-ai-agents-really-think-about-your-pricing); vlastní výzkum dodavatele zaměřený na firmy SaaS). Přesný ceník je výchozím bodem a ceny uváděné jinde s ním musí souhlasit."
+      ]
+    },
+    {
+      "heading": "Co pokrývají nejlepší články a co jim chybí",
+      "paragraphs": [
+        "Přečetli jsme nejlépe umístěné japonské a anglické články pro dotazy jako „pricing page AI search“ (2026-11-20). Shodují se ve dvou věcech: ceny psát jako text a strukturovaná data udržovat v souladu se stránkou. Téměř žádný se nevěnuje uvádění daně, modelovým příkladům pro práci na zakázku, pravidlům pro uvádění „běžné ceny“ vedle slevy ani postupu ve WordPressu."
+      ],
+      "table": {
+        "head": [
+          "Článek",
+          "Silná stránka",
+          "Co chybí"
+        ],
+        "rows": [
+          [
+            "[Uravation (aktualizováno 2026-09-05, japonsky)](https://uravation.com/llmo/ryokin-page-ai-search-design/)",
+            "Jediný japonský článek zaměřený na ceníky. Tabulka úrovní zveřejnění, postup při změně cen, typické chyby",
+            "Pravidla uvádění daně, příklad strukturovaných dat, postup ve WordPressu"
+          ],
+          [
+            "[Profound (2026-09-03)](https://www.tryprofound.com/blog/what-ai-agents-really-think-about-your-pricing)",
+            "Měření odpovědí AI na dotazy na ceny. Kontrola pomocí curl, zda jsou ceny v HTML",
+            "Strukturovaná data, daň, příklady malých firem"
+          ],
+          [
+            "[Single Grain](https://www.singlegrain.com/artificial-intelligence/how-ai-agents-evaluate-saas-pricing-pages/) a [PeerPush](https://peerpush.com/blog/ai-assistants-pricing-page)",
+            "Příklady JSON-LD pro ceníky SaaS",
+            "Oba se neshodnou na typu (Product, nebo SoftwareApplication). Chybí příklad s daní"
+          ],
+          [
+            "[Texta](https://www.texta.ai/blog/ai-search-pricing-accuracy) a [Trakkr](https://trakkr.ai/article/pricing-pages-for-chatgpt)",
+            "Záměna měsíčních a ročních cen, datum „poslední aktualizace“, pravidelné kontroly",
+            "Žádná čísla ani zdroje. Chybí postup ve WordPressu"
+          ],
+          [
+            "[eSEOspace](https://eseospace.com/blog/structure-pricing-pages-for-ai/) a [GenOptima](https://www.gen-optima.com/blog/pricing-page-ai-search-skips-you/)",
+            "Tabulky s th/td; vysvětlení, jak vzniká nabídka",
+            "Příklady schema, daň a region, způsob ověření"
+          ]
+        ]
+      },
+      "after": [
+        "Všechny anglické články předpokládaly SaaS. Žádný se nezabýval cenami „za návštěvu“ nebo „podle zakázky“ u místních firem a služeb. Tento průvodce tuto mezeru vyplňuje."
+      ]
+    },
+    {
+      "heading": "Šest údajů u každé ceny",
+      "paragraphs": [
+        "Na otázku „kolik stojí X?“ AI vytáhne ze stránky částku. Pokud podmínky nejsou u částky, vynechá je, nebo připojí podmínku z jiného řádku. U každé ceny uveďte těchto šest údajů na stejném řádku (nebo ve stejném řádku tabulky)."
+      ],
+      "table": {
+        "head": [
+          "Údaj",
+          "Příklad",
+          "Co se pokazí, když chybí"
+        ],
+        "rows": [
+          [
+            "Částka",
+            "$55",
+            "—"
+          ],
+          [
+            "Daň",
+            "(vč. DPH)",
+            "Cena bez daně se předá jako konečná"
+          ],
+          [
+            "Jednotka",
+            "za návštěvu / za měsíc / za osobu / za hodinu",
+            "Měsíční poplatek se předá jako jednorázový"
+          ],
+          [
+            "Co je v ceně",
+            "mytí a foukaná v ceně",
+            "Otázky na příplatky zůstanou bez odpovědi"
+          ],
+          [
+            "Podmínky",
+            "o $5 levněji pro studenty s průkazem",
+            "Podmíněná cena se předá jako cena pro všechny"
+          ],
+          [
+            "Od kdy platí",
+            "od 1. prosince 2026",
+            "Nelze rozlišit starou a novou cenu"
+          ]
+        ]
+      },
+      "after": [
+        "Slabě: „Střih od 50“. Dobře: „Střih (mytí a foukaná v ceně), $55 za návštěvu vč. DPH. O $5 levněji pro studenty s průkazem. Ceny platné od 1. prosince 2026.“",
+        "Pravidla pro uvádění daně se v jednotlivých zemích liší. V Japonsku musí ceny předem zobrazované spotřebitelům zahrnovat spotřební daň, a to i na webu a v reklamách ([National Tax Agency: Tax Answer No. 6902, japonsky](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6902.htm)). Ať jste kdekoli, údaj o dani u každé částky funguje lépe než jediný řádek „všechny ceny jsou vč. DPH“ nad tabulkou, protože AI často vytáhne jediný řádek samostatně."
+      ]
+    },
+    {
+      "heading": "Práce na zakázku: uveďte cenu od, co cenu ovlivňuje a příklady",
+      "paragraphs": [
+        "Stavební práce, honoráře za odborné služby, grafické zakázky i výjezdové služby se liší podle zakázky. Přesto „nabídku vám rádi zašleme“ nedává AI nic lepšího než „ceny nejsou zveřejněny“ a konkurenti, kteří ceny zveřejňují, bývají jmenováni jako první. Možná nemáte jednu přesnou cenu, ale vždy můžete uvést tři věci."
+      ],
+      "list": [
+        "Cenu od: „od $300 vč. DPH“ s nejlevnějšími podmínkami („jedna místnost do 10 m², pracovní den“)",
+        "Co cenu ovlivňuje: velikost, počet položek, vzdálenost, počet dní, naléhavost a jednotkovou sazbu, pokud ji máte",
+        "Modelové příklady: dvě nebo tři typické zakázky se všemi podmínkami, částkou a měsícem, kdy byl příklad sepsán"
+      ],
+      "after": [
+        "Příklad: „Nátěr fasády, dvoupodlažní dům o ploše cca 100 m² včetně lešení: $12 000 vč. DPH (modelová nabídka, listopad 2026). Cena závisí na ploše, barvě a stavu zdí. Prohlídka na místě a nabídka jsou zdarma.“ Takto napsáno může AI říct „za těchto podmínek přibližně tolik“ a lidé si mohou odhadnout rozpočet dřív, než se ozvou.",
+        "Kde je něco zdarma, napište to jasně. Nabídka, první konzultace, poplatek za výjezd a storno jsou přesně to, nad čím zákazníci přemýšlejí, takže napsané „zdarma“ se vyplatí."
+      ]
+    },
+    {
+      "heading": "Slevy, akce a „běžná cena“",
+      "paragraphs": [
+        "Časově omezenou cenu bez data může AI uvádět jako aktuální i po skončení akce. U akcí uveďte začátek a konec („rezervace provedené od 1. do 31. prosince 2026“) a v den skončení akci odstraňte nebo ji označte jako ukončenou.",
+        "Uvádění srovnávací ceny („dříve $80, nyní $60“) je v mnoha zemích regulováno. V Japonsku Consumer Affairs Agency uvádí, že pokud je srovnávací cenou dřívější cena, která nebyla „cenou, za niž se zboží prodávalo po přiměřenou nedávnou dobu“, může být údaj zavádějící, pokud přesně neuvádí, kdy a jak dlouho tato cena platila; jako problematické případy uvádí i ceny, které se nikdy skutečně neúčtovaly, a neexistující „doporučené ceny výrobce“ ([Consumer Affairs Agency: dvojí uvádění cen, japonsky](https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/double_price)). Ověřte si pravidla tam, kde prodáváte. AI přebírá srovnávací ceny stejně ochotně jako skutečné, takže nepodložená „běžná cena“ klame lidi i AI."
+      ]
+    },
+    {
+      "heading": "Při změně cen: nenechte nikde starou cenu",
+      "paragraphs": [
+        "Nejčastějším důvodem, proč AI uvádí starou cenu, je to, že stará částka stále někde zůstává mimo ceník. Před změnou sepište všechna místa, kde se cena objevuje."
+      ],
+      "list": [
+        "Vyhledejte na webu starou částku (ve WordPressu: příspěvky a stránky v administraci, blogové příspěvky, novinky, FAQ, brožury v PDF)",
+        "Do ceníku napište „Ceny změněny 1. prosince 2026“ a uveďte, od kterého dne ceny platí",
+        "Týž den aktualizujte částky ve strukturovaných datech (nastavení pluginů a šablony, ručně psaný JSON-LD)",
+        "Týž den aktualizujte Firemní profil Google, rezervační weby, katalogy firem a profily na sociálních sítích",
+        "Příspěvky, které uvádějí jen starou cenu, smažte, nebo na začátek přidejte větu: „Ceny v tomto příspěvku jsou z doby před změnou. Aktuální ceny najdete v ceníku“ s odkazem",
+        "Zaznamenejte datum změny a všechna aktualizovaná místa pro pozdější kontrolu odpovědí AI"
+      ],
+      "after": [
+        "Žádná služba AI nezveřejňuje, jak dlouho jí trvá převzít novou cenu. Kontrolujte stejnými dotazy několik dní až několik týdnů po změně (viz část o ověřování níže)."
+      ]
+    },
+    {
+      "heading": "Zajistěte čitelnost cen: zkontrolujte obrázky, PDF, záložky a JavaScript",
+      "paragraphs": [
+        "Ceník uložený z grafických důvodů jako obrázek může být čitelný pro lidi a nečitelný pro AI crawlery. Ceny jen v PDF, skryté za záložkou nebo dodatečně vykreslené JavaScriptem mohou, ale nemusí být přečteny; liší se to podle služby AI a není to zveřejněno. Bezpečnou volbou je text HTML a prvky tabulky. Studie Profound také našla ceníky, jejichž obsah byl částečně nečitelný: z 77 veřejných ceníků bylo 57 ve stavu čitelném pro AI.",
+        "Tento příkaz ukáže, zda jsou vaše ceny v HTML stránky jako text."
+      ],
+      "code": "curl -s https://example.com/pricing/ | grep -iE '\\$[0-9]|per month|including tax'\n# If nothing prints, the prices live in an image, a PDF or JavaScript - not in the HTML",
+      "after": [
+        "Bez terminálu otevřete ceník, zobrazte zdrojový kód stránky a vyhledejte částku; zjistíte totéž."
+      ]
+    },
+    {
+      "heading": "Strukturovaná data: jak zapsat Offer a PriceSpecification",
+      "paragraphs": [
+        "Strukturovaná data opakují ceny ze stránky ve formě, kterou stroje snadno čtou. Nenahrazují text stránky. Google uvádí, že funkce AI nevyžadují žádná zvláštní strukturovaná data a že strukturovaná data musí odpovídat viditelnému textu ([AI features and your website](https://developers.google.com/search/docs/appearance/ai-features), ověřeno 2026-11-18). Pokud je přidáváte, dodržujte tato pravidla."
+      ],
+      "list": [
+        "price obsahuje pouze číslice: bez oddělovačů tisíců, symbolů měny a „od“, s „.“ jako desetinným oddělovačem; měna patří do priceCurrency jako „USD“, „JPY“ atd. ([schema.org/price](https://schema.org/price), poznámky k použití)",
+        "Zda je v ceně daň, lze uvést pomocí valueAddedTaxIncluded (true / false) v PriceSpecification ([PriceSpecification](https://schema.org/PriceSpecification))",
+        "Rozpětí se zapisují pomocí minPrice a maxPrice; ceny s datem pomocí validFrom a validThrough (priceValidUntil u Offer)",
+        "Jednotky jako „za měsíc“ se zapisují pomocí billingDuration a unitText v UnitPriceSpecification, ceníková a akční cena pomocí priceType ([UnitPriceSpecification](https://schema.org/UnitPriceSpecification))"
+      ],
+      "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"Haircut (wash and blow-dry included)\",\n  \"provider\": { \"@id\": \"https://example.com/#business\" },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": 55.00,\n    \"priceCurrency\": \"USD\",\n    \"priceSpecification\": {\n      \"@type\": \"UnitPriceSpecification\",\n      \"price\": 55.00,\n      \"priceCurrency\": \"USD\",\n      \"valueAddedTaxIncluded\": true,\n      \"unitText\": \"per visit\",\n      \"validFrom\": \"2026-12-01\"\n    }\n  }\n}\n</script>\n<!-- Digits only (no commas, currency symbols or \"from\"). Use the same value as the \"$55 including tax\" shown on the page -->",
+      "after": [
+        "Syntaxi ověřte v nástroji [Schema Markup Validator](https://validator.schema.org/). Požadavky Google na zvláštní zobrazení ve vyhledávání (rozšířené výsledky) se liší podle typu, proto si projděte dokumentaci Google pro typ, o který usilujete (při psaní tohoto textu se nám nepodařilo přímo otevřít dokumentaci Google k produktům). Nenašli jsme žádné oficiální vyjádření, že ChatGPT nebo Perplexity využívají označení cen."
+      ]
+    },
+    {
+      "heading": "Postup ve WordPressu (s Nurevo AIO)",
+      "paragraphs": [
+        "S pluginem [Nurevo AIO (zdarma, dříve uváděn jako Nurevo AEO)](https://wordpress.org/plugins/nurevo-webmcp/) se ceny zadané v nastavení v části „Services“ zveřejňují jako strukturovaná data Service (Offer s price a priceCurrency) a v llms.txt. Postupujte v tomto pořadí."
+      ],
+      "list": [
+        "Nejprve upravte text ceníku podle šesti údajů výše (text stránky před strukturovanými daty)",
+        "Přidejte své služby (až 20). Do pole „Price“ zadejte jen číslice (55.00 nebo 5500) a do pole „Currency“ kód měny (USD, JPY). Co zadáte, se zveřejní beze změny, proto nezadávejte „od $55“",
+        "Offer v Nurevo nenese údaj o dani, proto údaj o dani, co je v ceně a případné podmínky napište do pole „Description“ (jedna věta, nepovinné) a na stránku. Popis se zobrazí i na řádku služby v llms.txt",
+        "Vyplňte „Duration (minutes)“ a délka se zveřejní vedle ceny v llms.txt a ve strukturovaných datech (například: - Haircut — 60 min · USD 55.00)",
+        "Jako stránku se službami zadejte ID ceníku a označení Service se umístí na tuto stránku (0 = úvodní stránka)",
+        "Na webech B2B / SaaS zadejte URL do pole „Pricing page (B2B)“ a v llms.txt se uvede jako „Pricing“ v části Key facts",
+        "WooCommerce si ponechává vlastní označení Product a Offer a Nurevo je neduplikuje. Ceny produktů měňte ve WooCommerce",
+        "Otázky k cenám (příplatky, storno poplatky, způsoby platby) zařaďte do FAQ přímo na ceníku. Neduplikuje Yoast SEO, Rank Math, All in One SEO ani Slim SEO a funguje vedle SEO SIMPLE PACK a VK All in One Expansion Unit (od verze 0.9.1)"
+      ],
+      "after": [
+        "Při změně cen aktualizujte týž den text stránky, ceny služeb v Nurevo i odpovědi v FAQ. Agentury, které spravují weby klientů, mohou aktualizace cen zahrnout do rozsahu správy, aby se stránky navzájem nerozcházely. Pro agentury nabízející měsíční podporu máme [partnerský program](https://nurevo.jp/partner/)."
+      ]
+    },
+    {
+      "heading": "Jak ověřovat: ustalte dotazy na ceny a veďte záznamy",
+      "paragraphs": [
+        "Chcete-li zjistit, zda se vaše ceny předávají správně, pokládejte stejné otázky stejné AI v různé dny a zaznamenávejte odpovědi. Nesuďte podle jediné odpovědi."
+      ],
+      "table": {
+        "head": [
+          "Dotaz",
+          "Na co se dívat"
+        ],
+        "rows": [
+          [
+            "„Kolik stojí střih v (firma)?“",
+            "Je správně částka, údaj o dani a co je v ceně?"
+          ],
+          [
+            "„Kde v (oblast) seženu (služba) do $100?“",
+            "Jste v seznamu u dotazu bez názvu firmy? Dotazy s cenovou podmínkou obvykle vynechávají stránky bez cen"
+          ],
+          [
+            "„Jaký je storno poplatek v (firma)?“",
+            "Je správně částka nebo procento?"
+          ],
+          [
+            "„Zdražila (firma)?“",
+            "Uvádí se stará cena? Která URL je zdrojem?"
+          ]
+        ]
+      },
+      "after": [
+        "Zaznamenejte datum, službu AI, dotaz, uvedenou částku a URL zdroje. Pokud je zdrojem katalog firem nebo starý blogový příspěvek, opravte jej. V tarifech Free a Standard služba Nurevo jednou měsíčně položí Perplexity tři dotazy bez názvu firmy sestavené podle vašeho oboru a oblasti a ukáže, zda se objevil váš název a zda byl citován váš web. Pro (od $99/měsíc, beta) měří až 20 dotazů v Perplexity (ChatGPT po nastavení). Dotazy na ceny zaznamenávejte ručně. Více v průvodci [měření viditelnosti v AI](/guide/measure-ai-visibility)."
+      ]
+    },
+    {
+      "heading": "Kontrolní seznam před zveřejněním",
+      "list": [
+        "Ceny jsou text HTML (ne jen v obrázku, PDF nebo na záložce)",
+        "U každé částky je uvedeno, zda zahrnuje daň; spotřebitelé vidí konečnou cenu",
+        "Každá částka má jednotku (za návštěvu, za měsíc, za osobu...)",
+        "Je popsáno, co je v ceně, příplatky a co je zdarma",
+        "Práce na zakázku má cenu od, faktory ovlivňující cenu a modelové příklady",
+        "Akce mají datum začátku a konce; srovnávací ceny mají podklad",
+        "Ceník uvádí, od kterého dne ceny platí",
+        "Všechny staré ceny na webu jsou aktualizované",
+        "Částky ve strukturovaných datech obsahují jen číslice a odpovídají stránce",
+        "Firemní profil Google, rezervační weby a katalogy firem uvádějí stejné ceny"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Zmíní nás AI častěji, když zveřejníme ceny?",
+      "a": "To nelze zaručit. U dotazů s cenovou podmínkou, jako je „do $100“, ale stránka bez cen nedává AI nic, s čím by mohla pracovat. Cena od a faktory ovlivňující cenu dávají AI alespoň něco použitelného."
+    },
+    {
+      "q": "Můžeme uvádět jen ceny bez daně?",
+      "a": "Záleží na tom, kde prodáváte. V Japonsku musí ceny zobrazované spotřebitelům zahrnovat spotřební daň (National Tax Agency, Tax Answer No. 6902), částku bez daně lze však uvést vedle ní. Ať jste kdekoli, údaj o dani u každé částky pomáhá předejít chybnému výkladu."
+    },
+    {
+      "q": "Náš ceník je obrázek. Je to problém?",
+      "a": "Zda lze obrázek přečíst, se liší podle služby AI a není to zveřejněno. Obrázek si kvůli designu můžete ponechat, ale stejný obsah uveďte i jako text HTML nebo tabulku."
+    },
+    {
+      "q": "AI stále uvádí naši starou cenu. Co máme dělat?",
+      "a": "Podívejte se na URL zdroje, kterou AI uvádí, a pak na té stránce opravte cenu, nebo na začátek přidejte poznámku, že obsahuje staré ceny. Projděte také staré příspěvky na svém webu, Firemní profil Google a katalogy firem. Žádná služba nezveřejňuje, jak dlouho aktualizace trvají, proto kontrolujte stejnými dotazy po několika dnech až týdnech."
+    },
+    {
+      "q": "Stačí k předání cen samotná strukturovaná data?",
+      "a": "Ne. Strukturovaná data podporují ceny na stránce a musí jim odpovídat. Neuvádějte ve strukturovaných datech ceny, které na stránce nejsou."
+    },
+    {
+      "q": "Každou zakázku naceňujeme zvlášť, takže cenu uvést nemůžeme.",
+      "a": "I bez přesné částky můžete uvést cenu od s podmínkami, co cenu mění, a dva nebo tři modelové příklady se všemi podmínkami. Pokud je nabídka zdarma, napište to."
+    },
+    {
+      "q": "Mohu do pole ceny ve WordPressu napsat „od $55“?",
+      "a": "Pole „Price“ v Nurevo se zveřejňuje jako price ve strukturovaných datech přesně tak, jak ho zadáte. schema.org požaduje pouze číslice, proto zadejte 55.00 a „od“ a údaj o dani uveďte v popisu a na stránce."
+    }
+  ],
+  "relatedHeading": "Související průvodci",
+  "cta": {
+    "heading": "Zjistěte, zda AI dokáže přečíst váš web",
+    "body": "Bezplatná kontrola nevyžaduje registraci: zadejte URL a uvidíte přístup AI crawlerů, strukturovaná data a llms.txt. Ve WordPressu bezplatný plugin zveřejní vaše služby a ceny jako strukturovaná data a v llms.txt, aniž by duplikoval výstup vašeho SEO pluginu.",
+    "label": "Zkontrolujte připravenost na AI zdarma",
+    "href": "/check",
+    "secondary": {
+      "label": "Vyzkoušejte bezplatný plugin pro WordPress",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google a Google Search jsou ochranné známky společnosti Google LLC, ChatGPT společnosti OpenAI a Perplexity společnosti Perplexity AI. WordPress, WooCommerce, Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit a názvy společností citovaných v tomto průvodci jsou ochranné známky nebo registrované ochranné známky svých vlastníků. Nurevo není s žádnou z těchto společností spojeno ani jimi podporováno."
+}

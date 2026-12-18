@@ -1,0 +1,319 @@
+{
+  "title": "Sådan skriver du en prisside, som AI læser korrekt | Nurevo",
+  "description": "Hvorfor AI citerer gamle eller forkerte priser, og hvordan du retter det: seks ting pr. prislinje, tilbudspriser, rabatter, prisændringer, schema, WordPress.",
+  "h1": "Sådan skriver du en prisside, som AI læser korrekt: moms, betingelser og prisændringer",
+  "lead": "Hvis AI skal citere dine priser korrekt, skal de stå som HTML-tekst og ikke som billeder eller PDF'er, og hvert beløb skal have seks ting på samme linje: om moms er inkluderet, hvad prisen gælder (pr. besøg, pr. måned, pr. person), hvad der er inkluderet, eventuelle betingelser, og hvornår prisen gælder fra. Hvis du arbejder ud fra tilbud, så stop ikke ved »kontakt os«: angiv en startpris, hvad der påvirker prisen, og regneeksempler. Når priserne ændres, så opdater alle sider og alle strukturerede data med priser på samme dag, og lad ingen gamle priser stå tilbage.",
+  "intro": [
+    "Skrevet 20. november 2026 (JST). Hvilke felter en prisside for B2B eller SaaS har brug for, står i [AI-søgning for B2B og SaaS](/guide/b2b-saas-ai-search), og hvordan du skriver FAQ'er, står i [FAQ-sider og AI-søgning](/guide/faq-page-ai-search). Denne guide handler om at skrive selve priserne, uanset branche: butikker, studier, liberale erhverv, webshops og B2B.",
+    "AI-svar skifter fra dag til dag, med formuleringen og fra tjeneste til tjeneste. Trinene her giver en side, hvis priser AI er mindre tilbøjelig til at læse forkert, og viser, hvordan du tjekker det; de garanterer ikke, at du kommer med i et svar, eller at en pris bliver citeret korrekt."
+  ],
+  "sections": [
+    {
+      "heading": "Det korte svar: fem grunde til, at AI får priser forkert, og løsningen på hver",
+      "table": {
+        "head": [
+          "Årsag",
+          "Hvad der sker i AI-svar",
+          "Løsning"
+        ],
+        "rows": [
+          [
+            "Priserne står i et billede, en PDF eller en fane",
+            "AI kan ikke læse dem og siger »kontakt virksomheden« eller »priserne varierer«",
+            "Skriv priserne som HTML-tekst og -tabeller. Behold PDF'en som et ekstra tilbud"
+          ],
+          [
+            "Intet om, hvorvidt moms er inkluderet",
+            "Prisen ekskl. moms citeres som totalprisen, eller omvendt",
+            "Skriv »inkl. moms« eller »ekskl. moms« lige ved hvert beløb"
+          ],
+          [
+            "Ingen enhed",
+            "Et månedligt gebyr citeres som en engangspris; en pris pr. person som totalen",
+            "Skriv »pr. besøg«, »pr. måned«, »pr. person« på samme linje"
+          ],
+          [
+            "Gamle priser står tilbage på andre sider",
+            "Prisen fra før ændringen citeres",
+            "Lav en liste over alle sider med priser, og opdater dem alle på samme dag"
+          ],
+          [
+            "Dit site og registre/kataloger er uenige",
+            "Begge værdier kan blive citeret; man kan ikke vide hvilken",
+            "Brug dit site som reference, og opdater eksterne opslag samme dag"
+          ]
+        ]
+      },
+      "after": [
+        "For at få en fornemmelse af, hvor ofte AI-søgning faktisk bruger en virksomheds egen prisside: AI-søgemålingsfirmaet Profound gennemgik ca. 7.600 svar fra seks AI-motorer på prisspørgsmål om 100 cloud-virksomheder. Virksomhedens prisside blev citeret et sted i 46 % af svarene og var den første kilde i 12 %; resten lænede sig op ad sammenligningssider, fora og lignende ([Profound, 2026-09-03](https://www.tryprofound.com/blog/what-ai-agents-really-think-about-your-pricing); leverandørens egen undersøgelse, som dækker SaaS-virksomheder). En korrekt prisside er udgangspunktet, og priserne andre steder skal stemme overens med den."
+      ]
+    },
+    {
+      "heading": "Hvad de førende artikler dækker, og hvad de mangler",
+      "paragraphs": [
+        "Vi læste de øverste japanske og engelske artikler for søgninger som »pricing page AI search« (2026-11-20). De er enige om to ting: skriv priser som tekst, og hold strukturerede data i overensstemmelse med siden. Næsten ingen af dem dækker, hvordan man viser moms, regneeksempler for tilbudsbaseret arbejde, reglerne for at vise en »normalpris« ved siden af en rabat, eller trin i WordPress."
+      ],
+      "table": {
+        "head": [
+          "Artikel",
+          "Stærk på",
+          "Mangler"
+        ],
+        "rows": [
+          [
+            "[Uravation (opdateret 2026-09-05, japansk)](https://uravation.com/llmo/ryokin-page-ai-search-design/)",
+            "Den eneste japanske artikel med fokus på prissider. En tabel over oplysningsniveauer, en rutine for prisændringer, typiske fejl",
+            "Regler for momsvisning, et eksempel på strukturerede data, trin i WordPress"
+          ],
+          [
+            "[Profound (2026-09-03)](https://www.tryprofound.com/blog/what-ai-agents-really-think-about-your-pricing)",
+            "Målte AI-svar på prisspørgsmål. Tjek med curl af, at priserne står i HTML'en",
+            "Strukturerede data, moms, eksempler fra små virksomheder"
+          ],
+          [
+            "[Single Grain](https://www.singlegrain.com/artificial-intelligence/how-ai-agents-evaluate-saas-pricing-pages/) og [PeerPush](https://peerpush.com/blog/ai-assistants-pricing-page)",
+            "JSON-LD-eksempler for SaaS-priser",
+            "De to er uenige om typen (Product vs. SoftwareApplication). Intet momseksempel"
+          ],
+          [
+            "[Texta](https://www.texta.ai/blog/ai-search-pricing-accuracy) og [Trakkr](https://trakkr.ai/article/pricing-pages-for-chatgpt)",
+            "Forveksling af måneds- og årspris, en »senest opdateret«-dato, løbende tjek",
+            "Ingen tal eller kilder. Ingen trin i WordPress"
+          ],
+          [
+            "[eSEOspace](https://eseospace.com/blog/structure-pricing-pages-for-ai/) og [GenOptima](https://www.gen-optima.com/blog/pricing-page-ai-search-skips-you/)",
+            "Tabeller med th/td; forklarer, hvordan tilbud beregnes",
+            "Schema-eksempler, moms og region, hvordan man tjekker"
+          ]
+        ]
+      },
+      "after": [
+        "Alle de engelske artikler tog udgangspunkt i SaaS. Ingen behandlede priser »pr. besøg« eller »afhænger af opgaven« fra lokale virksomheder og servicevirksomheder. Det hul udfylder denne guide."
+      ]
+    },
+    {
+      "heading": "Seks ting på hver prislinje",
+      "paragraphs": [
+        "Når en AI bliver spurgt »hvad koster X?«, trækker den beløbet ud af siden. Står betingelserne ikke tæt på beløbet, dropper den dem eller hæfter en betingelse fra en anden linje på. Skriv hver pris med disse seks ting på samme linje (eller i samme tabelrække)."
+      ],
+      "table": {
+        "head": [
+          "Punkt",
+          "Eksempel",
+          "Hvad der går galt uden det"
+        ],
+        "rows": [
+          [
+            "Beløb",
+            "$55",
+            "—"
+          ],
+          [
+            "Moms",
+            "(inkl. moms)",
+            "En pris ekskl. moms gives videre som totalprisen"
+          ],
+          [
+            "Enhed",
+            "pr. besøg / pr. måned / pr. person / pr. time",
+            "Et månedligt gebyr gives videre som en engangspris"
+          ],
+          [
+            "Hvad der er inkluderet",
+            "inkl. vask og føn",
+            "Spørgsmål om ekstra gebyrer forbliver ubesvarede"
+          ],
+          [
+            "Betingelser",
+            "$5 rabat for studerende med studiekort",
+            "En betinget pris gives videre som prisen for alle"
+          ],
+          [
+            "Hvornår den gælder",
+            "fra 1. december 2026",
+            "Ingen måde at skelne gammelt fra nyt"
+          ]
+        ]
+      },
+      "after": [
+        "Svagt: »Klipning fra 50«. Stærkt: »Klipning (inkl. vask og føn), $55 pr. besøg inkl. moms. $5 rabat for studerende med studiekort. Priser fra 1. december 2026.«",
+        "Reglerne for visning af moms er forskellige fra land til land. I Japan skal priser, der vises til forbrugere på forhånd, være inklusive forbrugsafgift, også på websites og i annoncer ([National Tax Agency: Tax Answer No. 6902, japansk](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6902.htm)). Uanset hvor du er, virker det bedre at skrive momsstatus ved hvert beløb end en enkelt linje »alle priser er inkl. moms« øverst i tabellen, fordi AI ofte løfter en enkelt række ud for sig selv."
+      ]
+    },
+    {
+      "heading": "Tilbudsbaseret arbejde: angiv en startpris, prisdriverne og eksempler",
+      "paragraphs": [
+        "Byggearbejde, honorarer for rådgivning, designprojekter og udkørende service varierer alle fra opgave til opgave. Alligevel efterlader »kontakt os for et tilbud« AI med intet bedre end »priserne er ikke offentliggjort«, og konkurrenter, der offentliggør priser, nævnes ofte først. Du har måske ikke én præcis pris, men du kan altid give tre ting."
+      ],
+      "list": [
+        "En startpris: »fra $300 inkl. moms«, med de billigste betingelser (»ét rum op til 10 m², hverdag«)",
+        "Hvad der påvirker prisen: størrelse, antal enheder, afstand, antal dage, hastegrad og enhedsprisen, hvis du har en",
+        "Regneeksempler: to eller tre typiske opgaver med alle betingelser, beløbet og den måned, eksemplet blev skrevet"
+      ],
+      "after": [
+        "Eksempel: »Udvendig maling, hus i to etager på ca. 100 m² inkl. stillads: $12,000 inkl. moms (eksempeltilbud, november 2026). Prisen afhænger af areal, maling og facadens tilstand. Besigtigelse og tilbud er gratis.« Skrevet sådan kan en AI sige »under disse betingelser cirka så meget«, og folk kan vurdere deres budget, før de tager kontakt.",
+        "Skriv »gratis« klart, hvor noget er gratis. Tilbud, første konsultation, kørselsgebyr og afbestilling er netop de ting, kunderne undrer sig over, så et skriftligt »uden beregning« er værd at have."
+      ]
+    },
+    {
+      "heading": "Rabatter, kampagner og »normalpris«",
+      "paragraphs": [
+        "En tidsbegrænset pris uden datoer kan blive ved med at blive citeret af AI som den aktuelle pris, efter den er udløbet. Giv kampagner en start og en slutning (»bookinger foretaget 1.–31. december 2026«), og fjern dem eller marker dem som afsluttede på slutdatoen.",
+        "Visning af en sammenligningspris (»før $80, nu $60«) er reguleret mange steder. I Japan siger Consumer Affairs Agency, at hvis sammenligningen er en tidligere pris, som ikke var »den pris, varen blev solgt til i en rimelig nylig periode«, kan visningen være vildledende, medmindre den præcist angiver, hvornår og hvor længe prisen gjaldt; priser, der aldrig reelt er blevet opkrævet, og »vejledende priser fra producenten«, der ikke findes, nævnes også som problemtilfælde ([Consumer Affairs Agency: double price display, japansk](https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/double_price)). Tjek reglerne der, hvor du sælger. AI opfanger sammenligningspriser lige så let som rigtige priser, så en ubegrundet »normalpris« vildleder både mennesker og AI."
+      ]
+    },
+    {
+      "heading": "Når priserne ændres: lad ingen gammel pris stå tilbage",
+      "paragraphs": [
+        "Den mest almindelige grund til, at AI citerer en gammel pris, er, at det gamle beløb stadig står et andet sted end på prissiden. Lav før en ændring en liste over alle steder, hvor en pris optræder."
+      ],
+      "list": [
+        "Søg på sitet efter det gamle beløb (i WordPress: indlæg og sider i administrationen, blogindlæg, nyheder, FAQ'er, PDF-brochurer)",
+        "Skriv på prissiden »Priserne er ændret 1. december 2026«, og angiv, fra hvilken dato priserne gælder",
+        "Opdater beløbene i de strukturerede data (plugin- og temaindstillinger, håndskrevet JSON-LD) samme dag",
+        "Opdater din Google-virksomhedsprofil, bookingsider, kataloger og sociale profiler samme dag",
+        "Indlæg, der kun viser den gamle pris, skal slettes eller have en første linje: »Priserne i dette indlæg er fra før ændringen. Se prissiden for aktuelle priser« med et link",
+        "Før log over ændringsdatoen og alle de steder, du har opdateret, så du senere kan tjekke AI-svar"
+      ],
+      "after": [
+        "Ingen AI-tjeneste oplyser, hvor lang tid det tager at opfange en ny pris. Tjek med de samme spørgsmål et par dage til et par uger efter ændringen (se afsnittet om tjek nedenfor)."
+      ]
+    },
+    {
+      "heading": "Gør priserne læsbare: tjek billeder, PDF'er, faner og JavaScript",
+      "paragraphs": [
+        "En pristabel, der er gemt som billede af designhensyn, kan være læsbar for mennesker og ulæselig for AI-crawlere. Priser, der kun står i en PDF, er skjult bag en fane eller tegnes senere af JavaScript, bliver måske læst, måske ikke; det varierer fra AI-tjeneste til AI-tjeneste og er ikke offentliggjort. HTML-tekst og tabelelementer er det sikre valg. Profounds undersøgelse fandt også prissider, hvis indhold delvist var ulæseligt: af 77 offentlige prissider var 57 i en tilstand, som AI kunne læse.",
+        "Denne kommando viser, om dine priser står som tekst i sidens HTML."
+      ],
+      "code": "curl -s https://example.com/pricing/ | grep -iE '\\$[0-9]|per month|including tax'\n# If nothing prints, the prices live in an image, a PDF or JavaScript - not in the HTML",
+      "after": [
+        "Uden en terminal kan du åbne prissiden, vise sidens kildekode og søge efter et beløb; det fortæller dig det samme."
+      ]
+    },
+    {
+      "heading": "Strukturerede data: sådan skriver du Offer og PriceSpecification",
+      "paragraphs": [
+        "Strukturerede data gengiver priserne på din side i en form, maskiner nemt kan læse. De erstatter ikke sidens tekst. Google siger, at AI-funktioner ikke kræver særlige strukturerede data, og at strukturerede data skal stemme overens med den synlige tekst ([AI features and your website](https://developers.google.com/search/docs/appearance/ai-features), tjekket 2026-11-18). Hvis du tilføjer dem, så følg disse regler."
+      ],
+      "list": [
+        "price tager kun cifre: ingen tusindtalsseparatorer, valutasymboler eller »fra«, med ».« som decimaltegn; valutaen står i priceCurrency som \"USD\", \"JPY\" osv. ([schema.org/price](https://schema.org/price), brugsnoter)",
+        "Om moms er inkluderet, kan angives med valueAddedTaxIncluded (true / false) på en PriceSpecification ([PriceSpecification](https://schema.org/PriceSpecification))",
+        "Intervaller bruger minPrice og maxPrice; daterede priser bruger validFrom og validThrough (priceValidUntil på en Offer)",
+        "Enheder som »pr. måned« bruger billingDuration og unitText på en UnitPriceSpecification, og listepris vs. udsalgspris bruger priceType ([UnitPriceSpecification](https://schema.org/UnitPriceSpecification))"
+      ],
+      "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"Haircut (wash and blow-dry included)\",\n  \"provider\": { \"@id\": \"https://example.com/#business\" },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": 55.00,\n    \"priceCurrency\": \"USD\",\n    \"priceSpecification\": {\n      \"@type\": \"UnitPriceSpecification\",\n      \"price\": 55.00,\n      \"priceCurrency\": \"USD\",\n      \"valueAddedTaxIncluded\": true,\n      \"unitText\": \"per visit\",\n      \"validFrom\": \"2026-12-01\"\n    }\n  }\n}\n</script>\n<!-- Digits only (no commas, currency symbols or \"from\"). Use the same value as the \"$55 including tax\" shown on the page -->",
+      "after": [
+        "Tjek syntaksen med [Schema Markup Validator](https://validator.schema.org/). Googles krav til særlige visninger i søgeresultaterne (rich results) varierer fra type til type, så tjek Googles dokumentation for den type, du sigter efter (vi kunne ikke åbne Googles produktdokumentation direkte, mens vi skrev dette). Vi fandt ingen officiel udtalelse om, at ChatGPT eller Perplexity bruger pris-markup."
+      ]
+    },
+    {
+      "heading": "Trin i WordPress (med Nurevo AIO)",
+      "paragraphs": [
+        "Med [Nurevo AIO (gratis, tidligere vist som Nurevo AEO)](https://wordpress.org/plugins/nurevo-webmcp/) offentliggøres priser, der indtastes under Ydelser i Indstillinger, som Service-strukturerede data (en Offer med price og priceCurrency) og i llms.txt. Arbejd i denne rækkefølge."
+      ],
+      "list": [
+        "Ret først prissidens tekst ud fra de seks punkter ovenfor (sidens tekst før strukturerede data)",
+        "Tilføj dine ydelser (op til 20). Skriv kun cifre i Pris (55.00 eller 5500) og valutakoden i Valuta (USD, JPY). Det, du skriver, offentliggøres, som det er, så skriv ikke »fra $55«",
+        "Nurevos Offer har intet momsflag, så skriv momsstatus, hvad der er inkluderet, og eventuelle betingelser i Beskrivelse (én sætning, valgfri) og på siden. Beskrivelsen vises også på ydelsens linje i llms.txt",
+        "Udfyld Varighed (minutter), så offentliggøres den ved siden af prisen i llms.txt og de strukturerede data (for eksempel: - Haircut — 60 min · USD 55.00)",
+        "Angiv prissidens ID som den side, der viser ydelserne, så placeres Service-markup på den side (0 = forside)",
+        "På B2B-/SaaS-sites skal du angive URL'en i Prisside (B2B), så vises den som »Pricing« under Key facts i llms.txt",
+        "WooCommerce beholder sin egen Product- og Offer-markup, og Nurevo dublerer den ikke. Ændr produktpriser i WooCommerce",
+        "Lav prisspørgsmål (ekstra gebyrer, afbestillingsgebyrer, betalingsmetoder) til en FAQ på selve prissiden. Den dublerer ikke Yoast SEO, Rank Math, All in One SEO eller Slim SEO og fungerer sammen med SEO SIMPLE PACK og VK All in One Expansion Unit (fra 0.9.1)"
+      ],
+      "after": [
+        "Ved en prisændring skal du opdatere sidens tekst, ydelsespriserne i Nurevo og FAQ-svarene samme dag. Bureauer, der vedligeholder kunders sites, kan lægge opdateringer ved prisændringer ind i vedligeholdelsesaftalen, så siderne ikke glider fra hinanden. For bureauer, der tilbyder månedlig support, findes der et [partnerprogram](https://nurevo.jp/partner/)."
+      ]
+    },
+    {
+      "heading": "Sådan tjekker du: fastlæg dine prisspørgsmål, og før log",
+      "paragraphs": [
+        "For at se, om dine priser kommer korrekt igennem, så stil de samme spørgsmål til den samme AI på forskellige dage, og noter svarene. Bedøm ikke ud fra et enkelt svar."
+      ],
+      "table": {
+        "head": [
+          "Spørgsmål",
+          "Hvad du skal se efter"
+        ],
+        "rows": [
+          [
+            "»Hvad koster en klipning hos (virksomhed)?«",
+            "Er beløbet, momsstatus og hvad der er inkluderet korrekt?"
+          ],
+          [
+            "»Hvor i (område) kan jeg få (ydelse) for under $100?«",
+            "Er du på listen ved et spørgsmål uden brandnavn? Spørgsmål med prisgrænse har en tendens til at udelade sider uden priser"
+          ],
+          [
+            "»Hvad er (virksomhed)s afbestillingsgebyr?«",
+            "Er beløbet eller procentsatsen korrekt?"
+          ],
+          [
+            "»Har (virksomhed) hævet priserne?«",
+            "Citeres den gamle pris? Hvilken URL er kilden?"
+          ]
+        ]
+      },
+      "after": [
+        "Noter dato, AI-tjeneste, spørgsmål, det citerede beløb og kilde-URL'en. Er kilden et katalog eller et gammelt blogindlæg, så ret det. På Nurevos Free- og Standard-plan stiller Nurevo-tjenesten én gang om måneden Perplexity tre spørgsmål uden brandnavn, bygget ud fra din branche og dit område, og viser, om dit navn optrådte, og om dit site blev citeret. Pro ($99/måned og op, beta) måler op til 20 spørgsmål på Perplexity (ChatGPT, når det er konfigureret). Noter prisspørgsmål manuelt. Se [måling af AI-synlighed](/guide/measure-ai-visibility) for mere."
+      ]
+    },
+    {
+      "heading": "Tjekliste før offentliggørelse",
+      "list": [
+        "Priserne er HTML-tekst (ikke kun i et billede, en PDF eller en fane)",
+        "Hvert beløb oplyser, om moms er inkluderet; forbrugere kan se totalprisen",
+        "Hvert beløb har en enhed (pr. besøg, pr. måned, pr. person ...)",
+        "Hvad der er inkluderet, ekstra gebyrer og gratis ydelser er skrevet ned",
+        "Tilbudsbaseret arbejde har en startpris, prisdriverne og regneeksempler",
+        "Kampagner har start- og slutdato; sammenligningspriser har et grundlag",
+        "Prissiden oplyser, fra hvilken dato priserne gælder",
+        "Alle gamle priser på sitet er opdateret",
+        "Beløb i strukturerede data er kun cifre og stemmer overens med siden",
+        "Google-virksomhedsprofil, bookingsider og kataloger viser de samme priser"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Får vi flere omtaler i AI, hvis vi offentliggør priser?",
+      "a": "Det kan ikke garanteres. Men ved spørgsmål med prisgrænse som »under $100« giver en side uden priser AI intet at arbejde med. En startpris og hvad der påvirker prisen giver i det mindste AI noget, den kan bruge."
+    },
+    {
+      "q": "Kan vi nøjes med at vise priser ekskl. moms?",
+      "a": "Det afhænger af, hvor du sælger. I Japan skal priser, der vises til forbrugere, være inklusive forbrugsafgift (National Tax Agency, Tax Answer No. 6902), men beløbet ekskl. afgift må vises ved siden af. Uanset hvor du er, hjælper det mod fejllæsning at angive momsstatus ved hvert beløb."
+    },
+    {
+      "q": "Vores pristabel er et billede. Er det et problem?",
+      "a": "Om et billede kan læses, varierer fra AI-tjeneste til AI-tjeneste og er ikke offentliggjort. Du kan beholde billedet af designhensyn, men skriv også det samme indhold som HTML-tekst eller en tabel."
+    },
+    {
+      "q": "AI bliver ved med at citere vores gamle pris. Hvad gør vi?",
+      "a": "Tjek den kilde-URL, AI'en viser, og ret prisen på den side, eller tilføj øverst en note om, at den viser gamle priser. Gennemgå også gamle indlæg på dit site, din Google-virksomhedsprofil og kataloger. Ingen tjeneste oplyser, hvor lang tid opdateringer tager, så tjek med de samme spørgsmål et par dage til et par uger senere."
+    },
+    {
+      "q": "Kan strukturerede data alene bære vores priser?",
+      "a": "Nej. Strukturerede data understøtter priserne på siden og skal stemme overens med dem. Læg ikke priser i strukturerede data, som ikke står på siden."
+    },
+    {
+      "q": "Vi giver tilbud på hver opgave, så vi kan ikke angive en pris.",
+      "a": "Selv uden et præcist beløb kan du give en startpris med betingelser, hvad der ændrer prisen, og to eller tre regneeksempler med alle betingelser angivet. Hvis tilbud er gratis, så skriv det."
+    },
+    {
+      "q": "Kan jeg skrive »fra $55« i prisfeltet i WordPress?",
+      "a": "Nurevos Pris-felt offentliggøres som price i de strukturerede data præcis, som det er skrevet. schema.org kræver kun cifre, så skriv 55.00, og sæt »fra« og momsstatus i beskrivelsen og på siden."
+    }
+  ],
+  "relatedHeading": "Relaterede guides",
+  "cta": {
+    "heading": "Se, om AI kan læse dit site",
+    "body": "Det gratis tjek kræver ingen tilmelding: indtast en URL for at se adgang for AI-crawlere, strukturerede data og llms.txt. På WordPress offentliggør det gratis plugin dine ydelser og priser som strukturerede data og i llms.txt uden at dublere dit SEO-plugins output.",
+    "label": "Tjek din AI-parathed gratis",
+    "href": "/check",
+    "secondary": {
+      "label": "Prøv det gratis WordPress-plugin",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google og Google Search er varemærker tilhørende Google LLC, ChatGPT tilhørende OpenAI og Perplexity tilhørende Perplexity AI. WordPress, WooCommerce, Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit og navnene på de virksomheder, der citeres i denne guide, er varemærker eller registrerede varemærker tilhørende deres respektive ejere. Nurevo er ikke tilknyttet eller godkendt af nogen af disse virksomheder."
+}

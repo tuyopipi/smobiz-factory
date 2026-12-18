@@ -1,0 +1,319 @@
+{
+  "title": "Kako napisati cjenik koji AI ispravno čita | Nurevo",
+  "description": "Zašto AI navodi stare ili pogrešne cijene i kako to popraviti: šest podataka uz svaku cijenu, rad po ponudi, popusti, promjene cijena, schema i koraci u WordPressu.",
+  "h1": "Kako napisati cjenik koji AI ispravno čita: porez, uvjeti i promjene cijena",
+  "lead": "Da bi AI ispravno navodio vaše cijene, napišite ih kao HTML tekst, a ne kao slike ili PDF datoteke, i uz svaki iznos u istom retku navedite šest podataka: iznos, uključuje li porez, za što je cijena (po posjetu, mjesečno, po osobi), što uključuje, koji uvjeti vrijede i od kada vrijedi. Ako radite po ponudi, nemojte stati na „kontaktirajte nas“: navedite početnu cijenu, što utječe na cijenu i primjere izračuna. Kad se cijene mijenjaju, istoga dana ažurirajte svaku stranicu i sve strukturirane podatke u kojima se pojavljuju i nigdje ne ostavljajte stare cijene.",
+  "intro": [
+    "Napisano 20. studenoga 2026. (JST). Podatke koje treba cjenik B2B ili SaaS tvrtke opisuje vodič [AI pretraživanje za B2B i SaaS](/guide/b2b-saas-ai-search), a pisanje čestih pitanja vodič [Stranice FAQ i AI pretraživanje](/guide/faq-page-ai-search). Ovaj vodič bavi se samim pisanjem cijena za bilo koju djelatnost: trgovine, salone i studije, stručne usluge, web-trgovine i B2B.",
+    "Odgovori AI-ja mijenjaju se ovisno o danu, formulaciji pitanja i usluzi. Ovdje opisani koraci pomažu vam napraviti stranicu čije će cijene AI rjeđe pogrešno pročitati i pokazuju kako to provjeriti; ne jamče da ćete se pojaviti u odgovoru niti da će cijena biti ispravno navedena."
+  ],
+  "sections": [
+    {
+      "heading": "Ukratko: pet razloga zašto AI griješi u cijenama i rješenje za svaki",
+      "table": {
+        "head": [
+          "Uzrok",
+          "Što se događa u odgovorima AI-ja",
+          "Rješenje"
+        ],
+        "rows": [
+          [
+            "Cijene su na slici, u PDF-u ili u kartici",
+            "AI ih ne može pročitati pa kaže „obratite se tvrtki“ ili „cijene se razlikuju“",
+            "Napišite cijene kao HTML tekst i tablice. PDF zadržite kao dodatak"
+          ],
+          [
+            "Nije navedeno uključuje li cijena porez",
+            "Cijena bez poreza navodi se kao ukupna ili obrnuto",
+            "Odmah uz svaki iznos napišite „s PDV-om“ ili „bez PDV-a“"
+          ],
+          [
+            "Nema jedinice",
+            "Mjesečna naknada navodi se kao jednokratna, a cijena po osobi kao ukupna",
+            "U isti redak dodajte „po posjetu“, „mjesečno“, „po osobi“"
+          ],
+          [
+            "Na drugim stranicama ostale su stare cijene",
+            "Navodi se cijena prije promjene",
+            "Popišite svaku stranicu s cijenama i sve ih ažurirajte istoga dana"
+          ],
+          [
+            "Vaša stranica i imenici tvrtki ne slažu se",
+            "AI može navesti bilo koju vrijednost i ne zna se koju",
+            "Svoju stranicu smatrajte referencom i vanjske unose ažurirajte istoga dana"
+          ]
+        ]
+      },
+      "after": [
+        "Koliko često AI pretraživanje doista koristi cjenik same tvrtke? Tvrtka Profound, koja mjeri AI pretraživanje, analizirala je oko 7.600 odgovora šest AI alata na pitanja o cijenama 100 cloud tvrtki. Cjenik tvrtke citiran je u 46 % odgovora, a kao prvi izvor u 12 %; ostali su se oslanjali na stranice za usporedbu, forume i slično ([Profound, 2026-09-03](https://www.tryprofound.com/blog/what-ai-agents-really-think-about-your-pricing); vlastito istraživanje dobavljača, usmjereno na SaaS tvrtke). Točan cjenik polazna je točka, a cijene navedene drugdje moraju se s njim slagati."
+      ]
+    },
+    {
+      "heading": "Što pokrivaju najbolji članci, a što im nedostaje",
+      "paragraphs": [
+        "Pročitali smo najbolje rangirane japanske i engleske članke za upite poput „pricing page AI search“ (2026-11-20). Slažu se u dvije stvari: cijene treba pisati kao tekst, a strukturirane podatke uskladiti sa stranicom. Gotovo nijedan ne obrađuje navođenje poreza, primjere izračuna za rad po ponudi, pravila o prikazu „redovne cijene“ uz popust ni korake u WordPressu."
+      ],
+      "table": {
+        "head": [
+          "Članak",
+          "Jača strana",
+          "Što nedostaje"
+        ],
+        "rows": [
+          [
+            "[Uravation (ažurirano 2026-09-05, na japanskom)](https://uravation.com/llmo/ryokin-page-ai-search-design/)",
+            "Jedini japanski članak posvećen cjenicima. Tablica razina objave, postupak pri promjeni cijena, tipične pogreške",
+            "Pravila o navođenju poreza, primjer strukturiranih podataka, koraci u WordPressu"
+          ],
+          [
+            "[Profound (2026-09-03)](https://www.tryprofound.com/blog/what-ai-agents-really-think-about-your-pricing)",
+            "Mjerenje odgovora AI-ja na pitanja o cijenama. Provjera pomoću curl jesu li cijene u HTML-u",
+            "Strukturirani podaci, porez, primjeri malih tvrtki"
+          ],
+          [
+            "[Single Grain](https://www.singlegrain.com/artificial-intelligence/how-ai-agents-evaluate-saas-pricing-pages/) i [PeerPush](https://peerpush.com/blog/ai-assistants-pricing-page)",
+            "Primjeri JSON-LD za SaaS cjenike",
+            "Ne slažu se oko tipa (Product ili SoftwareApplication). Nema primjera s porezom"
+          ],
+          [
+            "[Texta](https://www.texta.ai/blog/ai-search-pricing-accuracy) i [Trakkr](https://trakkr.ai/article/pricing-pages-for-chatgpt)",
+            "Miješanje mjesečnih i godišnjih cijena, datum „zadnjeg ažuriranja“, redovite provjere",
+            "Nema brojki ni izvora. Nema koraka u WordPressu"
+          ],
+          [
+            "[eSEOspace](https://eseospace.com/blog/structure-pricing-pages-for-ai/) i [GenOptima](https://www.gen-optima.com/blog/pricing-page-ai-search-skips-you/)",
+            "Tablice s th/td; objašnjenje kako nastaje ponuda",
+            "Primjeri schema, porez i regija, način provjere"
+          ]
+        ]
+      },
+      "after": [
+        "Svi engleski članci polazili su od SaaS-a. Nijedan se nije bavio cijenama „po posjetu“ ili „ovisno o poslu“ kod lokalnih tvrtki i uslužnih djelatnosti. Ovaj vodič popunjava tu prazninu."
+      ]
+    },
+    {
+      "heading": "Šest podataka uz svaku cijenu",
+      "paragraphs": [
+        "Na pitanje „koliko košta X?“ AI izvlači iznos sa stranice. Ako uvjeti nisu blizu iznosa, izostavi ih ili pripoji uvjet iz drugog retka. Svaku cijenu napišite s ovih šest podataka u istom retku (ili istom retku tablice)."
+      ],
+      "table": {
+        "head": [
+          "Podatak",
+          "Primjer",
+          "Što pođe po zlu ako nedostaje"
+        ],
+        "rows": [
+          [
+            "Iznos",
+            "$55",
+            "—"
+          ],
+          [
+            "Porez",
+            "(s PDV-om)",
+            "Cijena bez poreza prenosi se kao ukupna"
+          ],
+          [
+            "Jedinica",
+            "po posjetu / mjesečno / po osobi / po satu",
+            "Mjesečna naknada prenosi se kao jednokratna"
+          ],
+          [
+            "Što je uključeno",
+            "pranje i fen uključeni",
+            "Pitanja o doplatama ostaju bez odgovora"
+          ],
+          [
+            "Uvjeti",
+            "$5 jeftinije za studente s iskaznicom",
+            "Uvjetna cijena prenosi se kao cijena za sve"
+          ],
+          [
+            "Od kada vrijedi",
+            "od 1. prosinca 2026.",
+            "Ne može se razlikovati stara od nove cijene"
+          ]
+        ]
+      },
+      "after": [
+        "Slabo: „Šišanje od 50“. Dobro: „Šišanje (pranje i fen uključeni), $55 po posjetu s PDV-om. $5 jeftinije za studente s iskaznicom. Cijene od 1. prosinca 2026.“",
+        "Pravila o iskazivanju poreza razlikuju se od zemlje do zemlje. U Japanu cijene koje se unaprijed prikazuju potrošačima moraju uključivati porez na potrošnju, i na web-stranicama i u oglasima ([National Tax Agency: Tax Answer No. 6902, na japanskom](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6902.htm)). Gdje god bili, podatak o porezu uz svaki iznos djeluje bolje od jednog retka „sve cijene uključuju PDV“ iznad tablice, jer AI često izvuče jedan redak zasebno."
+      ]
+    },
+    {
+      "heading": "Rad po ponudi: navedite početnu cijenu, čimbenike i primjere",
+      "paragraphs": [
+        "Građevinski radovi, honorari za stručne usluge, dizajnerski projekti i usluge na terenu razlikuju se od posla do posla. Ipak, „javite nam se za ponudu“ AI-ju ne daje ništa bolje od „cijene nisu objavljene“, a konkurenti koji objavljuju cijene obično se spominju prvi. Možda nemate jednu točnu cijenu, ali uvijek možete navesti tri stvari."
+      ],
+      "list": [
+        "Početnu cijenu: „od $300 s PDV-om“, uz najpovoljnije uvjete („jedna prostorija do 10 m², radni dan“)",
+        "Što utječe na cijenu: veličina, broj stavki, udaljenost, broj dana, hitnost i jedinična cijena, ako je imate",
+        "Primjere izračuna: dva ili tri tipična posla sa svim uvjetima, iznosom i mjesecom u kojem je primjer napisan"
+      ],
+      "after": [
+        "Primjer: „Bojanje fasade, jednokatnica od oko 100 m², uključujući skelu: $12.000 s PDV-om (primjer ponude, studeni 2026.). Cijena ovisi o površini, boji i stanju zidova. Izlazak na teren i ponuda su besplatni.“ Ovako napisano AI može reći „pod tim uvjetima otprilike toliko“, a ljudi mogu procijeniti budžet prije nego što se jave.",
+        "Gdje je nešto besplatno, napišite to jasno. Ponuda, prvo savjetovanje, naknada za dolazak i otkazivanje upravo su stvari koje zanimaju kupce, pa se napisano „bez naknade“ isplati."
+      ]
+    },
+    {
+      "heading": "Popusti, akcije i „redovna cijena“",
+      "paragraphs": [
+        "Vremenski ograničenu cijenu bez datuma AI može i nakon završetka akcije navoditi kao aktualnu. Akcijama navedite početak i kraj („rezervacije napravljene od 1. do 31. prosinca 2026.“), a na dan završetka uklonite ih ili označite kao završene.",
+        "Prikaz usporedne cijene („prije $80, sada $60“) u mnogim je zemljama reguliran. U Japanu Consumer Affairs Agency navodi da, ako je usporedna cijena prijašnja cijena koja nije bila „cijena po kojoj se proizvod prodavao tijekom razumnog nedavnog razdoblja“, prikaz može zavaravati ako točno ne navodi kada je i koliko dugo ta cijena vrijedila; kao sporne primjere navodi i cijene koje se nikad nisu stvarno naplaćivale te nepostojeće „preporučene cijene proizvođača“ ([Consumer Affairs Agency: dvostruko iskazivanje cijena, na japanskom](https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/double_price)). Provjerite pravila ondje gdje prodajete. AI preuzima usporedne cijene jednako spremno kao stvarne, pa neutemeljena „redovna cijena“ zavarava i ljude i AI."
+      ]
+    },
+    {
+      "heading": "Kad se cijene mijenjaju: ne ostavljajte nijednu staru cijenu",
+      "paragraphs": [
+        "Najčešći razlog zašto AI navodi staru cijenu jest to što stari iznos još uvijek stoji negdje izvan cjenika. Prije promjene popišite sva mjesta na kojima se cijena pojavljuje."
+      ],
+      "list": [
+        "Potražite stari iznos na stranici (u WordPressu: objave i stranice u administraciji, blog-objave, novosti, FAQ, PDF brošure)",
+        "Na cjenik napišite „Cijene promijenjene 1. prosinca 2026.“ i navedite od kojeg datuma cijene vrijede",
+        "Istoga dana ažurirajte iznose u strukturiranim podacima (postavke dodataka i teme, ručno pisani JSON-LD)",
+        "Istoga dana ažurirajte Google Business Profile, stranice za rezervacije, imenike tvrtki i profile na društvenim mrežama",
+        "Objave koje prikazuju samo staru cijenu izbrišite ili na početak dodajte rečenicu: „Cijene u ovoj objavi su od prije promjene. Aktualne cijene pogledajte u cjeniku“ s poveznicom",
+        "Zabilježite datum promjene i sva ažurirana mjesta kako biste kasnije mogli provjeravati odgovore AI-ja"
+      ],
+      "after": [
+        "Nijedna AI usluga ne objavljuje koliko joj treba da preuzme novu cijenu. Provjeravajte istim pitanjima nekoliko dana do nekoliko tjedana nakon promjene (vidi odjeljak o provjeri u nastavku)."
+      ]
+    },
+    {
+      "heading": "Učinite cijene čitljivima: provjerite slike, PDF, kartice i JavaScript",
+      "paragraphs": [
+        "Tablica cijena spremljena kao slika zbog dizajna može biti čitljiva ljudima, a nečitljiva AI pretraživačkim botovima. Cijene samo u PDF-u, skrivene iza kartice ili naknadno iscrtane JavaScriptom mogu, ali ne moraju biti pročitane; to se razlikuje ovisno o AI usluzi i nije objavljeno. Siguran izbor su HTML tekst i elementi tablice. Istraživanje tvrtke Profound pronašlo je i cjenike čiji je sadržaj bio djelomično nečitljiv: od 77 javnih cjenika njih 57 bilo je u stanju čitljivom za AI.",
+        "Ova naredba pokazuje jesu li vaše cijene u HTML-u stranice kao tekst."
+      ],
+      "code": "curl -s https://example.com/pricing/ | grep -iE '\\$[0-9]|per month|including tax'\n# If nothing prints, the prices live in an image, a PDF or JavaScript - not in the HTML",
+      "after": [
+        "Bez terminala otvorite cjenik, prikažite izvorni kod stranice i potražite iznos; saznat ćete isto."
+      ]
+    },
+    {
+      "heading": "Strukturirani podaci: kako napisati Offer i PriceSpecification",
+      "paragraphs": [
+        "Strukturirani podaci ponavljaju cijene sa stranice u obliku koji strojevi lako čitaju. Ne zamjenjuju tekst stranice. Google navodi da AI značajke ne trebaju posebne strukturirane podatke i da strukturirani podaci moraju odgovarati vidljivom tekstu ([AI features and your website](https://developers.google.com/search/docs/appearance/ai-features), provjereno 2026-11-18). Ako ih dodajete, slijedite ova pravila."
+      ],
+      "list": [
+        "price sadrži samo znamenke: bez razdjelnika tisućica, simbola valute i „od“, s „.“ kao decimalnim razdjelnikom; valuta ide u priceCurrency kao „USD“, „JPY“ itd. ([schema.org/price](https://schema.org/price), napomene o upotrebi)",
+        "Uključuje li cijena porez, može se navesti s valueAddedTaxIncluded (true / false) u PriceSpecification ([PriceSpecification](https://schema.org/PriceSpecification))",
+        "Rasponi se pišu s minPrice i maxPrice; cijene s datumima s validFrom i validThrough (priceValidUntil u Offer)",
+        "Jedinice poput „mjesečno“ pišu se s billingDuration i unitText u UnitPriceSpecification, a cjenička i akcijska cijena s priceType ([UnitPriceSpecification](https://schema.org/UnitPriceSpecification))"
+      ],
+      "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"Haircut (wash and blow-dry included)\",\n  \"provider\": { \"@id\": \"https://example.com/#business\" },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": 55.00,\n    \"priceCurrency\": \"USD\",\n    \"priceSpecification\": {\n      \"@type\": \"UnitPriceSpecification\",\n      \"price\": 55.00,\n      \"priceCurrency\": \"USD\",\n      \"valueAddedTaxIncluded\": true,\n      \"unitText\": \"per visit\",\n      \"validFrom\": \"2026-12-01\"\n    }\n  }\n}\n</script>\n<!-- Digits only (no commas, currency symbols or \"from\"). Use the same value as the \"$55 including tax\" shown on the page -->",
+      "after": [
+        "Sintaksu provjerite alatom [Schema Markup Validator](https://validator.schema.org/). Googleovi zahtjevi za posebne prikaze u pretraživanju (obogaćene rezultate) razlikuju se ovisno o tipu, pa provjerite Googleovu dokumentaciju za tip koji ciljate (dok smo pisali ovaj tekst, nismo mogli izravno otvoriti Googleovu dokumentaciju o proizvodima). Nismo pronašli službenu izjavu da ChatGPT ili Perplexity koriste oznake cijena."
+      ]
+    },
+    {
+      "heading": "Koraci u WordPressu (s Nurevo AIO)",
+      "paragraphs": [
+        "S dodatkom [Nurevo AIO (besplatan, ranije prikazan kao Nurevo AEO)](https://wordpress.org/plugins/nurevo-webmcp/) cijene unesene u postavkama pod „Services“ objavljuju se kao strukturirani podaci Service (Offer s price i priceCurrency) i u llms.txt. Radite ovim redoslijedom."
+      ],
+      "list": [
+        "Najprije popravite tekst cjenika prema šest podataka iznad (tekst stranice prije strukturiranih podataka)",
+        "Dodajte svoje usluge (do 20). U polje „Price“ upišite samo znamenke (55.00 ili 5500), a u polje „Currency“ kod valute (USD, JPY). Ono što upišete objavljuje se bez izmjena, pa nemojte upisivati „od $55“",
+        "Offer u Nurevu ne sadrži oznaku poreza, pa podatak o porezu, što je uključeno i eventualne uvjete napišite u polje „Description“ (jedna rečenica, neobavezno) i na stranicu. Opis se prikazuje i u retku usluge u llms.txt",
+        "Ispunite „Duration (minutes)“ i trajanje se objavljuje uz cijenu u llms.txt i u strukturiranim podacima (na primjer: - Haircut — 60 min · USD 55.00)",
+        "Kao stranicu s uslugama unesite ID cjenika i oznaka Service postavlja se na tu stranicu (0 = početna stranica)",
+        "Na B2B / SaaS stranicama unesite URL u polje „Pricing page (B2B)“ i u llms.txt bit će naveden kao „Pricing“ pod Key facts",
+        "WooCommerce zadržava vlastite oznake Product i Offer, a Nurevo ih ne duplicira. Cijene proizvoda mijenjajte u WooCommerceu",
+        "Pitanja o cijenama (doplate, naknade za otkazivanje, načini plaćanja) stavite u FAQ samog cjenika. Ne duplicira Yoast SEO, Rank Math, All in One SEO ni Slim SEO i radi uz SEO SIMPLE PACK i VK All in One Expansion Unit (od verzije 0.9.1)"
+      ],
+      "after": [
+        "Pri promjeni cijena istoga dana ažurirajte tekst stranice, cijene usluga u Nurevu i odgovore u FAQ-u. Agencije koje održavaju stranice klijenata mogu ažuriranje cijena uključiti u opseg održavanja kako se stranice ne bi međusobno razilazile. Za agencije koje nude mjesečnu podršku postoji [partnerski program](https://nurevo.jp/partner/)."
+      ]
+    },
+    {
+      "heading": "Kako provjeriti: utvrdite pitanja o cijenama i vodite evidenciju",
+      "paragraphs": [
+        "Da biste vidjeli prenose li se vaše cijene ispravno, postavljajte ista pitanja istom AI-ju u različite dane i bilježite odgovore. Ne sudite prema jednom odgovoru."
+      ],
+      "table": {
+        "head": [
+          "Pitanje",
+          "Na što obratiti pozornost"
+        ],
+        "rows": [
+          [
+            "„Koliko košta šišanje u (tvrtka)?“",
+            "Jesu li iznos, podatak o porezu i ono što je uključeno točni?"
+          ],
+          [
+            "„Gdje u (područje) mogu dobiti (usluga) za manje od $100?“",
+            "Jeste li na popisu kod pitanja bez naziva tvrtke? Pitanja s cjenovnim uvjetom obično izostavljaju stranice bez cijena"
+          ],
+          [
+            "„Kolika je naknada za otkazivanje u (tvrtka)?“",
+            "Jesu li iznos ili postotak točni?"
+          ],
+          [
+            "„Je li (tvrtka) podigla cijene?“",
+            "Navodi li se stara cijena? Koji je URL izvor?"
+          ]
+        ]
+      },
+      "after": [
+        "Zabilježite datum, AI uslugu, pitanje, navedeni iznos i URL izvora. Ako je izvor imenik tvrtki ili stara blog-objava, ispravite ga. U paketima Free i Standard usluga Nurevo jednom mjesečno postavlja Perplexityju tri pitanja bez naziva tvrtke, sastavljena prema vašoj djelatnosti i području, i pokazuje je li se pojavio vaš naziv i je li vaša stranica citirana. Pro (od $99/mjesečno, beta) mjeri do 20 pitanja na Perplexityju (ChatGPT nakon konfiguracije). Pitanja o cijenama bilježite ručno. Više u vodiču [mjerenje vidljivosti u AI-ju](/guide/measure-ai-visibility)."
+      ]
+    },
+    {
+      "heading": "Kontrolni popis prije objave",
+      "list": [
+        "Cijene su HTML tekst (ne samo na slici, u PDF-u ili kartici)",
+        "Uz svaki iznos piše uključuje li porez; potrošači vide ukupnu cijenu",
+        "Svaki iznos ima jedinicu (po posjetu, mjesečno, po osobi...)",
+        "Navedeno je što je uključeno, doplate i što je besplatno",
+        "Rad po ponudi ima početnu cijenu, čimbenike cijene i primjere izračuna",
+        "Akcije imaju datum početka i završetka; usporedne cijene imaju utemeljenje",
+        "Cjenik navodi od kojeg datuma cijene vrijede",
+        "Sve stare cijene na stranici su ažurirane",
+        "Iznosi u strukturiranim podacima sadrže samo znamenke i odgovaraju stranici",
+        "Google Business Profile, stranice za rezervacije i imenici tvrtki prikazuju iste cijene"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Hoće li nas AI češće spominjati ako objavimo cijene?",
+      "a": "To se ne može jamčiti. No kod pitanja s cjenovnim uvjetom, poput „ispod $100“, stranica bez cijena AI-ju ne daje ništa s čime bi mogao raditi. Početna cijena i čimbenici cijene AI-ju daju barem nešto upotrebljivo."
+    },
+    {
+      "q": "Smijemo li prikazivati samo cijene bez poreza?",
+      "a": "Ovisi o tome gdje prodajete. U Japanu cijene koje se prikazuju potrošačima moraju uključivati porez na potrošnju (National Tax Agency, Tax Answer No. 6902), iako se iznos bez poreza može prikazati uz njih. Gdje god bili, podatak o porezu uz svaki iznos pomaže spriječiti pogrešno čitanje."
+    },
+    {
+      "q": "Naša tablica cijena je slika. Je li to problem?",
+      "a": "Može li se slika pročitati, razlikuje se ovisno o AI usluzi i nije objavljeno. Sliku možete zadržati zbog dizajna, ali isti sadržaj stavite i kao HTML tekst ili tablicu."
+    },
+    {
+      "q": "AI i dalje navodi našu staru cijenu. Što učiniti?",
+      "a": "Provjerite URL izvora koji AI prikazuje, zatim ispravite cijenu na toj stranici ili na vrh dodajte napomenu da prikazuje stare cijene. Pregledajte i stare objave na svojoj stranici, Google Business Profile i imenike tvrtki. Nijedna usluga ne objavljuje koliko traju ažuriranja, pa provjeravajte istim pitanjima nakon nekoliko dana do nekoliko tjedana."
+    },
+    {
+      "q": "Mogu li sami strukturirani podaci prenijeti naše cijene?",
+      "a": "Ne. Strukturirani podaci podupiru cijene na stranici i moraju im odgovarati. Ne stavljajte u strukturirane podatke cijene kojih nema na stranici."
+    },
+    {
+      "q": "Svaki posao posebno procjenjujemo, pa ne možemo navesti cijenu.",
+      "a": "I bez točnog iznosa možete navesti početnu cijenu s uvjetima, što mijenja cijenu te dva ili tri primjera izračuna sa svim navedenim uvjetima. Ako je ponuda besplatna, napišite to."
+    },
+    {
+      "q": "Mogu li u polje za cijenu u WordPressu upisati „od $55“?",
+      "a": "Polje „Price“ u Nurevu objavljuje se kao price u strukturiranim podacima točno onako kako je upisano. schema.org traži samo znamenke, pa upišite 55.00, a „od“ i podatak o porezu navedite u opisu i na stranici."
+    }
+  ],
+  "relatedHeading": "Povezani vodiči",
+  "cta": {
+    "heading": "Provjerite može li AI pročitati vašu stranicu",
+    "body": "Besplatna provjera ne traži registraciju: unesite URL i pogledajte pristup AI pretraživačkih botova, strukturirane podatke i llms.txt. U WordPressu besplatni dodatak objavljuje vaše usluge i cijene kao strukturirane podatke i u llms.txt, bez dupliciranja onoga što objavljuje vaš SEO dodatak.",
+    "label": "Besplatno provjerite spremnost za AI",
+    "href": "/check",
+    "secondary": {
+      "label": "Isprobajte besplatni dodatak za WordPress",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google i Google Search žigovi su tvrtke Google LLC, ChatGPT tvrtke OpenAI, a Perplexity tvrtke Perplexity AI. WordPress, WooCommerce, Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit i nazivi tvrtki citiranih u ovom vodiču žigovi su ili registrirani žigovi svojih vlasnika. Nurevo nije povezan ni s jednom od tih tvrtki niti ga one podupiru."
+}

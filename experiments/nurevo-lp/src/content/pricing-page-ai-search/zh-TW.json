@@ -1,0 +1,319 @@
+{
+  "title": "讓 AI 正確讀懂價格頁的寫法 | Nurevo",
+  "description": "AI 為何引用過時或錯誤的價格，以及如何修正：每行價格應寫明的六項、報價制定價、折扣、調價、結構化資料與 WordPress 操作步驟。",
+  "h1": "讓 AI 正確讀懂價格頁的寫法：稅金、條件與調價",
+  "lead": "要讓 AI 正確引用你的價格，請把價格寫成 HTML 文字，而不是圖片或 PDF，並在每個金額的同一行寫明六項內容：是否含稅、計價單位（每次、每月、每人）、包含哪些內容、適用條件，以及價格的生效時間。如果你的業務採報價制，不要只寫「請與我們聯絡」：請提供起價、影響價格的因素和計算範例。調價時，請在同一天更新所有載有價格的頁面和結構化資料，不要讓舊價格繼續留在網路上。",
+  "intro": [
+    "撰寫於 2026 年 11 月 20 日（日本時間）。B2B 或 SaaS 價格頁需要的欄位請見[B2B 與 SaaS 的 AI 搜尋](/guide/b2b-saas-ai-search)，FAQ 的寫法請見[FAQ 頁面與 AI 搜尋](/guide/faq-page-ai-search)。本指南談的是價格本身的寫法，適用於各類業務：店家、工作室、專業服務、網路商店和 B2B。",
+    "AI 的回答會因日期、提問措辭和服務而改變。本文的步驟旨在讓頁面上的價格較不容易被 AI 誤讀，並說明如何檢查；但不保證你一定會出現在回答中，也不保證價格一定會被正確引用。"
+  ],
+  "sections": [
+    {
+      "heading": "簡短回答：AI 弄錯價格的五個原因與對應修正",
+      "table": {
+        "head": [
+          "原因",
+          "AI 回答中的情況",
+          "修正方法"
+        ],
+        "rows": [
+          [
+            "價格放在圖片、PDF 或分頁標籤裡",
+            "AI 讀不到，只能說「請聯絡店家」或「價格依情況而定」",
+            "用 HTML 文字和表格寫價格，PDF 僅作補充"
+          ],
+          [
+            "沒有註明是否含稅",
+            "未稅價被當作總價引用，或者反過來",
+            "在每個金額旁寫上「含稅」或「未稅」"
+          ],
+          [
+            "沒有單位",
+            "月費被當作一次性費用；每人價格被當作總價",
+            "在同一行寫上「每次」「每月」「每人」"
+          ],
+          [
+            "其他頁面殘留舊價格",
+            "引用的是調價前的價格",
+            "列出所有載有價格的頁面，並在同一天全部更新"
+          ],
+          [
+            "官網與第三方目錄網站不一致",
+            "兩個數值都可能被引用，無法預知是哪一個",
+            "以官網為準，並在同一天更新站外資訊"
+          ]
+        ]
+      },
+      "after": [
+        "AI 搜尋實際上有多常使用企業自己的價格頁？AI 搜尋監測公司 Profound 分析了六個 AI 引擎針對 100 家雲端服務公司價格問題的約 7,600 個回答。企業自己的價格頁在 46% 的回答中被引用，在 12% 的回答中是第一個來源；其餘回答主要依賴比較網站、論壇等（[Profound，2026-09-03](https://www.tryprofound.com/blog/what-ai-agents-really-think-about-your-pricing)；該公司自身的研究，對象為 SaaS 企業）。準確的價格頁是起點，其他地方列出的價格也必須與之一致。"
+      ]
+    },
+    {
+      "heading": "排名前段的文章寫了什麼、漏了什麼",
+      "paragraphs": [
+        "我們閱讀了「pricing page AI search」等查詢下排名前段的日文和英文文章（2026-11-20）。它們在兩點上一致：價格要寫成文字，結構化資料要與頁面一致。幾乎沒有文章談到如何標示稅金、報價制業務的計算範例、在折扣旁標示「原價」的規定，或 WordPress 操作步驟。"
+      ],
+      "table": {
+        "head": [
+          "文章",
+          "強項",
+          "缺漏"
+        ],
+        "rows": [
+          [
+            "[Uravation（2026-09-05 更新，日文）](https://uravation.com/llmo/ryokin-page-ai-search-design/)",
+            "唯一一篇專談價格頁的日文文章。有資訊揭露程度表、調價流程和失敗案例",
+            "稅金標示規定、結構化資料範例、WordPress 步驟"
+          ],
+          [
+            "[Profound（2026-09-03）](https://www.tryprofound.com/blog/what-ai-agents-really-think-about-your-pricing)",
+            "實測 AI 對價格問題的回答。用 curl 檢查價格是否在 HTML 中",
+            "結構化資料、稅金、小型企業範例"
+          ],
+          [
+            "[Single Grain](https://www.singlegrain.com/artificial-intelligence/how-ai-agents-evaluate-saas-pricing-pages/) 和 [PeerPush](https://peerpush.com/blog/ai-assistants-pricing-page)",
+            "SaaS 價格的 JSON-LD 範例",
+            "兩者對類型的看法不同（Product 與 SoftwareApplication）。沒有稅金範例"
+          ],
+          [
+            "[Texta](https://www.texta.ai/blog/ai-search-pricing-accuracy) 和 [Trakkr](https://trakkr.ai/article/pricing-pages-for-chatgpt)",
+            "月繳與年繳混淆、「最後更新」日期、定期檢查",
+            "沒有數據或來源。沒有 WordPress 步驟"
+          ],
+          [
+            "[eSEOspace](https://eseospace.com/blog/structure-pricing-pages-for-ai/) 和 [GenOptima](https://www.gen-optima.com/blog/pricing-page-ai-search-skips-you/)",
+            "使用 th/td 的表格；說明報價如何計算",
+            "schema 範例、稅金與地區、檢查方法"
+          ]
+        ]
+      },
+      "after": [
+        "所有英文文章都以 SaaS 為前提，沒有一篇討論在地店家和服務業「按次收費」或「視實際情況而定」的價格。本指南補上了這個缺口。"
+      ]
+    },
+    {
+      "heading": "每行價格都要寫明的六項",
+      "paragraphs": [
+        "被問到「X 多少錢？」時，AI 會從頁面中擷取金額。如果條件不在金額附近，AI 就會略過條件，或套用其他行的條件。請在同一行（或表格的同一列）寫明以下六項。"
+      ],
+      "table": {
+        "head": [
+          "項目",
+          "範例",
+          "缺少時會發生的問題"
+        ],
+        "rows": [
+          [
+            "金額",
+            "$55",
+            "—"
+          ],
+          [
+            "稅金",
+            "（含稅）",
+            "未稅價被當作總價傳達"
+          ],
+          [
+            "單位",
+            "每次 / 每月 / 每人 / 每小時",
+            "月費被當作一次性費用傳達"
+          ],
+          [
+            "包含內容",
+            "含洗髮和吹整",
+            "無法回答有關額外費用的問題"
+          ],
+          [
+            "條件",
+            "學生憑證件折 $5",
+            "附條件的價格被當作所有人的價格傳達"
+          ],
+          [
+            "適用時間",
+            "2026 年 12 月 1 日起",
+            "無法分辨新舊價格"
+          ]
+        ]
+      },
+      "after": [
+        "不好的寫法：「剪髮 50 起」。好的寫法：「剪髮（含洗髮和吹整），每次 $55（含稅）。學生憑證件折 $5。價格自 2026 年 12 月 1 日起適用。」",
+        "各國的稅金標示規定不同。在日本，事先向消費者顯示的價格必須包含消費稅，網站和廣告也不例外（[日本國稅廳：Tax Answer No. 6902，日文](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6902.htm)）。無論你在哪裡，在每個金額旁寫明是否含稅，都比在表格最上方寫一句「所有價格均含稅」更有效，因為 AI 常常只單獨擷取某一列。"
+      ]
+    },
+    {
+      "heading": "報價制業務：提供起價、影響因素和範例",
+      "paragraphs": [
+        "裝修工程、專業服務費、設計案和到府服務都會因案件而異。即便如此，只寫「請與我們聯絡索取報價」，AI 最多只能說「價格未公開」，而有公開價格的競爭對手往往會先被提到。你也許沒有一個確切的價格，但以下三點一定能提供。"
+      ],
+      "list": [
+        "起價：「$300 起（含稅）」，並註明最便宜時的條件（「一個房間，10 m² 以內，平日」）",
+        "影響價格的因素：面積、數量、距離、天數、急迫程度，若有單價也一併寫出",
+        "計算範例：兩三個典型案件，寫明所有條件、金額和範例撰寫的月份"
+      ],
+      "after": [
+        "範例：「外牆塗裝，約 100 m² 的兩層樓住宅，含鷹架：$12,000（含稅）（報價範例，2026 年 11 月）。價格依面積、塗料和牆面狀況而定。現場勘查和報價免費。」這樣寫，AI 就能說出「在這些條件下大約多少錢」，客戶在聯絡你之前也能判斷預算。",
+        "免費的項目請明確寫「免費」。報價、首次諮詢、到府費和取消費正是客戶在意的事，寫明「不收費」很有價值。"
+      ]
+    },
+    {
+      "heading": "折扣、促銷與「原價」",
+      "paragraphs": [
+        "沒有註明日期的限時價格，在活動結束後仍可能被 AI 當作目前價格引用。請為促銷寫明開始和結束日期（「2026 年 12 月 1 日至 12 月 31 日期間的預約」），並在結束當天移除或標示為已結束。",
+        "許多地方都對比較價格（「原價 $80，現價 $60」）的標示有規範。在日本，消費者廳指出：如果用來比較的過去價格並非「近期相當期間內的實際售價」，除非正確寫明該價格適用的時間和期間，否則該標示可能造成誤導；從未實際收取的價格、並不存在的「廠商建議售價」也被列為問題案例（[消費者廳：雙重價格標示，日文](https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/double_price)）。請確認你銷售所在地的規定。AI 會像對待真實價格一樣讀取比較價格，因此沒有依據的「原價」既會誤導人，也會誤導 AI。"
+      ]
+    },
+    {
+      "heading": "調價時：不留下任何舊價格",
+      "paragraphs": [
+        "AI 引用舊價格最常見的原因，是舊金額仍留在價格頁以外的某處。調價前，請列出所有出現價格的位置。"
+      ],
+      "list": [
+        "在網站內搜尋舊金額（在 WordPress 中：後台的文章和頁面、部落格文章、最新消息、FAQ、PDF 型錄）",
+        "在價格頁寫明「價格已於 2026 年 12 月 1 日調整」，並說明價格自哪天起適用",
+        "在同一天更新結構化資料中的金額（外掛和佈景主題設定、手寫的 JSON-LD）",
+        "在同一天更新 Google 商家檔案、預約網站、目錄網站和社群媒體檔案",
+        "對於只顯示舊價格的文章，刪除它們，或在第一行加上「本文價格為調價前的價格。最新價格請見價格頁」並附上連結",
+        "記錄調價日期和所有已更新的位置，方便日後檢查 AI 的回答"
+      ],
+      "after": [
+        "沒有任何 AI 服務公開它需要多久才會取得新價格。請在調價後幾天到幾週內用相同的問題檢查（見下方的檢查段落）。"
+      ]
+    },
+    {
+      "heading": "讓價格可被讀取：檢查圖片、PDF、分頁標籤和 JavaScript",
+      "paragraphs": [
+        "為了設計而存成圖片的價格表，人看得懂，AI 爬蟲卻可能讀不到。只放在 PDF 中、藏在分頁標籤後，或由 JavaScript 後續載入的價格，可能被讀取也可能不會；這因 AI 服務而異，且未公開。HTML 文字和表格元素是穩妥的選擇。Profound 的研究也發現有些價格頁的內容部分無法讀取：77 個公開價格頁中，有 57 個處於 AI 可讀的狀態。",
+        "以下指令可以檢查價格是否以文字形式存在於頁面的 HTML 中。"
+      ],
+      "code": "curl -s https://example.com/pricing/ | grep -iE '\\$[0-9]|per month|including tax'\n# If nothing prints, the prices live in an image, a PDF or JavaScript - not in the HTML",
+      "after": [
+        "如果不使用終端機，可以打開價格頁，檢視網頁原始碼並搜尋某個金額，效果相同。"
+      ]
+    },
+    {
+      "heading": "結構化資料：Offer 與 PriceSpecification 的寫法",
+      "paragraphs": [
+        "結構化資料是把頁面上的價格以機器容易讀取的形式再表達一次，它無法取代頁面文字。Google 表示，AI 功能不需要特殊的結構化資料，而且結構化資料必須與頁面上可見的文字一致（[AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)，2026-11-18 確認）。如要加入，請遵守以下規則。"
+      ],
+      "list": [
+        "price 只填數字：不加千分位符號、貨幣符號或「起」，小數用「.」；貨幣以「USD」「JPY」等寫在 priceCurrency 中（[schema.org/price](https://schema.org/price) 的使用說明）",
+        "是否含稅可以在 PriceSpecification 上用 valueAddedTaxIncluded（true / false）表示（[PriceSpecification](https://schema.org/PriceSpecification)）",
+        "價格區間用 minPrice 和 maxPrice；有期限的價格用 validFrom 和 validThrough（在 Offer 上用 priceValidUntil）",
+        "「每月」等單位在 UnitPriceSpecification 上用 billingDuration 和 unitText 表示，原價與特價用 priceType 區分（[UnitPriceSpecification](https://schema.org/UnitPriceSpecification)）"
+      ],
+      "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"Haircut (wash and blow-dry included)\",\n  \"provider\": { \"@id\": \"https://example.com/#business\" },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": 55.00,\n    \"priceCurrency\": \"USD\",\n    \"priceSpecification\": {\n      \"@type\": \"UnitPriceSpecification\",\n      \"price\": 55.00,\n      \"priceCurrency\": \"USD\",\n      \"valueAddedTaxIncluded\": true,\n      \"unitText\": \"per visit\",\n      \"validFrom\": \"2026-12-01\"\n    }\n  }\n}\n</script>\n<!-- Digits only (no commas, currency symbols or \"from\"). Use the same value as the \"$55 including tax\" shown on the page -->",
+      "after": [
+        "可用 [Schema Markup Validator](https://validator.schema.org/) 檢查語法。Google 對特殊搜尋顯示（複合式搜尋結果）的要求因類型而異，請查閱你目標類型的 Google 文件（撰寫本文時我們無法直接開啟 Google 的產品文件）。我們沒有找到 ChatGPT 或 Perplexity 使用價格標記的官方說明。"
+      ]
+    },
+    {
+      "heading": "WordPress 操作步驟（使用 Nurevo AIO）",
+      "paragraphs": [
+        "使用 [Nurevo AIO（免費，舊名 Nurevo AEO）](https://wordpress.org/plugins/nurevo-webmcp/) 時，在設定的「服務」中輸入的價格會以 Service 結構化資料（含 price 和 priceCurrency 的 Offer）發布，並寫入 llms.txt。請依以下順序操作。"
+      ],
+      "list": [
+        "先依上述六項修改價格頁的文字（先頁面文字，後結構化資料）",
+        "新增服務（最多 20 項）。「價格」只填數字（55.00 或 5500），「貨幣」填貨幣代碼（USD、JPY）。輸入的內容會原樣發布，所以不要填「$55 起」",
+        "Nurevo 的 Offer 沒有含稅標記，因此請把是否含稅、包含內容和條件寫在「說明」（一句話，選填）和頁面上。該說明也會出現在 llms.txt 中該服務的那一行",
+        "填寫「時長（分鐘）」後，它會在 llms.txt 和結構化資料中顯示在價格旁（例如：- Haircut — 60 min · USD 55.00）",
+        "將價格頁的 ID 填為承載服務的頁面，Service 標記就會放在該頁面上（0 = 首頁）",
+        "在 B2B / SaaS 網站上，於「價格頁（B2B）」填入 URL，它會在 llms.txt 的 Key facts 下以「Pricing」列出",
+        "WooCommerce 有自己的 Product 和 Offer 標記，Nurevo 不會重複輸出。商品價格請在 WooCommerce 中修改",
+        "把價格相關問題（額外費用、取消費、付款方式）做成價格頁本身的 FAQ。它不會與 Yoast SEO、Rank Math、All in One SEO 或 Slim SEO 重複，也能與 SEO SIMPLE PACK 和 VK All in One Expansion Unit 並用（0.9.1 起）"
+      ],
+      "after": [
+        "調價時，請在同一天更新頁面文字、Nurevo 中的服務價格和 FAQ 回答。替客戶維護網站的代理商可以把調價更新納入維護範圍，避免各頁面內容逐漸不一致。針對提供月度支援的代理商，我們設有[合作夥伴計畫](https://nurevo.jp/partner/)。"
+      ]
+    },
+    {
+      "heading": "檢查方法：固定價格問題並做紀錄",
+      "paragraphs": [
+        "要了解價格是否被正確傳達，請在不同日期向同一個 AI 提出相同的問題並記錄回答。不要憑一次回答下判斷。"
+      ],
+      "table": {
+        "head": [
+          "問題",
+          "要看什麼"
+        ],
+        "rows": [
+          [
+            "「（店家名稱）剪髮多少錢？」",
+            "金額、是否含稅和包含內容是否正確？"
+          ],
+          [
+            "「在（地區）哪裡能用 $100 以下做（服務）？」",
+            "在不含品牌名稱的問題中，你是否在名單上？帶價格條件的問題往往會排除沒有價格的頁面"
+          ],
+          [
+            "「（店家名稱）的取消費是多少？」",
+            "金額或比例是否正確？"
+          ],
+          [
+            "「（店家名稱）漲價了嗎？」",
+            "是否引用了舊價格？來源是哪個 URL？"
+          ]
+        ]
+      },
+      "after": [
+        "記錄日期、AI 服務、問題、引用的金額和來源 URL。如果來源是目錄網站或舊部落格文章，就去修正它。在 Nurevo 的 Free 和 Standard 方案中，Nurevo 服務每月會依你的業種和地區，向 Perplexity 提出三個不含品牌名稱的問題，並顯示你的名稱是否出現、你的網站是否被引用。Pro（$99/月起，測試版）可在 Perplexity 上監測最多 20 個問題（設定後也可用於 ChatGPT）。價格問題請手動記錄。詳見[衡量 AI 能見度](/guide/measure-ai-visibility)。"
+      ]
+    },
+    {
+      "heading": "發布前檢查清單",
+      "list": [
+        "價格是 HTML 文字（不只在圖片、PDF 或分頁標籤中）",
+        "每個金額都註明是否含稅；消費者看得到總價",
+        "每個金額都有單位（每次、每月、每人……）",
+        "寫明了包含內容、額外費用和免費項目",
+        "報價制業務有起價、價格影響因素和計算範例",
+        "促銷有開始和結束日期；比較價格有依據",
+        "價格頁寫明了價格自哪天起適用",
+        "網站上所有舊價格都已更新",
+        "結構化資料中的金額只有數字，且與頁面一致",
+        "Google 商家檔案、預約網站和目錄網站顯示相同的價格"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "公開價格會讓 AI 更常提到我們嗎？",
+      "a": "這無法保證。但對於「$100 以下」這類帶價格條件的問題，沒有價格的頁面讓 AI 無從著手。起價和價格影響因素至少能提供 AI 可用的資訊。"
+    },
+    {
+      "q": "可以只顯示未稅價格嗎？",
+      "a": "這取決於你在哪裡銷售。在日本，向消費者顯示的價格必須包含消費稅（日本國稅廳，Tax Answer No. 6902），但可以同時顯示未稅金額。無論在哪裡，在每個金額旁寫明是否含稅都有助於避免誤讀。"
+    },
+    {
+      "q": "我們的價格表是圖片，會有問題嗎？",
+      "a": "圖片能否被讀取因 AI 服務而異，且未公開。你可以為了設計保留圖片，但請同時用 HTML 文字或表格寫出相同的內容。"
+    },
+    {
+      "q": "AI 一直引用我們的舊價格，該怎麼辦？",
+      "a": "查看 AI 顯示的來源 URL，然後修改該頁面上的價格，或在頁面最上方註明其中是舊價格。也請檢查網站上的舊文章、Google 商家檔案和目錄網站。沒有任何服務公開更新需要多久，因此請在幾天到幾週後用相同的問題再次檢查。"
+    },
+    {
+      "q": "只靠結構化資料可以傳達價格嗎？",
+      "a": "不行。結構化資料是用來輔助頁面上的價格，必須與頁面一致。不要在結構化資料中放入頁面上沒有的價格。"
+    },
+    {
+      "q": "我們每個案件都個別報價，所以無法提供價格。",
+      "a": "即使沒有確切金額，也可以提供附條件的起價、影響價格的因素，以及兩三個寫明所有條件的計算範例。如果報價免費，請寫明。"
+    },
+    {
+      "q": "可以在 WordPress 的價格欄位輸入「$55 起」嗎？",
+      "a": "Nurevo 的「價格」欄位會原樣作為結構化資料的 price 發布。schema.org 要求只填數字，因此請輸入 55.00，並把「起」和是否含稅寫在說明和頁面上。"
+    }
+  ],
+  "relatedHeading": "相關指南",
+  "cta": {
+    "heading": "看看 AI 能否讀懂你的網站",
+    "body": "免費檢測不需註冊：輸入 URL，即可查看 AI 爬蟲存取、結構化資料和 llms.txt 的狀況。在 WordPress 上，免費外掛會將你的服務和價格以結構化資料發布並寫入 llms.txt，且不會與 SEO 外掛的輸出重複。",
+    "label": "免費檢測 AI 可讀性",
+    "href": "/check",
+    "secondary": {
+      "label": "試用免費 WordPress 外掛",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google 和 Google 搜尋是 Google LLC 的商標，ChatGPT 是 OpenAI 的商標，Perplexity 是 Perplexity AI 的商標。WordPress、WooCommerce、Yoast SEO、Rank Math、All in One SEO、Slim SEO、SEO SIMPLE PACK、VK All in One Expansion Unit 以及本指南引用的公司名稱均為其各自所有者的商標或註冊商標。Nurevo 與上述公司均無關聯，亦未獲其背書。"
+}
