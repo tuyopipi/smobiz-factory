@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIが存在しないURLに案内するときの対策：404の見つけ方と直し方 | Nurevo AIO</title>
+<meta name="description" content="ChatGPT・Perplexityなどが存在しないURLにお客様を案内したときの対策。GA4とアクセスログでの見つけ方、転送するかの決め方、WordPressの自動転送の注意、AIから来た人向けの404ページ。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://nurevo.jp/ja/guide/ai-hallucinated-urls-404/">
+<link rel="alternate" hreflang="ja" href="https://nurevo.jp/ja/guide/ai-hallucinated-urls-404/">
+<link rel="alternate" hreflang="en" href="https://nurevo.jp/guide/ai-hallucinated-urls-404/">
+<link rel="alternate" hreflang="en-GB" href="https://nurevo.jp/guide/ai-hallucinated-urls-404/">
+<link rel="alternate" hreflang="en-AU" href="https://nurevo.jp/guide/ai-hallucinated-urls-404/">
+<link rel="alternate" hreflang="en-CA" href="https://nurevo.jp/guide/ai-hallucinated-urls-404/">
+<link rel="alternate" hreflang="en-NZ" href="https://nurevo.jp/guide/ai-hallucinated-urls-404/">
+<link rel="alternate" hreflang="en-ZA" href="https://nurevo.jp/guide/ai-hallucinated-urls-404/">
+<link rel="alternate" hreflang="x-default" href="https://nurevo.jp/ja/guide/ai-hallucinated-urls-404/">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6f4df6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nurevo AIO">
+<meta property="og:title" content="AIが存在しないURLに案内するときの対策：404の見つけ方と直し方 | Nurevo AIO">
+<meta property="og:description" content="ChatGPT・Perplexityなどが存在しないURLにお客様を案内したときの対策。GA4とアクセスログでの見つけ方、転送するかの決め方、WordPressの自動転送の注意、AIから来た人向けの404ページ。">
+<meta property="og:url" content="https://nurevo.jp/ja/guide/ai-hallucinated-urls-404/">
+<meta property="og:image" content="https://nurevo.jp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIが存在しないURLに案内するときの対策：404の見つけ方と直し方 | Nurevo AIO">
+<meta name="twitter:description" content="ChatGPT・Perplexityなどが存在しないURLにお客様を案内したときの対策。GA4とアクセスログでの見つけ方、転送するかの決め方、WordPressの自動転送の注意、AIから来た人向けの404ページ。">
+<meta name="twitter:image" content="https://nurevo.jp/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap"></noscript>
+<style>:root{color-scheme:light;--ink:#171423;--muted:#5c5768;--line:#eee6ef;--purple:#6f4df6;--purple-d:#4b31c6;--wash:#f2edff;--bg:#fff9f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP",ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--purple-d)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:clamp(20px,5vw,32px)}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;border:1px solid var(--purple);color:var(--purple-d);background:#fff}
+.btn.primary{background:var(--purple-d);border-color:var(--purple-d);color:#fff}
+.btn.lg{padding:14px 22px;font-size:16px}
+.crumbs{font-size:13px;color:var(--muted);margin:26px 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.18;letter-spacing:-.02em;margin:8px 0 14px}
+h2{font-size:clamp(20px,3.4vw,24px);line-height:1.3;margin:0 0 10px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+.qa p{margin:0 0 12px}.qa p:last-child{margin-bottom:0}
+.cta{background:var(--wash);border-radius:18px;padding:28px;margin:34px 0;text-align:center}
+.cta p{margin:0 0 18px;color:var(--muted)}
+.related{margin:0 0 44px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}
+.foot{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted);text-align:center}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.6}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.table-wrap thead th{background:var(--wash)}
+.table-wrap caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--muted);padding-top:8px}
+.cta .btn+.btn{margin:8px 0 0 10px}
+.foot .note{margin:0 0 10px;font-size:12px}
+.qa pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;margin:0 0 12px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}.qa pre.code code{font:inherit;color:inherit;background:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nurevo.jp/#organization","name":"Nurevo AIO","legalName":"Bestie.合同会社","alternateName":"Bestie.合同会社","brand":{"@type":"Brand","name":"Nurevo AIO"},"url":"https://nurevo.jp/","logo":{"@type":"ImageObject","url":"https://nurevo.jp/assets/logo.png","width":128,"height":128},"email":"info@nurevo.jp","foundingDate":"2025-05","founder":{"@type":"Person","name":"橋本 剛"},"address":{"@type":"PostalAddress","streetAddress":"神田三崎町3-2-6","addressLocality":"千代田区","addressRegion":"東京都","addressCountry":"JP"},"sameAs":["https://wordpress.org/plugins/nurevo-webmcp/"]},{"@type":"WebSite","@id":"https://nurevo.jp/#website","name":"Nurevo AIO","url":"https://nurevo.jp/","publisher":{"@id":"https://nurevo.jp/#organization"},"inLanguage":["ja","en","ar","bg","ca","cs","da","de","el","es","et","fa","fi","fr","fy","gl","gu","he","hi","hr","hu","id","it","ko","lo","nb","nl","pl","pt-BR","pt-PT","ro","ru","sk","sl","sr","sv","tr","uk","vi","zh-Hans","zh-Hant"]},{"@type":"WebPage","@id":"https://nurevo.jp/ja/guide/ai-hallucinated-urls-404/#webpage","url":"https://nurevo.jp/ja/guide/ai-hallucinated-urls-404/","name":"AIが存在しないURLに案内するときの対策：404の見つけ方と直し方 | Nurevo AIO","description":"ChatGPT・Perplexityなどが存在しないURLにお客様を案内したときの対策。GA4とアクセスログでの見つけ方、転送するかの決め方、WordPressの自動転送の注意、AIから来た人向けの404ページ。","inLanguage":"ja","isPartOf":{"@id":"https://nurevo.jp/#website"},"publisher":{"@id":"https://nurevo.jp/#organization"},"breadcrumb":{"@id":"https://nurevo.jp/ja/guide/ai-hallucinated-urls-404/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nurevo.jp/ogp.png","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://nurevo.jp/ja/guide/ai-hallucinated-urls-404/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nurevo.jp/"},{"@type":"ListItem","position":2,"name":"AEOガイド","item":"https://nurevo.jp/ja/guide/"},{"@type":"ListItem","position":3,"name":"AIが存在しないURLにお客様を案内するときの対策：404の見つけ方、転送するかの決め方、404ページの作り方","item":"https://nurevo.jp/ja/guide/ai-hallucinated-urls-404/"}]},{"@type":"FAQPage","@id":"https://nurevo.jp/ja/guide/ai-hallucinated-urls-404/#faq","mainEntity":[{"@type":"Question","name":"AIから来た404は、放っておいても問題ありませんか？","acceptedAnswer":{"@type":"Answer","text":"数が少なければ急ぐ必要はありません。ただ、同じURLに何度も来ている場合は、AIの回答に繰り返し載っている可能性があります。月に1回一覧を見て、回数の多いものから決めてください。"}},{"@type":"Question","name":"AIに「そのURLは間違いです」と伝える方法はありますか？","acceptedAnswer":{"@type":"Answer","text":"多くのAIには回答への評価やフィードバックのボタンがありますが、それで直るとは限りません。自分のサイトでできるのは、来た人を正しいページへ通すことと、正しいURLを読みやすく公開しておくことです。"}},{"@type":"Question","name":"404と410はどちらがよいですか？","acceptedAnswer":{"@type":"Answer","text":"Googleは、429を除く4xxをすべて同じに扱うと説明しています。どちらでも構いません。大切なのは、存在しないページで200を返さないことと、404ページから次のページへ進めることです。"}},{"@type":"Question","name":"存在しないURLへのアクセスのために、新しいページを作るべきですか？","acceptedAnswer":{"@type":"Answer","text":"その中身を知りたい人が実際にいて、自社が答えられる内容なら作る価値があります。AIが作ったURLだからという理由だけで、中身の薄いページを作るのはおすすめしません。"}},{"@type":"Question","name":"GA4で参照元が「(direct)」になっているアクセスはAIからですか？","acceptedAnswer":{"@type":"Answer","text":"わかりません。アプリからのアクセスなどでは参照元が残らないことがあり、AIからのものかどうか区別できません。この記事の方法は、参照元が残っているアクセスだけを数えます。"}},{"@type":"Question","name":"転送を増やすとサイトが遅くなりませんか？","acceptedAnswer":{"@type":"Answer","text":"数十件の転送で目に見えて遅くなることはまずありませんが、転送が何段にも続く（AからB、BからC）形は避けてください。転送先はいつも最終のページにします。"}}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="28" height="28">Nurevo AIO</a>
+  <a class="btn primary" href="/check">無料でAI読み取り診断をする</a>
+</div></header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト"><a href="/">ホーム</a> <span aria-hidden="true">›</span> <a href="/ja/guide/">AEOガイド</a> <span aria-hidden="true">›</span> <span>AIが存在しないURLにお客様を案内するときの対策：404の見つけ方、転送するかの決め方、404ページの作り方</span></nav>
+  <article>
+    <h1>AIが存在しないURLにお客様を案内するときの対策：404の見つけ方、転送するかの決め方、404ページの作り方</h1>
+    <p class="lead">ChatGPTやPerplexityなどのAIは、あなたのサイトにない「ありそうなURL」や古いURLを回答に載せることがあり、クリックした人は404ページに着きます。対策は、①AIのサイトから来て404になったURLを月に1回集める、②URLごとに「近いページへ301で転送」「中身を作る」「404のまま」のどれかに決める、③404ページを、AIから来た人が次のページへ進める作りにする、の3つです。全部の404をトップページへ転送するのはおすすめしません。</p>
+<p>作成日：2026年12月18日（JST）。対象は、自社のサイトを管理している事業者と、サイトの担当者です。リニューアルでURLを変える計画の立て方は<a href="/ja/guide/site-renewal-ai-search/">サイトリニューアルのAI検索対策</a>で扱いました。この記事は、AIが作ったURLや、AIが覚えている古いURLへの対処です。</p>
+<p>AIの回答は日や聞き方によって変わり、同じ質問でも毎回同じURLが出るわけではありません。ここで書く作業は、AIに正しいURLを載せてもらうことを約束するものではありませんが、AIから来た人を行き止まりにしないことはできます。</p>
+<section class="qa"><h2>よく読まれている記事に書かれていないこと</h2><p>「ChatGPT 404」「AI hallucinated URLs」などで上位に出る日本語と英語の記事を、2026年12月18日に16本読みました。日本語で出てくるのは、Ahrefsの調査の翻訳と、WordPressの404ページの作り方の記事がほとんどで、AIから来た404に絞った手順はほぼありません。英語の記事は数字と考え方は詳しい一方で、次の点が抜けていました。</p><div class="table-wrap"><table><thead><tr><th scope="col">抜けていた項目</th><th scope="col">なぜ困るか</th></tr></thead><tbody><tr><th scope="row">ChatGPT以外のAIもまとめて見る方法</th><td>「ChatGPT」だけで絞ると、PerplexityやGeminiから来た404を見落とす</td></tr><tr><th scope="row">アクセスログでの見つけ方</th><td>GA4を入れていない、または404ページにGA4が入っていないサイトでは何も見えない</td></tr><tr><th scope="row">WordPressが似たURLへ勝手に転送する仕組み</th><td>404にならずに関係のないページへ転送され、問題に気づけない</td></tr><tr><th scope="row">URLごとの決め方の具体例</th><td>「関連するページがあれば転送」とだけ書かれ、迷うURLの扱いがわからない</td></tr><tr><th scope="row">404ページに置くものの実装</th><td>「役に立つ404ページを」とあるが、WordPressでどう作るかがない</td></tr></tbody></table></div></section>
+<section class="qa"><h2>AIはどのくらい存在しないURLに案内しているか</h2><p>Ahrefsは、1,600万件のURLを調べ、AIのアシスタントから実際にクリックされたURLのうち404だった割合を出しています。ChatGPTが1.01%、Claudeが0.58%、Copilotが0.34%、Perplexityが0.31%、Geminiが0.21%、Mistralが0.12%で、Google検索から来たURLの0.15%と比べて、AIの平均は約2.87倍でした（<a href="https://ahrefs.com/blog/how-often-do-ai-assistants-hallucinate-links">Ahrefs、2025年9月2日</a>、<a href="https://ahrefs.com/blog/ja/how-often-do-ai-assistants-hallucinate-links/">日本語版</a>）。Ahrefs自身が「完璧な調べ方ではない」と書いており、404の判定はページのタイトルによるものです。</p>
+<p>SE Rankingは、10万件の質問でChatGPTが出典に挙げた159,949件のURLを調べ、404の割合をChatGPTで1.22%、GoogleのAIモードで0.87%、通常の検索結果で0.65%、AIによる概要で0.56%としています（<a href="https://seranking.com/blog/broken-links-in-chatgpt/">SE Ranking、2025年12月19日</a>）。</p>
+<p>割合で見ると小さな数字ですが、AIから来る人は、回答を読んで「この店のこのページを見たい」と思ってクリックした人です。その人が404で止まると、問い合わせや予約の手前で離れてしまいます。GoogleのJohn Mueller氏は、こうしたURLについて、まずは良い404ページを用意し、大きな手間をかける前にデータを集めることを勧めています（<a href="https://www.searchenginejournal.com/googles-mueller-predicts-hallucinated-links-redirect-or-not/542312/">Search Engine Journal、2025年3月17日</a>）。</p></section>
+<section class="qa"><h2>AIが存在しないURLを載せる主な理由</h2><ol><li>ありそうなURLを組み立てる：AIは文章と同じように、サイトのURLの並び方から「/menu/」「/price/」のようなURLを作ってしまうことがある。</li><li>古いURLを覚えている：リニューアルやパーマリンクの変更の前のURLが、学習した情報や他のサイトのリンクに残っている。</li><li>少しだけ違う：末尾のスラッシュ、大文字と小文字、日本語のURLのエンコード、カテゴリ名の有無などが一字違う。</li><li>他のサイトの間違ったリンク：ポータルサイトやブログが間違ったURLを載せていて、AIがそれを出典にしている。</li></ol><p>どれが原因でも、あなたのサイトでできることは同じで、「来た人を正しいページへ通す」ことと「正しいURLを読みやすく公開しておく」ことです。</p></section>
+<section class="qa"><h2>AIから来て404になったURLの見つけ方</h2><p>見つけ方は3つあります。サイトに合うものを1つ選び、月に1回、同じ方法で見てください。</p><pre class="code" dir="ltr"><code># GA4 の「探索」で使う、AIからの参照元の正規表現（参照元／メディアに対して「正規表現に一致」）
+chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai
+
+# サーバーのアクセスログ（Apache・nginx の combined 形式）から、AIのサイトから来て 404 になったURLを数える
+grep -E '" 404 ' access.log \
+  | grep -Ei 'chatgpt\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai' \
+  | awk '{print $7}' | sort | uniq -c | sort -rn | head -30
+
+# 直したあと、状態番号を確かめる（404・301 と転送先が出る）
+curl -sI https://example.jp/存在しないURL/ | grep -iE '^HTTP|^location'</code></pre><div class="table-wrap"><table><thead><tr><th scope="col">方法</th><th scope="col">向いているサイト</th><th scope="col">やること</th><th scope="col">注意</th></tr></thead><tbody><tr><th scope="row">GA4</th><td>GA4が404ページにも入っているサイト</td><td>「探索」で、行に「ページタイトル」と「ページパス」、フィルタに「セッションの参照元/メディア」を下の正規表現で指定し、404ページのタイトルで絞る</td><td>404ページのタイトルはテーマごとに違う。まず存在しないURLを開いてタイトルを確かめる</td></tr><tr><th scope="row">サーバーのアクセスログ</th><td>レンタルサーバーでログをダウンロードできるサイト</td><td>ログから「404」と「AIのサイトの参照元」を両方含む行を数える</td><td>参照元が残らないアクセスは数えられない</td></tr><tr><th scope="row">WordPressの404ログ</th><td>SEOプラグインを入れているサイト</td><td>Rank Mathは404モニターを「詳細」にすると参照元が見える（<a href="https://rankmath.com/kb/fix-404-errors-from-chatgpt/">Rank Math</a>）。AIOSEOにも404ログがある</td><td>ログをためすぎるとデータベースが大きくなる。期間を決めて消す</td></tr></tbody></table></div><p>GA4での手順は、Practical Ecommerceの記事が「ページとスクリーン」で参照元に「ChatGPT」を含むものに絞り、404ページのタイトルで探す方法を紹介しています（<a href="https://www.practicalecommerce.com/recover-chatgpt-404-traffic-with-ga4">Practical Ecommerce、2025年9月22日</a>）。この記事では、ChatGPT以外のAIも一度に見られるように、正規表現で参照元をまとめました。参照元の名前はAIのサービス側で変わることがあるので、見つからないときはGA4の参照元の一覧で実際の表記を確かめてください。</p></section>
+<section class="qa"><h2>URLごとの決め方：転送する・作る・404のまま</h2><p>集めたURLを1本ずつ、次の表で決めます。回数の目安はサイトの規模で変わるので、Ahrefsが例に挙げている「月10回を超える404」から始め、少なければ回数を下げてください（<a href="https://ahrefs.com/blog/how-often-do-ai-assistants-hallucinate-links">Ahrefs</a>）。SE Rankingも訪問回数と被リンクの有無で分ける考え方を紹介していますが、筆者の経験に基づく目安だと断っています（<a href="https://seranking.com/blog/hallucinated-urls-chatgpt/">SE Ranking</a>）。</p><div class="table-wrap"><table><thead><tr><th scope="col">URLの様子</th><th scope="col">例</th><th scope="col">やること</th></tr></thead><tbody><tr><th scope="row">同じ中身のページが別のURLにある</th><td>/price/ に来ているが、料金は /ryokin/ にある</td><td>そのページへ301で転送する</td></tr><tr><th scope="row">昔あったページで、後継のページがある</th><td>リニューアル前の /menu.html</td><td>後継のページへ301で転送する</td></tr><tr><th scope="row">何度も来るが、その中身のページがない</th><td>/faq/parking/ に毎月来るが、駐車場の説明がどこにもない</td><td>その中身をページにする価値があるか考え、作るなら同じURLか近いURLで作る</td></tr><tr><th scope="row">昔あったが、今は提供していない</th><td>終わったサービスのページ</td><td>404のままにして、404ページから今のサービスへ案内する</td></tr><tr><th scope="row">1〜2回だけ・意味のないURL</th><td>/abc123/ など</td><td>何もしない（404のまま）</td></tr></tbody></table></div><p>全部の404をトップページへ転送する設定は、AIから来た人が「探していたページがない」ことに気づけず、トップページで迷う原因になります。AIOSEOの日本語の記事も、その設定を紹介しつつ「お勧めしません」と書いています（<a href="https://aioseo.com/ja/how-to-automatically-redirect-404-pages-to-the-homepage-in-wordpress/">AIOSEO</a>）。Googleの資料は、ページがもう存在しないときは404を返すよう書いています（<a href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors">Google 検索セントラル</a>）。</p>
+<p>転送は301（恒久的な転送）を使います。Googleは301と308を強い転送の合図、302と307を弱い合図として扱います。404と410はどちらも同じ扱いで、すでに登録されているURLが4xxを返すと検索の登録から外れます（<a href="https://developers.google.com/crawling/docs/troubleshooting/http-status-codes">Google の HTTP ステータスコードの説明</a>）。</p></section>
+<section class="qa"><h2>WordPressの注意：似たURLへ勝手に転送される</h2><p>WordPressには、404になるURLを受けたとき、投稿名が似た投稿を探して転送する仕組みがあります（バージョン2.3から）。初期設定では投稿名の部分一致で探すため、AIが作ったURLが、関係のない投稿へ転送されることがあります。404にならないので、上の方法で見つからず、来た人は「違うページ」に着きます（<a href="https://developer.wordpress.org/reference/functions/redirect_guess_404_permalink/">WordPress 開発者リファレンス</a>）。</p>
+<p>5.5からは、この動きを変えるフィルターがあります。完全に同じ投稿名のときだけ転送する、または推測による転送をやめる、のどちらかにできます（<a href="https://make.wordpress.org/core/2020/06/26/wordpress-5-5-better-fine-grained-control-of-redirect_guess_404_permalink/">Make WordPress Core、2020年6月26日</a>）。</p><pre class="code" dir="ltr"><code>&lt;?php
+// 子テーマの functions.php か、小さなプラグインに書く。
+// WordPress は 404 の URL に似た投稿名を探して自動で転送することがある（2.3 から）。
+// 完全に同じ投稿名のときだけ転送するようにする（5.5 からのフィルター）。
+add_filter( 'strict_redirect_guess_404_permalink', '__return_true' );
+
+// 推測による転送そのものを止める場合はこちら（上とどちらか一つ）。
+// add_filter( 'do_redirect_guess_404_permalink', '__return_false' );</code></pre><p>変える前に、存在しないURLを3つほど開いて、今どこへ転送されているかを上のcurlで確かめてください。テーマや転送のプラグインが同じことをしている場合もあります。</p></section>
+<section class="qa"><h2>AIから来た人のための404ページ</h2><p>404ページは、状態番号を404のまま返したうえで、来た人が次へ進める作りにします。中身が「ページが見つかりません」だけで状態番号が200のページは、Googleでソフト404として扱われます（<a href="https://developers.google.com/crawling/docs/troubleshooting/http-status-codes">Google</a>）。</p><ol><li>最初の1行で、ページが見つからないことと、どこへ行けばよいかを書く（「AIの回答から来た方は、下の一覧からお探しのページを選んでください」など）。</li><li>URLの語でサイト内を検索した結果を出す。Mueller氏も、URLをサイト内検索の言葉として使う案に触れています（<a href="https://www.searchenginejournal.com/googles-mueller-predicts-hallucinated-links-redirect-or-not/542312/">Search Engine Journal</a>）。</li><li>よく聞かれる事実のページへのリンクを置く：料金、営業時間、アクセス、予約、問い合わせ。</li><li>検索窓と、ふだんと同じメニュー・フッターを残す。</li><li>問い合わせのリンクと電話番号を置く。AIから来た人は、もともと問い合わせの手前にいることが多いため。</li></ol><pre class="code" dir="ltr"><code>&lt;?php
+// 404.php（子テーマ）の本文の中に置く例：URLの最後の部分の語でサイト内を探して、近いページを5件出す。
+$path  = (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ), PHP_URL_PATH );
+$words = trim( preg_replace( '/[-_]+/', ' ', sanitize_text_field( urldecode( basename( $path ) ) ) ) );
+if ( '' !== $words ) {
+	$near = new WP_Query( array( 's' =&gt; $words, 'posts_per_page' =&gt; 5, 'no_found_rows' =&gt; true ) );
+	if ( $near-&gt;have_posts() ) {
+		echo '&lt;h2&gt;' . esc_html__( 'お探しのページはこちらかもしれません', 'your-theme' ) . '&lt;/h2&gt;&lt;ul&gt;';
+		while ( $near-&gt;have_posts() ) {
+			$near-&gt;the_post();
+			echo '&lt;li&gt;&lt;a href="' . esc_url( get_permalink() ) . '"&gt;' . esc_html( get_the_title() ) . '&lt;/a&gt;&lt;/li&gt;';
+		}
+		echo '&lt;/ul&gt;';
+		wp_reset_postdata();
+	}
+}
+get_search_form();</code></pre><p>ブロックテーマでは「外観 → エディター → テンプレート → 404」で同じ要素（検索、リンクの一覧）を置けます。上のコードはクラシックテーマの子テーマの例です。入れたあと、存在しないURLを開いて、状態番号が404のままであることをcurlで確かめてください。</p></section>
+<section class="qa"><h2>正しいURLをAIに読みやすく公開しておく</h2><p>AIが正しいURLを使うかどうかはAIの側で決まりますが、正しいURLを読みやすい形で公開しておくことはできます。</p><ol><li>サイトマップを最新にし、転送元のURLを載せない。</li><li>料金・営業時間・予約など、よく聞かれる事実のページのURLを短く、わかりやすくする（URLを変えるなら転送を必ず設定する）。</li><li>llms.txtに、主なページのタイトルと今のURLを並べる（<a href="/ja/guide/llms-txt/">llms.txtの書き方</a>）。</li><li>ポータルサイトや地図サービスに載っている自社サイトのURLが古くないか確かめる。</li></ol><p>Nurevo の無料プラグイン（WordPress用）は、/llms.txt の「Pages」の欄に、公開中の固定ページと投稿を、更新の新しい順に最大30件、WordPressが今使っているURLで書き出します。投稿や設定を変えると作り直されるので、URLを変えたあとに古いURLが残りません。ページごとに llms.txt から外すこともできます。なお、Nurevo には404の記録や転送の設定の機能はないため、転送はSEOプラグインやサーバーの設定で行ってください。</p></section>
+<section class="qa"><h2>月1回の点検のチェックリスト</h2><ol><li>AIのサイトから来て404になったURLの一覧を、同じ方法で集めた。</li><li>回数の多いURLから、転送・作る・404のままを決めて、表に日付と理由を書いた。</li><li>転送したURLをcurlで開き、301と転送先が正しいことを確かめた。</li><li>存在しないURLを開いて、404ページが状態番号404を返すことを確かめた。</li><li>WordPressの推測による転送が、関係のないページへ送っていないことを確かめた。</li><li>404ページに、検索・主なページへのリンク・問い合わせ先がある。</li><li>サイトマップとllms.txtに、転送元や消したURLが残っていない。</li><li>Search Consoleの「ページ」のレポートで、ソフト404が増えていない。</li></ol></section>
+    <section class="qa"><h2>よくある質問</h2><h3>AIから来た404は、放っておいても問題ありませんか？</h3><p>数が少なければ急ぐ必要はありません。ただ、同じURLに何度も来ている場合は、AIの回答に繰り返し載っている可能性があります。月に1回一覧を見て、回数の多いものから決めてください。</p>
+<h3>AIに「そのURLは間違いです」と伝える方法はありますか？</h3><p>多くのAIには回答への評価やフィードバックのボタンがありますが、それで直るとは限りません。自分のサイトでできるのは、来た人を正しいページへ通すことと、正しいURLを読みやすく公開しておくことです。</p>
+<h3>404と410はどちらがよいですか？</h3><p>Googleは、429を除く4xxをすべて同じに扱うと説明しています。どちらでも構いません。大切なのは、存在しないページで200を返さないことと、404ページから次のページへ進めることです。</p>
+<h3>存在しないURLへのアクセスのために、新しいページを作るべきですか？</h3><p>その中身を知りたい人が実際にいて、自社が答えられる内容なら作る価値があります。AIが作ったURLだからという理由だけで、中身の薄いページを作るのはおすすめしません。</p>
+<h3>GA4で参照元が「(direct)」になっているアクセスはAIからですか？</h3><p>わかりません。アプリからのアクセスなどでは参照元が残らないことがあり、AIからのものかどうか区別できません。この記事の方法は、参照元が残っているアクセスだけを数えます。</p>
+<h3>転送を増やすとサイトが遅くなりませんか？</h3><p>数十件の転送で目に見えて遅くなることはまずありませんが、転送が何段にも続く（AからB、BからC）形は避けてください。転送先はいつも最終のページにします。</p></section>
+  </article>
+  <aside class="cta">
+    <h2>AIがあなたのサイトをどう読むか、無料で確かめる</h2>
+    <p>登録なしでURLを入れるだけで、構造化データ・llms.txt・AIクローラーの許可の状態がわかります。WordPressなら、無料のプラグインで足りない事実と今のURLの一覧を足せます。</p>
+    <a class="btn primary lg" href="/check">無料でAI読み取り診断をする</a>
+    <a class="btn lg" href="https://wordpress.org/plugins/nurevo-webmcp/">無料のプラグインを入れてみる</a>
+  </aside>
+  <nav class="related" aria-label="関連ガイド"><h2>関連ガイド</h2><ul><li><a href="/ja/guide/site-renewal-ai-search/">サイトリニューアルでAI検索の出典を失わない手順：制作会社が公開前・公開日・公開後にやること</a></li><li><a href="/ja/guide/ai-visibility-drop-causes/">AIでの登場率が下がったときの原因の切り分け：制作会社がお客様に報告するまでの手順</a></li><li><a href="/ja/guide/llms-txt/">llms.txtとは？書き方の例、効果について分かっていること、WordPressでの置き方と確かめ方</a></li><li><a href="/ja/guide/measure-ai-visibility/">AIでの登場率（AI可視性）の測り方：質問の選び方・回数・数字の読み方</a></li><li><a href="/ja/guide/search-console-ai-features/">Search ConsoleでAIによる概要・AIモードの表示を見る方法：生成AIレポートの読み方と注意点</a></li></ul></nav>
+  <nav class="langs" aria-label="他の言語"><h2>他の言語</h2><ul><li><a href="/guide/ai-hallucinated-urls-404/" hreflang="en" lang="en">English</a></li></ul></nav>
+</main>
+<footer class="foot"><div class="wrap"><p class="note">ChatGPTはOpenAIの商標です。Google、Gemini、Google Analytics、Search ConsoleはGoogle LLCの商標です。Microsoft、CopilotはMicrosoft Corporationの商標です。Perplexity、Claude、Ahrefs、SE Ranking、Rank Math、AIOSEO、WordPressなどの名称は各社の商標です。Nurevo はこれらの企業と提携・推奨の関係にありません。</p><a href="/">Nurevo AIO</a> ・ <a href="/terms">利用規約</a> ・ <a href="/privacy">プライバシーポリシー</a></div></footer>
+<script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>
