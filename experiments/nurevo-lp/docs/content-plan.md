@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-18 20時 | syndication-note-medium-linkedin-ai-search | note・Medium・LinkedInに書いた記事はAI検索に効く？自社サイトとの使い分けと、転載で原本を守る手順（全業種。未マージ #235 brand-mentions-off-site-ai-search〔外のサイトでの言及の増やし方〕・blog-articles-ai-citations〔記事の書き方〕・agency-press-release-ai-search〔プレスリリース〕とは分け、自分の記事の置き場所と同じ記事を2か所に載せるときの扱いに絞る）：上位記事の抜け5行、数字〔Semrush 2026-03：32.5万プロンプト・回答の11%がLinkedIn（ChatGPT検索14.3%・AIモード13.5%・Perplexity 5.3%）・約95%がオリジナル／Meltwater 2026-05：950万引用・LinkedIn 0.53%・Medium 0.21%／ヴァリューズ×note：AI流入は予想の約4倍・平均6,000字超（note自身のデータ）〕、どちらが引用されるか〔maxaeo 2026-06：143件 原本70.6%・Medium 12.6%・LinkedIn 11.2%・複数5.6%／GSQi 2025-09：9媒体・noindexが安全〕、Googleの考え方〔2023-05 canonical の用途から転載を削除・2023-07 Sullivan noindex・Google ニュースのヘルプ・2023-06 オフィスアワー「ヒント」・正規URLの文書 2026-12-07更新〕、プラットフォーム別の表（Medium 読み込みで自動canonical・著者のみ／note ヘルプに canonical・noindex の設定見当たらず・note pro 独自ドメインは転送／LinkedIn 確かめられず）、使い分けの表5行、やり方の比較4行、WordPress 8手順、引用されていたときの直し方4行、やってはいけない5つ、Nurevo（BlogPosting の mainEntityOfPage・llms.txt 最新30件、canonical は出さない、sameAs はフィルター）、チェックリスト10、FAQ 7問。上位記事15本を読んだ〔Web担 住太陽（2026-03-19）・Web担 ヴァリューズ×note（04-09）・ネットショップ担当者フォーラム（2025-12-01）・uravation（2026-07-18）・MarkeZine（11-04）・DigitalToday（03-27）／GSQi（2025-09-16）・Contently（2025-11-23）・maxaeo（2026-07-07）・Analyze AI（06-26）・Passionfruit（03-13）・Semrush（03-10）・Meltwater（05-12、12-08更新）・DEV（06-20）〕。ja/en のみ | 全業種 | content/daily-20261218-20 |
+メモ：2026-12-18 20時の回は、PR TIMES の note 運用ガイドと Google の英語の正規URLの文書が取得の許可待ちで読めなかった。Google の転載の記述（troubleshooting）は SER の引用と Google ニュースのヘルプ・オフィスアワーで確かめた。LinkedIn の記事の canonical、Substack・はてなブログの設定、転載までに待つ日数（他社記事の7〜21日は根拠なし）、Passionfruit の「ChatGPT は Bing の索引を92%」は確かめられず書いていない。全PRが plugin-check（readme.txt の Tested up to 7.1）で止まっているため、main は 12-08 のまま。今日は8時・11時が業種別、14時が制作会社向け、17時・20時が全業種。
+翻訳の残り（8時台で補完）：前回の一覧に syndication-note-medium-linkedin-ai-search を追加（ja/en のみ）。
+次の候補：
+1. 住宅ローンの相談窓口・モーゲージブローカーのAI検索対策（媒介の立場と報酬の開示）【業種別】
+2. 基幹相談支援センター・地域包括支援センターなど公的な相談窓口の情報をAIに正しく読ませる【業種別】
+3. 制作会社向け：お客様の代表者・社員のnote・LinkedIn発信を自社サイトとつなぐ月額サービス（今回の記事の制作会社版）【制作会社向け】
+4. 制作会社向け：お客様サイトのAIから来た404を月次で点検して報告する手順【制作会社向け】
+5. 次の月曜（12-21）の書き直し候補：llms-txt（llms.txtの書き方）
