@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-18 17時 | ai-hallucinated-urls-404 | AIが存在しないURLに案内するときの対策（全業種、事業者・サイト担当者向け。site-renewal-ai-search〔計画したURL変更〕・ai-visibility-drop-causes〔登場が減る原因〕・未マージの old-pages-discontinued-services-ai-search〔終わったページを残す・消す〕とは分け、AIが作った／覚え違えたURLの見つけ方と処理に絞る）：上位記事の抜け5行、Ahrefs（2025-09-02：クリックされたURLの404率 ChatGPT 1.01%〜Mistral 0.12%、Google 0.15%、平均2.87倍、「完璧な調べ方ではない」）、SE Ranking（2025-12-19：引用URL 159,949件、404率 ChatGPT 1.22%・AIモード0.87%・通常0.65%・AIO 0.56%）、Mueller氏（SEJ 2025-03-17：良い404ページ・URLでサイト内検索・先にデータ）、理由4つ、見つけ方3つの表（GA4探索＋AI参照元の正規表現、アクセスログのgrep、Rank Math 404モニター詳細モード・AIOSEO）、URLごとの決め方の表5行（Ahrefsの月10回超の例、SE Rankingの目安は筆者の経験則と明記）、トップページ一括転送は非推奨（AIOSEO自身）、Google：存在しないなら404・4xxは429以外同じ・301/308強い・302/307弱い・ソフト404、WordPressの redirect_guess_404_permalink（2.3〜・部分一致、5.5のフィルター strict／do）、404.php の例（URLの語でサイト内検索）、Nurevo の llms.txt「Pages」＝公開中の固定ページと投稿を更新順に最大30件・今のURL・変更で作り直し（Nurevoに404記録・転送の機能はないと明記）、チェックリスト8、FAQ 6問。上位記事16本を読んだ〔Ahrefs英・日、SEJ×2、SE Ranking×2、Rank Math、Practical Ecommerce、nDash、Relevant Audience、Fast Company、Adobe／WPBeginner日、AIOSEO日、Seahawk×2（/ja/ だが本文は英語）〕。ja/en のみ | 全業種 | content/daily-20261218-17 |
+メモ：2026-12-18 17時の回は、wordpress.org の Redirection プラグインのページが取得の許可待ちで読めず、Redirection の機能は書いていない。Google の資料でトップページへの転送がソフト404になるかの記述は読んだ範囲になく書いていない。AIごとに参照元が残らない割合は書いていない。全PRが plugin-check（readme.txt の Tested up to 7.1）で止まっているため、main は 12-08 のまま（#232〜 未マージ）。今日は8時・11時が業種別、14時が制作会社向け、17時が全業種。
+翻訳の残り（8時台で補完）：前回の一覧に ai-hallucinated-urls-404 を追加（ja/en のみ）。
+次の候補：
+1. 住宅ローンの相談窓口・モーゲージブローカーのAI検索対策（媒介の立場と報酬の開示）【業種別】
+2. 基幹相談支援センター・地域包括支援センターなど公的な相談窓口の情報をAIに正しく読ませる【業種別】
+3. ドメインを変えるときのAI検索対策：旧ドメインの転送・構造化データ・llms.txt・外部の掲載情報の直し方【全業種】
+4. 制作会社向け：お客様サイトのAIから来た404を月次で点検して報告する手順【制作会社向け】
+5. 次の月曜（12-21）の書き直し候補：llms-txt（llms.txtの書き方）
