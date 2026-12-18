@@ -1,0 +1,319 @@
+{
+  "title": "Jak napisać cennik, który AI odczyta poprawnie | Nurevo",
+  "description": "Dlaczego AI podaje stare lub błędne ceny i jak to naprawić: sześć elementów każdej pozycji cennika, wyceny, rabaty, zmiany cen, schema, kroki w WordPressie.",
+  "h1": "Jak napisać cennik, który AI odczyta poprawnie: podatek, warunki i zmiany cen",
+  "lead": "Aby AI podawała Twoje ceny poprawnie, zapisz je jako tekst HTML, a nie jako obrazy czy pliki PDF, i przy każdej kwocie, w tym samym wierszu, umieść sześć informacji: kwotę, czy zawiera podatek, za co jest cena (za wizytę, za miesiąc, za osobę), co obejmuje, jakie są warunki i od kiedy obowiązuje. Jeśli pracujesz na podstawie wycen, nie poprzestawaj na „skontaktuj się z nami”: podaj cenę początkową, czynniki wpływające na cenę i przykładowe wyceny. Gdy ceny się zmieniają, zaktualizuj tego samego dnia każdą stronę i wszystkie dane strukturalne, w których się pojawiają, i nie zostawiaj nigdzie starych cen.",
+  "intro": [
+    "Tekst napisany 20 listopada 2026 r. (JST). Pola, których potrzebuje cennik firmy B2B lub SaaS, opisujemy w przewodniku [Wyszukiwanie AI dla B2B i SaaS](/guide/b2b-saas-ai-search), a pisanie FAQ w przewodniku [Strony FAQ a wyszukiwanie AI](/guide/faq-page-ai-search). Ten przewodnik dotyczy samego zapisu cen w każdym rodzaju działalności: w sklepach, salonach i studiach, usługach profesjonalnych, sklepach internetowych i B2B.",
+    "Odpowiedzi AI zmieniają się w zależności od dnia, sformułowania pytania i usługi. Opisane tu kroki pomagają przygotować stronę, której ceny AI rzadziej odczyta błędnie, i pokazują, jak to sprawdzić; nie gwarantują, że pojawisz się w odpowiedzi ani że cena zostanie podana poprawnie."
+  ],
+  "sections": [
+    {
+      "heading": "W skrócie: pięć powodów, dla których AI myli ceny, i sposób na każdy z nich",
+      "table": {
+        "head": [
+          "Przyczyna",
+          "Co dzieje się w odpowiedziach AI",
+          "Rozwiązanie"
+        ],
+        "rows": [
+          [
+            "Ceny są na obrazie, w pliku PDF lub w zakładce",
+            "AI nie może ich odczytać i odpowiada „skontaktuj się z firmą” albo „ceny są różne”",
+            "Zapisz ceny jako tekst i tabele HTML. PDF zostaw jako dodatek"
+          ],
+          [
+            "Brak informacji, czy cena zawiera podatek",
+            "Cena netto jest podawana jako łączna albo odwrotnie",
+            "Umieść „z podatkiem” lub „plus podatek” tuż obok każdej kwoty"
+          ],
+          [
+            "Brak jednostki",
+            "Opłata miesięczna jest podawana jako jednorazowa, cena za osobę jako łączna",
+            "Dodaj „za wizytę”, „za miesiąc”, „za osobę” w tym samym wierszu"
+          ],
+          [
+            "Na innych stronach zostały stare ceny",
+            "Podawana jest cena sprzed zmiany",
+            "Spisz każdą stronę z cenami i zaktualizuj wszystkie tego samego dnia"
+          ],
+          [
+            "Twoja strona i katalogi firm podają co innego",
+            "AI może podać dowolną z wartości i nie wiadomo którą",
+            "Traktuj swoją stronę jako punkt odniesienia i aktualizuj zewnętrzne wpisy tego samego dnia"
+          ]
+        ]
+      },
+      "after": [
+        "Jak często wyszukiwarki AI faktycznie korzystają z cennika samej firmy? Firma Profound, która mierzy wyszukiwanie AI, przeanalizowała około 7 600 odpowiedzi sześciu silników AI na pytania o ceny 100 firm chmurowych. Cennik firmy był cytowany w 46% odpowiedzi, a jako pierwsze źródło w 12%; pozostałe opierały się na porównywarkach, forach i podobnych stronach ([Profound, 2026-09-03](https://www.tryprofound.com/blog/what-ai-agents-really-think-about-your-pricing); badanie własne dostawcy, dotyczące firm SaaS). Dokładny cennik to punkt wyjścia, a ceny podawane gdzie indziej muszą być z nim zgodne."
+      ]
+    },
+    {
+      "heading": "Co omawiają czołowe artykuły, a czego w nich brakuje",
+      "paragraphs": [
+        "Przeczytaliśmy czołowe artykuły japońskie i angielskie dla zapytań takich jak „pricing page AI search” (2026-11-20). Zgadzają się co do dwóch rzeczy: ceny należy zapisywać jako tekst, a dane strukturalne muszą być zgodne ze stroną. Prawie żaden nie omawia sposobu podawania podatku, przykładowych wycen dla pracy na zamówienie, zasad pokazywania „ceny regularnej” obok rabatu ani kroków w WordPressie."
+      ],
+      "table": {
+        "head": [
+          "Artykuł",
+          "Mocne strony",
+          "Czego brakuje"
+        ],
+        "rows": [
+          [
+            "[Uravation (aktualizacja 2026-09-05, po japońsku)](https://uravation.com/llmo/ryokin-page-ai-search-design/)",
+            "Jedyny japoński artykuł poświęcony cennikom. Tabela poziomów ujawniania cen, procedura zmiany cen, typowe błędy",
+            "Zasady podawania podatku, przykład danych strukturalnych, kroki w WordPressie"
+          ],
+          [
+            "[Profound (2026-09-03)](https://www.tryprofound.com/blog/what-ai-agents-really-think-about-your-pricing)",
+            "Pomiar odpowiedzi AI na pytania o ceny. Sprawdzanie przez curl, czy ceny są w HTML",
+            "Dane strukturalne, podatek, przykłady małych firm"
+          ],
+          [
+            "[Single Grain](https://www.singlegrain.com/artificial-intelligence/how-ai-agents-evaluate-saas-pricing-pages/) i [PeerPush](https://peerpush.com/blog/ai-assistants-pricing-page)",
+            "Przykłady JSON-LD dla cenników SaaS",
+            "Oba artykuły różnią się co do typu (Product czy SoftwareApplication). Brak przykładu z podatkiem"
+          ],
+          [
+            "[Texta](https://www.texta.ai/blog/ai-search-pricing-accuracy) i [Trakkr](https://trakkr.ai/article/pricing-pages-for-chatgpt)",
+            "Mylenie cen miesięcznych i rocznych, data „ostatniej aktualizacji”, regularne kontrole",
+            "Brak danych liczbowych i źródeł. Brak kroków w WordPressie"
+          ],
+          [
+            "[eSEOspace](https://eseospace.com/blog/structure-pricing-pages-for-ai/) i [GenOptima](https://www.gen-optima.com/blog/pricing-page-ai-search-skips-you/)",
+            "Tabele z th/td; wyjaśnianie, jak powstaje wycena",
+            "Przykłady schema, podatek i region, sposób sprawdzania"
+          ]
+        ]
+      },
+      "after": [
+        "Wszystkie artykuły angielskie zakładały model SaaS. Żaden nie zajmował się cenami „za wizytę” ani „zależnie od zlecenia” w lokalnych firmach i usługach. Ten przewodnik wypełnia tę lukę."
+      ]
+    },
+    {
+      "heading": "Sześć elementów każdej pozycji cennika",
+      "paragraphs": [
+        "Zapytana „ile kosztuje X?”, AI wyciąga kwotę ze strony. Jeśli warunki nie znajdują się blisko kwoty, pomija je albo dołącza warunek z innego wiersza. Zapisuj każdą cenę z tymi sześcioma elementami w tym samym wierszu (lub w tym samym wierszu tabeli)."
+      ],
+      "table": {
+        "head": [
+          "Element",
+          "Przykład",
+          "Co idzie nie tak bez niego"
+        ],
+        "rows": [
+          [
+            "Kwota",
+            "$55",
+            "—"
+          ],
+          [
+            "Podatek",
+            "(z podatkiem)",
+            "Cena netto jest przekazywana jako łączna"
+          ],
+          [
+            "Jednostka",
+            "za wizytę / za miesiąc / za osobę / za godzinę",
+            "Opłata miesięczna jest przekazywana jako jednorazowa"
+          ],
+          [
+            "Co obejmuje",
+            "mycie i suszenie w cenie",
+            "Pytania o dopłaty pozostają bez odpowiedzi"
+          ],
+          [
+            "Warunki",
+            "$5 taniej dla studentów z legitymacją",
+            "Cena warunkowa jest przekazywana jako cena dla wszystkich"
+          ],
+          [
+            "Od kiedy obowiązuje",
+            "od 1 grudnia 2026 r.",
+            "Nie da się odróżnić starej ceny od nowej"
+          ]
+        ]
+      },
+      "after": [
+        "Słabo: „Strzyżenie od 50”. Dobrze: „Strzyżenie (mycie i suszenie w cenie), $55 za wizytę z podatkiem. $5 taniej dla studentów z legitymacją. Ceny od 1 grudnia 2026 r.”",
+        "Zasady podawania podatku różnią się w zależności od kraju. W Japonii ceny pokazywane konsumentom z góry muszą zawierać podatek konsumpcyjny, także na stronach internetowych i w reklamach ([National Tax Agency: Tax Answer No. 6902, po japońsku](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6902.htm)). Niezależnie od kraju lepiej sprawdza się informacja o podatku przy każdej kwocie niż jedno zdanie „wszystkie ceny zawierają podatek” nad tabelą, bo AI często wyciąga pojedynczy wiersz w oderwaniu od reszty."
+      ]
+    },
+    {
+      "heading": "Praca na podstawie wycen: podaj cenę początkową, czynniki i przykłady",
+      "paragraphs": [
+        "Prace budowlane, honoraria za usługi profesjonalne, projekty graficzne i usługi z dojazdem różnią się ceną w zależności od zlecenia. Mimo to „skontaktuj się z nami po wycenę” nie daje AI nic lepszego niż „ceny nie są publikowane”, a konkurenci, którzy publikują ceny, zwykle są wymieniani jako pierwsi. Możesz nie mieć jednej dokładnej ceny, ale zawsze możesz podać trzy rzeczy."
+      ],
+      "list": [
+        "Cenę początkową: „od $300 z podatkiem”, z najtańszymi warunkami („jedno pomieszczenie do 10 m², dzień roboczy”)",
+        "Czynniki wpływające na cenę: wielkość, liczba elementów, odległość, liczba dni, pilność oraz stawkę jednostkową, jeśli ją masz",
+        "Przykładowe wyceny: dwa lub trzy typowe zlecenia ze wszystkimi warunkami, kwotą i miesiącem, w którym przykład powstał"
+      ],
+      "after": [
+        "Przykład: „Malowanie elewacji, dom piętrowy o powierzchni ok. 100 m², z rusztowaniem: $12 000 z podatkiem (przykładowa wycena, listopad 2026). Cena zależy od powierzchni, farby i stanu ścian. Oględziny i wycena są bezpłatne”. Taki zapis pozwala AI powiedzieć „przy takich warunkach mniej więcej tyle”, a ludziom ocenić budżet, zanim się skontaktują.",
+        "Jeśli coś jest bezpłatne, napisz to wprost. Wycena, pierwsza konsultacja, opłata za dojazd i odwołanie to właśnie te kwestie, o które klienci się zastanawiają, więc warto mieć na piśmie „bez opłat”."
+      ]
+    },
+    {
+      "heading": "Rabaty, promocje i „cena regularna”",
+      "paragraphs": [
+        "Cena czasowa bez dat może być nadal podawana przez AI jako aktualna już po zakończeniu promocji. Podawaj początek i koniec promocji („rezerwacje dokonane od 1 do 31 grudnia 2026 r.”), a w dniu zakończenia usuń ją lub oznacz jako zakończoną.",
+        "Pokazywanie ceny porównawczej („było $80, teraz $60”) jest w wielu krajach regulowane. W Japonii Consumer Affairs Agency wskazuje, że jeśli ceną porównawczą jest cena z przeszłości, która nie była „ceną, po jakiej sprzedawano produkt w rozsądnym niedawnym okresie”, oznaczenie może wprowadzać w błąd, chyba że dokładnie podaje, kiedy i jak długo ta cena obowiązywała; jako przypadki problematyczne podaje też ceny nigdy faktycznie niepobierane oraz nieistniejące „ceny sugerowane przez producenta” ([Consumer Affairs Agency: podwójne oznaczanie cen, po japońsku](https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/double_price)). Sprawdź przepisy obowiązujące tam, gdzie sprzedajesz. AI wychwytuje ceny porównawcze równie chętnie jak rzeczywiste, więc nieuzasadniona „cena regularna” wprowadza w błąd zarówno ludzi, jak i AI."
+      ]
+    },
+    {
+      "heading": "Gdy ceny się zmieniają: nie zostawiaj żadnej starej ceny",
+      "paragraphs": [
+        "Najczęstszym powodem, dla którego AI podaje starą cenę, jest to, że stara kwota wciąż widnieje gdzieś poza cennikiem. Przed zmianą spisz wszystkie miejsca, w których pojawia się cena."
+      ],
+      "list": [
+        "Wyszukaj starą kwotę w witrynie (w WordPressie: wpisy i strony w panelu, wpisy na blogu, aktualności, FAQ, broszury PDF)",
+        "W cenniku napisz „Ceny zmienione 1 grudnia 2026 r.” i podaj, od którego dnia obowiązują",
+        "Tego samego dnia zaktualizuj kwoty w danych strukturalnych (ustawienia wtyczek i motywu, ręcznie pisany JSON-LD)",
+        "Tego samego dnia zaktualizuj Profil Firmy w Google, serwisy rezerwacyjne, katalogi firm i profile w mediach społecznościowych",
+        "Wpisy, które pokazują tylko starą cenę, usuń albo dodaj na początku zdanie: „Ceny w tym wpisie pochodzą sprzed zmiany. Aktualne ceny znajdziesz w cenniku” z linkiem",
+        "Zapisz datę zmiany i wszystkie zaktualizowane miejsca, aby później móc sprawdzać odpowiedzi AI"
+      ],
+      "after": [
+        "Żadna usługa AI nie podaje, ile czasu zajmuje jej uwzględnienie nowej ceny. Sprawdzaj tymi samymi pytaniami od kilku dni do kilku tygodni po zmianie (zob. sekcję o sprawdzaniu poniżej)."
+      ]
+    },
+    {
+      "heading": "Spraw, by ceny były czytelne: sprawdź obrazy, PDF, zakładki i JavaScript",
+      "paragraphs": [
+        "Tabela cen zapisana jako obraz ze względów graficznych może być czytelna dla ludzi, a nieczytelna dla robotów AI. Ceny dostępne tylko w PDF, ukryte w zakładce lub wstawiane później przez JavaScript mogą zostać odczytane albo nie; zależy to od usługi AI i nie jest publikowane. Bezpiecznym wyborem jest tekst HTML i elementy tabeli. Badanie Profound wykazało też cenniki, których treść była częściowo nieczytelna: z 77 publicznych cenników 57 było w stanie czytelnym dla AI.",
+        "To polecenie pokazuje, czy ceny znajdują się w kodzie HTML strony jako tekst."
+      ],
+      "code": "curl -s https://example.com/pricing/ | grep -iE '\\$[0-9]|per month|including tax'\n# If nothing prints, the prices live in an image, a PDF or JavaScript - not in the HTML",
+      "after": [
+        "Bez terminala otwórz cennik, wyświetl źródło strony i wyszukaj kwotę; dowiesz się tego samego."
+      ]
+    },
+    {
+      "heading": "Dane strukturalne: jak zapisać Offer i PriceSpecification",
+      "paragraphs": [
+        "Dane strukturalne powtarzają ceny ze strony w formie łatwej do odczytania przez maszyny. Nie zastępują tekstu strony. Google podaje, że funkcje AI nie wymagają specjalnych danych strukturalnych i że dane strukturalne muszą być zgodne z widocznym tekstem ([AI features and your website](https://developers.google.com/search/docs/appearance/ai-features), sprawdzono 2026-11-18). Jeśli je dodajesz, przestrzegaj tych zasad."
+      ],
+      "list": [
+        "price przyjmuje wyłącznie cyfry: bez separatorów tysięcy, symboli waluty i „od”, z „.” jako separatorem dziesiętnym; walutę podaje się w priceCurrency jako „USD”, „JPY” itd. ([schema.org/price](https://schema.org/price), uwagi o użyciu)",
+        "To, czy cena zawiera podatek, można określić przez valueAddedTaxIncluded (true / false) w PriceSpecification ([PriceSpecification](https://schema.org/PriceSpecification))",
+        "Zakresy zapisuje się przez minPrice i maxPrice; ceny z datami przez validFrom i validThrough (priceValidUntil w Offer)",
+        "Jednostki takie jak „za miesiąc” zapisuje się przez billingDuration i unitText w UnitPriceSpecification, a cenę katalogową i promocyjną przez priceType ([UnitPriceSpecification](https://schema.org/UnitPriceSpecification))"
+      ],
+      "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"Haircut (wash and blow-dry included)\",\n  \"provider\": { \"@id\": \"https://example.com/#business\" },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": 55.00,\n    \"priceCurrency\": \"USD\",\n    \"priceSpecification\": {\n      \"@type\": \"UnitPriceSpecification\",\n      \"price\": 55.00,\n      \"priceCurrency\": \"USD\",\n      \"valueAddedTaxIncluded\": true,\n      \"unitText\": \"per visit\",\n      \"validFrom\": \"2026-12-01\"\n    }\n  }\n}\n</script>\n<!-- Digits only (no commas, currency symbols or \"from\"). Use the same value as the \"$55 including tax\" shown on the page -->",
+      "after": [
+        "Składnię sprawdź w [Schema Markup Validator](https://validator.schema.org/). Wymagania Google dotyczące specjalnych wyników wyszukiwania (wyników z elementami rozszerzonymi) różnią się w zależności od typu, więc sprawdź dokumentację Google dla typu, o który Ci chodzi (podczas pisania tego tekstu nie mogliśmy bezpośrednio otworzyć dokumentacji Google dotyczącej produktów). Nie znaleźliśmy oficjalnej informacji, że ChatGPT lub Perplexity korzystają ze znaczników cen."
+      ]
+    },
+    {
+      "heading": "Kroki w WordPressie (z Nurevo AIO)",
+      "paragraphs": [
+        "Dzięki [Nurevo AIO (bezpłatna, wcześniej jako Nurevo AEO)](https://wordpress.org/plugins/nurevo-webmcp/) ceny wpisane w sekcji „Services” w ustawieniach są publikowane jako dane strukturalne Service (Offer z price i priceCurrency) oraz w llms.txt. Postępuj w tej kolejności."
+      ],
+      "list": [
+        "Najpierw popraw tekst cennika, korzystając z sześciu elementów opisanych powyżej (tekst strony przed danymi strukturalnymi)",
+        "Dodaj swoje usługi (do 20). W polu „Price” wpisz wyłącznie cyfry (55.00 lub 5500), a w polu „Currency” kod waluty (USD, JPY). To, co wpiszesz, jest publikowane bez zmian, więc nie wpisuj „od $55”",
+        "Offer w Nurevo nie zawiera informacji o podatku, więc informację o podatku, zakres usługi i warunki zapisz w polu „Description” (jedno zdanie, opcjonalnie) oraz na stronie. Opis pojawia się też w wierszu usługi w llms.txt",
+        "Wypełnij „Duration (minutes)”, a czas trwania zostanie opublikowany obok ceny w llms.txt i w danych strukturalnych (na przykład: - Haircut — 60 min · USD 55.00)",
+        "Jako stronę z usługami wpisz ID cennika, a znaczniki Service trafią na tę stronę (0 = strona główna)",
+        "W witrynach B2B / SaaS wpisz adres URL w polu „Pricing page (B2B)”, a pojawi się on jako „Pricing” w sekcji Key facts w llms.txt",
+        "WooCommerce zachowuje własne znaczniki Product i Offer, a Nurevo ich nie powiela. Ceny produktów zmieniaj w WooCommerce",
+        "Pytania o ceny (dopłaty, opłaty za odwołanie, formy płatności) umieść w FAQ samego cennika. FAQ nie powiela Yoast SEO, Rank Math, All in One SEO ani Slim SEO i działa razem z SEO SIMPLE PACK oraz VK All in One Expansion Unit (od wersji 0.9.1)"
+      ],
+      "after": [
+        "Przy zmianie cen zaktualizuj tego samego dnia tekst strony, ceny usług w Nurevo i odpowiedzi w FAQ. Agencje prowadzące strony klientów mogą włączyć aktualizacje cen do zakresu opieki, aby strony nie rozjeżdżały się ze sobą. Dla agencji oferujących stałe wsparcie miesięczne mamy [program partnerski](https://nurevo.jp/partner/)."
+      ]
+    },
+    {
+      "heading": "Jak sprawdzać: ustal pytania o ceny i prowadź zapis",
+      "paragraphs": [
+        "Aby sprawdzić, czy Twoje ceny są przekazywane poprawnie, zadawaj te same pytania tej samej AI w różne dni i zapisuj odpowiedzi. Nie oceniaj na podstawie jednej odpowiedzi."
+      ],
+      "table": {
+        "head": [
+          "Pytanie",
+          "Na co patrzeć"
+        ],
+        "rows": [
+          [
+            "„Ile kosztuje strzyżenie w (firma)?”",
+            "Czy kwota, informacja o podatku i zakres usługi są poprawne?"
+          ],
+          [
+            "„Gdzie w (okolica) mogę skorzystać z (usługa) poniżej $100?”",
+            "Czy jesteś na liście przy pytaniu bez nazwy firmy? Pytania z warunkiem cenowym zwykle pomijają strony bez cen"
+          ],
+          [
+            "„Ile wynosi opłata za odwołanie w (firma)?”",
+            "Czy kwota lub procent są poprawne?"
+          ],
+          [
+            "„Czy (firma) podniosła ceny?”",
+            "Czy podawana jest stara cena? Który URL jest źródłem?"
+          ]
+        ]
+      },
+      "after": [
+        "Zapisuj datę, usługę AI, pytanie, podaną kwotę i URL źródła. Jeśli źródłem jest katalog firm lub stary wpis na blogu, popraw go. W planach Free i Standard usługa Nurevo raz w miesiącu zadaje Perplexity trzy pytania bez nazwy firmy, utworzone na podstawie rodzaju działalności i okolicy, i pokazuje, czy pojawiła się Twoja nazwa i czy Twoja strona była cytowana. Pro (od $99/miesiąc, beta) mierzy do 20 pytań w Perplexity (ChatGPT po skonfigurowaniu). Pytania o ceny zapisuj ręcznie. Więcej w przewodniku [pomiar widoczności w AI](/guide/measure-ai-visibility)."
+      ]
+    },
+    {
+      "heading": "Lista kontrolna przed publikacją",
+      "list": [
+        "Ceny są tekstem HTML (nie tylko na obrazie, w PDF lub w zakładce)",
+        "Przy każdej kwocie widać, czy zawiera podatek; konsumenci widzą cenę łączną",
+        "Każda kwota ma jednostkę (za wizytę, za miesiąc, za osobę...)",
+        "Zakres usługi, dopłaty i elementy bezpłatne są opisane",
+        "Praca na podstawie wycen ma cenę początkową, czynniki cenowe i przykładowe wyceny",
+        "Promocje mają daty rozpoczęcia i zakończenia; ceny porównawcze mają uzasadnienie",
+        "Cennik podaje, od którego dnia obowiązują ceny",
+        "Każda stara cena w witrynie została zaktualizowana",
+        "Kwoty w danych strukturalnych składają się wyłącznie z cyfr i są zgodne ze stroną",
+        "Profil Firmy w Google, serwisy rezerwacyjne i katalogi firm pokazują te same ceny"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Czy opublikowanie cen sprawi, że AI będzie częściej o nas wspominać?",
+      "a": "Tego nie da się zagwarantować. Jednak przy pytaniach z warunkiem cenowym, takich jak „poniżej $100”, strona bez cen nie daje AI nic, z czym mogłaby pracować. Cena początkowa i czynniki wpływające na cenę dają AI przynajmniej coś, z czego może skorzystać."
+    },
+    {
+      "q": "Czy możemy podawać tylko ceny bez podatku?",
+      "a": "To zależy od tego, gdzie sprzedajesz. W Japonii ceny pokazywane konsumentom muszą zawierać podatek konsumpcyjny (National Tax Agency, Tax Answer No. 6902), choć obok można podać kwotę bez podatku. Niezależnie od kraju informacja o podatku przy każdej kwocie pomaga uniknąć błędnego odczytania."
+    },
+    {
+      "q": "Nasza tabela cen jest obrazem. Czy to problem?",
+      "a": "To, czy obraz zostanie odczytany, zależy od usługi AI i nie jest publikowane. Możesz zachować obraz ze względów graficznych, ale umieść tę samą treść również jako tekst HTML lub tabelę."
+    },
+    {
+      "q": "AI ciągle podaje naszą starą cenę. Co robić?",
+      "a": "Sprawdź URL źródła wskazany przez AI, a następnie popraw cenę na tej stronie albo dodaj na początku informację, że pokazuje ona stare ceny. Przejrzyj też stare wpisy w swojej witrynie, Profil Firmy w Google i katalogi firm. Żadna usługa nie podaje, ile trwa aktualizacja, więc sprawdzaj tymi samymi pytaniami po kilku dniach lub kilku tygodniach."
+    },
+    {
+      "q": "Czy same dane strukturalne wystarczą do przekazania cen?",
+      "a": "Nie. Dane strukturalne uzupełniają ceny na stronie i muszą być z nimi zgodne. Nie umieszczaj w danych strukturalnych cen, których nie ma na stronie."
+    },
+    {
+      "q": "Każde zlecenie wyceniamy osobno, więc nie możemy podać ceny.",
+      "a": "Nawet bez dokładnej kwoty możesz podać cenę początkową z warunkami, czynniki zmieniające cenę oraz dwa lub trzy przykłady wycen ze wszystkimi warunkami. Jeśli wycena jest bezpłatna, napisz o tym."
+    },
+    {
+      "q": "Czy mogę wpisać „od $55” w polu ceny w WordPressie?",
+      "a": "Pole „Price” w Nurevo jest publikowane jako price w danych strukturalnych dokładnie w takiej postaci, w jakiej je wpiszesz. schema.org wymaga samych cyfr, więc wpisz 55.00, a „od” i informację o podatku umieść w opisie i na stronie."
+    }
+  ],
+  "relatedHeading": "Powiązane przewodniki",
+  "cta": {
+    "heading": "Sprawdź, czy AI potrafi odczytać Twoją witrynę",
+    "body": "Bezpłatne sprawdzenie nie wymaga rejestracji: wpisz URL, aby zobaczyć dostęp robotów AI, dane strukturalne i llms.txt. W WordPressie bezpłatna wtyczka publikuje Twoje usługi i ceny jako dane strukturalne i w llms.txt, nie powielając tego, co publikuje Twoja wtyczka SEO.",
+    "label": "Sprawdź bezpłatnie gotowość na AI",
+    "href": "/check",
+    "secondary": {
+      "label": "Wypróbuj bezpłatną wtyczkę do WordPressa",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google i Google Search są znakami towarowymi Google LLC, ChatGPT – OpenAI, a Perplexity – Perplexity AI. WordPress, WooCommerce, Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit oraz nazwy firm cytowanych w tym przewodniku są znakami towarowymi lub zastrzeżonymi znakami towarowymi ich właścicieli. Nurevo nie jest powiązane z żadną z tych firm ani przez nie popierane."
+}

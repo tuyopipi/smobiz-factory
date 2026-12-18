@@ -1,0 +1,319 @@
+{
+  "title": "Kako napisati cenik, ki ga UI prebere pravilno | Nurevo",
+  "description": "Zakaj UI navaja stare ali napačne cene in kako to popraviti: šest podatkov pri vsaki ceni, delo po ponudbi, popusti, spremembe cen, schema in koraki v WordPressu.",
+  "h1": "Kako napisati cenik, ki ga UI prebere pravilno: davek, pogoji in spremembe cen",
+  "lead": "Da bo UI vaše cene navajala pravilno, jih zapišite kot besedilo HTML, ne kot slike ali datoteke PDF, in ob vsakem znesku v isto vrstico vpišite šest podatkov: znesek, ali vključuje davek, za kaj velja cena (na obisk, na mesec, na osebo), kaj vključuje, kateri pogoji veljajo in od kdaj velja. Če delate po ponudbi, se ne ustavite pri »pišite nam«: navedite izhodiščno ceno, kaj vpliva na ceno, in vzorčne izračune. Ko se cene spremenijo, isti dan posodobite vsako stran in vse strukturirane podatke, v katerih so cene, in nikjer ne puščajte starih cen.",
+  "intro": [
+    "Napisano 20. novembra 2026 (JST). Podatke, ki jih potrebuje cenik podjetja B2B ali SaaS, opisuje vodnik [Iskanje z UI za B2B in SaaS](/guide/b2b-saas-ai-search), pisanje pogostih vprašanj pa vodnik [Strani FAQ in iskanje z UI](/guide/faq-page-ai-search). Ta vodnik obravnava sam zapis cen za katero koli dejavnost: trgovine, salone in studie, strokovne storitve, spletne trgovine in B2B.",
+    "Odgovori UI se spreminjajo glede na dan, ubeseditev vprašanja in storitev. Tukaj opisani koraki vam pomagajo pripraviti stran, katere cene bo UI redkeje napačno prebrala, in pokažejo, kako to preveriti; ne zagotavljajo, da se boste pojavili v odgovoru ali da bo cena navedena pravilno."
+  ],
+  "sections": [
+    {
+      "heading": "Na kratko: pet razlogov, zakaj UI navaja napačne cene, in rešitev za vsakega",
+      "table": {
+        "head": [
+          "Vzrok",
+          "Kaj se zgodi v odgovorih UI",
+          "Rešitev"
+        ],
+        "rows": [
+          [
+            "Cene so na sliki, v PDF ali v zavihku",
+            "UI jih ne more prebrati in odgovori »obrnite se na podjetje« ali »cene se razlikujejo«",
+            "Cene zapišite kot besedilo in tabele HTML. PDF ohranite kot dodatek"
+          ],
+          [
+            "Ni navedeno, ali cena vključuje davek",
+            "Cena brez davka je navedena kot končna ali obratno",
+            "Tik ob vsakem znesku napišite »z DDV« ali »brez DDV«"
+          ],
+          [
+            "Ni enote",
+            "Mesečna naročnina je navedena kot enkratno plačilo, cena na osebo kot skupna",
+            "V isto vrstico dodajte »na obisk«, »na mesec«, »na osebo«"
+          ],
+          [
+            "Na drugih straneh so ostale stare cene",
+            "Navedena je cena pred spremembo",
+            "Popišite vse strani s cenami in jih posodobite isti dan"
+          ],
+          [
+            "Vaše spletno mesto in imeniki podjetij se ne ujemajo",
+            "UI lahko navede katero koli vrednost in ni mogoče vedeti katere",
+            "Svoje spletno mesto obravnavajte kot referenco in zunanje vpise posodobite isti dan"
+          ]
+        ]
+      },
+      "after": [
+        "Kako pogosto iskanje z UI dejansko uporablja cenik samega podjetja? Podjetje Profound, ki meri iskanje z UI, je analiziralo približno 7.600 odgovorov šestih orodij UI na vprašanja o cenah 100 podjetij v oblaku. Cenik podjetja je bil citiran v 46 % odgovorov, kot prvi vir pa v 12 %; ostali so se opirali na primerjalna spletna mesta, forume in podobno ([Profound, 2026-09-03](https://www.tryprofound.com/blog/what-ai-agents-really-think-about-your-pricing); lastna raziskava ponudnika, ki zajema podjetja SaaS). Natančen cenik je izhodišče, cene, navedene drugje, pa se morajo z njim ujemati."
+      ]
+    },
+    {
+      "heading": "Kaj obravnavajo najboljši članki in kaj jim manjka",
+      "paragraphs": [
+        "Prebrali smo najvišje uvrščene japonske in angleške članke za poizvedbe, kot je »pricing page AI search« (2026-11-20). Strinjajo se v dveh stvareh: cene zapišite kot besedilo, strukturirane podatke pa uskladite s stranjo. Skoraj noben ne obravnava navajanja davka, vzorčnih izračunov za delo po ponudbi, pravil za prikaz »redne cene« ob popustu ali korakov v WordPressu."
+      ],
+      "table": {
+        "head": [
+          "Članek",
+          "Močna stran",
+          "Kaj manjka"
+        ],
+        "rows": [
+          [
+            "[Uravation (posodobljeno 2026-09-05, v japonščini)](https://uravation.com/llmo/ryokin-page-ai-search-design/)",
+            "Edini japonski članek, posvečen cenikom. Tabela ravni razkritja, postopek ob spremembi cen, tipične napake",
+            "Pravila navajanja davka, primer strukturiranih podatkov, koraki v WordPressu"
+          ],
+          [
+            "[Profound (2026-09-03)](https://www.tryprofound.com/blog/what-ai-agents-really-think-about-your-pricing)",
+            "Merjenje odgovorov UI na vprašanja o cenah. Preverjanje s curl, ali so cene v HTML",
+            "Strukturirani podatki, davek, primeri malih podjetij"
+          ],
+          [
+            "[Single Grain](https://www.singlegrain.com/artificial-intelligence/how-ai-agents-evaluate-saas-pricing-pages/) in [PeerPush](https://peerpush.com/blog/ai-assistants-pricing-page)",
+            "Primeri JSON-LD za cenike SaaS",
+            "Članka se ne strinjata glede tipa (Product ali SoftwareApplication). Ni primera z davkom"
+          ],
+          [
+            "[Texta](https://www.texta.ai/blog/ai-search-pricing-accuracy) in [Trakkr](https://trakkr.ai/article/pricing-pages-for-chatgpt)",
+            "Zamenjava mesečnih in letnih cen, datum »zadnje posodobitve«, redna preverjanja",
+            "Ni številk ali virov. Ni korakov v WordPressu"
+          ],
+          [
+            "[eSEOspace](https://eseospace.com/blog/structure-pricing-pages-for-ai/) in [GenOptima](https://www.gen-optima.com/blog/pricing-page-ai-search-skips-you/)",
+            "Tabele s th/td; razlaga, kako nastane ponudba",
+            "Primeri schema, davek in regija, način preverjanja"
+          ]
+        ]
+      },
+      "after": [
+        "Vsi angleški članki so izhajali iz SaaS. Noben ni obravnaval cen »na obisk« ali »odvisno od naročila« pri lokalnih podjetjih in storitvah. Ta vodnik zapolnjuje to vrzel."
+      ]
+    },
+    {
+      "heading": "Šest podatkov pri vsaki ceni",
+      "paragraphs": [
+        "Na vprašanje »koliko stane X?« UI iz strani izlušči znesek. Če pogoji niso blizu zneska, jih izpusti ali pripne pogoj iz druge vrstice. Vsako ceno zapišite s temi šestimi podatki v isti vrstici (ali v isti vrstici tabele)."
+      ],
+      "table": {
+        "head": [
+          "Podatek",
+          "Primer",
+          "Kaj gre narobe, če manjka"
+        ],
+        "rows": [
+          [
+            "Znesek",
+            "$55",
+            "—"
+          ],
+          [
+            "Davek",
+            "(z DDV)",
+            "Cena brez davka se posreduje kot končna"
+          ],
+          [
+            "Enota",
+            "na obisk / na mesec / na osebo / na uro",
+            "Mesečna naročnina se posreduje kot enkratno plačilo"
+          ],
+          [
+            "Kaj je vključeno",
+            "umivanje in feniranje vključeno",
+            "Vprašanja o doplačilih ostanejo brez odgovora"
+          ],
+          [
+            "Pogoji",
+            "$5 ceneje za študente s študentsko izkaznico",
+            "Pogojna cena se posreduje kot cena za vse"
+          ],
+          [
+            "Od kdaj velja",
+            "od 1. decembra 2026",
+            "Stare in nove cene ni mogoče ločiti"
+          ]
+        ]
+      },
+      "after": [
+        "Šibko: »Striženje od 50«. Dobro: »Striženje (umivanje in feniranje vključeno), $55 na obisk z DDV. $5 ceneje za študente s študentsko izkaznico. Cene veljajo od 1. decembra 2026.«",
+        "Pravila za navajanje davka se razlikujejo od države do države. Na Japonskem morajo cene, ki so potrošnikom prikazane vnaprej, vključevati potrošniški davek, tudi na spletnih mestih in v oglasih ([National Tax Agency: Tax Answer No. 6902, v japonščini](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6902.htm)). Kjer koli ste, podatek o davku ob vsakem znesku deluje bolje kot ena sama vrstica »vse cene vključujejo DDV« nad tabelo, ker UI pogosto izlušči posamezno vrstico samostojno."
+      ]
+    },
+    {
+      "heading": "Delo po ponudbi: navedite izhodiščno ceno, dejavnike in primere",
+      "paragraphs": [
+        "Gradbena dela, honorarji za strokovne storitve, oblikovalski projekti in storitve na terenu se razlikujejo glede na naročilo. Kljub temu »za ponudbo nam pišite« UI ne da nič boljšega kot »cene niso objavljene«, konkurenti, ki cene objavljajo, pa so navadno omenjeni prvi. Morda nimate ene natančne cene, vedno pa lahko navedete tri stvari."
+      ],
+      "list": [
+        "Izhodiščno ceno: »od $300 z DDV«, z najugodnejšimi pogoji (»en prostor do 10 m², delavnik«)",
+        "Kaj vpliva na ceno: velikost, število kosov, razdalja, število dni, nujnost in cena na enoto, če jo imate",
+        "Vzorčne izračune: dve ali tri tipična naročila z vsemi pogoji, zneskom in mesecem, ko je bil primer zapisan"
+      ],
+      "after": [
+        "Primer: »Pleskanje fasade, hiša s pritličjem in nadstropjem s površino približno 100 m², vključno z gradbenim odrom: $12.000 z DDV (vzorčna ponudba, november 2026). Cena je odvisna od površine, barve in stanja sten. Ogled na kraju samem in ponudba sta brezplačna.« Tako zapisano UI lahko reče »pri teh pogojih približno toliko«, ljudje pa lahko ocenijo proračun, preden stopijo v stik z vami.",
+        "Kjer je kaj brezplačno, to jasno napišite. Ponudba, prvi posvet, strošek prihoda in odpoved so prav tiste stvari, o katerih se stranke sprašujejo, zato je zapisan »brez plačila« vreden truda."
+      ]
+    },
+    {
+      "heading": "Popusti, akcije in »redna cena«",
+      "paragraphs": [
+        "Časovno omejeno ceno brez datumov lahko UI še po koncu akcije navaja kot trenutno. Akcijam določite začetek in konec (»rezervacije, opravljene od 1. do 31. decembra 2026«), na zadnji dan pa jih odstranite ali označite kot končane.",
+        "Prikaz primerjalne cene (»prej $80, zdaj $60«) je v mnogih državah urejen s predpisi. Na Japonskem Consumer Affairs Agency navaja, da je prikaz lahko zavajajoč, če je primerjalna cena pretekla cena, ki ni bila »cena, po kateri se je izdelek prodajal v razumnem nedavnem obdobju«, razen če natančno navaja, kdaj in kako dolgo je ta cena veljala; kot problematične primere navaja tudi cene, ki nikoli niso bile dejansko zaračunane, in neobstoječe »priporočene cene proizvajalca« ([Consumer Affairs Agency: dvojni prikaz cen, v japonščini](https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/double_price)). Preverite pravila tam, kjer prodajate. UI primerjalne cene povzame enako zlahka kot dejanske, zato neutemeljena »redna cena« zavaja ljudi in UI."
+      ]
+    },
+    {
+      "heading": "Ko se cene spremenijo: ne pustite nobene stare cene",
+      "paragraphs": [
+        "Najpogostejši razlog, da UI navaja staro ceno, je, da je stari znesek še vedno nekje zunaj cenika. Pred spremembo popišite vsa mesta, kjer se cena pojavlja."
+      ],
+      "list": [
+        "Na spletnem mestu poiščite stari znesek (v WordPressu: prispevki in strani v skrbniškem vmesniku, objave na blogu, novice, FAQ, brošure PDF)",
+        "Na cenik napišite »Cene spremenjene 1. decembra 2026« in navedite, od katerega dne cene veljajo",
+        "Isti dan posodobite zneske v strukturiranih podatkih (nastavitve vtičnikov in teme, ročno napisan JSON-LD)",
+        "Isti dan posodobite Google Business Profile, rezervacijska spletna mesta, imenike podjetij in profile na družbenih omrežjih",
+        "Objave, ki prikazujejo samo staro ceno, izbrišite ali na začetek dodajte vrstico: »Cene v tej objavi so izpred spremembe. Trenutne cene so na ceniku« s povezavo",
+        "Zabeležite datum spremembe in vsa posodobljena mesta, da boste pozneje lahko preverjali odgovore UI"
+      ],
+      "after": [
+        "Nobena storitev UI ne objavlja, koliko časa potrebuje, da upošteva novo ceno. Preverjajte z enakimi vprašanji od nekaj dni do nekaj tednov po spremembi (glejte razdelek o preverjanju spodaj)."
+      ]
+    },
+    {
+      "heading": "Poskrbite, da bodo cene berljive: preverite slike, PDF, zavihke in JavaScript",
+      "paragraphs": [
+        "Tabela cen, shranjena kot slika zaradi oblikovanja, je lahko berljiva za ljudi in neberljiva za pajke UI. Cene samo v PDF, skrite za zavihkom ali pozneje izrisane z JavaScriptom so lahko prebrane ali pa ne; to se razlikuje glede na storitev UI in ni objavljeno. Varna izbira sta besedilo HTML in elementi tabele. Raziskava Profound je odkrila tudi cenike, katerih vsebina je bila delno neberljiva: od 77 javnih cenikov jih je bilo 57 v stanju, berljivem za UI.",
+        "Ta ukaz pokaže, ali so vaše cene v HTML strani kot besedilo."
+      ],
+      "code": "curl -s https://example.com/pricing/ | grep -iE '\\$[0-9]|per month|including tax'\n# If nothing prints, the prices live in an image, a PDF or JavaScript - not in the HTML",
+      "after": [
+        "Brez terminala odprite cenik, prikažite izvorno kodo strani in poiščite znesek; izvedeli boste isto."
+      ]
+    },
+    {
+      "heading": "Strukturirani podatki: kako zapisati Offer in PriceSpecification",
+      "paragraphs": [
+        "Strukturirani podatki ponovijo cene s strani v obliki, ki jo stroji zlahka preberejo. Besedila strani ne nadomeščajo. Google navaja, da funkcije UI ne potrebujejo posebnih strukturiranih podatkov in da se morajo strukturirani podatki ujemati z vidnim besedilom ([AI features and your website](https://developers.google.com/search/docs/appearance/ai-features), preverjeno 2026-11-18). Če jih dodate, upoštevajte ta pravila."
+      ],
+      "list": [
+        "price vsebuje samo števke: brez ločil za tisočice, simbolov valute in »od«, s ».« kot decimalnim ločilom; valuta sodi v priceCurrency kot »USD«, »JPY« itd. ([schema.org/price](https://schema.org/price), opombe o uporabi)",
+        "Ali cena vključuje davek, lahko navedete z valueAddedTaxIncluded (true / false) v PriceSpecification ([PriceSpecification](https://schema.org/PriceSpecification))",
+        "Razpone zapišete z minPrice in maxPrice; cene z datumi z validFrom in validThrough (priceValidUntil pri Offer)",
+        "Enote, kot je »na mesec«, zapišete z billingDuration in unitText v UnitPriceSpecification, ceno po ceniku in akcijsko ceno pa s priceType ([UnitPriceSpecification](https://schema.org/UnitPriceSpecification))"
+      ],
+      "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"Haircut (wash and blow-dry included)\",\n  \"provider\": { \"@id\": \"https://example.com/#business\" },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": 55.00,\n    \"priceCurrency\": \"USD\",\n    \"priceSpecification\": {\n      \"@type\": \"UnitPriceSpecification\",\n      \"price\": 55.00,\n      \"priceCurrency\": \"USD\",\n      \"valueAddedTaxIncluded\": true,\n      \"unitText\": \"per visit\",\n      \"validFrom\": \"2026-12-01\"\n    }\n  }\n}\n</script>\n<!-- Digits only (no commas, currency symbols or \"from\"). Use the same value as the \"$55 including tax\" shown on the page -->",
+      "after": [
+        "Sintakso preverite s [Schema Markup Validator](https://validator.schema.org/). Googlove zahteve za posebne prikaze v iskanju (obogatene rezultate) se razlikujejo glede na tip, zato preverite Googlovo dokumentacijo za tip, ki ga ciljate (med pisanjem tega besedila Googlove dokumentacije za izdelke nismo mogli neposredno odpreti). Nismo našli uradne izjave, da ChatGPT ali Perplexity uporabljata oznake cen."
+      ]
+    },
+    {
+      "heading": "Koraki v WordPressu (z Nurevo AIO)",
+      "paragraphs": [
+        "Z vtičnikom [Nurevo AIO (brezplačen, prej prikazan kot Nurevo AEO)](https://wordpress.org/plugins/nurevo-webmcp/) se cene, vnesene v nastavitvah pod »Services«, objavijo kot strukturirani podatki Service (Offer s price in priceCurrency) in v llms.txt. Delajte v tem vrstnem redu."
+      ],
+      "list": [
+        "Najprej popravite besedilo cenika s šestimi podatki zgoraj (besedilo strani pred strukturiranimi podatki)",
+        "Dodajte svoje storitve (do 20). V polje »Price« vnesite samo števke (55.00 ali 5500), v polje »Currency« pa kodo valute (USD, JPY). Kar vnesete, se objavi nespremenjeno, zato ne vnašajte »od $55«",
+        "Offer v Nurevo ne vsebuje podatka o davku, zato podatek o davku, kaj je vključeno, in morebitne pogoje napišite v polje »Description« (en stavek, neobvezno) in na stran. Opis se prikaže tudi v vrstici storitve v llms.txt",
+        "Izpolnite »Duration (minutes)« in trajanje se objavi ob ceni v llms.txt in v strukturiranih podatkih (na primer: - Haircut — 60 min · USD 55.00)",
+        "Kot stran s storitvami vnesite ID cenika in oznaka Service bo na tej strani (0 = naslovna stran)",
+        "Na spletnih mestih B2B / SaaS vnesite URL v polje »Pricing page (B2B)« in v llms.txt bo naveden kot »Pricing« pod Key facts",
+        "WooCommerce ohrani lastne oznake Product in Offer, Nurevo pa jih ne podvaja. Cene izdelkov spreminjajte v WooCommerce",
+        "Vprašanja o cenah (doplačila, stroški odpovedi, načini plačila) uvrstite v FAQ samega cenika. Ne podvaja Yoast SEO, Rank Math, All in One SEO ali Slim SEO in deluje skupaj s SEO SIMPLE PACK in VK All in One Expansion Unit (od različice 0.9.1)"
+      ],
+      "after": [
+        "Ob spremembi cen isti dan posodobite besedilo strani, cene storitev v Nurevo in odgovore v FAQ. Agencije, ki vzdržujejo spletna mesta strank, lahko posodabljanje cen vključijo v obseg vzdrževanja, da se strani ne razhajajo. Za agencije z mesečno podporo imamo [partnerski program](https://nurevo.jp/partner/)."
+      ]
+    },
+    {
+      "heading": "Kako preverjati: določite vprašanja o cenah in vodite evidenco",
+      "paragraphs": [
+        "Če želite videti, ali se vaše cene prenašajo pravilno, isti UI zastavljajte enaka vprašanja na različne dni in beležite odgovore. Ne sodite po enem samem odgovoru."
+      ],
+      "table": {
+        "head": [
+          "Vprašanje",
+          "Na kaj paziti"
+        ],
+        "rows": [
+          [
+            "»Koliko stane striženje pri (podjetje)?«",
+            "Ali so znesek, podatek o davku in vključene storitve pravilni?"
+          ],
+          [
+            "»Kje v (območje) lahko dobim (storitev) za manj kot $100?«",
+            "Ste na seznamu pri vprašanju brez imena podjetja? Vprašanja s cenovnim pogojem navadno izpustijo strani brez cen"
+          ],
+          [
+            "»Koliko znaša strošek odpovedi pri (podjetje)?«",
+            "Ali sta znesek ali odstotek pravilna?"
+          ],
+          [
+            "»Ali je (podjetje) zvišalo cene?«",
+            "Ali je navedena stara cena? Kateri URL je vir?"
+          ]
+        ]
+      },
+      "after": [
+        "Zabeležite datum, storitev UI, vprašanje, navedeni znesek in URL vira. Če je vir imenik podjetij ali stara objava na blogu, to popravite. V paketih Free in Standard storitev Nurevo enkrat mesečno Perplexity zastavi tri vprašanja brez imena podjetja, sestavljena iz vaše dejavnosti in območja, in pokaže, ali se je pojavilo vaše ime in ali je bilo citirano vaše spletno mesto. Pro (od $99/mesec, beta) meri do 20 vprašanj v Perplexity (ChatGPT po nastavitvi). Vprašanja o cenah beležite ročno. Več v vodniku [merjenje vidnosti v UI](/guide/measure-ai-visibility)."
+      ]
+    },
+    {
+      "heading": "Kontrolni seznam pred objavo",
+      "list": [
+        "Cene so besedilo HTML (ne samo na sliki, v PDF ali v zavihku)",
+        "Pri vsakem znesku je navedeno, ali vključuje davek; potrošniki vidijo končno ceno",
+        "Vsak znesek ima enoto (na obisk, na mesec, na osebo ...)",
+        "Zapisano je, kaj je vključeno, doplačila in kaj je brezplačno",
+        "Delo po ponudbi ima izhodiščno ceno, dejavnike cene in vzorčne izračune",
+        "Akcije imajo datum začetka in konca; primerjalne cene imajo podlago",
+        "Cenik navaja, od katerega dne cene veljajo",
+        "Vse stare cene na spletnem mestu so posodobljene",
+        "Zneski v strukturiranih podatkih vsebujejo samo števke in se ujemajo s stranjo",
+        "Google Business Profile, rezervacijska spletna mesta in imeniki podjetij prikazujejo enake cene"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Ali nas bo UI pogosteje omenjala, če objavimo cene?",
+      "a": "Tega ni mogoče zagotoviti. Pri vprašanjih s cenovnim pogojem, kot je »manj kot $100«, pa stran brez cen UI ne ponudi ničesar, s čimer bi lahko delala. Izhodiščna cena in dejavniki cene UI dajo vsaj nekaj uporabnega."
+    },
+    {
+      "q": "Ali lahko navajamo samo cene brez davka?",
+      "a": "Odvisno je od tega, kje prodajate. Na Japonskem morajo cene, prikazane potrošnikom, vključevati potrošniški davek (National Tax Agency, Tax Answer No. 6902), znesek brez davka pa je lahko prikazan zraven. Kjer koli ste, podatek o davku ob vsakem znesku pomaga preprečiti napačno branje."
+    },
+    {
+      "q": "Naša tabela cen je slika. Je to težava?",
+      "a": "Ali je slika lahko prebrana, se razlikuje glede na storitev UI in ni objavljeno. Sliko lahko zaradi oblikovanja obdržite, vendar enako vsebino objavite tudi kot besedilo HTML ali tabelo."
+    },
+    {
+      "q": "UI še naprej navaja našo staro ceno. Kaj naj naredimo?",
+      "a": "Preverite URL vira, ki ga prikaže UI, nato na tej strani popravite ceno ali na vrh dodajte opombo, da prikazuje stare cene. Preglejte tudi stare objave na svojem spletnem mestu, Google Business Profile in imenike podjetij. Nobena storitev ne objavlja, koliko časa trajajo posodobitve, zato preverjajte z enakimi vprašanji po nekaj dneh do nekaj tednih."
+    },
+    {
+      "q": "Ali lahko cene posredujemo samo s strukturiranimi podatki?",
+      "a": "Ne. Strukturirani podatki podpirajo cene na strani in se morajo z njimi ujemati. V strukturirane podatke ne vpisujte cen, ki jih ni na strani."
+    },
+    {
+      "q": "Vsako naročilo ovrednotimo posebej, zato cene ne moremo navesti.",
+      "a": "Tudi brez natančnega zneska lahko navedete izhodiščno ceno s pogoji, kaj spreminja ceno, ter dva ali tri vzorčne izračune z vsemi pogoji. Če je ponudba brezplačna, to napišite."
+    },
+    {
+      "q": "Ali lahko v polje za ceno v WordPressu vpišem »od $55«?",
+      "a": "Polje »Price« v Nurevo se objavi kot price v strukturiranih podatkih točno tako, kot ga vpišete. schema.org zahteva samo števke, zato vpišite 55.00, »od« in podatek o davku pa navedite v opisu in na strani."
+    }
+  ],
+  "relatedHeading": "Sorodni vodniki",
+  "cta": {
+    "heading": "Preverite, ali UI zna prebrati vaše spletno mesto",
+    "body": "Brezplačno preverjanje ne zahteva registracije: vnesite URL in si oglejte dostop pajkov UI, strukturirane podatke in llms.txt. V WordPressu brezplačni vtičnik objavi vaše storitve in cene v strukturiranih podatkih in v llms.txt, ne da bi podvajal izpis vašega vtičnika SEO.",
+    "label": "Brezplačno preverite pripravljenost na UI",
+    "href": "/check",
+    "secondary": {
+      "label": "Preizkusite brezplačni vtičnik za WordPress",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google in Iskanje Google sta blagovni znamki družbe Google LLC, ChatGPT družbe OpenAI in Perplexity družbe Perplexity AI. WordPress, WooCommerce, Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit in imena podjetij, navedenih v tem vodniku, so blagovne znamke ali registrirane blagovne znamke svojih lastnikov. Nurevo ni povezan z nobenim od teh podjetij niti ga ta ne podpirajo."
+}

@@ -1,0 +1,319 @@
+{
+  "title": "Une page de tarifs que l’IA lit correctement | Nurevo",
+  "description": "Pourquoi l’IA cite des prix anciens ou faux, et comment y remédier : six éléments par prix, tarifs sur devis, remises, changements de prix, schema, WordPress.",
+  "h1": "Une page de tarifs que l’IA lit correctement : taxes, conditions et changements de prix",
+  "lead": "Pour que l’IA cite vos prix correctement, écrivez-les en texte HTML plutôt qu’en image ou en PDF, et placez six éléments sur la même ligne que chaque montant : si la taxe est incluse, à quoi correspond le prix (par séance, par mois, par personne), ce qui est compris, les éventuelles conditions et la date à partir de laquelle le prix s’applique. Si vous travaillez sur devis, ne vous arrêtez pas à « contactez-nous » : donnez un prix de départ, ce qui fait varier le prix et des exemples chiffrés. Quand les prix changent, mettez à jour le même jour chaque page et chaque donnée structurée qui les contient, et ne laissez aucun ancien prix en ligne.",
+  "intro": [
+    "Rédigé le 20 novembre 2026 (JST). Les champs dont une page de tarifs B2B ou SaaS a besoin sont dans [La recherche IA pour le B2B et le SaaS](/guide/b2b-saas-ai-search), et la rédaction des FAQ dans [Pages FAQ et recherche IA](/guide/faq-page-ai-search). Ce guide porte sur la rédaction des prix eux-mêmes, pour tout type d’entreprise : commerces, studios, professions libérales, boutiques en ligne et B2B.",
+    "Les réponses de l’IA varient selon le jour, la formulation et le service. Les étapes présentées ici produisent une page dont l’IA risque moins de mal lire les prix, et montrent comment vérifier ; elles ne garantissent pas que vous apparaîtrez dans une réponse ni qu’un prix sera cité correctement."
+  ],
+  "sections": [
+    {
+      "heading": "En bref : cinq raisons pour lesquelles l’IA se trompe sur les prix, et la solution pour chacune",
+      "table": {
+        "head": [
+          "Cause",
+          "Ce qui se passe dans les réponses de l’IA",
+          "Solution"
+        ],
+        "rows": [
+          [
+            "Les prix sont dans une image, un PDF ou un onglet",
+            "L’IA ne peut pas les lire et répond « contactez l’entreprise » ou « les prix varient »",
+            "Écrire les prix en texte et en tableaux HTML. Garder le PDF en complément"
+          ],
+          [
+            "Rien n’indique si la taxe est incluse",
+            "Le prix hors taxe est cité comme prix total, ou l’inverse",
+            "Mettre « TTC » ou « HT » juste à côté de chaque montant"
+          ],
+          [
+            "Pas d’unité",
+            "Un abonnement mensuel est cité comme un paiement unique ; un prix par personne comme le total",
+            "Mettre « par séance », « par mois », « par personne » sur la même ligne"
+          ],
+          [
+            "D’anciens prix restent sur d’autres pages",
+            "Le prix d’avant le changement est cité",
+            "Lister chaque page qui affiche un prix et les mettre toutes à jour le même jour"
+          ],
+          [
+            "Votre site et les annuaires ne concordent pas",
+            "L’une ou l’autre valeur peut être citée, sans savoir laquelle",
+            "Faire de votre site la référence et mettre à jour les fiches externes le même jour"
+          ]
+        ]
+      },
+      "after": [
+        "Pour se faire une idée de la fréquence à laquelle la recherche IA utilise vraiment la page de tarifs d’une entreprise : Profound, société de mesure de la recherche IA, a analysé environ 7 600 réponses de six moteurs d’IA à des questions de prix portant sur 100 entreprises du cloud. La page de tarifs de l’entreprise était citée quelque part dans 46 % des réponses, et en première source dans 12 % ; le reste s’appuyait sur des comparateurs, des forums et autres ([Profound, 2026-09-03](https://www.tryprofound.com/blog/what-ai-agents-really-think-about-your-pricing) ; étude propre de l’éditeur, portant sur des entreprises SaaS). Une page de tarifs exacte est le point de départ, et les prix affichés ailleurs doivent y correspondre."
+      ]
+    },
+    {
+      "heading": "Ce que couvrent les articles les mieux classés, et ce qui leur manque",
+      "paragraphs": [
+        "Nous avons lu les principaux articles japonais et anglais pour des requêtes comme « pricing page AI search » (2026-11-20). Ils s’accordent sur deux points : écrire les prix en texte et garder les données structurées cohérentes avec la page. Presque aucun n’aborde l’affichage des taxes, les exemples chiffrés pour le travail sur devis, les règles sur l’affichage d’un « prix normal » à côté d’une remise, ni les étapes WordPress."
+      ],
+      "table": {
+        "head": [
+          "Article",
+          "Points forts",
+          "Manques"
+        ],
+        "rows": [
+          [
+            "[Uravation (mis à jour le 2026-09-05, en japonais)](https://uravation.com/llmo/ryokin-page-ai-search-design/)",
+            "Le seul article japonais consacré aux pages de tarifs. Un tableau par niveau de transparence, une routine pour les changements de prix, des erreurs types",
+            "Règles d’affichage des taxes, exemple de données structurées, étapes WordPress"
+          ],
+          [
+            "[Profound (2026-09-03)](https://www.tryprofound.com/blog/what-ai-agents-really-think-about-your-pricing)",
+            "Mesure des réponses de l’IA aux questions de prix. Vérification avec curl que les prix figurent dans le HTML",
+            "Données structurées, taxes, exemples pour petites entreprises"
+          ],
+          [
+            "[Single Grain](https://www.singlegrain.com/artificial-intelligence/how-ai-agents-evaluate-saas-pricing-pages/) et [PeerPush](https://peerpush.com/blog/ai-assistants-pricing-page)",
+            "Exemples JSON-LD pour les tarifs SaaS",
+            "Les deux divergent sur le type (Product ou SoftwareApplication). Aucun exemple de taxe"
+          ],
+          [
+            "[Texta](https://www.texta.ai/blog/ai-search-pricing-accuracy) et [Trakkr](https://trakkr.ai/article/pricing-pages-for-chatgpt)",
+            "Confusions mensuel/annuel, une date de « dernière mise à jour », des vérifications régulières",
+            "Ni chiffres ni sources. Pas d’étapes WordPress"
+          ],
+          [
+            "[eSEOspace](https://eseospace.com/blog/structure-pricing-pages-for-ai/) et [GenOptima](https://www.gen-optima.com/blog/pricing-page-ai-search-skips-you/)",
+            "Tableaux avec th/td ; expliquent comment les devis sont calculés",
+            "Exemples de schema, taxes et région, méthode de vérification"
+          ]
+        ]
+      },
+      "after": [
+        "Tous les articles anglais partaient du principe du SaaS. Aucun ne traitait des prix « par séance » ou « selon le chantier » des commerces de proximité et des entreprises de services. Ce guide comble ce manque."
+      ]
+    },
+    {
+      "heading": "Six éléments sur chaque ligne de prix",
+      "paragraphs": [
+        "À la question « combien coûte X ? », une IA extrait le montant de la page. Si les conditions ne sont pas proches du montant, elle les omet, ou y rattache une condition d’une autre ligne. Écrivez chaque prix avec ces six éléments sur la même ligne (ou la même ligne de tableau)."
+      ],
+      "table": {
+        "head": [
+          "Élément",
+          "Exemple",
+          "Ce qui se passe sans lui"
+        ],
+        "rows": [
+          [
+            "Montant",
+            "$55",
+            "—"
+          ],
+          [
+            "Taxe",
+            "(TTC)",
+            "Un prix hors taxe est transmis comme prix total"
+          ],
+          [
+            "Unité",
+            "par séance / par mois / par personne / par heure",
+            "Un abonnement mensuel est transmis comme un paiement unique"
+          ],
+          [
+            "Ce qui est compris",
+            "shampooing et brushing compris",
+            "Les questions sur les suppléments restent sans réponse"
+          ],
+          [
+            "Conditions",
+            "$5 de réduction pour les étudiants sur présentation de la carte",
+            "Un prix sous condition est transmis comme le prix pour tous"
+          ],
+          [
+            "Date d’application",
+            "à partir du 1er décembre 2026",
+            "Impossible de distinguer l’ancien du nouveau"
+          ]
+        ]
+      },
+      "after": [
+        "Faible : « Coupe à partir de 50 ». Solide : « Coupe (shampooing et brushing compris), $55 par séance TTC. $5 de réduction pour les étudiants sur présentation de la carte. Tarifs en vigueur à partir du 1er décembre 2026. »",
+        "Les règles d’affichage des taxes varient selon les pays. Au Japon, les prix présentés à l’avance aux consommateurs doivent inclure la taxe sur la consommation, y compris sur les sites web et dans les publicités ([National Tax Agency : Tax Answer No. 6902, en japonais](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6902.htm)). Où que vous soyez, indiquer le statut fiscal à côté de chaque montant fonctionne mieux qu’une seule mention « tous les prix sont TTC » en haut du tableau, car l’IA extrait souvent une ligne isolément."
+      ]
+    },
+    {
+      "heading": "Travail sur devis : donner un prix de départ, les facteurs de prix et des exemples",
+      "paragraphs": [
+        "Les travaux du bâtiment, les honoraires, les projets de design et les interventions à domicile varient selon chaque mission. Pourtant, « devis sur demande » ne laisse à l’IA rien de mieux que « les prix ne sont pas publiés », et les concurrents qui publient leurs prix ont tendance à être cités en premier. Vous n’avez peut-être pas de prix exact, mais vous pouvez toujours donner trois choses."
+      ],
+      "list": [
+        "Un prix de départ : « à partir de $300 TTC », avec les conditions les moins chères (« une pièce jusqu’à 10 m², en semaine »)",
+        "Ce qui fait varier le prix : surface, nombre d’éléments, distance, nombre de jours, urgence, et le tarif unitaire si vous en avez un",
+        "Des exemples chiffrés : deux ou trois missions types avec toutes les conditions, le montant et le mois de rédaction de l’exemple"
+      ],
+      "after": [
+        "Exemple : « Peinture de façade, maison à étage d’environ 100 m², échafaudage compris : $12,000 TTC (exemple de devis, novembre 2026). Le prix dépend de la surface, de la peinture et de l’état des murs. Visite et devis gratuits. » Formulé ainsi, une IA peut dire « dans ces conditions, environ tant », et les clients peuvent évaluer leur budget avant de vous contacter.",
+        "Écrivez clairement « gratuit » quand c’est gratuit. Devis, premières consultations, frais de déplacement et annulations sont exactement ce que les clients se demandent ; un « sans frais » écrit noir sur blanc est précieux."
+      ]
+    },
+    {
+      "heading": "Remises, promotions et « prix normal »",
+      "paragraphs": [
+        "Un prix temporaire sans dates peut continuer à être cité par l’IA comme prix actuel une fois terminé. Donnez aux promotions un début et une fin (« réservations effectuées du 1er au 31 décembre 2026 ») et, à la date de fin, retirez-les ou indiquez qu’elles sont terminées.",
+        "L’affichage d’un prix de référence (« avant $80, maintenant $60 ») est réglementé dans de nombreux pays. Au Japon, la Consumer Affairs Agency indique que si le prix de référence est un prix passé qui n’était pas « le prix pratiqué sur une période récente raisonnable », l’affichage peut être trompeur à moins d’indiquer précisément quand et pendant combien de temps ce prix s’est appliqué ; les prix jamais réellement pratiqués et les « prix conseillés par le fabricant » inexistants sont aussi cités comme cas problématiques ([Consumer Affairs Agency : double affichage des prix, en japonais](https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/double_price)). Vérifiez les règles là où vous vendez. L’IA reprend les prix de référence aussi facilement que les prix réels : un « prix normal » sans fondement induit en erreur les personnes comme l’IA."
+      ]
+    },
+    {
+      "heading": "Quand les prix changent : ne laisser aucun ancien prix derrière soi",
+      "paragraphs": [
+        "La raison la plus fréquente pour laquelle l’IA cite un ancien prix est que l’ancien montant figure encore ailleurs que sur la page de tarifs. Avant un changement, listez tous les endroits où un prix apparaît."
+      ],
+      "list": [
+        "Rechercher l’ancien montant sur le site (dans WordPress : articles et pages dans l’administration, billets de blog, actualités, FAQ, brochures PDF)",
+        "Sur la page de tarifs, écrire « Tarifs modifiés le 1er décembre 2026 » et indiquer à partir de quelle date les prix s’appliquent",
+        "Mettre à jour le même jour les montants des données structurées (réglages de l’extension et du thème, JSON-LD écrit à la main)",
+        "Mettre à jour le même jour votre fiche d’établissement Google, les sites de réservation, les annuaires et les profils sur les réseaux sociaux",
+        "Pour les articles qui ne montrent que l’ancien prix, les supprimer ou ajouter une première ligne : « Les prix de cet article datent d’avant le changement. Consultez la page de tarifs pour les prix actuels » avec un lien",
+        "Garder une trace de la date du changement et de chaque endroit mis à jour, pour vérifier plus tard les réponses de l’IA"
+      ],
+      "after": [
+        "Aucun service d’IA ne publie le délai de prise en compte d’un nouveau prix. Vérifiez avec les mêmes questions quelques jours à quelques semaines après le changement (voir la section sur la vérification ci-dessous)."
+      ]
+    },
+    {
+      "heading": "Rendre les prix lisibles : vérifier images, PDF, onglets et JavaScript",
+      "paragraphs": [
+        "Une grille tarifaire enregistrée en image pour des raisons de design peut être lisible par les humains et illisible pour les robots d’IA. Les prix présents uniquement dans un PDF, cachés derrière un onglet ou ajoutés plus tard par JavaScript peuvent être lus ou non ; cela varie selon le service d’IA et n’est pas publié. Le texte HTML et les éléments de tableau sont le choix sûr. L’étude de Profound a aussi trouvé des pages de tarifs en partie illisibles : sur 77 pages de tarifs publiques, 57 étaient lisibles par l’IA.",
+        "Cette commande montre si vos prix figurent en texte dans le HTML de la page."
+      ],
+      "code": "curl -s https://example.com/pricing/ | grep -iE '\\$[0-9]|per month|including tax'\n# If nothing prints, the prices live in an image, a PDF or JavaScript - not in the HTML",
+      "after": [
+        "Sans terminal, ouvrez la page de tarifs, affichez le code source de la page et cherchez un montant ; vous obtiendrez la même information."
+      ]
+    },
+    {
+      "heading": "Données structurées : rédiger Offer et PriceSpecification",
+      "paragraphs": [
+        "Les données structurées reprennent les prix de votre page sous une forme facile à lire pour les machines. Elles ne remplacent pas le texte de la page. Google indique que les fonctionnalités d’IA ne nécessitent pas de données structurées particulières, et que les données structurées doivent correspondre au texte visible ([Fonctionnalités d’IA et votre site web](https://developers.google.com/search/docs/appearance/ai-features), consulté le 2026-11-18). Si vous en ajoutez, suivez ces règles."
+      ],
+      "list": [
+        "price ne contient que des chiffres : ni séparateur de milliers, ni symbole monétaire, ni « à partir de », avec « . » pour les décimales ; la devise va dans priceCurrency sous la forme « USD », « JPY », etc. ([schema.org/price](https://schema.org/price), notes d’utilisation)",
+        "L’inclusion de la taxe peut être indiquée avec valueAddedTaxIncluded (true / false) dans une PriceSpecification ([PriceSpecification](https://schema.org/PriceSpecification))",
+        "Les fourchettes utilisent minPrice et maxPrice ; les prix datés utilisent validFrom et validThrough (priceValidUntil sur un Offer)",
+        "Les unités comme « par mois » utilisent billingDuration et unitText dans une UnitPriceSpecification, et le prix catalogue ou promotionnel utilise priceType ([UnitPriceSpecification](https://schema.org/UnitPriceSpecification))"
+      ],
+      "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Service\",\n  \"name\": \"Haircut (wash and blow-dry included)\",\n  \"provider\": { \"@id\": \"https://example.com/#business\" },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": 55.00,\n    \"priceCurrency\": \"USD\",\n    \"priceSpecification\": {\n      \"@type\": \"UnitPriceSpecification\",\n      \"price\": 55.00,\n      \"priceCurrency\": \"USD\",\n      \"valueAddedTaxIncluded\": true,\n      \"unitText\": \"per visit\",\n      \"validFrom\": \"2026-12-01\"\n    }\n  }\n}\n</script>\n<!-- Digits only (no commas, currency symbols or \"from\"). Use the same value as the \"$55 including tax\" shown on the page -->",
+      "after": [
+        "Vérifiez la syntaxe avec le [Schema Markup Validator](https://validator.schema.org/). Les exigences de Google pour les affichages spéciaux dans la recherche (résultats enrichis) varient selon le type : consultez la documentation de Google pour le type visé (nous n’avons pas pu ouvrir directement la documentation produit de Google lors de la rédaction). Nous n’avons trouvé aucune déclaration officielle indiquant que ChatGPT ou Perplexity utilisent le balisage des prix."
+      ]
+    },
+    {
+      "heading": "Étapes WordPress (avec Nurevo AIO)",
+      "paragraphs": [
+        "Avec [Nurevo AIO (gratuit, anciennement affiché Nurevo AEO)](https://wordpress.org/plugins/nurevo-webmcp/), les prix saisis sous Services dans les Réglages sont publiés en données structurées Service (un Offer avec price et priceCurrency) et dans llms.txt. Procédez dans cet ordre."
+      ],
+      "list": [
+        "Corriger d’abord le texte de la page de tarifs avec les six éléments ci-dessus (le texte de la page avant les données structurées)",
+        "Ajouter vos services (jusqu’à 20). Mettre uniquement des chiffres dans Prix (55.00 ou 5500) et le code de devise dans Devise (USD, JPY). Ce que vous saisissez est publié tel quel : n’écrivez donc pas « à partir de $55 »",
+        "L’Offer de Nurevo ne comporte pas d’indicateur de taxe : écrivez donc le statut fiscal, ce qui est compris et les éventuelles conditions dans Description (une phrase, facultatif) et sur la page. La description apparaît aussi sur la ligne du service dans llms.txt",
+        "Renseignez Durée (minutes) : elle est publiée à côté du prix dans llms.txt et les données structurées (par exemple : - Haircut — 60 min · USD 55.00)",
+        "Saisir l’ID de la page de tarifs comme page qui porte les services : le balisage Service est alors placé sur cette page (0 = page d’accueil)",
+        "Sur les sites B2B / SaaS, saisir l’URL dans Page de tarifs (B2B) : elle est listée comme « Pricing » sous Key facts dans llms.txt",
+        "WooCommerce conserve son propre balisage Product et Offer, que Nurevo ne duplique pas. Modifiez les prix des produits dans WooCommerce",
+        "Faire des questions de prix (suppléments, frais d’annulation, moyens de paiement) une FAQ propre à la page de tarifs. Elle ne fait pas doublon avec Yoast SEO, Rank Math, All in One SEO ou Slim SEO, et fonctionne avec SEO SIMPLE PACK et VK All in One Expansion Unit (depuis la 0.9.1)"
+      ],
+      "after": [
+        "Lors d’un changement de prix, mettez à jour le même jour le texte de la page, les prix des services dans Nurevo et les réponses de la FAQ. Les agences qui maintiennent des sites clients peuvent inclure les mises à jour de prix dans le périmètre de maintenance pour éviter que les pages ne divergent. Pour les agences proposant un accompagnement mensuel, il existe un [programme partenaire](https://nurevo.jp/partner/)."
+      ]
+    },
+    {
+      "heading": "Comment vérifier : fixer vos questions de prix et garder une trace",
+      "paragraphs": [
+        "Pour savoir si vos prix sont bien compris, posez les mêmes questions à la même IA à des jours différents et notez les réponses. Ne jugez pas sur une seule réponse."
+      ],
+      "table": {
+        "head": [
+          "Question",
+          "À vérifier"
+        ],
+        "rows": [
+          [
+            "« Combien coûte une coupe chez (entreprise) ? »",
+            "Le montant, le statut fiscal et ce qui est compris sont-ils exacts ?"
+          ],
+          [
+            "« Où à (zone) puis-je obtenir (service) pour moins de $100 ? »",
+            "Figurez-vous dans la liste pour une question sans nom de marque ? Les questions avec un plafond de prix ont tendance à écarter les pages sans prix"
+          ],
+          [
+            "« Quels sont les frais d’annulation chez (entreprise) ? »",
+            "Le montant ou le pourcentage est-il exact ?"
+          ],
+          [
+            "« (Entreprise) a-t-elle augmenté ses prix ? »",
+            "L’ancien prix est-il cité ? Quelle URL est la source ?"
+          ]
+        ]
+      },
+      "after": [
+        "Notez la date, le service d’IA, la question, le montant cité et l’URL source. Si la source est un annuaire ou un ancien billet de blog, corrigez-le. Avec les offres Free et Standard de Nurevo, le service Nurevo pose une fois par mois à Perplexity trois questions sans nom de marque construites à partir de votre type d’activité et de votre zone, et indique si votre nom est apparu et si votre site a été cité. Pro (à partir de $99/mois, bêta) mesure jusqu’à 20 questions sur Perplexity (ChatGPT une fois configuré). Notez les questions de prix à la main. Pour en savoir plus, voir [mesurer la visibilité dans l’IA](/guide/measure-ai-visibility)."
+      ]
+    },
+    {
+      "heading": "Liste de contrôle avant publication",
+      "list": [
+        "Les prix sont du texte HTML (pas seulement dans une image, un PDF ou un onglet)",
+        "Chaque montant indique si la taxe est incluse ; les consommateurs voient le prix total",
+        "Chaque montant a une unité (par séance, par mois, par personne...)",
+        "Ce qui est compris, les suppléments et les éléments gratuits sont écrits",
+        "Le travail sur devis a un prix de départ, des facteurs de prix et des exemples chiffrés",
+        "Les promotions ont des dates de début et de fin ; les prix de référence ont un fondement",
+        "La page de tarifs indique à partir de quelle date les prix s’appliquent",
+        "Chaque ancien prix du site a été mis à jour",
+        "Les montants des données structurées ne contiennent que des chiffres et correspondent à la page",
+        "La fiche d’établissement Google, les sites de réservation et les annuaires affichent les mêmes prix"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Publier nos prix fera-t-il que l’IA nous mentionne davantage ?",
+      "a": "Ce n’est pas garanti. Mais pour les questions avec un plafond de prix comme « moins de $100 », une page sans prix ne donne rien à l’IA. Un prix de départ et ce qui fait varier le prix lui donnent au moins quelque chose d’exploitable."
+    },
+    {
+      "q": "Pouvons-nous afficher uniquement des prix hors taxe ?",
+      "a": "Cela dépend de l’endroit où vous vendez. Au Japon, les prix présentés aux consommateurs doivent inclure la taxe sur la consommation (National Tax Agency, Tax Answer No. 6902), le montant hors taxe pouvant toutefois figurer à côté. Où que vous soyez, indiquer le statut fiscal à côté de chaque montant aide à éviter les erreurs de lecture."
+    },
+    {
+      "q": "Notre grille tarifaire est une image. Est-ce un problème ?",
+      "a": "La capacité à lire une image varie selon le service d’IA et n’est pas publiée. Vous pouvez garder l’image pour le design, mais mettez aussi le même contenu en texte HTML ou en tableau."
+    },
+    {
+      "q": "L’IA continue de citer notre ancien prix. Que faire ?",
+      "a": "Vérifiez l’URL source indiquée par l’IA, puis corrigez le prix sur cette page ou ajoutez en haut une note signalant qu’elle affiche d’anciens prix. Passez aussi en revue les anciens articles de votre site, votre fiche d’établissement Google et les annuaires. Aucun service ne publie le délai des mises à jour : vérifiez donc avec les mêmes questions quelques jours à quelques semaines plus tard."
+    },
+    {
+      "q": "Les données structurées peuvent-elles à elles seules porter nos prix ?",
+      "a": "Non. Les données structurées appuient les prix de la page et doivent y correspondre. Ne mettez pas dans les données structurées des prix qui ne figurent pas sur la page."
+    },
+    {
+      "q": "Nous établissons un devis pour chaque mission, nous ne pouvons donc pas donner de prix.",
+      "a": "Même sans montant exact, vous pouvez donner un prix de départ avec ses conditions, ce qui fait varier le prix, et deux ou trois exemples chiffrés avec toutes leurs conditions. Si les devis sont gratuits, dites-le."
+    },
+    {
+      "q": "Puis-je saisir « à partir de $55 » dans le champ de prix de WordPress ?",
+      "a": "Le champ Prix de Nurevo est publié tel que saisi comme price dans les données structurées. schema.org demande uniquement des chiffres : saisissez donc 55.00 et indiquez « à partir de » et le statut fiscal dans la description et sur la page."
+    }
+  ],
+  "relatedHeading": "Guides associés",
+  "cta": {
+    "heading": "Vérifiez si l’IA peut lire votre site",
+    "body": "Le diagnostic gratuit ne demande aucune inscription : saisissez une URL pour voir l’accès des robots d’IA, les données structurées et llms.txt. Sur WordPress, l’extension gratuite publie vos services et vos prix en données structurées et dans llms.txt, sans dupliquer la sortie de votre extension SEO.",
+    "label": "Vérifier gratuitement votre préparation à l’IA",
+    "href": "/check",
+    "secondary": {
+      "label": "Essayer l’extension WordPress gratuite",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "Google et Google Search sont des marques de Google LLC, ChatGPT d’OpenAI et Perplexity de Perplexity AI. WordPress, WooCommerce, Yoast SEO, Rank Math, All in One SEO, Slim SEO, SEO SIMPLE PACK, VK All in One Expansion Unit et les noms des entreprises citées dans ce guide sont des marques commerciales ou des marques déposées de leurs propriétaires respectifs. Nurevo n’est affilié à aucune de ces entreprises ni approuvé par elles."
+}
