@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-18 11時 | financial-planner-office-ai-search | FP事務所のAI検索対策：相談料・商品を売るかどうか・資格（業種別。insurance-agency-ai-search〔販売する代理店〕・tax-accountant-office-ai-search・labor-social-security-attorney-ai-search・person-profile-page-ai-search とは分け、「相談料と収入の出どころ・中立性の示し方・相談の範囲・資格」に絞る）：AIに聞かれる6つの事実の表、海外の調査〔Wealthtender 2025：$100K+世帯の25%がAIで探し始める・96%・97%、Kitces 2026：AEOに取り組む助言者10%／Gregory：8,389回答・CNBC上位100社の84社は名前が出ず・出典は自社サイト89.5%・ディレクトリ24.5%〕、収入の得方3つ×書き方の表、J-FLEC認定アドバイザーの要件（チラシ2026-05・FAQ 2025-06-13時点：個人のみ・毎年更新・称号を名刺に可）と金融庁（2024-10-21時点637名・検索）、税理士法52条・基本通達2-1（有償を要しない）・2-6（具体的な質問に対して）・チラシ（2年以内の拘禁刑・100万円以下）、投資助言・代理業の事前登録（関東財務局）・無登録業者の公表（2026-11-26更新）、相談の範囲の表5行、資格の正式名称、FinancialService（feesAndCommissionsSpecification）＋Person（hasCredential）＋Service の JSON-LD、business_node と llms_txt_lines のフィルター、WordPress手順、チェックリスト10、FAQ 7問。上位記事11本を読んだ〔uravation FP相談（2026-10-15）・サングローブ（05-21更新）・キャククル（11-20更新）・吉和の森（06-28更新）／Kitces（寄稿・日付なし）・Wealthtender（12-10更新）・InvestmentNews（2025-08-25）・Wealth Management（10-28）・ThinkAdvisor（10-20更新）・Financial Advisor誌（09-10）・Professional Adviser（2025-07-17）〕。ja/en のみ | 業種別 | content/daily-20261218-11 |
+メモ：2026-12-18 11時の回は、schema.org の FinancialService のページが取得の許可待ちで読めず、schema-dts 2.1.0 で型とプロパティを確かめた。日本FP協会のハンドブックとガイドブックの抜粋には関連業法の線引きがなく、弁護士法・保険業法の条文は読んでいないため、条番号は書かず「弁護士へ」「保険代理店としての立場を書く」とした。日本でAIを使ってFPを探す人の統計、FPの人数、相談料の相場、米国 SEC の広告規則は書いていない。全PRが plugin-check（readme.txt の Tested up to 7.1）で止まっているため、main は 12-08 のまま（#232〜#286 未マージ）。
+翻訳の残り（8時台で補完）：前回の一覧に financial-planner-office-ai-search を追加（ja/en のみ）。
+次の候補：
+1. 制作会社向け：お客様のドメイン・サーバー・各種アカウントの名義を整理する手順【制作会社向け】
+2. 404ページの作り方：AIのリンクから来た人を行き止まりにしない（アクセス解析での見つけ方に絞る）【全業種】
+3. 基幹相談支援センター・地域包括支援センターなど公的な相談窓口の情報をAIに正しく読ませる（市町村・委託法人向け）【業種別】
+4. 住宅ローンの相談窓口・モーゲージブローカーのAI検索対策（媒介の立場と報酬の開示。今回のFPとは分ける）【業種別】
+5. 次の月曜（12-21）の書き直し候補：llms-txt（llms.txtの書き方）
