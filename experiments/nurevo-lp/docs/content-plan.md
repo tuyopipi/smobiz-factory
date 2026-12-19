@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-19 11時 | rental-property-management-ai-search | 賃貸管理会社・不動産管理会社のAI検索対策：オーナーと入居者の両方の質問に、登録番号・手数料・窓口の事実で答える（業種別。未マージ #73 real-estate-ai-search〔売買・仲介・物件〕・未マージ #292 mortgage-advisor-broker-ai-search・pricing-page-ai-search とは分け、管理会社の2種類の読み手に絞る）：質問の型7行（オーナー5・入居者2）、Apartment List（2026-09-08：Agency Fifty3／NAA 2026-05 ポータル73%・自社サイト71%・地図35%）・Birdeye（自社調査 ポータル約60%）、賃貸住宅管理業法〔公布 2020-06-19、サブリース 2020-12-15、登録 2021-06-15 施行、200戸以上（自己所有除く）、有効期間5年、業務管理者 営業所ごと1名以上、標識の5項目（サイト掲載には触れていない）、重要事項説明、分別管理、定期報告 年1回以上、企業情報検索システム〕、管理手数料の表6行、サブリース〔法第28条 誇大広告・第29条 不当な勧誘・30万円以下の罰金〕の悪い例・良い例、入居者向けページ6項目、管理会社の変更のページ、GBP、RealEstateAgent＋Service×2、WordPress 7手順（専門サービス→RealEstateAgent）、チェックリスト10、FAQ 7問。en は California DRE の家主向けガイド（免許・resident manager の例外）、Fair Housing Act 42 U.S.C. 3604(c)。上位記事9本を読んだ〔uravation 賃貸管理（2026-09-02）・uravation 不動産（07-21）・アシスト（01-31、07-31更新）／Birdeye（06-09更新）・PropertyManagerWebsites（06-29更新）・Yardi Breeze（01-02）・Apartment List（09-08）・Second Nature（07-23）・PropertyManagement.com（2025-08-14）〕。ja/en のみ | 業種別 | content/daily-20261219-11 |
+メモ：2026-12-19 11時の回は、登録番号の書式、登録事業者の数、200戸未満の任意登録の可否、管理手数料の相場、他の州の免許の決まりは確かめられず書いていない。schema.org のページは開いておらず、RealEstateAgent はプラグインの型の一覧（設定ウィザードの専門サービス）で確認。全PRが plugin-check（readme.txt の Tested up to 7.1）で止まっているため、main は 12-08 のまま。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（rental-property-management-ai-search を追加、ja/en のみ）
+次の候補：
+1. 基幹相談支援センター・地域包括支援センターなど公的な相談窓口の情報をAIに正しく読ませる【業種別】
+2. 制作会社向け：お客様の代表者・社員のnote・LinkedIn発信を自社サイトとつなぐ月額サービス【制作会社向け】
+3. 制作会社向け：お客様サイトのAIから来た404を月次で点検して報告する手順【制作会社向け】
+4. マンション管理会社（分譲・管理組合向け）のAI検索対策（今回の賃貸管理とは分け、管理組合・区分所有者の質問に絞る）【業種別】
+5. 次の月曜（12-21）の書き直し候補：llms-txt（llms.txtの書き方）

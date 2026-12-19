@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>賃貸管理会社のAI検索対策：登録番号・手数料・入居者窓口 | Nurevo AIO</title>
+<meta name="description" content="賃貸管理会社・不動産管理会社のAI検索対策。登録番号、管理手数料に含まれる業務、サブリースの条件、入居者の緊急連絡先を、オーナー向けと入居者向けに分けてAIに正しく読ませる手順とWordPressの例。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://nurevo.jp/ja/guide/rental-property-management-ai-search/">
+<link rel="alternate" hreflang="ja" href="https://nurevo.jp/ja/guide/rental-property-management-ai-search/">
+<link rel="alternate" hreflang="en" href="https://nurevo.jp/guide/rental-property-management-ai-search/">
+<link rel="alternate" hreflang="en-GB" href="https://nurevo.jp/guide/rental-property-management-ai-search/">
+<link rel="alternate" hreflang="en-AU" href="https://nurevo.jp/guide/rental-property-management-ai-search/">
+<link rel="alternate" hreflang="en-CA" href="https://nurevo.jp/guide/rental-property-management-ai-search/">
+<link rel="alternate" hreflang="en-NZ" href="https://nurevo.jp/guide/rental-property-management-ai-search/">
+<link rel="alternate" hreflang="en-ZA" href="https://nurevo.jp/guide/rental-property-management-ai-search/">
+<link rel="alternate" hreflang="x-default" href="https://nurevo.jp/ja/guide/rental-property-management-ai-search/">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6f4df6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nurevo AIO">
+<meta property="og:title" content="賃貸管理会社のAI検索対策：登録番号・手数料・入居者窓口 | Nurevo AIO">
+<meta property="og:description" content="賃貸管理会社・不動産管理会社のAI検索対策。登録番号、管理手数料に含まれる業務、サブリースの条件、入居者の緊急連絡先を、オーナー向けと入居者向けに分けてAIに正しく読ませる手順とWordPressの例。">
+<meta property="og:url" content="https://nurevo.jp/ja/guide/rental-property-management-ai-search/">
+<meta property="og:image" content="https://nurevo.jp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="賃貸管理会社のAI検索対策：登録番号・手数料・入居者窓口 | Nurevo AIO">
+<meta name="twitter:description" content="賃貸管理会社・不動産管理会社のAI検索対策。登録番号、管理手数料に含まれる業務、サブリースの条件、入居者の緊急連絡先を、オーナー向けと入居者向けに分けてAIに正しく読ませる手順とWordPressの例。">
+<meta name="twitter:image" content="https://nurevo.jp/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap"></noscript>
+<style>:root{color-scheme:light;--ink:#171423;--muted:#5c5768;--line:#eee6ef;--purple:#6f4df6;--purple-d:#4b31c6;--wash:#f2edff;--bg:#fff9f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP",ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--purple-d)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:clamp(20px,5vw,32px)}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;border:1px solid var(--purple);color:var(--purple-d);background:#fff}
+.btn.primary{background:var(--purple-d);border-color:var(--purple-d);color:#fff}
+.btn.lg{padding:14px 22px;font-size:16px}
+.crumbs{font-size:13px;color:var(--muted);margin:26px 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.18;letter-spacing:-.02em;margin:8px 0 14px}
+h2{font-size:clamp(20px,3.4vw,24px);line-height:1.3;margin:0 0 10px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+.qa p{margin:0 0 12px}.qa p:last-child{margin-bottom:0}
+.cta{background:var(--wash);border-radius:18px;padding:28px;margin:34px 0;text-align:center}
+.cta p{margin:0 0 18px;color:var(--muted)}
+.related{margin:0 0 44px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}
+.foot{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted);text-align:center}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.6}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.table-wrap thead th{background:var(--wash)}
+.table-wrap caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--muted);padding-top:8px}
+.cta .btn+.btn{margin:8px 0 0 10px}
+.foot .note{margin:0 0 10px;font-size:12px}
+.qa pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;margin:0 0 12px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}.qa pre.code code{font:inherit;color:inherit;background:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nurevo.jp/#organization","name":"Nurevo AIO","legalName":"Bestie.合同会社","alternateName":"Bestie.合同会社","brand":{"@type":"Brand","name":"Nurevo AIO"},"url":"https://nurevo.jp/","logo":{"@type":"ImageObject","url":"https://nurevo.jp/assets/logo.png","width":128,"height":128},"email":"info@nurevo.jp","foundingDate":"2025-05","founder":{"@type":"Person","name":"橋本 剛"},"address":{"@type":"PostalAddress","streetAddress":"神田三崎町3-2-6","addressLocality":"千代田区","addressRegion":"東京都","addressCountry":"JP"},"sameAs":["https://wordpress.org/plugins/nurevo-webmcp/"]},{"@type":"WebSite","@id":"https://nurevo.jp/#website","name":"Nurevo AIO","url":"https://nurevo.jp/","publisher":{"@id":"https://nurevo.jp/#organization"},"inLanguage":["ja","en","ar","bg","ca","cs","da","de","el","es","et","fa","fi","fr","fy","gl","gu","he","hi","hr","hu","id","it","ko","lo","nb","nl","pl","pt-BR","pt-PT","ro","ru","sk","sl","sr","sv","tr","uk","vi","zh-Hans","zh-Hant"]},{"@type":"WebPage","@id":"https://nurevo.jp/ja/guide/rental-property-management-ai-search/#webpage","url":"https://nurevo.jp/ja/guide/rental-property-management-ai-search/","name":"賃貸管理会社のAI検索対策：登録番号・手数料・入居者窓口 | Nurevo AIO","description":"賃貸管理会社・不動産管理会社のAI検索対策。登録番号、管理手数料に含まれる業務、サブリースの条件、入居者の緊急連絡先を、オーナー向けと入居者向けに分けてAIに正しく読ませる手順とWordPressの例。","inLanguage":"ja","isPartOf":{"@id":"https://nurevo.jp/#website"},"publisher":{"@id":"https://nurevo.jp/#organization"},"breadcrumb":{"@id":"https://nurevo.jp/ja/guide/rental-property-management-ai-search/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nurevo.jp/ogp.png","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://nurevo.jp/ja/guide/rental-property-management-ai-search/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nurevo.jp/"},{"@type":"ListItem","position":2,"name":"AEOガイド","item":"https://nurevo.jp/ja/guide/"},{"@type":"ListItem","position":3,"name":"賃貸管理会社のAI検索対策：オーナーと入居者の両方の質問に、登録番号・手数料・窓口の事実で答える","item":"https://nurevo.jp/ja/guide/rental-property-management-ai-search/"}]},{"@type":"FAQPage","@id":"https://nurevo.jp/ja/guide/rental-property-management-ai-search/#faq","mainEntity":[{"@type":"Question","name":"賃貸管理会社のAI検索対策は、何から始めればいいですか？","acceptedAnswer":{"@type":"Answer","text":"まず会社概要に、どの地域の賃貸住宅の管理会社かと、賃貸住宅管理業の登録番号を文字で書きます。次に、オーナー向けの「管理手数料」のページ（含まれる業務と別料金の業務）と、入居者向けの「入居者様へ」のページ（営業時間内と夜間の連絡先）を作ります。そのうえで、同じ事実をGoogleビジネスプロフィールと構造化データ（RealEstateAgent）にそろえます。"}},{"@type":"Question","name":"賃貸住宅管理業の登録番号は、サイトに載せる決まりがありますか？","acceptedAnswer":{"@type":"Answer","text":"国土交通省のページで確認できたのは、営業所の見やすい場所に標識（登録番号などを書いたもの）を掲げる決まりで、サイトへの掲載には触れていませんでした。それでも、同じ事項を会社概要に文字で書いておくと、AIやオーナーが登録を確かめる材料になります。"}},{"@type":"Question","name":"オーナー向けと入居者向けで、ページを分けたほうがいいですか？","acceptedAnswer":{"@type":"Answer","text":"分けることをおすすめします。知りたいことがまったく違い、1つのページに混ぜると、AIが入居者の質問にオーナー向けの連絡先を答えるような取り違えが起きやすくなります。トップページから両方に1クリックで行けるようにしてください。"}},{"@type":"Question","name":"サブリースの「家賃保証」と書いてもいいですか？","acceptedAnswer":{"@type":"Answer","text":"書く場合は、家賃が見直されて減額になることがあること、契約期間中の解除の条件、オーナーからの解約には正当な事由が必要なことを、同じ文・同じページに書いてください。サブリースの広告には、賃貸住宅管理業法の誇大広告の禁止（法第28条）がかかります。"}},{"@type":"Question","name":"管理戸数が200戸未満でも、AI検索対策の意味はありますか？","acceptedAnswer":{"@type":"Answer","text":"あります。AIがオーナーの質問に答えるとき、地域・建物の種類・手数料に含まれる業務がはっきり書かれた会社のほうが、合う質問で名前が挙がりやすくなる可能性があります。登録の有無は事実のとおりに書いてください。"}},{"@type":"Question","name":"Nurevo AEOは無料で使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。業種・住所・営業時間・サービス・FAQの構造化データ、llms.txt、AIクローラの設定、AEOスコア、月1回の無料AIチェックは無料プランで使えます。有料プランでは、常に最新のルール（Standard、月3,000円）と、ベータ版のAI登場率の計測（Pro、月14,800円〜）が加わります。WordPress.orgのNurevo AEO"}},{"@type":"Question","name":"この対策で、ChatGPTに必ず紹介されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。AIの回答は変わるもので、どの道具や方法でも、表示や順位は保証できません。できるのは、登録・手数料・サブリースの条件・入居者の窓口をAIが読みやすい形で出し、出ているか・正しいかを確かめ続けることです。"}}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="28" height="28">Nurevo AIO</a>
+  <a class="btn primary" href="/check">無料でAIの読みやすさをチェック</a>
+</div></header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト"><a href="/">ホーム</a> <span aria-hidden="true">›</span> <a href="/ja/guide/">AEOガイド</a> <span aria-hidden="true">›</span> <span>賃貸管理会社のAI検索対策：オーナーと入居者の両方の質問に、登録番号・手数料・窓口の事実で答える</span></nav>
+  <article>
+    <h1>賃貸管理会社のAI検索対策：オーナーと入居者の両方の質問に、登録番号・手数料・窓口の事実で答える</h1>
+    <p class="lead">賃貸管理会社のAI検索対策（AEO）で大事なのは、AIに質問する人が「オーナー」と「入居者」の2種類いると決めて、それぞれの質問に答える事実をサイトに文字で書くことです。オーナーには、賃貸住宅管理業の登録番号、管理する地域と建物の種類、管理手数料に含まれる業務と含まれない業務、定期報告のしかた、サブリース（家賃保証）の条件を。入居者には、営業時間内と夜間・休日の連絡先、退去・更新・修繕の受付のしかたを書きます。日本では、これらの多くは賃貸住宅管理業法ですでに整えているはずの事実なので、それを同じ言葉でサイトに出すのが近道です。</p>
+<p>作成日：2026年12月19日（JST）。国土交通省のページは、本文に記したリンク先で2026年12月19日に確認しました。この記事は法的な助言ではありません。表示の判断は、契約書・社内の担当者と、必要に応じて専門家に確かめてください。</p>
+<p>AIの回答は日や聞き方によって変わります。この記事の対策は、AIがあなたの会社の事実を正しく読める状態をつくるもので、AIの回答に必ず表示される・順位が上がることを保証するものではありません。</p>
+<section class="qa"><h2>賃貸管理会社でAIに聞かれること：オーナーと入居者</h2><p>売買・仲介の不動産会社は「◯◯駅 賃貸 おすすめ」のような物件探しの質問が中心ですが、賃貸管理会社には、管理を任せる先を探すオーナーと、いま住んでいる建物で困っている入居者の両方から質問が来ます。同じAIでも、2人が知りたいことはまったく違います。</p><div class="table-wrap"><table><caption>質問の例は、この記事の説明のための例です。実際の質問の頻度を調べたものではありません。</caption><thead><tr><th scope="col">聞く人</th><th scope="col">質問の例</th><th scope="col">AIが答えに必要な事実</th></tr></thead><tbody><tr><th scope="row">オーナー</th><td>「◯◯市でアパート1棟を任せられる管理会社は？」</td><td>管理する地域、管理している建物の種類（アパート・マンション・戸建て・区分）、受託の条件</td></tr><tr><th scope="row">オーナー</th><td>「管理手数料5%って何が含まれる？」</td><td>手数料の決め方（家賃の何%か、定額か）、含まれる業務、別料金の業務とその料金</td></tr><tr><th scope="row">オーナー</th><td>「この会社は登録している？」</td><td>賃貸住宅管理業の登録番号、宅地建物取引業の免許番号（仲介もする場合）</td></tr><tr><th scope="row">オーナー</th><td>「家賃保証（サブリース）の家賃は下がる？」</td><td>家賃の見直しの条件、契約期間中の解約の条件、維持保全の費用の分担</td></tr><tr><th scope="row">オーナー</th><td>「管理会社を変えるにはどうすればいい？」</td><td>変更の流れ、引き継ぐ書類、入居者への案内、切り替えまでの期間の目安</td></tr><tr><th scope="row">入居者</th><td>「夜中に水漏れ。◯◯ハウス管理の連絡先は？」</td><td>営業時間内と夜間・休日の連絡先、誰が電話に出るか（自社か委託先か）</td></tr><tr><th scope="row">入居者</th><td>「退去の連絡はいつまで？」</td><td>解約の申し入れの方法と期限（契約書の決まり）、立ち会いの流れ、原状回復の考え方のページ</td></tr></tbody></table></div><p>米国の賃貸住宅のデータですが、<a href="https://www.apartmentlist.com/rental-management/property-data-ai-search">Apartment List</a>（2026年9月8日）は、Agency Fifty3 の調べ（NAA の報道、2026年5月）として、ChatGPT の賃貸住宅の回答のリンク先は物件ポータル73%、物件・管理会社の自社サイト71%、地図の結果35%だったと紹介しています。<a href="https://birdeye.com/blog/ai-search-for-property-management/">Birdeye</a>（2026年6月9日更新）は自社の調査として、AIの出典の約60%が物件ポータルだったとしています。どちらも事業者が自社の資料として出した数字で、日本の管理会社にそのまま当てはまるものではありませんが、「ポータルの情報」と「自社サイトの事実」の両方がAIに読まれている、という見方の参考になります。</p></section>
+<section class="qa"><h2>上位の解説記事に足りないこと</h2><p>2026年12月19日に、日本語と英語で「賃貸管理会社 AI検索対策」「property management AI search」などの上位記事を9本読みました。日本語では、<a href="https://uravation.com/llmo/chintai-kanri-llmo-taisaku/">uravationの賃貸管理会社の記事</a>（2026年9月2日）が、オーナーの質問から考える点、登録番号を画像でなく文字で書く点、管理戸数や入居率に時点を書く点を押さえています。ただし入居者の側の質問、サブリースの広告の決まり、構造化データの例、WordPressでの手順はありません。同じサイトの<a href="https://uravation.com/llmo/fudosan-llmo-taisaku/">不動産会社の記事</a>（2026年7月21日）と<a href="https://assist-all.co.jp/note/llmo-ai-real-estate-roadmap/">アシストの記事</a>（2026年1月31日、7月31日更新）は、物件・エリアのページが中心で、管理会社の事実には触れていません。</p>
+<p>英語では、<a href="https://birdeye.com/blog/ai-search-for-property-management/">Birdeye</a>・<a href="https://www.yardibreeze.com/blog/2026/01/property-management-websites-ai-search/">Yardi Breeze</a>（2026年1月2日）・<a href="https://www.apartmentlist.com/rental-management/property-data-ai-search">Apartment List</a>が入居希望者の物件探しを、<a href="https://www.propertymanagerwebsites.com/blog/property-management-ai-search-optimization">PropertyManagerWebsites</a>（2026年6月29日更新）・<a href="https://propertymanagement.com/resources/blog/how-to-get-leads-from-ai-search-engines-like-chatgpt-claude-and-google-ai-search">PropertyManagement.com</a>（2025年8月14日）がオーナーの獲得を、<a href="https://www.secondnature.com/blog/creating-content-ai">Second Nature</a>（2026年7月23日）がブログの書き方を扱っています。どれも事業者が自社のサービスを紹介する記事で、オーナー向けと入居者向けを分けて設計する考え方、免許・登録や広告の決まり、構造化データのコード、WordPressの手順、測り方の具体的な方法はありません。この記事は、これらを埋めます。</p></section>
+<section class="qa"><h2>まず書く：登録番号と、会社が何をする会社か</h2><p>賃貸住宅の管理業務等の適正化に関する法律（賃貸住宅管理業法）は2020年6月19日に公布され、サブリースの規定は2020年12月15日、賃貸住宅管理業の登録などの規定は2021年6月15日に施行されました。管理戸数（自社で持つ建物の管理を除く）が200戸以上の事業者は、国土交通大臣の登録を受ける必要があります。登録の有効期間は5年です。<a href="https://www.ktr.mlit.go.jp/kensan/index00000004.html">関東地方整備局：賃貸住宅管理業について</a>／<a href="https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/pm_portal/how_to_register.html">国土交通省：登録の方法</a></p>
+<p>登録した事業者は、営業所ごとに業務管理者を1名以上置き、営業所の見やすい場所に標識を掲げます。標識に書く事項は、登録番号、登録年月日、登録の有効期間、商号、主たる営業所の所在地（電話番号を含む）です。<a href="https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/pm_portal/administrator_duties.html">国土交通省：賃貸住宅管理業者の業務</a> このページは営業所での掲示を定めたもので、サイトへの掲載には触れていません。それでも、同じ事項を会社概要に文字で書いておくと、AIが「この会社は登録しているか」に答える材料になり、オーナーは<a href="https://etsuran2.mlit.go.jp/TAKKEN/">建設業者・宅建業者等企業情報検索システム</a>で照らし合わせられます。</p><div class="table-wrap"><table><caption>書き方は例です。自社の登録の内容と契約に合わせて書いてください。</caption><thead><tr><th scope="col">書く項目</th><th scope="col">書き方の例</th></tr></thead><tbody><tr><th scope="row">何をする会社か</th><td>当社は◯◯市・△△市の賃貸住宅の管理会社です。オーナー様から管理を受託し、入居者様の窓口を行います</td></tr><tr><th scope="row">賃貸住宅管理業の登録</th><td>賃貸住宅管理業者 登録番号、登録年月日、有効期間を、標識と同じ表記で（画像ではなく文字で）</td></tr><tr><th scope="row">宅地建物取引業の免許</th><td>入居者の募集で仲介もする場合は、宅建業の免許番号を別の行に書く。2つの登録・免許を混ぜない</td></tr><tr><th scope="row">管理する建物</th><td>アパート・マンション・戸建て・区分所有など、受託している種類と、受託しない種類</td></tr><tr><th scope="row">管理戸数など</th><td>管理戸数・入居率を書く場合は、「2026年◯月末時点」のように時点と、何を数えたか（自社所有を含むか等）を同じ文に</td></tr><tr><th scope="row">業務管理者</th><td>営業所ごとの業務管理者の名前を書く場合は、担当者のページとつなぐ</td></tr></tbody></table></div><p>管理戸数や入居率は、トップページ・会社概要・Googleビジネスプロフィール・オーナー向けの資料で同じにします。数字が違うと、AIはどれが正しいか判断できず、古い数字を答えることもあります。</p></section>
+<section class="qa"><h2>オーナー向け：管理手数料に含まれる業務と、定期報告</h2><p>管理受託契約を結ぶ前には、報酬と、具体的な管理業務の内容・実施方法などを書面で説明することになっています。契約を結んだら書面を渡し、家賃や敷金は自社のお金と分けて管理し、オーナーへは少なくとも年1回、管理業務の実施状況と入居者からの苦情の発生・対応状況を報告します。<a href="https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/pm_portal/administrator_duties.html">国土交通省：賃貸住宅管理業者の業務</a></p>
+<p>AIに「管理手数料5%は安い？」と聞かれたとき、手数料の率だけが書かれたサイトでは、AIは何が含まれているかを答えられません。重要事項説明で使っている言葉のまま、含まれる業務と別料金の業務をサイトの「管理手数料」のページに表で書きます。</p><div class="table-wrap"><table><caption>金額や回数は自社の契約の内容で書いてください。一般的な相場の数字は、この記事では示していません。</caption><thead><tr><th scope="col">書くこと</th><th scope="col">書き方の例</th></tr></thead><tbody><tr><th scope="row">手数料の決め方</th><td>「集金した家賃・共益費の◯%（税込）」または「1戸あたり月◯円」。空室の月はどうなるかも同じ文に</td></tr><tr><th scope="row">含まれる業務</th><td>家賃の集金と送金、入居者からの問い合わせの受付、定期の巡回（年◯回）、退去の立ち会い など</td></tr><tr><th scope="row">別料金の業務</th><td>入居者の募集（広告料）、更新の手続き、修繕の手配の手数料、夜間の駆けつけ など。料金か、料金の決め方を書く</td></tr><tr><th scope="row">定期報告</th><td>報告の頻度（毎月の送金明細、年1回以上の管理業務の報告）と、報告に入る項目の見本</td></tr><tr><th scope="row">お金の管理</th><td>家賃・敷金を自社のお金と分けた口座で管理していること、送金日</td></tr><tr><th scope="row">契約の期間と解約</th><td>契約期間、更新、オーナーから解約するときの予告の期間と手続き</td></tr></tbody></table></div><p>「業界最安」「管理手数料0円」のような書き方は、何と比べたのか、ほかにどんな料金がかかるのかを同じ文に書けないなら避けます。AIは一文だけを抜き出して答えに使うことがあるので、条件はいつも金額と同じ文に置きます。料金ページ全般の書き方は<a href="/ja/guide/pricing-page-ai-search/">料金ページのAI検索対策</a>をご覧ください。</p></section>
+<section class="qa"><h2>サブリース（家賃保証・一括借り上げ）の書き方</h2><p>サブリースの広告には、賃貸住宅管理業法の誇大広告の禁止（法第28条）がかかります。家賃の額・支払いの条件とその変更、維持保全の実施方法、維持保全の費用の分担、契約の解除について、実際より著しく優良・有利と誤認させる表示や、事実と違う表示をしてはいけません。勧誘では、将来の家賃の減額のおそれ、契約期間中でもサブリース業者から解除される可能性があること、借地借家法によりオーナーからの解約には正当な事由が必要なことを告げないことなどが、不当な勧誘（法第29条）に当たります。誇大広告の違反には30万円以下の罰金の定めがあります。<a href="https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/pm_portal/sublease.html">国土交通省：サブリース</a></p>
+<p>AIは「30年一括借り上げ」「家賃保証」のような言葉だけを拾って答えることがあります。サイトには、条件を言葉の近くに、同じ文で書きます。</p><ol><li>悪い例：「30年間 家賃保証。空室でも安心。」</li><li>良い例：「契約期間は30年です。お支払いする家賃は、契約で決めた時期（例：2年ごと）に、周辺の家賃の相場などをもとに見直し、減額になることがあります。契約期間中でも、契約で定めた事由により当社から解約を申し入れることがあります。オーナー様からの解約には、借地借家法により正当な事由が必要です。」</li><li>修繕の費用をどちらが持つか（オーナーか当社か）、免責期間（家賃の支払いがない期間）があればその期間を、同じページに書きます。</li><li>よくある質問にも「家賃は下がりますか？」「途中でやめられますか？」を入れ、本文と同じ答えを書きます。AIがこの質問をされたとき、答えの元にできるのはこの文だけです。</li><li>サブリースをしていない管理会社は、そのことを書きます。「家賃保証はありますか？」と聞かれたとき、AIが誤って「ある」と答えるのを防げます。</li></ol></section>
+<section class="qa"><h2>入居者向け：連絡先・受付時間・夜間の対応を一つのページに</h2><p>入居者がAIに聞くのは、多くの場合「今すぐどこに連絡すればいいか」です。管理会社の名前を入れて「◯◯ハウス管理 夜間 連絡先」と聞かれたとき、AIが古い電話番号や、営業時間外は出ない番号を答えると、入居者もオーナーも困ります。入居者向けの事実は「入居者様へ」のような一つのページにまとめ、トップページから1クリックで行けるようにします。</p><ol><li>営業時間内の連絡先と受付時間、定休日、年末年始の休み（期間は毎年書き直す）。</li><li>夜間・休日の連絡先と、誰が受けるか（自社か委託先のコールセンターか）、受け付ける内容（水漏れ・鍵の紛失・設備の故障など）と、翌営業日に回る内容。「24時間対応」と書くのは、実際に24時間受けている場合だけにします。</li><li>命や火事にかかわるときは先に119番・110番、ガスのにおいはガス会社へ、のように、管理会社より先に連絡する先。</li><li>解約（退去）の申し入れの方法と期限は、契約書のとおりに書き、「くわしくはお手元の契約書をご確認ください」を添えます。建物ごとに違う場合は、違うことを書きます。</li><li>更新の手続き、駐車場や自転車置き場の申し込み、ごみの出し方など、問い合わせの多い順に。</li><li>入居者向けの連絡先と、オーナー向け・入居希望者向けの連絡先を分けて書きます。1つの電話番号にまとめている場合は、そのことと、つながったときの案内を書きます。</li></ol><p>これらの答えはよくある質問の形にするとAIに読まれやすくなります。書き方は<a href="/ja/guide/faq-page-ai-search/">FAQページのAI検索対策</a>をご覧ください。</p></section>
+<section class="qa"><h2>管理会社の変更を考えるオーナーへのページ</h2><p>「管理会社を変えたい」は、オーナーがAIに聞く代表的な質問の一つです。いまの管理会社を悪く言うのではなく、切り替えの流れを事実として書くと、AIが手順を説明するときの材料になります。</p><ol><li>流れ：ご相談 → 管理の内容と手数料のご説明（重要事項説明） → 契約 → いまの管理会社への解約の通知（予告期間は、いまの契約書で確かめていただく） → 書類と鍵、敷金の引き継ぎ → 入居者様へのお知らせ → 切り替え。</li><li>引き継ぐもの：賃貸借契約書、入居者の名簿、敷金の精算、鍵、建物の点検と修繕の記録など。</li><li>切り替えまでの期間は、自社の実績の範囲で「目安」として書き、いまの契約の予告期間で変わることを同じ文に書きます。</li><li>切り替えの間の家賃の送金がどうなるかを書きます。オーナーが一番気にすることの一つです。</li></ol></section>
+<section class="qa"><h2>Googleビジネスプロフィールとポータルの掲載をそろえる</h2><ol><li>Googleビジネスプロフィールの名前は実際の会社名・店名にします。「◯◯市 賃貸管理 家賃保証」のような地域名やサービス名を足すことは、ガイドラインで認められていません。<a href="https://support.google.com/business/answer/3038177?hl=ja">Google：ビジネス情報のガイドライン</a></li><li>営業時間・電話番号・説明文を、サイトと同じにします。入居者の夜間の連絡先をプロフィールに書く場合は、サイトと同じ番号にします。</li><li>物件ポータルに載せている会社情報（会社名、免許・登録番号、所在地、電話番号）を、自社サイトと同じにします。物件ポータルの物件ごとの情報は、成約したら早く下げます。</li><li>口コミの依頼のしかたには決まりがあります。入居者やオーナーへの特典と口コミを結びつける前に、<a href="/ja/guide/agency-reviews-testimonials-ai-search/">口コミ・お客様の声とAI検索</a>を読んでください。</li></ol></section>
+<section class="qa"><h2>構造化データ：RealEstateAgent＋Service</h2><p>schema.orgでは、LocalBusiness（地域の事業者）の仲間の<a href="https://schema.org/RealEstateAgent">RealEstateAgent</a>が、賃貸管理会社に一番近い型です。会社の事実は RealEstateAgent に、オーナー向けの管理と入居者の窓口は、それぞれ別の Service に書きます。対応する地域は areaServed、扱う業務は knowsAbout で書けます。</p><pre class="code" dir="ltr"><code>{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "RealEstateAgent",
+      "@id": "https://example.jp/#organization",
+      "name": "例ハウス管理（例）",
+      "description": "◯◯市・△△市の賃貸住宅の管理会社です。賃貸住宅管理業者 登録番号 国土交通大臣（◯）第◯◯◯◯号。オーナー様からの管理の受託と、入居者様の窓口を行っています。",
+      "url": "https://example.jp/",
+      "telephone": "+81-00-0000-0000",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "◯◯県",
+        "addressLocality": "◯◯市",
+        "streetAddress": "◯◯町1-2-3"
+      },
+      "openingHours": "Mo-Sa 09:30-18:00",
+      "areaServed": [
+        { "@type": "City", "name": "◯◯市" },
+        { "@type": "City", "name": "△△市" }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "賃貸住宅の管理（オーナー様向け）",
+      "serviceType": "賃貸管理",
+      "provider": { "@id": "https://example.jp/#organization" },
+      "description": "入居者の募集、家賃の集金と送金、建物の点検と修繕の手配、入居者からの問い合わせの受付を行います。管理手数料と含まれる業務は「管理手数料」のページに書いています。"
+    },
+    {
+      "@type": "Service",
+      "name": "入居者様の窓口",
+      "serviceType": "入居者サポート",
+      "provider": { "@id": "https://example.jp/#organization" },
+      "description": "営業時間内は当社が、夜間・休日の水漏れや鍵の紛失などは委託先のコールセンターが受け付けます。連絡先は「入居者様へ」のページに書いています。"
+    }
+  ]
+}</code></pre><p>構造化データの説明文は、サイトの本文と同じ文にします。管理手数料の率や、サブリースの家賃は構造化データに入れず、本文で条件と一緒に説明するほうが、条件のない数字だけが残る心配がありません。物件ごとの情報は、物件ポータルや物件のページの側で扱います。</p></section>
+<section class="qa"><h2>WordPressの賃貸管理会社のサイトでの設定手順</h2><ol><li><a href="https://wordpress.org/plugins/nurevo-webmcp/">WordPress.org</a>からNurevo AEO（無料）をインストールして有効化します。Yoast SEO・Rank Math・All in One SEO・SEO SIMPLE PACK・VK All in One Expansion Unitなどはそのまま使えます（構造化データは重複しません）。</li><li>初回の設定ウィザードで「専門サービス」を選び、設定画面の「業種（schema.org型）」に RealEstateAgent と入れます。この欄には schema.org の型の名前を入れられ、その型で出力されます。</li><li>会社名・住所・電話番号・営業時間を、Googleビジネスプロフィールと同じ表記で入れます。説明文の最初の一文に「どの地域の賃貸住宅の管理会社か」と、賃貸住宅管理業の登録番号を書きます。</li><li>「サービス」に、賃貸住宅の管理（オーナー様向け）、サブリース（している場合）、入居者様の窓口、管理会社の変更のご相談などを登録します（最大20件）。サービスは構造化データ（Service）とllms.txtに載ります。</li><li>対応する地域（areaServed）と扱う業務（knowsAbout）の入力欄はないので、下の webmcp_canary_business_node フィルターで足します。値は本文と同じにします。Yoast SEOなどが有効な場合は、そのプラグインがすでに出している値が優先されます。</li><li>オーナー向け（手数料・定期報告・サブリース・変更の流れ）と入居者向け（連絡先・夜間・退去）の答えをよくある質問に入力し、Nurevo FAQブロック（または[nurevo_faq]ショートコード）を、それぞれのページに分けて置きます。</li><li>/llms.txt を開き、会社概要・管理手数料・サブリース・入居者様へのページが載っているか確かめます。AEOスコアの画面で診断を実行し、不足を直します。</li></ol><pre class="code" dir="ltr"><code>// 対応エリアと扱う業務を事業者のノードに足す（値は本文と同じにする）
+add_filter('webmcp_canary_business_node', function (array $node, array $settings) {
+    $node['areaServed'] = array(
+        array('@type' =&gt; 'City', 'name' =&gt; '◯◯市'),
+        array('@type' =&gt; 'City', 'name' =&gt; '△△市'),
+    );
+    $node['knowsAbout'] = array('賃貸住宅の管理', 'サブリース', '入居者募集', '原状回復');
+    return $node;
+}, 10, 2);</code></pre><p>WordPress以外のサイトでも、確かめる項目は同じです。登録不要の<a href="/check">無料チェック</a>にURLを入れると、構造化データ・llms.txt・AIクローラの許可の状態がわかります。</p></section>
+<section class="qa"><h2>公開前のチェックリスト</h2><ol><li>トップページと会社概要に、どの地域の賃貸住宅の管理会社かが一文で書かれている。</li><li>賃貸住宅管理業の登録番号・登録年月日・有効期間が、標識と同じ表記で、文字で書かれている（仲介もする場合は宅建業の免許番号も別に）。</li><li>管理戸数・入居率を書く場合、時点と数え方が同じ文にあり、サイト・プロフィール・資料で同じ数字。</li><li>管理手数料のページに、決め方、含まれる業務、別料金の業務と料金が表で書かれている。</li><li>定期報告の頻度と見本、家賃・敷金の分別管理、送金日が書かれている。</li><li>サブリースをする場合、家賃の見直し、契約期間中の解除、オーナーからの解約の条件、修繕費の分担が、宣伝の言葉と同じ文・同じページにある。しない場合はそのことが書かれている。</li><li>入居者向けのページに、営業時間内と夜間・休日の連絡先、誰が受けるか、受け付ける内容が書かれている。</li><li>解約（退去）・更新の手続きが、契約書のとおりに書かれている。</li><li>よくある質問がオーナー向けと入居者向けに分かれていて、本文と同じ答え。</li><li>構造化データが RealEstateAgent＋Service で、llms.txtに主なページが載っている。<a href="/ja/guide/llms-txt/">llms.txtとは</a></li></ol></section>
+<section class="qa"><h2>AIに出ているか、正しく答えているかを確かめる</h2><p>整えたあとは、オーナーと入居者の両方の立場でAIに聞きます。オーナーの立場では「◯◯市 アパート 管理会社」「◯◯市 管理会社 変更」で名前が出るか、会社の名前を入れて「管理手数料に何が含まれる？」「家賃保証の家賃は下がる？」と聞いて答えがサイトと合っているかを見ます。入居者の立場では「◯◯ハウス管理 夜間 連絡先」と聞き、正しい番号が出るかを見ます。間違っていたら、どのページのどの文が元になったかを探して直します。</p>
+<p>AIの回答は回ごとに変わるので、同じ質問を期間をあけて何度か確かめ、結果を記録します。Nurevo AEOでは、Free・Standardプランでも月に1回、業種と地域から作った3つの質問（会社の名前は含めません）をPerplexityに投げ、回答に名前やサイトが出たかを記録します。Proプラン（月14,800円〜）では、ベータ版のAI登場率の計測で、競合との比較と推移を見られます（現在はPerplexity）。どちらも回答の一部を見本として調べるもので、すべての回答を見ているわけではありません。くわしくは<a href="/ja/guide/measure-ai-visibility/">AIでの登場率の測り方</a>をご覧ください。</p></section>
+    <section class="qa"><h2>よくある質問</h2><h3>賃貸管理会社のAI検索対策は、何から始めればいいですか？</h3><p>まず会社概要に、どの地域の賃貸住宅の管理会社かと、賃貸住宅管理業の登録番号を文字で書きます。次に、オーナー向けの「管理手数料」のページ（含まれる業務と別料金の業務）と、入居者向けの「入居者様へ」のページ（営業時間内と夜間の連絡先）を作ります。そのうえで、同じ事実をGoogleビジネスプロフィールと構造化データ（RealEstateAgent）にそろえます。</p>
+<h3>賃貸住宅管理業の登録番号は、サイトに載せる決まりがありますか？</h3><p>国土交通省のページで確認できたのは、営業所の見やすい場所に標識（登録番号などを書いたもの）を掲げる決まりで、サイトへの掲載には触れていませんでした。それでも、同じ事項を会社概要に文字で書いておくと、AIやオーナーが登録を確かめる材料になります。</p>
+<h3>オーナー向けと入居者向けで、ページを分けたほうがいいですか？</h3><p>分けることをおすすめします。知りたいことがまったく違い、1つのページに混ぜると、AIが入居者の質問にオーナー向けの連絡先を答えるような取り違えが起きやすくなります。トップページから両方に1クリックで行けるようにしてください。</p>
+<h3>サブリースの「家賃保証」と書いてもいいですか？</h3><p>書く場合は、家賃が見直されて減額になることがあること、契約期間中の解除の条件、オーナーからの解約には正当な事由が必要なことを、同じ文・同じページに書いてください。サブリースの広告には、賃貸住宅管理業法の誇大広告の禁止（法第28条）がかかります。</p>
+<h3>管理戸数が200戸未満でも、AI検索対策の意味はありますか？</h3><p>あります。AIがオーナーの質問に答えるとき、地域・建物の種類・手数料に含まれる業務がはっきり書かれた会社のほうが、合う質問で名前が挙がりやすくなる可能性があります。登録の有無は事実のとおりに書いてください。</p>
+<h3>Nurevo AEOは無料で使えますか？</h3><p>はい。業種・住所・営業時間・サービス・FAQの構造化データ、llms.txt、AIクローラの設定、AEOスコア、月1回の無料AIチェックは無料プランで使えます。有料プランでは、常に最新のルール（Standard、月3,000円）と、ベータ版のAI登場率の計測（Pro、月14,800円〜）が加わります。<a href="https://wordpress.org/plugins/nurevo-webmcp/">WordPress.orgのNurevo AEO</a></p>
+<h3>この対策で、ChatGPTに必ず紹介されますか？</h3><p>いいえ。AIの回答は変わるもので、どの道具や方法でも、表示や順位は保証できません。できるのは、登録・手数料・サブリースの条件・入居者の窓口をAIが読みやすい形で出し、出ているか・正しいかを確かめ続けることです。</p></section>
+  </article>
+  <aside class="cta">
+    <h2>まず、AIがあなたの管理会社のサイトをどう読んでいるか確かめる</h2>
+    <p>無料チェックでは、構造化データ・llms.txt・AIクローラの許可の状態が、登録なしでわかります。WordPressなら、Nurevo AEOで会社の情報・管理のサービス・オーナー向けと入居者向けのよくある質問を無料で出せます。</p>
+    <a class="btn primary lg" href="/check">無料でAIの読みやすさをチェック</a>
+    <a class="btn lg" href="https://wordpress.org/plugins/nurevo-webmcp/">WordPress.orgで無料で入れてみる</a>
+  </aside>
+  <nav class="related" aria-label="関連ガイド"><h2>関連ガイド</h2><ul><li><a href="/ja/guide/pricing-page-ai-search/">料金ページをAIに正しく読ませる書き方：税込表示・条件つきの料金・改定のときの手順</a></li><li><a href="/ja/guide/faq-page-ai-search/">FAQページとFAQ構造化データはAI検索に効くか：2026年の扱いと、AIに使われる書き方</a></li><li><a href="/ja/guide/company-profile-page-ai-search/">会社概要ページのAI検索対策：社名・所在地・設立・事業内容をAIに正しく読ませる手順</a></li><li><a href="/ja/guide/multi-location-business-ai-search/">多店舗・チェーンのAI検索対策：店舗ごとの営業時間・住所・サービスをAIに取り違えさせない手順</a></li><li><a href="/ja/guide/agency-reviews-testimonials-ai-search/">口コミ・お客様の声とAI検索：制作会社が守るルール、依頼の仕組み、お客様の声ページの書き方</a></li><li><a href="/ja/guide/measure-ai-visibility/">AIでの登場率（AI可視性）の測り方：質問の選び方・回数・数字の読み方</a></li></ul></nav>
+  <nav class="langs" aria-label="他の言語"><h2>他の言語</h2><ul><li><a href="/guide/rental-property-management-ai-search/" hreflang="en" lang="en">English</a></li></ul></nav>
+</main>
+<footer class="foot"><div class="wrap"><p class="note">ChatGPTはOpenAIの、PerplexityはPerplexity AIの、GoogleとGeminiはGoogle LLCの商標です。Apartment List、Birdeye、Yardi Breeze、PropertyManagerWebsites、PropertyManagement.com、Second Nature、Yoast SEO、Rank Math、All in One SEO、SEO SIMPLE PACK、VK All in One Expansion Unitは、それぞれの権利者の商標です。Nurevoはこれらの会社と提携していません。この記事は法的な助言ではありません。</p><a href="/">Nurevo AIO</a> ・ <a href="/terms">利用規約</a> ・ <a href="/privacy">プライバシーポリシー</a></div></footer>
+<script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>
