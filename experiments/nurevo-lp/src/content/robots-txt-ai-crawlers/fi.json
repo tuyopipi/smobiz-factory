@@ -1,0 +1,289 @@
+{
+  "title": "robots.txt tekoälyboteille: estä koulutus, pysy AI-haussa | Nurevo",
+  "description": "Tekoälyindeksoijat jakautuvat koulutus-, haku- ja käyttäjähakijoihin. robots.txt-mallit tavoitteittain, nimettyjen ryhmien ansa, WordPress-ohjeet ja tarkistus.",
+  "h1": "robots.txt tekoälyindeksoijille: estä tekoälykoulutus ja pysy tekoälyhaussa botti kerrallaan",
+  "lead": "Kyllä voit. Useimmat tekoälyyhtiöt käyttävät eri nimeä indeksoijalle, joka kerää koulutusdataa, ja indeksoijalle, joka lukee sivuja hakua ja vastauksia varten. Voit siis estää vain koulutusnimet (GPTBot, ClaudeBot, Applebot-Extended, CCBot ja niin edelleen) ja jättää hakunimet (OAI-SearchBot, Claude-SearchBot, PerplexityBot ja niin edelleen) rauhaan. Yleisin virhe on luoda ryhmä nimetylle indeksoijalle ja unohtaa, että se jättää silloin huomiotta ”User-agent: *” -sääntösi, kuten /wp-admin/, joten ne on toistettava nimetyn ryhmän sisällä. Poikkeus on Google-Extended: sen estäminen lopettaa käytön Geminin koulutuksessa ja myös vastausten pohjana Gemini-sovelluksessa.",
+  "intro": [
+    "Kirjoitettu 4.12.2026 (JST). Indeksoijien nimet ja roolit tarkistettiin kunkin palveluntarjoajan omalta sivulta (OpenAI, Perplexity, Apple, Meta ja Common Crawl 4.12.2026; Google ja Anthropic 19.11.2026). Nimiä lisätään ja muutetaan, joten avaa taulukon lähteet ennen kuin muutat mitään.",
+    "Sitä, miten tarkistat, ettei Cloudflare tai WAF estä indeksoijia, käsitellään [toimistojen auditointiohjeissa](/guide/agency-ai-crawler-blocking-audit), ja Geminiä ja Claudea tarkemmin artikkelissa [miten Gemini ja Claude viittaavat verkkosivuihin](/guide/gemini-claude-citations). Tämä opas käsittelee vain robots.txt:n kirjoittamista. robots.txt ratkaisee, saavatko indeksoijat lukea sivujasi; se ei takaa, että näyt tekoälyn vastauksissa, eikä sitä, missä kohtaa. Tekoälyn vastaukset vaihtelevat päivästä ja kysymyksen muotoilusta riippuen."
+  ],
+  "sections": [
+    {
+      "heading": "Nopea vastaus tavoitteen mukaan",
+      "paragraphs": [
+        "Tässä on, mitä kirjoittaa neljään yleisimpään tavoitteeseen. Kaikissa tapauksissa hakukoneet (Googlebot, Bingbot) pysyvät sallittuina. Googlen AI Overviews ja AI Mode rakentuvat sivuista, jotka Googlebot on lukenut, joten Googlebotin estäminen poistaa sinut myös tavallisista hakutuloksista."
+      ],
+      "table": {
+        "head": [
+          "Tavoite",
+          "Mitä kirjoittaa",
+          "Huomioitavaa"
+        ],
+        "rows": [
+          [
+            "Tekoäly saa käyttää sivustoa hakuun ja koulutukseen",
+            "Ei mitään. Ilman tekoälynimiä indeksoijat noudattavat ”User-agent: *” -sääntöjäsi",
+            "Varmista, ettei *-ryhmä estä polkua /"
+          ],
+          [
+            "Pysy tekoälyhaussa, estä koulutus (yleisin)",
+            "Disallow: / vain koulutusnimille. Jätä hakunimet pois tai toista *-säännöt, jos listaat ne",
+            "Google-Extendedin estäminen poistaa sinut myös Gemini-sovelluksen vastausten pohjasta"
+          ],
+          [
+            "Pidä tekoäly kokonaan poissa",
+            "Disallow: / haku-, koulutus- ja käyttäjähakijanimille",
+            "Sinuun ei viitata ChatGPT:n, Clauden tai Perplexityn haussa. Jotkin käyttäjähakijat eivät noudata robots.txt:tä"
+          ],
+          [
+            "Pidä tekoäly poissa joiltakin sivuilta (esim. jäsenalue)",
+            "Disallow: /members/ *-ryhmään ja jokaiseen nimettyyn ryhmään",
+            "robots.txt ei ole lukko. Suojaa yksityiset sivut kirjautumisella"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Tekoälyindeksoijien lista: koulutus, haku ja käyttäjähakijat",
+      "paragraphs": [
+        "Tekoälyyhtiöiden indeksoijilla on kolme roolia: (1) koulutus eli sisällön kerääminen mallien rakentamiseen; (2) haku eli indeksin rakentaminen tekoälyhakua varten ja sivuihin viittaaminen vastauksissa; ja (3) käyttäjähakijat, jotka lukevat sivun heti, koska käyttäjä pyysi sitä tai jakoi linkin. Jos haluat estää vain kohdan (1), listaa vain kohdan (1) nimet."
+      ],
+      "table": {
+        "head": [
+          "Yhtiö",
+          "Nimi",
+          "Rooli",
+          "robots.txt (palveluntarjoajan kuvauksen mukaan)"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "Koulutus",
+            "Estäminen viestii, ettei sisältöä saa käyttää koulutukseen. Jokainen asetus on toisistaan riippumaton"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "Haku (ChatGPT-haku)",
+            "Kieltäytyneitä sivustoja ei näytetä ChatGPT-haun vastauksissa. Tulee voimaan noin 24 tunnissa"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "Käyttäjähakija",
+            "Käyttäjän käynnistämä, joten robots.txt-säännöt eivät välttämättä päde. Ei käytetä hakuun mukaan ottamisen ratkaisemiseen"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "Koulutus",
+            "Noudattaa robots.txt:tä"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "Haku (Clauden hakulaatu)",
+            "Noudattaa robots.txt:tä"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "Käyttäjähakija",
+            "Noudattaa robots.txt:tä. Estäminen voi heikentää näkyvyyttä käyttäjän ohjaamassa haussa"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "Haku",
+            "Nimenomaan ei käytetä perusmallien koulutukseen. Tulee voimaan enintään 24 tunnissa"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "Käyttäjähakija",
+            "Jättää yleensä robots.txt:n huomiotta, koska käyttäjä pyysi hakua"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "Haku (myös AI Overviews ja AI Mode)",
+            "Estäminen poistaa sinut itse Google-hausta"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "Koulutus ja Gemini-sovelluksen vastausten pohja (pelkkä tunniste, ei omaa indeksoijaa)",
+            "Ei vaikutusta Google-hakuun mukaan ottamiseen tai sijoitukseen"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "Haku Sirissä, Spotlightissa ja muualla",
+            "Jos Applebotia ei nimetä mutta Googlebot nimetään, Applebot noudattaa Googlebotin sääntöjä"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "Vain koulutuskäyttö (ei indeksoi)",
+            "Sisältö pysyy löydettävänä Spotlightissa, Sirissä ja Safarissa"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "Perusmallien koulutus tai indeksointi tuotteita varten",
+            "Mainitaan estettävänä indeksoijana. Enintään 24 tuntia"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "Käyttäjähakija",
+            "Voi ohittaa robots.txt:n"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "Avointa indeksointidataa, jota kuka tahansa voi käyttää",
+            "User-agent: CCBot ja Disallow: / kieltäytyy. Väärennettyjä CCBotteja on liikkeellä"
+          ]
+        ]
+      },
+      "after": [
+        "Lähteet: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google (päivitetty 30.10.2026)](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en), [Apple (4.9.2026)](https://support.apple.com/en-us/119829), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Common Crawl](https://commoncrawl.org/ccbot). Jotkin hakutulosten kärjessä olevat artikkelit listaavat yhä Anthropicin vanhat nimet (anthropic-ai, Claude-Web) ajantasaisina tai sijoittavat Applebot-Extendedin ”sallittavien hakuindeksoijien” joukkoon. Applen mukaan Applebot-Extended ei indeksoi lainkaan; se ratkaisee vain, saako Applebotin dataa käyttää koulutukseen."
+      ]
+    },
+    {
+      "heading": "Yleisin virhe: nimetty ryhmä ohittaa *-sääntösi",
+      "paragraphs": [
+        "robots.txt-standardin ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) kohta 2.2.1) mukaan indeksoija etsii nimeään vastaavaa ryhmää ja palaa ryhmään ”User-agent: *” vain, jos mikään ei vastaa. Heti kun kirjoitat ryhmän OAI-SearchBotille, OAI-SearchBot lakkaa lukemasta *-ryhmää, eivätkä sinne kirjoittamasi /wp-admin/- tai jäsenaluesäännöt enää koske sitä."
+      ],
+      "code": "# Yleinen virhe: nimetyn ryhmän lisäämisen jälkeen koko sivuston säännöt eivät enää koske tätä bottia\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- OAI-SearchBot lukee nyt vain tämän ryhmän,\n#    joten /members/ on sille sallittu",
+      "after": [
+        "Korjaus on toistaa samat Disallow-rivit nimetyn ryhmän sisällä. Toinen korjaus on olla nimeämättä hakuindeksoijia lainkaan: ilman nimettyä ryhmää ne käyttävät edelleen *-sääntöjä, joten ”vain koulutuksen esto” on turvallisin, kun listaat pelkät koulutusnimet.",
+        "Saman RFC:n kohdan 2.2.2 mukaan pisimmän vastaavan polun rivi voittaa, ja tasatilanteessa Allow voittaa; rivien järjestyksellä ei ole merkitystä. Jotkin kärkiartikkelit väittävät, että ”Allow voittaa Disallow’n”, mutta kun samassa ryhmässä on ”Disallow: /wp-admin/” ja ”Allow: /”, /wp-admin/ on pidempi vastaavuus ja pysyy estettynä. Nimet täsmätään kirjainkoosta riippumatta."
+      ]
+    },
+    {
+      "heading": "Malli: pysy tekoälyhaussa, estä koulutus",
+      "paragraphs": [
+        "Tämä on WordPressin oletus-robots.txt, johon on lisätty hakuryhmä ja koulutusryhmä. Kuusi hakunimeä jakavat yhden ryhmän (ryhmä voi alkaa useilla User-agent-riveillä), ja *-säännöt toistetaan. Koulutusnimet jakavat yhden ryhmän, jossa on Disallow: /."
+      ],
+      "code": "# Tavoite: tekoälyhaku ja -vastaukset saavat lukea sivustoa. Tekoälykoulutus ei saa.\n# (Tilanne 4.12.2026. Nimet ja roolit tarkistettu kunkin palveluntarjoajan sivulta.)\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# Lukevat sivuja tekoälyhakua varten ja viittaavat niihin (toista *-säännöt)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# Koulutus (palveluntarjoajien mukaan näiden esto ei vaikuta niiden hakuun)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# Päätä Google-Extendedistä erikseen (katso alta)\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "Google-Extended on jätetty pois, koska Googlen mukaan se kattaa yhdessä Geminin koulutuksen sekä vastausten pohjan Gemini-sovelluksessa ja vastaavissa tuotteissa; et voi estää toista ja säilyttää toista. Jos haluat olla lähteenä Gemini-sovelluksessa, jätä se sallituksi; jos koulutuksen estäminen on tärkeämpää, estä se. Kummassakaan tapauksessa Google-haun AI Overviews ja AI Mode eivät muutu.",
+        "Metan mukaan meta-externalagentia käytetään koulutuksen lisäksi sisällön indeksointiin sen tuotteita varten, joten päätä siitä samalla kun mietit, miten haluat näkyä Metan palveluissa. Koulutusnimiä on paljon muitakin. Kun listaat vain nimet, joiden roolin olet tarkistanut palveluntarjoajan sivulta, vältät estämästä hakuindeksoijaa vahingossa, mikä käy usein, jos liität pitkän listan muualta."
+      ]
+    },
+    {
+      "heading": "Mitä robots.txt ei pysty tekemään",
+      "list": [
+        "Se ei ole lukko: RFC 9309:n mukaan säännöt ”eivät ole pääsynvalvonnan muoto” ([kohta 1](https://www.rfc-editor.org/rfc/rfc9309.html)). Noudattaminen on indeksoijan varassa.",
+        "Käyttäjähakijat eivät välttämättä pysähdy: palveluntarjoajien mukaan ChatGPT-Userin robots.txt-säännöt eivät välttämättä päde, Perplexity-User jättää robots.txt:n yleensä huomiotta ja meta-externalfetcher voi ohittaa sen. Suojaa yksityisinä pysyttävät sivut kirjautumisella tai palvelinpuolen rajoituksilla.",
+        "Se ei ole välitön: OpenAI kertoo noin 24 tuntia, Perplexity ja Meta enintään 24 tuntia. RFC 9309 sallii myös indeksoijien pitää robots.txt:n välimuistissa enintään 24 tuntia.",
+        "Itse robots.txt:n virheillä on merkitystä: 4xx-vastaus, kuten 404, tarkoittaa, että indeksoijat saavat lukea mitä tahansa; 5xx tarkoittaa, että niiden on oletettava kaiken olevan estetty (RFC 9309 kohdat 2.3.1.3 ja 2.3.1.4). Kuormituksen alla 5xx-vastauksia palauttava palvelin voi pudottaa sinut tekoälyhausta vahingossa.",
+        "Se ei ohjaa sisällön käyttöä vastauksissa: robots.txt ei voi asettaa lainausten pituutta. Google-haussa siihen ovat nosnippet ja vastaavat metatagit."
+      ]
+    },
+    {
+      "heading": "Uutta: yhteinen koulutussignaali (AIPREF) ja Cloudflaren Content-Signal",
+      "paragraphs": [
+        "IETF:ssä keskustellaan luonnoksesta (AIPREF), jolla koulutustoiveet voisi ilmaista yhdellä yhteisellä tavalla yhtiökohtaisten nimien sijaan. Google aikoo tukea yhteistä signaalia (”user-agent: __usage_ai-training”) alkuvuonna 2027, ja Anthropic kertoo alkaneensa tunnistaa signaalin 30.10.2026 niin, että ClaudeBotin nimeävä robots.txt-sääntö menee edelle (molemmat virallisilta sivuilta, luettu 19.11.2026). Kyse on yhä luonnoksesta, ja tuki ja aikataulu vaihtelevat yhtiöittäin, joten kirjoita toistaiseksi edelleen yhtiökohtaiset nimet ja pidä yhteistä muotoa korkeintaan lisänä.",
+        "Cloudflaren hallitun robots.txt:n ([päivitetty 2.11.2026](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)) käyttöönotto lisää oman robots.txt:si alkuun rivin ”Content-signal: search=yes, ai-train=no” sekä Disallow-ryhmät muun muassa GPTBotille, ClaudeBotille, Google-Extendedille, Applebot-Extendedille, CCBotille ja meta-externalagentille. Se on saatavilla kaikissa paketeissa. Cloudflare huomauttaa, että Search Console voi raportoida Content-Signal-rivit muodossa ”Syntax not understood”. Tarkista todellisuudessa tarjoiltava robots.txt varmistaaksesi, etteivät omat sääntösi ja Cloudflaren rivit ole ristiriidassa."
+      ]
+    },
+    {
+      "heading": "Vaiheet WordPressissä",
+      "paragraphs": [
+        "Kun palvelimella ei ole robots.txt-tiedostoa, WordPress muodostaa sellaisen lennossa pyynnöille osoitteeseen /robots.txt (virtuaalinen robots.txt). Oletuksena se sisältää rivit ”User-agent: *”, ”Disallow: /wp-admin/” ja ”Allow: /wp-admin/admin-ajax.php”, ja lisäosat ja teemat voivat lisätä rivejä robots_txt-suodattimen kautta ([do_robots()](https://developer.wordpress.org/reference/functions/do_robots/), [robots_txt-suodatin](https://developer.wordpress.org/reference/hooks/robots_txt/)). WordPress 5.3:sta alkaen valinta ”Estä hakukoneita indeksoimasta tätä sivustoa” ei enää kirjoita riviä ”Disallow: /”; sen sijaan käytetään robots-metatagia.",
+        "Jos asetat fyysisen robots.txt-tiedoston verkkojuureen, tavallinen WordPress-palvelinasetus tarjoilee sen sellaisenaan, eikä virtuaalista robots.txt:tä tai lisäosien lisäämiä rivejä käytetä. Joidenkin SEO-lisäosien robots.txt-editorit kirjoittavat fyysisen tiedoston uudelleen, toiset lisäävät rivejä virtuaaliseen. Luotettava tapa tietää, kumpi on voimassa, on avata /robots.txt selaimessa."
+      ],
+      "list": [
+        "Avaa /robots.txt selaimessa ja tallenna nyt tarjoiltava sisältö (lähtötilanteen tallenne)",
+        "Tarkista, onko fyysinen robots.txt olemassa. Jos on, päätä, muokkaatko sitä suoraan vai poistatko sen ja käytät virtuaalista",
+        "Tarkista, lisäävätkö SEO- tai tietoturvalisäosat tai Cloudflare rivejä robots.txt:hen",
+        "Jos estät vain koulutuksen, listaa vain koulutusnimet rivillä Disallow: /. Jos listaat hakunimiä, toista *-säännöt",
+        "Päätä Google-Extendedistä ja meta-externalagentista Gemini-sovellus ja Metan palvelut mielessäsi",
+        "Tarkista tarjoiltava tiedosto ja tilakoodit alla olevilla komennoilla",
+        "Kirjaa päivämäärä ja etsi päivän tai kahden kuluttua hakuindeksoijia käyttölokeistasi"
+      ]
+    },
+    {
+      "heading": "Jos käytät Nurevo AEO:ta",
+      "paragraphs": [
+        "Nurevo AEO, ilmainen WordPress-lisäosa, lisää rivejä virtuaaliseen robots.txt:hen samalla tavalla kuin yllä oleva malli. Se kirjoittaa Allow: / -ryhmän kuudelle tekoälyhaun käyttämälle indeksoijalle (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) ja kopioi automaattisesti *-ryhmäsi Allow- ja Disallow-rivit, kuten /wp-admin/, jokaiseen niistä, mikä estää yllä kuvatun nimetyn ryhmän virheen.",
+        "Koulutusindeksoijat (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) eivät oletuksena saa mitään, joten oma robots.txt:si ratkaisee. Asetuksissa voit sallia tai estää ne yhdellä napsautuksella, eikä estäminen laske AEO-pisteitäsi. Esto sisältää Google-Extendedin, joten jos haluat pysyä lähteenä Gemini-sovelluksessa, poista se alla olevalla suodattimella. Voit myös lisätä hakuindeksoijia."
+      ],
+      "code": "// Tiedostoon functions.php tai pieneen lisäosaan (Nurevo AEO 0.9.2)\n// Jätä Google-Extended pois koulutuksen \"estosta\"\n// (haluat olla lähteenä Gemini-sovelluksessa mutta estää muun koulutuksen)\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// Lisää uusi indeksoija tekoälyhaun sallittujen listaan\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "Nurevo ei lisää rivejä, kun sivusto on asetettu estämään hakukoneet tai kun fyysinen robots.txt on olemassa. Ilmainen tekoälyvalmiuden tarkistus ja lisäosan diagnoosi hakevat julkisen /robots.txt:si ja tarkistavat, ettei tekoälyhaun indeksoijia ole estetty."
+      ]
+    },
+    {
+      "heading": "Näin tarkistat",
+      "paragraphs": [
+        "Tarkista viisi asiaa: (1) todellisuudessa tarjoiltava robots.txt, (2) sen tilakoodi, (3) toistetaanko säännöt nimetyissä ryhmissä, (4) vastaus pyyntöön, joka käyttää indeksoijan user agentia, ja (5) käyttölokisi. Jos (4) palauttaa 403:n, 503:n tai haastesivun, indeksoijaa estää WAF tai tietoturva-asetus eikä robots.txt ([auditointiohjeet](/guide/agency-ai-crawler-blocking-audit))."
+      ],
+      "code": "# 1) Juuri nyt tarjoiltava robots.txt (pyydä välimuisteilta tuore kopio)\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) Tilakoodi. 200 tai 404 on luettavissa; 5xx tulkitaan \"estä kaikki\"\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) Toistetaanko /wp-admin/ ja vastaavat säännöt jokaisessa nimetyssä ryhmässä?\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) Saako pyyntö tällä user agentilla sivulta vastauksen 200? (tarkista 403 tai 503)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) Käyvätkö ne todella? (lokin sijainti riippuu palvelimestasi)\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "Google Search Consolen [robots.txt-raportti](https://support.google.com/webmasters/answer/6062598?hl=en) näyttää, milloin Google viimeksi haki robots.txt:n, vastauksen ja virheelliset rivit (virheelliset rivit ohitetaan). Se kattaa vain Googlen indeksoijat, joten tarkista OpenAI:n, Anthropicin ja muiden ryhmät vaiheilla (1)–(5). Varmistaaksesi, että lokiin kirjattu käynti on aito, vertaa sitä palveluntarjoajien julkaisemiin IP-listoihin (OpenAI, Perplexity, Anthropic) tai käänteiseen DNS-hakuun (Common Crawl)."
+      ]
+    },
+    {
+      "heading": "Tarkistuslista",
+      "list": [
+        "Googlebotia ja Bingbotia ei ole estetty",
+        "Koulutusnimiä (GPTBot, ClaudeBot, Applebot-Extended, CCBot ja niin edelleen) ja hakunimiä (OAI-SearchBot, Claude-SearchBot, PerplexityBot ja niin edelleen) käsitellään erikseen",
+        "Nimetyt ryhmät toistavat *-ryhmän Disallow-rivit (/wp-admin/, jäsensivut)",
+        "Päätit Google-Extendedistä tietäen sen vaikutuksen Gemini-sovellukseen",
+        "Et luota pelkästään vanhoihin nimiin (anthropic-ai, Claude-Web)",
+        "robots.txt palauttaa 200:n, ei koskaan 5xx:ää",
+        "Tiedät, ratkaiseeko tarjoiltavan sisällön fyysinen tiedosto, SEO-lisäosa vai Cloudflare",
+        "Yksityiset sivut on suojattu kirjautumisella, ei robots.txt:llä",
+        "Mikään WAF tai tietoturvalisäosa ei palauta hakuindeksoijille 403:a",
+        "Kirjasit muutoksen päivämäärän ja tarkistat lokit ja vastaukset aikaisintaan 24 tunnin kuluttua"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Jos estän GPTBotin, katoanko ChatGPT-hausta?",
+      "a": "OpenAI:n mukaan GPTBot on koulutusta varten, ChatGPT-haussa näkyminen riippuu OAI-SearchBotista, ja jokainen asetus on toisistaan riippumaton. Jos OAI-SearchBot on sallittu, GPTBotin estäminen ei estä lukemista hakua varten."
+    },
+    {
+      "q": "Jos ”User-agent: *” sallii kaiken, pitääkö tekoälyindeksoijia listata lainkaan?",
+      "a": "Ei. Ilman nimettyä ryhmää indeksoijat noudattavat *-ryhmää. Jos tekoäly saa lukea kaiken, niitä ei tarvitse nimetä. Nimeä ne, kun haluat estää koulutuksen tai kohdella yhtä indeksoijaa eri tavalla."
+    },
+    {
+      "q": "Poistaako Google-Extendedin estäminen minut AI Overviewsista?",
+      "a": "Googlen mukaan Google-Extended ei vaikuta Google-hakuun mukaan ottamiseen eikä sijoitukseen. AI Overviews ja AI Mode rakentuvat sivuista, jotka Googlebot lukee. Google-Extended vaikuttaa Geminin koulutukseen sekä vastausten pohjaan Gemini-sovelluksessa ja vastaavissa tuotteissa."
+    },
+    {
+      "q": "Poistaako Applebot-Extendedin estäminen minut Sirista tai Spotlightista?",
+      "a": "Applen mukaan Applebot-Extended ei indeksoi; se ratkaisee vain, saako Applebotin keräämää dataa käyttää koulutukseen. Apple toteaa, että sisältösi pysyy löydettävänä Spotlightissa, Sirissä ja Safarissa."
+    },
+    {
+      "q": "Voiko robots.txt pysäyttää Perplexity-Userin tai ChatGPT-Userin?",
+      "a": "Perplexityn mukaan Perplexity-User jättää robots.txt:n yleensä huomiotta, ja OpenAI:n mukaan robots.txt-säännöt eivät välttämättä koske ChatGPT-Useria, koska molemmat hakevat sivun käyttäjän pyynnöstä. Suojaa yksityisinä pysyttävät sivut kirjautumisella."
+    },
+    {
+      "q": "Kuinka kauan robots.txt-muutokset kestävät?",
+      "a": "OpenAI:n mukaan noin 24 tuntia; Perplexityn ja Metan mukaan enintään 24 tuntia. RFC 9309 suosittelee myös enintään 24 tunnin välimuistia. Sen, näytkö tekoälyn vastauksissa, tekoäly ratkaisee erikseen, joten kirjaa päivämäärä ja tarkista muutaman päivän kuluttua."
+    },
+    {
+      "q": "Muutin robots.txt:tä WordPressissä, mutta mikään ei muuttunut.",
+      "a": "Jos palvelimella on fyysinen robots.txt-tiedosto, virtuaalista robots.txt:tä ja lisäosien lisäämiä rivejä ei käytetä. Myös Cloudflaren hallittu robots.txt voi lisätä rivejä. Avaa /robots.txt selaimessa nähdäksesi, mitä todellisuudessa tarjoillaan."
+    }
+  ],
+  "relatedHeading": "Aiheeseen liittyvät oppaat",
+  "cta": {
+    "heading": "Tarkista, ettet estä tekoälyindeksoijia",
+    "body": "Ilmainen tarkistus ei vaadi rekisteröitymistä. Syötä URL-osoite, niin se lukee julkisen robots.txt:si ja näkee, onko tekoälyhaun indeksoijia estetty, sekä tarkistaa rakenteisen datasi ja llms.txt:si. WordPressissä ilmainen lisäosa sallii kuusi hakuindeksoijaa (/wp-admin/-säännöt kopioituina) ja antaa sallia tai estää koulutusindeksoijat yhdessä paikassa.",
+    "label": "Tarkista tekoälyvalmiutesi ilmaiseksi",
+    "href": "/check",
+    "secondary": {
+      "label": "Kokeile ilmaista WordPress-lisäosaa",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT on OpenAI:n tavaramerkki, Claude Anthropic, PBC:n, Perplexity Perplexity AI:n, Google, Gemini, Google Search ja Search Console Google LLC:n, Apple, Siri, Spotlight ja Safari Apple Inc.:n, Meta Meta Platforms, Inc.:n, Cloudflare Cloudflare, Inc.:n ja Common Crawl Common Crawl Foundationin. WordPress on WordPress Foundationin tavaramerkki. Nurevo ei ole sidoksissa mihinkään näistä yhtiöistä tai organisaatioista, eivätkä ne ole hyväksyneet sitä."
+}

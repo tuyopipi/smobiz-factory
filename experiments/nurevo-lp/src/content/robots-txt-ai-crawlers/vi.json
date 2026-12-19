@@ -1,0 +1,289 @@
+{
+  "title": "robots.txt cho bot AI: chặn huấn luyện, giữ tìm kiếm AI | Nurevo",
+  "description": "Phân loại trình thu thập AI (huấn luyện, tìm kiếm, theo yêu cầu người dùng), mẫu robots.txt theo mục tiêu, lỗi nhóm có tên làm mất quy tắc *, các bước WordPress.",
+  "h1": "robots.txt cho trình thu thập AI: chặn huấn luyện AI mà vẫn xuất hiện trong tìm kiếm AI, từng bot một",
+  "lead": "Có, bạn làm được. Phần lớn các công ty AI dùng tên khác nhau cho trình thu thập lấy dữ liệu huấn luyện và trình thu thập đọc trang để phục vụ tìm kiếm và câu trả lời, nên bạn có thể chỉ chặn (Disallow) các tên dùng cho huấn luyện (GPTBot, ClaudeBot, Applebot-Extended, CCBot, v.v.) và để nguyên các tên dùng cho tìm kiếm (OAI-SearchBot, Claude-SearchBot, PerplexityBot, v.v.). Lỗi phổ biến nhất là tạo một nhóm cho một trình thu thập có tên rồi quên rằng khi đó nó sẽ bỏ qua các quy tắc \"User-agent: *\" của bạn, chẳng hạn /wp-admin/, vì vậy những quy tắc đó phải được lặp lại bên trong nhóm có tên. Ngoại lệ là Google-Extended: chặn nó sẽ ngừng việc dùng nội dung để huấn luyện Gemini và cả việc làm căn cứ (grounding) cho câu trả lời trong ứng dụng Gemini.",
+  "intro": [
+    "Viết ngày 4 tháng 12 năm 2026 (giờ JST). Tên và vai trò của các trình thu thập đã được đối chiếu với trang chính thức của từng nhà cung cấp (OpenAI, Perplexity, Apple, Meta và Common Crawl vào ngày 4/12/2026; Google và Anthropic vào ngày 19/11/2026). Tên có thể được thêm hoặc thay đổi, vì vậy hãy mở các nguồn trong bảng trước khi bạn sửa bất cứ điều gì.",
+    "Cách kiểm tra Cloudflare hoặc WAF có đang chặn trình thu thập hay không được trình bày trong [các bước kiểm tra dành cho agency](/guide/agency-ai-crawler-blocking-audit), còn Gemini và Claude được nói chi tiết trong [cách Gemini và Claude trích dẫn website](/guide/gemini-claude-citations). Hướng dẫn này chỉ nói về việc viết robots.txt. robots.txt quyết định trình thu thập có được đọc trang của bạn hay không; nó không đảm bảo bạn xuất hiện trong câu trả lời của AI hay xuất hiện ở vị trí nào. Câu trả lời của AI thay đổi theo ngày và theo cách đặt câu hỏi."
+  ],
+  "sections": [
+    {
+      "heading": "Trả lời nhanh theo mục tiêu",
+      "paragraphs": [
+        "Dưới đây là những gì cần viết cho bốn mục tiêu phổ biến nhất. Trong mọi trường hợp, công cụ tìm kiếm (Googlebot, Bingbot) vẫn được cho phép. AI Overviews và AI Mode của Google được xây dựng từ các trang mà Googlebot đã đọc, nên chặn Googlebot cũng sẽ khiến bạn biến mất khỏi kết quả tìm kiếm thông thường."
+      ],
+      "table": {
+        "head": [
+          "Mục tiêu",
+          "Cần viết gì",
+          "Lưu ý"
+        ],
+        "rows": [
+          [
+            "AI được dùng trang web cho cả tìm kiếm và huấn luyện",
+            "Không cần gì. Khi không có tên AI nào, trình thu thập sẽ dùng quy tắc \"User-agent: *\" của bạn",
+            "Đảm bảo nhóm * không chặn /"
+          ],
+          [
+            "Vẫn có mặt trong tìm kiếm AI, chặn huấn luyện (phổ biến nhất)",
+            "Disallow: / chỉ cho các tên dùng để huấn luyện. Không liệt kê các tên tìm kiếm, hoặc lặp lại quy tắc * nếu bạn liệt kê chúng",
+            "Chặn Google-Extended cũng loại bạn khỏi grounding trong ứng dụng Gemini"
+          ],
+          [
+            "Không cho AI vào hoàn toàn",
+            "Disallow: / cho các tên tìm kiếm, huấn luyện và truy xuất theo yêu cầu người dùng",
+            "Bạn sẽ không được trích dẫn trong tìm kiếm của ChatGPT, Claude hay Perplexity. Một số trình truy xuất theo yêu cầu người dùng không tuân theo robots.txt"
+          ],
+          [
+            "Không cho AI vào một số trang (ví dụ khu vực thành viên)",
+            "Disallow: /members/ trong nhóm * và trong mọi nhóm có tên",
+            "robots.txt không phải là ổ khóa. Hãy bảo vệ trang riêng tư bằng đăng nhập"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Danh sách trình thu thập AI: huấn luyện, tìm kiếm và truy xuất theo yêu cầu người dùng",
+      "paragraphs": [
+        "Trình thu thập của các công ty AI chia thành ba vai trò: (1) huấn luyện, thu thập nội dung để xây dựng mô hình; (2) tìm kiếm, xây dựng chỉ mục cho tìm kiếm AI và trích dẫn trang trong câu trả lời; và (3) truy xuất theo yêu cầu người dùng, đọc một trang ngay lập tức vì người dùng yêu cầu hoặc chia sẻ đường link. Nếu bạn chỉ muốn ngăn (1), hãy chỉ liệt kê các tên thuộc nhóm (1)."
+      ],
+      "table": {
+        "head": [
+          "Công ty",
+          "Tên",
+          "Vai trò",
+          "robots.txt (theo mô tả của nhà cung cấp)"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "Huấn luyện",
+            "Chặn nó là tín hiệu cho biết nội dung không nên được dùng để huấn luyện. Mỗi thiết lập hoạt động độc lập"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "Tìm kiếm (ChatGPT search)",
+            "Các trang đã từ chối sẽ không hiển thị trong câu trả lời của ChatGPT search. Mất khoảng 24 giờ để có hiệu lực"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "Truy xuất theo yêu cầu người dùng",
+            "Do người dùng khởi tạo nên quy tắc robots.txt có thể không áp dụng. Không dùng để quyết định việc hiển thị trong tìm kiếm"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "Huấn luyện",
+            "Tuân theo robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "Tìm kiếm (chất lượng tìm kiếm của Claude)",
+            "Tuân theo robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "Truy xuất theo yêu cầu người dùng",
+            "Tuân theo robots.txt. Chặn nó có thể làm giảm khả năng hiển thị trong tìm kiếm do người dùng điều hướng"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "Tìm kiếm",
+            "Được nêu rõ là không dùng để huấn luyện mô hình nền tảng. Mất tối đa 24 giờ để có hiệu lực"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "Truy xuất theo yêu cầu người dùng",
+            "Thường bỏ qua robots.txt vì việc truy xuất là do người dùng yêu cầu"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "Tìm kiếm (bao gồm AI Overviews và AI Mode)",
+            "Chặn nó sẽ loại bạn khỏi chính Google Search"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "Huấn luyện và grounding trong ứng dụng Gemini (chỉ là một token, không có trình thu thập riêng)",
+            "Không ảnh hưởng đến việc hiển thị hay thứ hạng trong Google Search"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "Tìm kiếm trong Siri, Spotlight và các dịch vụ khác",
+            "Nếu không có tên Applebot nhưng có tên Googlebot, Applebot sẽ theo quy tắc của Googlebot"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "Chỉ dùng cho huấn luyện (không thu thập)",
+            "Nội dung vẫn có thể được tìm thấy trong Spotlight, Siri và Safari"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "Huấn luyện mô hình nền tảng hoặc lập chỉ mục cho sản phẩm",
+            "Được nêu là trình thu thập cần chặn. Tối đa 24 giờ"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "Truy xuất theo yêu cầu người dùng",
+            "Có thể bỏ qua robots.txt"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "Dữ liệu thu thập mở mà ai cũng có thể dùng",
+            "User-agent: CCBot với Disallow: / để từ chối. Có tồn tại CCBot giả mạo"
+          ]
+        ]
+      },
+      "after": [
+        "Nguồn: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google (cập nhật 30/10/2026)](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en), [Apple (4/9/2026)](https://support.apple.com/en-us/119829), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Common Crawl](https://commoncrawl.org/ccbot). Một số bài viết xếp hạng cao vẫn liệt kê các tên cũ của Anthropic (anthropic-ai, Claude-Web) như thể vẫn đang dùng, hoặc xếp Applebot-Extended vào mục \"trình thu thập tìm kiếm nên cho phép\". Apple cho biết Applebot-Extended hoàn toàn không thu thập; nó chỉ quyết định dữ liệu của Applebot có được dùng để huấn luyện hay không."
+      ]
+    },
+    {
+      "heading": "Lỗi phổ biến nhất: nhóm có tên làm mất quy tắc * của bạn",
+      "paragraphs": [
+        "Theo tiêu chuẩn robots.txt ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) mục 2.2.1), trình thu thập sẽ tìm nhóm khớp với tên của nó và chỉ quay về \"User-agent: *\" khi không có nhóm nào khớp. Vì vậy, ngay khi bạn viết một nhóm cho OAI-SearchBot, OAI-SearchBot sẽ ngừng đọc nhóm *, và các quy tắc /wp-admin/ hay khu vực thành viên bạn viết ở đó không còn áp dụng cho nó nữa."
+      ],
+      "code": "# Lỗi thường gặp: sau khi thêm nhóm có tên, quy tắc toàn trang không còn áp dụng cho bot đó\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- Giờ OAI-SearchBot chỉ đọc nhóm này,\n#    nên /members/ được phép đối với nó",
+      "after": [
+        "Cách khắc phục là lặp lại các dòng Disallow tương tự bên trong nhóm có tên. Cách khác là hoàn toàn không đặt tên cho các trình thu thập tìm kiếm: khi không có nhóm có tên, chúng tiếp tục dùng quy tắc *, vì vậy \"chỉ chặn huấn luyện\" an toàn nhất khi bạn chỉ liệt kê các tên dùng để huấn luyện.",
+        "Mục 2.2.2 của cùng RFC cho biết dòng có đường dẫn khớp dài nhất sẽ thắng, và Allow thắng khi hòa; thứ tự các dòng không quan trọng. Một số bài viết hàng đầu nói \"Allow thắng Disallow\", nhưng khi có \"Disallow: /wp-admin/\" và \"Allow: /\" trong cùng một nhóm, /wp-admin/ là đường dẫn khớp dài hơn nên vẫn bị chặn. Tên được so khớp không phân biệt chữ hoa chữ thường."
+      ]
+    },
+    {
+      "heading": "Mẫu: vẫn có mặt trong tìm kiếm AI, chặn huấn luyện",
+      "paragraphs": [
+        "Đây là robots.txt mặc định của WordPress được thêm một nhóm tìm kiếm và một nhóm huấn luyện. Sáu tên tìm kiếm dùng chung một nhóm (nhiều dòng User-agent có thể mở đầu một nhóm) với quy tắc * được lặp lại. Các tên huấn luyện dùng chung một nhóm với Disallow: /."
+      ],
+      "code": "# Mục tiêu: tìm kiếm và câu trả lời AI được đọc trang. Huấn luyện AI thì không.\n# (Tính đến 2026-12-04. Tên và vai trò đã đối chiếu với trang của từng nhà cung cấp.)\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# Đọc trang cho tìm kiếm AI và trích dẫn (lặp lại quy tắc *)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# Huấn luyện (mỗi nhà cung cấp cho biết chặn các tên này không ảnh hưởng đến tìm kiếm của họ)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# Quyết định riêng về Google-Extended (xem bên dưới)\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "Google-Extended không được đưa vào vì theo Google, nó bao gồm cùng lúc việc huấn luyện Gemini và grounding trong ứng dụng Gemini cùng các sản phẩm tương tự; bạn không thể chặn cái này mà giữ cái kia. Nếu bạn muốn là nguồn trong ứng dụng Gemini, hãy để nó được phép; nếu việc chặn huấn luyện quan trọng hơn, hãy chặn nó. Dù chọn cách nào, AI Overviews và AI Mode của Google Search cũng không bị ảnh hưởng.",
+        "Meta cho biết meta-externalagent được dùng để lập chỉ mục nội dung cho các sản phẩm của họ cũng như để huấn luyện, nên hãy quyết định về nó cùng với cách bạn muốn xuất hiện trong các dịch vụ của Meta. Còn rất nhiều tên huấn luyện khác. Chỉ liệt kê những tên mà bạn đã kiểm tra vai trò trên trang của nhà cung cấp sẽ tránh việc vô tình chặn một trình thu thập tìm kiếm, điều thường xảy ra khi dán một danh sách dài lấy từ nơi khác."
+      ]
+    },
+    {
+      "heading": "Những điều robots.txt không làm được",
+      "list": [
+        "Nó không phải là ổ khóa: RFC 9309 nói các quy tắc này \"không phải là một hình thức cấp quyền truy cập\" ([mục 1](https://www.rfc-editor.org/rfc/rfc9309.html)). Việc tuân thủ là tùy trình thu thập.",
+        "Trình truy xuất theo yêu cầu người dùng có thể không dừng lại: các nhà cung cấp cho biết quy tắc robots.txt có thể không áp dụng với ChatGPT-User, Perplexity-User thường bỏ qua robots.txt và meta-externalfetcher có thể vượt qua nó. Hãy bảo vệ các trang cần giữ riêng tư bằng đăng nhập hoặc giới hạn phía máy chủ.",
+        "Nó không có hiệu lực ngay: OpenAI cho biết khoảng 24 giờ, Perplexity và Meta là tối đa 24 giờ. RFC 9309 cũng cho phép trình thu thập lưu bộ nhớ đệm robots.txt tối đa 24 giờ.",
+        "Lỗi trên chính robots.txt có ảnh hưởng: mã 4xx như 404 nghĩa là trình thu thập được đọc mọi thứ; mã 5xx nghĩa là chúng phải coi như mọi thứ đều bị chặn (RFC 9309 mục 2.3.1.3 và 2.3.1.4). Máy chủ trả về 5xx khi quá tải có thể vô tình khiến bạn rơi khỏi tìm kiếm AI.",
+        "Nó không kiểm soát cách nội dung được dùng trong câu trả lời: robots.txt không thể đặt độ dài trích dẫn. Trong Google Search, đó là việc của nosnippet và các thẻ meta tương tự."
+      ]
+    },
+    {
+      "heading": "Điểm mới: tín hiệu huấn luyện chung (AIPREF) và Content-Signal của Cloudflare",
+      "paragraphs": [
+        "IETF đang thảo luận một bản dự thảo (AIPREF) để nêu mong muốn về huấn luyện theo một cách chung thay vì theo từng công ty. Google dự định hỗ trợ tín hiệu chung này (\"user-agent: __usage_ai-training\") vào đầu năm 2027, và Anthropic cho biết đã bắt đầu nhận diện tín hiệu này từ ngày 30/10/2026, trong đó quy tắc robots.txt nêu tên ClaudeBot sẽ được ưu tiên (cả hai đều từ trang chính thức đọc vào ngày 19/11/2026). Đây vẫn là bản dự thảo, mức hỗ trợ và thời điểm khác nhau tùy công ty, nên hiện tại hãy tiếp tục viết tên theo từng công ty và cùng lắm chỉ coi dạng chung là phần bổ sung.",
+        "Bật robots.txt được quản lý của Cloudflare ([cập nhật 2/11/2026](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)) sẽ chèn vào đầu robots.txt của bạn một dòng \"Content-signal: search=yes, ai-train=no\" cùng các nhóm Disallow cho GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent và các tên khác. Tính năng này có trên mọi gói. Cloudflare lưu ý rằng Search Console có thể báo các dòng Content-Signal là \"Syntax not understood\" (không hiểu cú pháp). Hãy kiểm tra robots.txt thực sự đang được phục vụ để chắc chắn quy tắc của bạn và các dòng của Cloudflare không mâu thuẫn nhau."
+      ]
+    },
+    {
+      "heading": "Các bước trên WordPress",
+      "paragraphs": [
+        "Khi trên máy chủ không có tệp robots.txt, WordPress sẽ tạo ngay một tệp khi có yêu cầu tới /robots.txt (robots.txt ảo). Mặc định nó chứa \"User-agent: *\", \"Disallow: /wp-admin/\" và \"Allow: /wp-admin/admin-ajax.php\", và plugin cùng theme có thể thêm dòng qua bộ lọc robots_txt ([do_robots()](https://developer.wordpress.org/reference/functions/do_robots/), [bộ lọc robots_txt](https://developer.wordpress.org/reference/hooks/robots_txt/)). Từ WordPress 5.3, việc đánh dấu \"Ngăn chặn các công cụ tìm kiếm đánh chỉ mục website này\" không còn ghi \"Disallow: /\"; thay vào đó sẽ dùng thẻ meta robots.",
+        "Nếu bạn đặt một tệp robots.txt thật trong thư mục gốc web, cấu hình máy chủ WordPress tiêu chuẩn sẽ phục vụ nguyên tệp đó, và cả robots.txt ảo lẫn các dòng do plugin thêm vào đều không được dùng. Trình chỉnh sửa robots.txt của một số plugin SEO ghi lại tệp thật, số khác thì thêm dòng vào tệp ảo. Cách chắc chắn để biết cái nào đang có hiệu lực là mở /robots.txt trên trình duyệt."
+      ],
+      "list": [
+        "Mở /robots.txt trên trình duyệt và lưu lại nội dung đang được phục vụ (bản chụp trước khi sửa)",
+        "Kiểm tra xem có tệp robots.txt thật hay không. Nếu có, quyết định sửa trực tiếp hay xóa nó để dùng tệp ảo",
+        "Kiểm tra xem plugin SEO, plugin bảo mật hoặc Cloudflare có thêm dòng vào robots.txt hay không",
+        "Để chỉ chặn huấn luyện, chỉ liệt kê các tên huấn luyện với Disallow: /. Nếu bạn liệt kê tên tìm kiếm, hãy lặp lại quy tắc *",
+        "Quyết định về Google-Extended và meta-externalagent khi đã cân nhắc ứng dụng Gemini và các dịch vụ của Meta",
+        "Kiểm tra tệp đang được phục vụ và mã trạng thái bằng các lệnh bên dưới",
+        "Ghi lại ngày thay đổi và một hai ngày sau, tìm các trình thu thập tìm kiếm trong nhật ký truy cập"
+      ]
+    },
+    {
+      "heading": "Nếu bạn dùng Nurevo AEO",
+      "paragraphs": [
+        "Nurevo AEO, một plugin WordPress miễn phí, thêm dòng vào robots.txt ảo theo cách giống mẫu ở trên. Nó viết một nhóm với Allow: / cho sáu trình thu thập mà tìm kiếm AI sử dụng (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) và tự động sao chép các dòng Allow và Disallow của nhóm * như /wp-admin/ vào từng nhóm, nhờ đó tránh được lỗi nhóm có tên đã mô tả ở trên.",
+        "Các trình thu thập huấn luyện (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) mặc định không được thêm gì, nên robots.txt của chính bạn sẽ quyết định. Trong phần Cài đặt, bạn có thể cho phép hoặc chặn chúng bằng một cú nhấp, và việc chặn không làm giảm Điểm AEO của bạn. Danh sách chặn bao gồm Google-Extended, nên nếu muốn tiếp tục là nguồn trong ứng dụng Gemini, hãy loại nó ra bằng bộ lọc bên dưới. Bạn cũng có thể thêm trình thu thập tìm kiếm."
+      ],
+      "code": "// Trong functions.php hoặc một plugin nhỏ (Nurevo AEO 0.9.2)\n// Loại Google-Extended khỏi danh sách \"chặn\" huấn luyện\n// (bạn muốn là nguồn trong ứng dụng Gemini nhưng chặn các hình thức huấn luyện khác)\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// Thêm một trình thu thập khác vào danh sách cho phép của tìm kiếm AI\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "Nurevo không thêm dòng nào khi trang được đặt chế độ ngăn công cụ tìm kiếm hoặc khi có tệp robots.txt thật. Công cụ kiểm tra mức sẵn sàng cho AI miễn phí và chức năng chẩn đoán của plugin sẽ lấy /robots.txt công khai của bạn và kiểm tra rằng các trình thu thập tìm kiếm AI không bị chặn."
+      ]
+    },
+    {
+      "heading": "Cách kiểm tra",
+      "paragraphs": [
+        "Kiểm tra năm điều: (1) robots.txt thực sự đang được phục vụ, (2) mã trạng thái của nó, (3) quy tắc có được lặp lại trong các nhóm có tên không, (4) phản hồi cho một yêu cầu dùng user agent của trình thu thập, và (5) nhật ký truy cập. Nếu (4) trả về 403, 503 hoặc một trang thử thách, thì WAF hoặc thiết lập bảo mật đang chặn trình thu thập, không phải robots.txt ([các bước kiểm tra](/guide/agency-ai-crawler-blocking-audit))."
+      ],
+      "code": "# 1) robots.txt đang được phục vụ lúc này (yêu cầu bộ nhớ đệm trả bản mới)\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) Mã trạng thái. 200 hoặc 404 là đọc được; 5xx bị coi là \"chặn mọi thứ\"\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) Các quy tắc như /wp-admin/ có được lặp lại trong từng nhóm có tên không?\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) Yêu cầu với user agent đó có nhận 200 cho một trang không? (kiểm tra 403 hoặc 503)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) Chúng có thực sự ghé thăm không? (vị trí nhật ký tùy máy chủ của bạn)\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "[Báo cáo robots.txt](https://support.google.com/webmasters/answer/6062598?hl=en) của Google Search Console cho biết lần cuối Google lấy robots.txt, phản hồi và các dòng có lỗi (các dòng lỗi bị bỏ qua). Báo cáo này chỉ áp dụng cho trình thu thập của Google, nên hãy kiểm tra các nhóm của OpenAI, Anthropic và các công ty khác bằng các bước (1) đến (5). Để xác nhận một lượt truy cập trong nhật ký là thật, hãy so sánh với danh sách IP mà nhà cung cấp công bố (OpenAI, Perplexity, Anthropic) hoặc DNS ngược (Common Crawl)."
+      ]
+    },
+    {
+      "heading": "Danh sách kiểm tra",
+      "list": [
+        "Googlebot và Bingbot không bị chặn",
+        "Tên huấn luyện (GPTBot, ClaudeBot, Applebot-Extended, CCBot, v.v.) và tên tìm kiếm (OAI-SearchBot, Claude-SearchBot, PerplexityBot, v.v.) được xử lý riêng",
+        "Các nhóm có tên lặp lại các dòng Disallow của nhóm * (/wp-admin/, trang thành viên)",
+        "Bạn đã quyết định về Google-Extended khi biết ảnh hưởng của nó đến ứng dụng Gemini",
+        "Bạn không chỉ dựa vào các tên cũ (anthropic-ai, Claude-Web)",
+        "robots.txt trả về 200, không bao giờ là 5xx",
+        "Bạn biết tệp thật, plugin SEO hay Cloudflare quyết định nội dung được phục vụ",
+        "Trang riêng tư được bảo vệ bằng đăng nhập, không phải bằng robots.txt",
+        "Không có WAF hay plugin bảo mật nào trả về 403 cho trình thu thập tìm kiếm",
+        "Bạn đã ghi lại ngày thay đổi và kiểm tra nhật ký cũng như câu trả lời sau từ 24 giờ trở lên"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Nếu tôi chặn GPTBot, tôi có biến mất khỏi ChatGPT search không?",
+      "a": "OpenAI cho biết GPTBot dùng cho huấn luyện, việc xuất hiện trong ChatGPT search phụ thuộc vào OAI-SearchBot, và mỗi thiết lập hoạt động độc lập. Nếu OAI-SearchBot được cho phép, chặn GPTBot không ngăn việc đọc trang cho tìm kiếm."
+    },
+    {
+      "q": "Nếu \"User-agent: *\" cho phép mọi thứ, tôi có cần liệt kê trình thu thập AI không?",
+      "a": "Không. Khi không có nhóm có tên, trình thu thập sẽ theo nhóm *. Nếu AI được đọc mọi thứ, bạn không cần đặt tên chúng. Hãy đặt tên khi bạn muốn chặn huấn luyện hoặc đối xử khác với một trình thu thập."
+    },
+    {
+      "q": "Chặn Google-Extended có loại tôi khỏi AI Overviews không?",
+      "a": "Google cho biết Google-Extended không ảnh hưởng đến việc hiển thị hay thứ hạng trong Google Search. AI Overviews và AI Mode được xây dựng từ các trang mà Googlebot đọc. Google-Extended ảnh hưởng đến việc huấn luyện Gemini và grounding trong ứng dụng Gemini cùng các sản phẩm tương tự."
+    },
+    {
+      "q": "Chặn Applebot-Extended có loại tôi khỏi Siri hoặc Spotlight không?",
+      "a": "Apple cho biết Applebot-Extended không thu thập; nó chỉ quyết định dữ liệu Applebot thu được có được dùng để huấn luyện hay không. Apple khẳng định nội dung của bạn vẫn có thể được tìm thấy trong Spotlight, Siri và Safari."
+    },
+    {
+      "q": "robots.txt có ngăn được Perplexity-User hoặc ChatGPT-User không?",
+      "a": "Perplexity cho biết Perplexity-User thường bỏ qua robots.txt, và OpenAI cho biết quy tắc robots.txt có thể không áp dụng với ChatGPT-User, vì cả hai đều lấy trang theo yêu cầu của người dùng. Hãy bảo vệ các trang cần giữ riêng tư bằng đăng nhập."
+    },
+    {
+      "q": "Thay đổi robots.txt mất bao lâu để có hiệu lực?",
+      "a": "OpenAI cho biết khoảng 24 giờ; Perplexity và Meta cho biết tối đa 24 giờ. RFC 9309 cũng khuyến nghị lưu bộ nhớ đệm tối đa 24 giờ. Việc bạn có xuất hiện trong câu trả lời của AI hay không do AI quyết định riêng, nên hãy ghi lại ngày và kiểm tra sau vài ngày."
+    },
+    {
+      "q": "Tôi đã sửa robots.txt trong WordPress nhưng không có gì thay đổi.",
+      "a": "Nếu trên máy chủ có tệp robots.txt thật, robots.txt ảo và các dòng do plugin thêm vào sẽ không được dùng. robots.txt được quản lý của Cloudflare cũng có thể thêm dòng. Hãy mở /robots.txt trên trình duyệt để xem nội dung thực sự đang được phục vụ."
+    }
+  ],
+  "relatedHeading": "Hướng dẫn liên quan",
+  "cta": {
+    "heading": "Kiểm tra xem bạn có đang chặn trình thu thập AI không",
+    "body": "Công cụ kiểm tra miễn phí không cần đăng ký. Nhập URL và công cụ sẽ đọc robots.txt công khai của bạn để xem trình thu thập tìm kiếm AI có bị chặn không, cùng với dữ liệu có cấu trúc và llms.txt. Trên WordPress, plugin miễn phí cho phép sáu trình thu thập tìm kiếm (kèm sao chép quy tắc /wp-admin/ của bạn) và cho phép bạn cho phép hoặc chặn trình thu thập huấn luyện ở cùng một nơi.",
+    "label": "Kiểm tra mức sẵn sàng cho AI miễn phí",
+    "href": "/check",
+    "secondary": {
+      "label": "Dùng thử plugin WordPress miễn phí",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT là nhãn hiệu của OpenAI, Claude của Anthropic, PBC, Perplexity của Perplexity AI, Google, Gemini, Google Search và Search Console của Google LLC, Apple, Siri, Spotlight và Safari của Apple Inc., Meta của Meta Platforms, Inc., Cloudflare của Cloudflare, Inc. và Common Crawl của Common Crawl Foundation. WordPress là nhãn hiệu của WordPress Foundation. Nurevo không liên kết với và không được bất kỳ công ty hay tổ chức nào trong số này xác nhận."
+}

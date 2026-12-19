@@ -1,0 +1,289 @@
+{
+  "title": "robots.txt لروبوتات AI: امنع التدريب وابقَ في البحث | Nurevo",
+  "description": "زواحف الذكاء الاصطناعي بين التدريب والبحث والجلب بطلب المستخدم، وقوالب robots.txt حسب الهدف، وفخ المجموعة المسماة الذي يُسقط قواعد *، وخطوات WordPress والتحقق.",
+  "h1": "robots.txt لزواحف الذكاء الاصطناعي: امنع التدريب وابقَ ظاهرًا في البحث بالذكاء الاصطناعي، روبوتًا روبوتًا",
+  "lead": "نعم، يمكنك ذلك. تستخدم معظم شركات الذكاء الاصطناعي أسماء مختلفة للزاحف الذي يجمع بيانات التدريب وللزاحف الذي يقرأ الصفحات من أجل البحث والإجابات، لذا يمكنك منع (Disallow) أسماء التدريب فقط (GPTBot وClaudeBot وApplebot-Extended وCCBot وغيرها) وترك أسماء البحث (OAI-SearchBot وClaude-SearchBot وPerplexityBot وغيرها) كما هي. الخطأ الأكثر شيوعًا هو إنشاء مجموعة لزاحف باسمه ونسيان أنه سيتجاهل عندها قواعد \"User-agent: *\" الخاصة بك، مثل /wp-admin/، لذا يجب تكرار تلك القواعد داخل المجموعة المسماة. الاستثناء هو Google-Extended: منعه يوقف استخدام المحتوى لتدريب Gemini وكذلك لإسناد (grounding) الإجابات في تطبيق Gemini.",
+  "intro": [
+    "كُتب في 4 ديسمبر 2026 (بتوقيت JST). جرى التحقق من أسماء الزواحف وأدوارها من الصفحة الرسمية لكل مزوّد (OpenAI وPerplexity وApple وMeta وCommon Crawl في 4 ديسمبر 2026؛ وGoogle وAnthropic في 19 نوفمبر 2026). تُضاف الأسماء وتتغير، لذا افتح المصادر الواردة في الجدول قبل أن تغيّر أي شيء.",
+    "طريقة التحقق من أن Cloudflare أو جدار حماية تطبيقات الويب (WAF) لا يحجب الزواحف مشروحة في [خطوات التدقيق للوكالات](/guide/agency-ai-crawler-blocking-audit)، وتفاصيل Gemini وClaude في [كيف يستشهد Gemini وClaude بالمواقع](/guide/gemini-claude-citations). هذا الدليل يتناول كتابة robots.txt فقط. يحدد robots.txt ما إذا كان يحق للزواحف قراءة صفحاتك؛ ولا يضمن ظهورك في إجابات الذكاء الاصطناعي ولا موضع ظهورك. تختلف إجابات الذكاء الاصطناعي من يوم لآخر وبحسب صياغة السؤال."
+  ],
+  "sections": [
+    {
+      "heading": "إجابة سريعة حسب الهدف",
+      "paragraphs": [
+        "إليك ما تكتبه لأكثر أربعة أهداف شيوعًا. في كل الحالات تبقى محركات البحث (Googlebot وBingbot) مسموحًا لها. تُبنى AI Overviews وAI Mode من Google على الصفحات التي قرأها Googlebot، لذا فإن منع Googlebot يُخرجك من نتائج البحث العادية أيضًا."
+      ],
+      "table": {
+        "head": [
+          "الهدف",
+          "ماذا تكتب",
+          "انتبه إلى"
+        ],
+        "rows": [
+          [
+            "يُسمح للذكاء الاصطناعي باستخدام الموقع للبحث والتدريب",
+            "لا شيء. من دون أسماء ذكاء اصطناعي، تتبع الزواحف قواعد \"User-agent: *\" الخاصة بك",
+            "تأكد أن مجموعة * لا تمنع /"
+          ],
+          [
+            "البقاء في البحث بالذكاء الاصطناعي ومنع التدريب (الأكثر شيوعًا)",
+            "Disallow: / لأسماء التدريب فقط. لا تُدرج أسماء البحث، أو كرر قواعد * إن أدرجتها",
+            "منع Google-Extended يُخرجك أيضًا من الإسناد في تطبيق Gemini"
+          ],
+          [
+            "إبعاد الذكاء الاصطناعي تمامًا",
+            "Disallow: / لأسماء البحث والتدريب والجلب بطلب المستخدم",
+            "لن يُستشهد بك في بحث ChatGPT أو Claude أو Perplexity. بعض أدوات الجلب بطلب المستخدم لا تتبع robots.txt"
+          ],
+          [
+            "إبعاد الذكاء الاصطناعي عن بعض الصفحات (مثل منطقة الأعضاء)",
+            "Disallow: /members/ في * وفي كل مجموعة مسماة",
+            "robots.txt ليس قفلًا. احمِ الصفحات الخاصة بتسجيل الدخول"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "قائمة زواحف الذكاء الاصطناعي: التدريب والبحث والجلب بطلب المستخدم",
+      "paragraphs": [
+        "تنقسم زواحف شركات الذكاء الاصطناعي إلى ثلاثة أدوار: (1) التدريب، أي جمع المحتوى لبناء النماذج؛ (2) البحث، أي بناء فهرس للبحث بالذكاء الاصطناعي والاستشهاد بالصفحات في الإجابات؛ (3) الجلب بطلب المستخدم، أي قراءة صفحة في الحال لأن مستخدمًا طلب ذلك أو شارك رابطًا. إن أردت إيقاف (1) فقط، فأدرج أسماء (1) فقط."
+      ],
+      "table": {
+        "head": [
+          "الشركة",
+          "الاسم",
+          "الدور",
+          "robots.txt (كما يصفه المزوّد)"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "تدريب",
+            "منعه إشارة إلى أن المحتوى لا ينبغي استخدامه للتدريب. كل إعداد مستقل عن الآخر"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "بحث (ChatGPT search)",
+            "المواقع التي انسحبت لا تظهر في إجابات ChatGPT search. يستغرق نحو 24 ساعة ليسري"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "جلب بطلب المستخدم",
+            "يبدأ بطلب المستخدم، لذا قد لا تنطبق قواعد robots.txt. لا يُستخدم لتحديد الظهور في البحث"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "تدريب",
+            "يتبع robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "بحث (جودة البحث في Claude)",
+            "يتبع robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "جلب بطلب المستخدم",
+            "يتبع robots.txt. منعه قد يقلل الظهور في البحث الذي يوجهه المستخدم"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "بحث",
+            "لا يُستخدم صراحةً لتدريب النماذج الأساسية. يستغرق حتى 24 ساعة ليسري"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "جلب بطلب المستخدم",
+            "يتجاهل robots.txt عمومًا لأن المستخدم هو من طلب الجلب"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "بحث (بما في ذلك AI Overviews وAI Mode)",
+            "منعه يُخرجك من Google Search نفسه"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "التدريب والإسناد في تطبيق Gemini (رمز فقط، بلا زاحف خاص به)",
+            "لا يؤثر في الظهور أو الترتيب في Google Search"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "البحث في Siri وSpotlight وغيرهما",
+            "إذا لم يُذكر Applebot بالاسم وذُكر Googlebot، يتبع Applebot قواعد Googlebot"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "للاستخدام في التدريب فقط (لا يزحف)",
+            "يبقى المحتوى قابلًا للاكتشاف في Spotlight وSiri وSafari"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "تدريب النماذج الأساسية أو الفهرسة للمنتجات",
+            "مذكور على أنه الزاحف الذي يُمنع. حتى 24 ساعة"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "جلب بطلب المستخدم",
+            "قد يتجاوز robots.txt"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "بيانات زحف مفتوحة يمكن لأي أحد استخدامها",
+            "User-agent: CCBot مع Disallow: / للانسحاب. توجد نسخ مزيفة من CCBot"
+          ]
+        ]
+      },
+      "after": [
+        "المصادر: [OpenAI](https://developers.openai.com/api/docs/bots)، [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)، [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)، [Google (محدّث في 30 أكتوبر 2026)](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en)، [Apple (4 سبتمبر 2026)](https://support.apple.com/en-us/119829)، [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers)، [Common Crawl](https://commoncrawl.org/ccbot). لا تزال بعض المقالات المتصدرة تُدرج الأسماء القديمة لـ Anthropic ‏(anthropic-ai وClaude-Web) على أنها حالية، أو تضع Applebot-Extended ضمن \"زواحف البحث المسموح بها\". تقول Apple إن Applebot-Extended لا يزحف إطلاقًا؛ بل يحدد فقط ما إذا كان يجوز استخدام بيانات Applebot للتدريب."
+      ]
+    },
+    {
+      "heading": "الخطأ الأكثر شيوعًا: المجموعة المسماة تُسقط قواعد *",
+      "paragraphs": [
+        "وفق معيار robots.txt ‏([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) القسم 2.2.1)، يبحث الزاحف عن مجموعة تطابق اسمه ولا يعود إلى \"User-agent: *\" إلا إذا لم تطابقه أي مجموعة. لذلك ما إن تكتب مجموعة لـ OAI-SearchBot حتى يتوقف OAI-SearchBot عن قراءة مجموعة *، ولا تعود قواعد /wp-admin/ أو منطقة الأعضاء التي كتبتها هناك تنطبق عليه."
+      ],
+      "code": "# خطأ شائع: بعد إضافة مجموعة مسماة، لا تعود قواعد الموقع العامة تنطبق على ذلك الروبوت\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- أصبح OAI-SearchBot يقرأ هذه المجموعة فقط،\n#    لذا صار /members/ مسموحًا له",
+      "after": [
+        "الحل هو تكرار أسطر Disallow نفسها داخل المجموعة المسماة. والحل الآخر هو عدم تسمية زواحف البحث أصلًا: من دون مجموعة مسماة تستمر في استخدام قواعد *، لذا يكون \"منع التدريب فقط\" أكثر أمانًا حين تُدرج أسماء التدريب وحدها.",
+        "يقول القسم 2.2.2 من المعيار نفسه إن السطر ذا المسار المطابق الأطول هو الذي يُطبَّق، وإن Allow يفوز عند التعادل؛ وترتيب الأسطر لا يهم. تقول بعض المقالات المتصدرة إن \"Allow يتغلب على Disallow\"، لكن مع وجود \"Disallow: /wp-admin/\" و\"Allow: /\" في مجموعة واحدة، يكون /wp-admin/ هو التطابق الأطول فيبقى ممنوعًا. تُطابَق الأسماء دون تمييز بين الأحرف الكبيرة والصغيرة."
+      ]
+    },
+    {
+      "heading": "قالب: ابقَ في البحث بالذكاء الاصطناعي وامنع التدريب",
+      "paragraphs": [
+        "هذا هو ملف robots.txt الافتراضي في WordPress مضافًا إليه مجموعة للبحث ومجموعة للتدريب. تتشارك أسماء البحث الستة مجموعة واحدة (يمكن لعدة أسطر User-agent أن تبدأ مجموعة واحدة) مع تكرار قواعد *. وتتشارك أسماء التدريب مجموعة واحدة مع Disallow: /."
+      ],
+      "code": "# الهدف: يُسمح للبحث والإجابات بالذكاء الاصطناعي بقراءة الموقع، ولا يُسمح بالتدريب.\n# (حتى 2026-12-04. تم التحقق من الأسماء والأدوار من صفحة كل مزوّد.)\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# قراءة الصفحات للبحث بالذكاء الاصطناعي والاستشهاد بها (كرر قواعد *)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# التدريب (يقول كل مزوّد إن منع هذه الأسماء لا يؤثر في بحثه)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# قرّر بشأن Google-Extended على حدة (انظر أدناه)\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "تُرك Google-Extended خارج القالب لأنه، وفقًا لـ Google، يشمل معًا تدريب Gemini والإسناد في تطبيق Gemini والمنتجات المشابهة؛ ولا يمكنك منع أحدهما والإبقاء على الآخر. إن أردت أن تكون مصدرًا في تطبيق Gemini فاتركه مسموحًا؛ وإن كان منع التدريب أهم لك فامنعه. وفي الحالتين لا تتأثر AI Overviews وAI Mode في Google Search.",
+        "تقول Meta إن meta-externalagent يُستخدم لفهرسة المحتوى لمنتجاتها إلى جانب التدريب، لذا قرّر بشأنه بالتوازي مع الطريقة التي تريد أن تظهر بها في خدمات Meta. هناك أسماء تدريب كثيرة أخرى. إن الاقتصار على الأسماء التي تحققت من دورها في صفحة المزوّد يجنّبك منع زاحف بحث عن طريق الخطأ، وهو ما يحدث كثيرًا عند لصق قائمة طويلة من مكان آخر."
+      ]
+    },
+    {
+      "heading": "ما لا يستطيع robots.txt فعله",
+      "list": [
+        "ليس قفلًا: يقول RFC 9309 إن القواعد \"ليست شكلًا من أشكال تفويض الوصول\" ([القسم 1](https://www.rfc-editor.org/rfc/rfc9309.html)). الالتزام بها متروك للزاحف.",
+        "قد لا تتوقف أدوات الجلب بطلب المستخدم: يقول المزوّدون إن قواعد robots.txt قد لا تنطبق على ChatGPT-User، وإن Perplexity-User يتجاهل robots.txt عمومًا، وإن meta-externalfetcher قد يتجاوزه. احمِ الصفحات التي يجب أن تبقى خاصة بتسجيل الدخول أو بقيود من جهة الخادم.",
+        "ليس فوريًا: تقول OpenAI نحو 24 ساعة، وPerplexity وMeta حتى 24 ساعة. كما يسمح RFC 9309 للزواحف بتخزين robots.txt مؤقتًا لمدة تصل إلى 24 ساعة.",
+        "أخطاء ملف robots.txt نفسه مهمة: رمز 4xx مثل 404 يعني أن للزواحف قراءة كل شيء؛ ورمز 5xx يعني أن عليها افتراض أن كل شيء ممنوع (RFC 9309 القسمان 2.3.1.3 و2.3.1.4). خادم يعيد 5xx تحت الضغط قد يُخرجك من البحث بالذكاء الاصطناعي دون قصد.",
+        "لا يتحكم في طريقة استخدام المحتوى في الإجابات: لا يستطيع robots.txt تحديد طول الاقتباسات. في Google Search، هذا دور nosnippet ووسوم meta المشابهة."
+      ]
+    },
+    {
+      "heading": "الجديد: إشارة تدريب مشتركة (AIPREF) وContent-Signal من Cloudflare",
+      "paragraphs": [
+        "تناقش IETF مسودة (AIPREF) للتعبير عن تفضيلات التدريب بطريقة واحدة مشتركة بدلًا من التعبير عنها لكل شركة على حدة. تخطط Google لدعم الإشارة المشتركة (\"user-agent: __usage_ai-training\") في أوائل 2027، وتقول Anthropic إنها بدأت التعرف على الإشارة في 30 أكتوبر 2026، على أن تكون الأولوية لقاعدة robots.txt التي تسمّي ClaudeBot (كلاهما من صفحات رسمية قُرئت في 19 نوفمبر 2026). لا تزال مسودة، ويختلف الدعم وتوقيته من شركة لأخرى، لذا واصل كتابة الأسماء لكل شركة في الوقت الحالي، واعتبر الصيغة المشتركة إضافة على الأكثر.",
+        "تفعيل ملف robots.txt المُدار من Cloudflare ‏([محدّث في 2 نوفمبر 2026](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)) يضيف في بداية ملف robots.txt الخاص بك سطر \"Content-signal: search=yes, ai-train=no\" ومجموعات Disallow لـ GPTBot وClaudeBot وGoogle-Extended وApplebot-Extended وCCBot وmeta-externalagent وغيرها. الميزة متاحة في جميع الخطط. تنبّه Cloudflare إلى أن Search Console قد يعرض أسطر Content-Signal على أنها \"Syntax not understood\" (صياغة غير مفهومة). افحص ملف robots.txt الذي يُقدَّم فعليًا لتتأكد أن قواعدك وأسطر Cloudflare لا تتناقض."
+      ]
+    },
+    {
+      "heading": "الخطوات في WordPress",
+      "paragraphs": [
+        "عندما لا يوجد ملف robots.txt على الخادم، يُنشئ WordPress ملفًا لحظيًا للطلبات الموجهة إلى /robots.txt (ملف robots.txt الافتراضي). يحتوي افتراضيًا على \"User-agent: *\" و\"Disallow: /wp-admin/\" و\"Allow: /wp-admin/admin-ajax.php\"، ويمكن للإضافات والقوالب إضافة أسطر عبر المرشّح robots_txt ‏([do_robots()](https://developer.wordpress.org/reference/functions/do_robots/)، [المرشّح robots_txt](https://developer.wordpress.org/reference/hooks/robots_txt/)). منذ WordPress 5.3، لم يعد تفعيل خيار \"منع محركات البحث من أرشفة هذا الموقع\" يكتب \"Disallow: /\"؛ بل يُستخدم وسم meta robots بدلًا منه.",
+        "إذا وضعت ملف robots.txt فعليًا في جذر الموقع، فإن إعداد خادم WordPress القياسي يقدّم ذلك الملف كما هو، ولا يُستخدم الملف الافتراضي ولا الأسطر التي تضيفها الإضافات. بعض محررات robots.txt في إضافات SEO تعيد كتابة الملف الفعلي، وبعضها يضيف أسطرًا إلى الملف الافتراضي. الطريقة الموثوقة لمعرفة أيهما يسري هي فتح /robots.txt في المتصفح."
+      ],
+      "list": [
+        "افتح /robots.txt في المتصفح واحفظ ما يُقدَّم حاليًا (لقطة ما قبل التغيير)",
+        "تحقق من وجود ملف robots.txt فعلي. إن وُجد، فقرّر هل تعدّله مباشرة أم تحذفه وتستخدم الملف الافتراضي",
+        "تحقق مما إذا كانت إضافات SEO أو الأمان، أو Cloudflare، تضيف أسطرًا إلى robots.txt",
+        "لمنع التدريب فقط، أدرج أسماء التدريب وحدها مع Disallow: /. وإن أدرجت أسماء البحث، فكرر قواعد *",
+        "قرّر بشأن Google-Extended وmeta-externalagent مع مراعاة تطبيق Gemini وخدمات Meta",
+        "افحص الملف المقدَّم ورموز الحالة بالأوامر أدناه",
+        "سجّل التاريخ، وبعد يوم أو يومين ابحث عن زواحف البحث في سجلات الوصول"
+      ]
+    },
+    {
+      "heading": "إذا كنت تستخدم Nurevo AEO",
+      "paragraphs": [
+        "تضيف Nurevo AEO، وهي إضافة WordPress مجانية، أسطرًا إلى ملف robots.txt الافتراضي بالطريقة نفسها التي في القالب أعلاه. تكتب مجموعة مع Allow: / للزواحف الستة التي يستخدمها البحث بالذكاء الاصطناعي (OAI-SearchBot وChatGPT-User وClaude-SearchBot وClaude-User وPerplexityBot وPerplexity-User) وتنسخ تلقائيًا أسطر Allow وDisallow من مجموعة * لديك، مثل /wp-admin/، إلى كل منها، مما يمنع خطأ المجموعة المسماة الموصوف أعلاه.",
+        "لا تحصل زواحف التدريب (GPTBot وClaudeBot وGoogle-Extended وApplebot-Extended وCCBot) على أي أسطر افتراضيًا، فيكون القرار لملف robots.txt الخاص بك. في الإعدادات يمكنك السماح لها أو منعها بنقرة واحدة، والمنع لا يخفض نتيجة AEO الخاصة بك. يشمل المنع Google-Extended، فإن أردت البقاء مصدرًا في تطبيق Gemini فأزله بالمرشّح أدناه. يمكنك أيضًا إضافة زواحف بحث."
+      ],
+      "code": "// في functions.php أو إضافة صغيرة (Nurevo AEO 0.9.2)\n// استبعاد Google-Extended من \"منع\" التدريب\n// (تريد أن تكون مصدرًا في تطبيق Gemini مع منع أي تدريب آخر)\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// إضافة زاحف آخر إلى قائمة السماح للبحث بالذكاء الاصطناعي\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "لا تضيف Nurevo أي أسطر عندما يكون الموقع مضبوطًا على منع محركات البحث أو عندما يوجد ملف robots.txt فعلي. يجلب فحص الجاهزية للذكاء الاصطناعي المجاني وتشخيص الإضافة ملف /robots.txt العام لديك ويتحققان من أن زواحف البحث بالذكاء الاصطناعي غير ممنوعة."
+      ]
+    },
+    {
+      "heading": "كيف تتحقق",
+      "paragraphs": [
+        "تحقق من خمسة أمور: (1) ملف robots.txt المقدَّم فعليًا، (2) رمز حالته، (3) هل القواعد مكررة في المجموعات المسماة، (4) الاستجابة لطلب يستخدم وكيل المستخدم الخاص بالزاحف، (5) سجلات الوصول. إذا أعاد (4) الرمز 403 أو 503 أو صفحة تحدٍّ، فإن WAF أو إعدادًا أمنيًا هو ما يحجب الزاحف، لا robots.txt ‏([خطوات التدقيق](/guide/agency-ai-crawler-blocking-audit))."
+      ],
+      "code": "# 1) ملف robots.txt المقدَّم الآن (اطلب من ذاكرات التخزين المؤقت نسخة جديدة)\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) رمز الحالة. 200 أو 404 يعني أنه مقروء؛ و5xx يُعامل على أنه \"منع كل شيء\"\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) هل قواعد /wp-admin/ وما شابهها مكررة داخل كل مجموعة مسماة؟\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) هل يحصل طلب بوكيل المستخدم هذا على 200 لصفحة ما؟ (تحقق من 403 أو 503)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) هل تزور فعلًا؟ (مكان السجل يعتمد على خادمك)\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "يعرض [تقرير robots.txt](https://support.google.com/webmasters/answer/6062598?hl=en) في Google Search Console آخر مرة جلب فيها Google ملف robots.txt، والاستجابة، وأي أسطر فيها أخطاء (تُتجاهل الأسطر التي فيها أخطاء). يغطي زواحف Google فقط، لذا تحقق من مجموعات OpenAI وAnthropic وغيرها بالخطوات من (1) إلى (5). للتأكد من أن زيارة مسجلة حقيقية، قارنها بقوائم عناوين IP التي ينشرها المزوّدون (OpenAI وPerplexity وAnthropic) أو بـ DNS العكسي (Common Crawl)."
+      ]
+    },
+    {
+      "heading": "قائمة التحقق",
+      "list": [
+        "Googlebot وBingbot غير ممنوعين",
+        "أسماء التدريب (GPTBot وClaudeBot وApplebot-Extended وCCBot وغيرها) وأسماء البحث (OAI-SearchBot وClaude-SearchBot وPerplexityBot وغيرها) تُعالج كلٌّ على حدة",
+        "المجموعات المسماة تكرر أسطر Disallow من مجموعة * ‏(/wp-admin/، صفحات الأعضاء)",
+        "قررت بشأن Google-Extended وأنت تعرف أثره على تطبيق Gemini",
+        "لا تعتمد على الأسماء القديمة وحدها (anthropic-ai وClaude-Web)",
+        "يعيد robots.txt الرمز 200، ولا يعيد 5xx أبدًا",
+        "تعرف من يحدد ما يُقدَّم: ملف فعلي أم إضافة SEO أم Cloudflare",
+        "الصفحات الخاصة محمية بتسجيل الدخول، لا بـ robots.txt",
+        "لا يوجد WAF أو إضافة أمان تعيد 403 لزواحف البحث",
+        "سجّلت تاريخ التغيير وتفحص السجلات والإجابات بعد 24 ساعة أو أكثر"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "إذا منعت GPTBot، هل سأختفي من ChatGPT search؟",
+      "a": "تقول OpenAI إن GPTBot مخصص للتدريب، وإن الظهور في ChatGPT search يعتمد على OAI-SearchBot، وإن كل إعداد مستقل. إذا كان OAI-SearchBot مسموحًا له، فإن منع GPTBot لا يوقف القراءة لأغراض البحث."
+    },
+    {
+      "q": "إذا كان \"User-agent: *\" يسمح بكل شيء، فهل أحتاج إلى إدراج زواحف الذكاء الاصطناعي أصلًا؟",
+      "a": "لا. من دون مجموعة مسماة تتبع الزواحف مجموعة *. إذا كان مسموحًا للذكاء الاصطناعي بقراءة كل شيء، فلا حاجة لتسميتها. سمّها عندما تريد منع التدريب أو معاملة زاحف ما بشكل مختلف."
+    },
+    {
+      "q": "هل يُخرجني منع Google-Extended من AI Overviews؟",
+      "a": "تقول Google إن Google-Extended لا يؤثر في الظهور أو الترتيب في Google Search. تُبنى AI Overviews وAI Mode على الصفحات التي يقرؤها Googlebot. أما Google-Extended فيؤثر في تدريب Gemini والإسناد في تطبيق Gemini والمنتجات المشابهة."
+    },
+    {
+      "q": "هل يُخرجني منع Applebot-Extended من Siri أو Spotlight؟",
+      "a": "تقول Apple إن Applebot-Extended لا يزحف؛ بل يحدد فقط ما إذا كان يجوز استخدام البيانات التي جمعها Applebot للتدريب. وتؤكد Apple أن محتواك يبقى قابلًا للاكتشاف في Spotlight وSiri وSafari."
+    },
+    {
+      "q": "هل يستطيع robots.txt إيقاف Perplexity-User أو ChatGPT-User؟",
+      "a": "تقول Perplexity إن Perplexity-User يتجاهل robots.txt عمومًا، وتقول OpenAI إن قواعد robots.txt قد لا تنطبق على ChatGPT-User، لأن كليهما يجلب الصفحة بطلب من المستخدم. احمِ الصفحات التي يجب أن تبقى خاصة بتسجيل الدخول."
+    },
+    {
+      "q": "كم تستغرق تغييرات robots.txt لتسري؟",
+      "a": "تقول OpenAI نحو 24 ساعة؛ وتقول Perplexity وMeta حتى 24 ساعة. كما يقترح RFC 9309 ألا يتجاوز التخزين المؤقت 24 ساعة. أما ظهورك في إجابات الذكاء الاصطناعي فيقرره الذكاء الاصطناعي بشكل منفصل، لذا سجّل التاريخ وتحقق بعد بضعة أيام."
+    },
+    {
+      "q": "غيّرت robots.txt في WordPress ولم يتغير شيء.",
+      "a": "إذا وُجد ملف robots.txt فعلي على الخادم، فلا يُستخدم الملف الافتراضي ولا الأسطر التي تضيفها الإضافات. وقد يضيف ملف robots.txt المُدار من Cloudflare أسطرًا أيضًا. افتح /robots.txt في المتصفح لترى ما يُقدَّم فعليًا."
+    }
+  ],
+  "relatedHeading": "أدلة ذات صلة",
+  "cta": {
+    "heading": "تحقق من أنك لا تحجب زواحف الذكاء الاصطناعي",
+    "body": "الفحص المجاني لا يتطلب تسجيلًا. أدخل رابطًا فيقرأ ملف robots.txt العام لديك ليرى هل زواحف البحث بالذكاء الاصطناعي ممنوعة، إلى جانب البيانات المنظمة وllms.txt. وفي WordPress، تسمح الإضافة المجانية لزواحف البحث الستة (مع نسخ قواعد /wp-admin/ الخاصة بك) وتتيح لك السماح لزواحف التدريب أو منعها من مكان واحد.",
+    "label": "افحص جاهزيتك للذكاء الاصطناعي مجانًا",
+    "href": "/check",
+    "secondary": {
+      "label": "جرّب إضافة WordPress المجانية",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT علامة تجارية لـ OpenAI، وClaude لـ Anthropic, PBC، وPerplexity لـ Perplexity AI، وGoogle وGemini وGoogle Search وSearch Console لـ Google LLC، وApple وSiri وSpotlight وSafari لـ Apple Inc.، وMeta لـ Meta Platforms, Inc.، وCloudflare لـ Cloudflare, Inc.، وCommon Crawl لـ Common Crawl Foundation. WordPress علامة تجارية لـ WordPress Foundation. لا ترتبط Nurevo بأي من هذه الشركات أو المنظمات ولا تحظى بتأييد أي منها."
+}

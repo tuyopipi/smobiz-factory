@@ -1,0 +1,289 @@
+{
+  "title": "AI 크롤러용 robots.txt: 학습은 차단, AI 검색은 유지 | Nurevo",
+  "description": "AI 크롤러는 학습·검색·사용자 요청 수집으로 나뉩니다. 목적별 robots.txt 템플릿, * 규칙이 빠지는 함정, WordPress 절차와 확인 방법.",
+  "h1": "AI 크롤러용 robots.txt: 봇별로 AI 학습은 차단하고 AI 검색에는 남는 법",
+  "lead": "가능합니다. 대부분의 AI 기업은 학습 데이터를 수집하는 크롤러와 검색·답변을 위해 페이지를 읽는 크롤러에 서로 다른 이름을 쓰기 때문에, 학습용 이름(GPTBot, ClaudeBot, Applebot-Extended, CCBot 등)만 Disallow하고 검색용 이름(OAI-SearchBot, Claude-SearchBot, PerplexityBot 등)은 그대로 둘 수 있습니다. 가장 흔한 실수는 특정 크롤러 이름으로 그룹을 만들면서, 그 크롤러가 이후 /wp-admin/ 같은 “User-agent: *” 규칙을 무시하게 된다는 점을 잊는 것입니다. 따라서 그 규칙들은 이름을 지정한 그룹 안에 다시 써야 합니다. 예외는 Google-Extended입니다. 이것을 차단하면 Gemini 학습뿐 아니라 Gemini 앱에서 답변의 근거(그라운딩)로 쓰이는 것도 멈춥니다.",
+  "intro": [
+    "2026년 12월 4일(JST) 작성. 크롤러 이름과 역할은 각 업체의 자체 페이지에서 확인했습니다(OpenAI, Perplexity, Apple, Meta, Common Crawl은 2026년 12월 4일, Google과 Anthropic은 2026년 11월 19일). 이름은 추가되거나 바뀌므로, 무언가를 변경하기 전에 표에 있는 출처를 열어 확인하세요.",
+    "Cloudflare나 WAF가 크롤러를 막고 있지 않은지 확인하는 방법은 [에이전시를 위한 점검 절차](/guide/agency-ai-crawler-blocking-audit)에서, Gemini와 Claude에 대한 자세한 내용은 [Gemini와 Claude가 웹사이트를 인용하는 방식](/guide/gemini-claude-citations)에서 다룹니다. 이 가이드는 robots.txt 작성만 다룹니다. robots.txt는 크롤러가 페이지를 읽어도 되는지를 정할 뿐, AI 답변에 나오는지나 어디에 나오는지를 보장하지 않습니다. AI 답변은 날짜와 질문 방식에 따라 달라집니다."
+  ],
+  "sections": [
+    {
+      "heading": "목적별 빠른 답변",
+      "paragraphs": [
+        "가장 흔한 네 가지 목적별로 무엇을 쓰면 되는지 정리했습니다. 어느 경우든 검색엔진(Googlebot, Bingbot)은 허용 상태로 둡니다. Google의 AI Overviews와 AI Mode는 Googlebot이 읽은 페이지를 바탕으로 만들어지므로, Googlebot을 차단하면 일반 검색 결과에서도 사라집니다."
+      ],
+      "table": {
+        "head": [
+          "목적",
+          "작성할 내용",
+          "주의할 점"
+        ],
+        "rows": [
+          [
+            "AI가 사이트를 검색과 학습에 사용해도 됨",
+            "아무것도 쓰지 않습니다. AI 이름이 없으면 크롤러는 “User-agent: *” 규칙을 따릅니다",
+            "* 그룹이 /를 Disallow하지 않는지 확인"
+          ],
+          [
+            "AI 검색에는 남고 학습은 차단(가장 흔함)",
+            "학습용 이름에만 Disallow: /. 검색용 이름은 쓰지 않거나, 쓴다면 * 규칙을 다시 적기",
+            "Google-Extended를 차단하면 Gemini 앱의 그라운딩에서도 빠짐"
+          ],
+          [
+            "AI를 완전히 차단",
+            "검색용, 학습용, 사용자 요청 수집용 이름에 Disallow: /",
+            "ChatGPT, Claude, Perplexity 검색에서 인용되지 않음. 일부 사용자 요청 수집기는 robots.txt를 따르지 않음"
+          ],
+          [
+            "일부 페이지(예: 회원 영역)만 AI에서 제외",
+            "* 그룹과 이름을 지정한 모든 그룹에 Disallow: /members/",
+            "robots.txt는 잠금장치가 아님. 비공개 페이지는 로그인으로 보호"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "AI 크롤러 목록: 학습, 검색, 사용자 요청 수집",
+      "paragraphs": [
+        "AI 기업의 크롤러는 세 가지 역할로 나뉩니다. (1) 학습: 모델을 만들기 위해 콘텐츠를 수집, (2) 검색: AI 검색용 색인을 만들고 답변에서 페이지를 인용, (3) 사용자 요청 수집: 사용자가 질문하거나 링크를 공유했을 때 그 자리에서 페이지를 읽음. (1)만 막고 싶다면 (1)에 있는 이름만 적으세요."
+      ],
+      "table": {
+        "head": [
+          "회사",
+          "이름",
+          "역할",
+          "robots.txt(업체 설명 기준)"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "학습",
+            "Disallow하면 콘텐츠를 학습에 쓰지 말라는 신호가 됨. 각 설정은 서로 독립적"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "검색(ChatGPT 검색)",
+            "옵트아웃한 사이트는 ChatGPT 검색 답변에 표시되지 않음. 반영까지 약 24시간"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "사용자 요청 수집",
+            "사용자가 시작한 요청이라 robots.txt 규칙이 적용되지 않을 수 있음. 검색 포함 여부 결정에는 쓰이지 않음"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "학습",
+            "robots.txt를 따름"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "검색(Claude 검색 품질)",
+            "robots.txt를 따름"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "사용자 요청 수집",
+            "robots.txt를 따름. 차단하면 사용자 주도 검색에서 노출이 줄 수 있음"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "검색",
+            "파운데이션 모델 학습에는 쓰지 않는다고 명시. 반영까지 최대 24시간"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "사용자 요청 수집",
+            "사용자가 요청한 수집이므로 일반적으로 robots.txt를 무시"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "검색(AI Overviews, AI Mode 포함)",
+            "차단하면 Google 검색 자체에서 사라짐"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "학습 및 Gemini 앱 그라운딩(토큰일 뿐, 별도 크롤러 없음)",
+            "Google 검색의 포함 여부나 순위에는 영향 없음"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "Siri, Spotlight 등의 검색",
+            "Applebot이 지정되지 않고 Googlebot이 지정되어 있으면 Applebot은 Googlebot 규칙을 따름"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "학습 용도 전용(크롤링하지 않음)",
+            "콘텐츠는 Spotlight, Siri, Safari에서 계속 검색됨"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "파운데이션 모델 학습 또는 제품용 색인",
+            "Disallow할 크롤러로 안내됨. 최대 24시간"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "사용자 요청 수집",
+            "robots.txt를 우회할 수 있음"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "누구나 쓸 수 있는 공개 크롤링 데이터",
+            "User-agent: CCBot과 Disallow: /로 옵트아웃. 가짜 CCBot이 존재함"
+          ]
+        ]
+      },
+      "after": [
+        "출처: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google(2026년 10월 30일 업데이트)](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en), [Apple(2026년 9월 4일)](https://support.apple.com/en-us/119829), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Common Crawl](https://commoncrawl.org/ccbot). 상위에 노출되는 일부 글은 아직도 Anthropic의 옛 이름(anthropic-ai, Claude-Web)을 현재 이름처럼 소개하거나, Applebot-Extended를 “허용해야 할 검색 크롤러”로 분류합니다. Apple에 따르면 Applebot-Extended는 전혀 크롤링하지 않으며, Applebot의 데이터를 학습에 써도 되는지만 결정합니다."
+      ]
+    },
+    {
+      "heading": "가장 흔한 실수: 이름을 지정한 그룹은 * 규칙을 무시한다",
+      "paragraphs": [
+        "robots.txt 표준([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) 2.2.1절)에 따르면 크롤러는 자기 이름과 일치하는 그룹을 찾고, 일치하는 그룹이 없을 때만 “User-agent: *”를 사용합니다. 그래서 OAI-SearchBot용 그룹을 하나 쓰는 순간 OAI-SearchBot은 * 그룹을 읽지 않게 되고, 거기에 써 둔 /wp-admin/이나 회원 영역 규칙도 더 이상 적용되지 않습니다."
+      ],
+      "code": "# 흔한 실수: 이름을 지정한 그룹을 추가하면 사이트 전체 규칙이 그 봇에 적용되지 않음\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- 이제 OAI-SearchBot은 이 그룹만 읽으므로\n#    /members/가 허용됨",
+      "after": [
+        "해결책은 이름을 지정한 그룹 안에 같은 Disallow 줄을 다시 쓰는 것입니다. 다른 방법은 검색 크롤러의 이름을 아예 쓰지 않는 것입니다. 이름을 지정한 그룹이 없으면 계속 * 규칙을 따르므로, “학습만 차단”하려면 학습용 이름만 적는 것이 가장 안전합니다.",
+        "같은 RFC 2.2.2절은 일치하는 경로가 가장 긴 줄이 우선하고, 길이가 같으면 Allow가 우선하며, 줄 순서는 상관없다고 규정합니다. 일부 상위 글은 “Allow가 Disallow보다 우선한다”고 하지만, 한 그룹에 “Disallow: /wp-admin/”과 “Allow: /”가 있으면 /wp-admin/이 더 긴 일치이므로 계속 차단됩니다. 이름은 대소문자를 구분하지 않고 비교합니다."
+      ]
+    },
+    {
+      "heading": "템플릿: AI 검색에는 남고 학습은 차단",
+      "paragraphs": [
+        "WordPress 기본 robots.txt에 검색 그룹과 학습 그룹을 추가한 것입니다. 여섯 개의 검색용 이름은 하나의 그룹을 함께 쓰고(한 그룹을 여러 User-agent 줄로 시작할 수 있음) * 규칙을 다시 적습니다. 학습용 이름은 Disallow: /가 있는 하나의 그룹을 함께 씁니다."
+      ],
+      "code": "# 목적: AI 검색과 답변은 사이트를 읽어도 됨. AI 학습은 안 됨.\n# (2026-12-04 기준. 이름과 역할은 각 업체 페이지에서 확인.)\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# AI 검색을 위해 페이지를 읽고 인용(* 규칙을 다시 적음)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# 학습(각 업체는 이것을 차단해도 자사 검색에는 영향이 없다고 설명)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# Google-Extended는 따로 결정(아래 참조)\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "Google-Extended를 넣지 않은 이유는, Google에 따르면 이것이 Gemini 학습과 Gemini 앱 및 유사 제품의 그라운딩을 함께 다루기 때문입니다. 하나만 막고 다른 하나를 유지할 수는 없습니다. Gemini 앱의 출처가 되고 싶다면 허용해 두고, 학습 차단이 더 중요하다면 Disallow하세요. 어느 쪽이든 Google 검색의 AI Overviews와 AI Mode에는 영향이 없습니다.",
+        "Meta는 meta-externalagent가 학습뿐 아니라 자사 제품용 콘텐츠 색인에도 쓰인다고 설명하므로, Meta 서비스에서 어떻게 노출되고 싶은지와 함께 판단하세요. 학습용 이름은 이 밖에도 많습니다. 업체 페이지에서 역할을 확인한 이름만 적으면, 다른 곳에서 긴 목록을 붙여 넣을 때 자주 생기는 검색 크롤러 오차단을 피할 수 있습니다."
+      ]
+    },
+    {
+      "heading": "robots.txt로 할 수 없는 것",
+      "list": [
+        "잠금장치가 아닙니다: RFC 9309는 이 규칙이 “접근 권한 부여의 한 형태가 아니다”라고 말합니다([1절](https://www.rfc-editor.org/rfc/rfc9309.html)). 준수 여부는 크롤러에 달려 있습니다.",
+        "사용자 요청 수집은 멈추지 않을 수 있습니다: 업체들은 ChatGPT-User에는 robots.txt 규칙이 적용되지 않을 수 있고, Perplexity-User는 일반적으로 robots.txt를 무시하며, meta-externalfetcher는 이를 우회할 수 있다고 밝힙니다. 반드시 비공개여야 하는 페이지는 로그인이나 서버 측 제한으로 보호하세요.",
+        "즉시 반영되지 않습니다: OpenAI는 약 24시간, Perplexity와 Meta는 최대 24시간이라고 합니다. RFC 9309도 크롤러가 robots.txt를 최대 24시간 캐시하도록 허용합니다.",
+        "robots.txt 자체의 오류가 중요합니다: 404 같은 4xx는 크롤러가 무엇이든 읽어도 된다는 뜻이고, 5xx는 모든 것이 금지된 것으로 간주해야 한다는 뜻입니다(RFC 9309 2.3.1.3절, 2.3.1.4절). 부하가 걸렸을 때 서버가 5xx를 반환하면 뜻하지 않게 AI 검색에서 빠질 수 있습니다.",
+        "답변에서 콘텐츠가 쓰이는 방식은 제어하지 못합니다: robots.txt로는 인용 길이를 정할 수 없습니다. Google 검색에서는 nosnippet 같은 메타 태그가 그 역할을 합니다."
+      ]
+    },
+    {
+      "heading": "새로운 움직임: 공통 학습 신호(AIPREF)와 Cloudflare의 Content-Signal",
+      "paragraphs": [
+        "IETF는 회사별이 아닌 하나의 공통 방식으로 학습 선호를 밝히는 초안(AIPREF)을 논의하고 있습니다. Google은 2027년 초에 이 공통 신호(“user-agent: __usage_ai-training”)를 지원할 계획이고, Anthropic은 2026년 10월 30일부터 이 신호를 인식하기 시작했으며 ClaudeBot을 지정한 robots.txt 규칙이 우선한다고 밝혔습니다(둘 다 2026년 11월 19일에 읽은 공식 페이지 기준). 아직 초안이고 회사마다 지원 여부와 시기가 다르므로, 당분간은 회사별 이름을 계속 쓰고 공통 형식은 기껏해야 보조로 다루세요.",
+        "Cloudflare의 관리형 robots.txt([2026년 11월 2일 업데이트](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/))를 켜면, 사용자의 robots.txt 앞에 “Content-signal: search=yes, ai-train=no” 줄과 GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent 등에 대한 Disallow 그룹이 추가됩니다. 모든 요금제에서 사용할 수 있습니다. Cloudflare는 Search Console이 Content-Signal 줄을 “이해할 수 없는 구문”으로 보고할 수 있다고 안내합니다. 실제로 제공되는 robots.txt를 확인해 자신의 규칙과 Cloudflare가 추가한 줄이 서로 모순되지 않는지 점검하세요."
+      ]
+    },
+    {
+      "heading": "WordPress에서의 절차",
+      "paragraphs": [
+        "서버에 robots.txt 파일이 없으면 WordPress는 /robots.txt 요청이 올 때마다 즉석에서 파일을 만들어 냅니다(가상 robots.txt). 기본 내용은 “User-agent: *”, “Disallow: /wp-admin/”, “Allow: /wp-admin/admin-ajax.php”이며, 플러그인과 테마는 robots_txt 필터로 줄을 추가할 수 있습니다([do_robots()](https://developer.wordpress.org/reference/functions/do_robots/), [robots_txt 필터](https://developer.wordpress.org/reference/hooks/robots_txt/)). WordPress 5.3부터는 “검색 엔진이 이 사이트를 색인하지 않도록 합니다”를 체크해도 “Disallow: /”를 쓰지 않고 robots 메타 태그를 대신 사용합니다.",
+        "웹 루트에 실제 robots.txt 파일을 두면 표준 WordPress 서버 구성에서는 그 파일을 그대로 제공하며, 가상 robots.txt와 플러그인이 추가한 줄은 쓰이지 않습니다. SEO 플러그인의 robots.txt 편집기 중에는 실제 파일을 고쳐 쓰는 것도, 가상 파일에 줄을 추가하는 것도 있습니다. 어느 쪽이 적용 중인지 확실히 알려면 브라우저에서 /robots.txt를 여는 것이 가장 좋습니다."
+      ],
+      "list": [
+        "브라우저에서 /robots.txt를 열고 현재 제공되는 내용을 저장합니다(변경 전 스냅숏)",
+        "실제 robots.txt 파일이 있는지 확인합니다. 있다면 직접 편집할지, 삭제하고 가상 파일을 쓸지 정합니다",
+        "SEO 플러그인, 보안 플러그인 또는 Cloudflare가 robots.txt에 줄을 추가하는지 확인합니다",
+        "학습만 차단하려면 학습용 이름에만 Disallow: /를 씁니다. 검색용 이름을 적는다면 * 규칙을 다시 씁니다",
+        "Gemini 앱과 Meta 서비스를 고려해 Google-Extended와 meta-externalagent를 어떻게 할지 정합니다",
+        "아래 명령어로 제공되는 파일과 상태 코드를 확인합니다",
+        "날짜를 기록하고, 하루이틀 뒤 액세스 로그에서 검색 크롤러를 찾아봅니다"
+      ]
+    },
+    {
+      "heading": "Nurevo AEO를 사용한다면",
+      "paragraphs": [
+        "무료 WordPress 플러그인인 Nurevo AEO는 위 템플릿과 같은 방식으로 가상 robots.txt에 줄을 추가합니다. AI 검색이 쓰는 여섯 개 크롤러(OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User)에 대해 Allow: /가 있는 그룹을 쓰고, /wp-admin/ 같은 * 그룹의 Allow와 Disallow 줄을 각 그룹에 자동으로 복사하므로, 위에서 설명한 이름 지정 그룹 실수를 막아 줍니다.",
+        "학습 크롤러(GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot)에는 기본적으로 아무것도 추가하지 않으므로 사용자의 robots.txt가 결정합니다. 설정에서 클릭 한 번으로 허용하거나 차단할 수 있으며, 차단해도 AEO 점수는 내려가지 않습니다. 차단 대상에는 Google-Extended가 포함되므로, Gemini 앱의 출처로 남고 싶다면 아래 필터로 제외하세요. 검색 크롤러를 추가할 수도 있습니다."
+      ],
+      "code": "// functions.php 또는 작은 플러그인에 작성(Nurevo AEO 0.9.2)\n// Google-Extended를 학습 \"차단\" 대상에서 제외\n// (Gemini 앱의 출처는 되고 싶지만 다른 학습은 차단)\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// AI 검색 허용 목록에 다른 크롤러 추가\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "사이트가 검색 엔진의 색인을 막도록 설정되어 있거나 실제 robots.txt 파일이 있으면 Nurevo는 줄을 추가하지 않습니다. 무료 AI 대응 점검과 플러그인의 진단은 공개된 /robots.txt를 가져와 AI 검색 크롤러가 차단되지 않았는지 확인합니다."
+      ]
+    },
+    {
+      "heading": "확인 방법",
+      "paragraphs": [
+        "다섯 가지를 확인하세요. (1) 실제로 제공되는 robots.txt, (2) 그 상태 코드, (3) 이름을 지정한 그룹에 규칙이 반복되어 있는지, (4) 크롤러의 user agent로 요청했을 때의 응답, (5) 액세스 로그. (4)에서 403, 503 또는 챌린지 페이지가 돌아온다면 크롤러를 막고 있는 것은 robots.txt가 아니라 WAF나 보안 설정입니다([점검 절차](/guide/agency-ai-crawler-blocking-audit))."
+      ],
+      "code": "# 1) 지금 제공되고 있는 robots.txt(캐시에 최신본을 요청)\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) 상태 코드. 200 또는 404는 읽을 수 있음. 5xx는 \"전부 금지\"로 간주\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) 이름을 지정한 각 그룹에 /wp-admin/ 등의 규칙이 반복되어 있는가?\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) 그 user agent로 요청하면 페이지가 200을 반환하는가? (403이나 503 확인)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) 실제로 방문하고 있는가? (로그 위치는 서버에 따라 다름)\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "Google Search Console의 [robots.txt 보고서](https://support.google.com/webmasters/answer/6062598?hl=en)는 Google이 robots.txt를 마지막으로 가져온 시점, 응답, 오류가 있는 줄을 보여 줍니다(오류가 있는 줄은 무시됨). Google 크롤러만 다루므로 OpenAI, Anthropic 등의 그룹은 (1)~(5) 단계로 확인하세요. 로그에 남은 방문이 진짜인지 확인하려면 업체가 공개한 IP 목록(OpenAI, Perplexity, Anthropic)이나 역방향 DNS(Common Crawl)와 대조하세요."
+      ]
+    },
+    {
+      "heading": "체크리스트",
+      "list": [
+        "Googlebot과 Bingbot을 차단하지 않았다",
+        "학습용 이름(GPTBot, ClaudeBot, Applebot-Extended, CCBot 등)과 검색용 이름(OAI-SearchBot, Claude-SearchBot, PerplexityBot 등)을 따로 다룬다",
+        "이름을 지정한 그룹에 * 그룹의 Disallow 줄(/wp-admin/, 회원 페이지)을 반복했다",
+        "Gemini 앱에 대한 영향을 알고 Google-Extended를 어떻게 할지 정했다",
+        "옛 이름(anthropic-ai, Claude-Web)에만 의존하지 않는다",
+        "robots.txt가 200을 반환하며 5xx는 절대 반환하지 않는다",
+        "실제 파일, SEO 플러그인, Cloudflare 중 무엇이 제공 내용을 결정하는지 알고 있다",
+        "비공개 페이지는 robots.txt가 아니라 로그인으로 보호한다",
+        "WAF나 보안 플러그인이 검색 크롤러에 403을 반환하지 않는다",
+        "변경 날짜를 기록했고, 24시간 이상 지난 뒤 로그와 답변을 확인한다"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "GPTBot을 차단하면 ChatGPT 검색에서 사라지나요?",
+      "a": "OpenAI에 따르면 GPTBot은 학습용이고, ChatGPT 검색 노출은 OAI-SearchBot에 달려 있으며, 각 설정은 서로 독립적입니다. OAI-SearchBot이 허용되어 있다면 GPTBot을 차단해도 검색을 위한 읽기는 멈추지 않습니다."
+    },
+    {
+      "q": "“User-agent: *”가 모든 것을 허용한다면 AI 크롤러를 따로 적어야 하나요?",
+      "a": "아니요. 이름을 지정한 그룹이 없으면 크롤러는 * 그룹을 따릅니다. AI가 모든 것을 읽어도 된다면 이름을 적을 필요가 없습니다. 학습을 차단하거나 특정 크롤러를 다르게 다루고 싶을 때 적으세요."
+    },
+    {
+      "q": "Google-Extended를 차단하면 AI Overviews에서 사라지나요?",
+      "a": "Google은 Google-Extended가 Google 검색의 포함 여부나 순위에 영향을 주지 않는다고 밝힙니다. AI Overviews와 AI Mode는 Googlebot이 읽은 페이지로 만들어집니다. Google-Extended는 Gemini 학습과 Gemini 앱 및 유사 제품의 그라운딩에 영향을 줍니다."
+    },
+    {
+      "q": "Applebot-Extended를 차단하면 Siri나 Spotlight에서 사라지나요?",
+      "a": "Apple에 따르면 Applebot-Extended는 크롤링하지 않으며, Applebot이 수집한 데이터를 학습에 써도 되는지만 결정합니다. Apple은 콘텐츠가 Spotlight, Siri, Safari에서 계속 검색된다고 명시합니다."
+    },
+    {
+      "q": "robots.txt로 Perplexity-User나 ChatGPT-User를 막을 수 있나요?",
+      "a": "Perplexity는 Perplexity-User가 일반적으로 robots.txt를 무시한다고 하고, OpenAI는 ChatGPT-User에는 robots.txt 규칙이 적용되지 않을 수 있다고 합니다. 둘 다 사용자의 요청으로 페이지를 가져오기 때문입니다. 반드시 비공개여야 하는 페이지는 로그인으로 보호하세요."
+    },
+    {
+      "q": "robots.txt 변경은 반영까지 얼마나 걸리나요?",
+      "a": "OpenAI는 약 24시간, Perplexity와 Meta는 최대 24시간이라고 합니다. RFC 9309도 최대 24시간 캐시를 권장합니다. AI 답변에 나오는지는 AI가 따로 결정하므로, 날짜를 기록해 두고 며칠 뒤 확인하세요."
+    },
+    {
+      "q": "WordPress에서 robots.txt를 바꿨는데 아무것도 달라지지 않았습니다.",
+      "a": "서버에 실제 robots.txt 파일이 있으면 가상 robots.txt와 플러그인이 추가한 줄은 쓰이지 않습니다. Cloudflare의 관리형 robots.txt가 줄을 추가할 수도 있습니다. 브라우저에서 /robots.txt를 열어 실제로 제공되는 내용을 확인하세요."
+    }
+  ],
+  "relatedHeading": "관련 가이드",
+  "cta": {
+    "heading": "AI 크롤러를 막고 있지 않은지 확인하세요",
+    "body": "무료 점검은 가입이 필요 없습니다. URL을 입력하면 공개된 robots.txt를 읽어 AI 검색 크롤러가 차단되었는지 확인하고, 구조화 데이터와 llms.txt도 함께 살펴봅니다. WordPress에서는 무료 플러그인이 여섯 개 검색 크롤러를 허용하고(/wp-admin/ 규칙도 복사), 학습 크롤러의 허용·차단을 한곳에서 설정할 수 있게 해 줍니다.",
+    "label": "AI 대응 상태 무료 점검",
+    "href": "/check",
+    "secondary": {
+      "label": "무료 WordPress 플러그인 사용해 보기",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT는 OpenAI의, Claude는 Anthropic, PBC의, Perplexity는 Perplexity AI의, Google, Gemini, Google 검색, Search Console은 Google LLC의, Apple, Siri, Spotlight, Safari는 Apple Inc.의, Meta는 Meta Platforms, Inc.의, Cloudflare는 Cloudflare, Inc.의, Common Crawl은 Common Crawl Foundation의 상표입니다. WordPress는 WordPress Foundation의 상표입니다. Nurevo는 이들 회사나 단체와 제휴 관계가 없으며 보증을 받지 않았습니다."
+}

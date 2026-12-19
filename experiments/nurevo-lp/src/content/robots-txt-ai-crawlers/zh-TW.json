@@ -1,0 +1,289 @@
+{
+  "title": "AI 爬蟲的 robots.txt：封鎖訓練，保留 AI 搜尋 | Nurevo",
+  "description": "AI 爬蟲分為訓練、搜尋與使用者擷取三類。依目標提供 robots.txt 範本，說明讓 * 規則失效的具名群組陷阱、WordPress 步驟與檢查方法。",
+  "h1": "AI 爬蟲的 robots.txt：逐一設定爬蟲，封鎖 AI 訓練、保留 AI 搜尋",
+  "lead": "可以做到。大多數 AI 公司為蒐集訓練資料的爬蟲，和為了搜尋與回答而讀取網頁的爬蟲取了不同名稱，所以你可以只對訓練用的名稱（GPTBot、ClaudeBot、Applebot-Extended、CCBot 等）設定 Disallow，不必動到搜尋用的名稱（OAI-SearchBot、Claude-SearchBot、PerplexityBot 等）。最常見的錯誤是為某個具名爬蟲建立了群組，卻忘了該爬蟲從此不再遵循你的「User-agent: *」規則（例如 /wp-admin/），因此這些規則必須在具名群組裡再寫一次。例外是 Google-Extended：封鎖它不只會停止用於 Gemini 訓練，也會停止用於 Gemini 應用程式中回答的依據（grounding）。",
+  "intro": [
+    "撰寫於 2026 年 12 月 4 日（JST）。爬蟲名稱與用途已對照各廠商自己的頁面確認（OpenAI、Perplexity、Apple、Meta 與 Common Crawl 於 2026 年 12 月 4 日，Google 與 Anthropic 於 2026 年 11 月 19 日）。名稱會新增和變更，修改任何設定前請先開啟表格中的來源確認。",
+    "如何確認 Cloudflare 或 WAF 沒有擋下爬蟲，請參閱[給代理商的稽核步驟](/guide/agency-ai-crawler-blocking-audit)；Gemini 與 Claude 的詳細情況請參閱[Gemini 與 Claude 如何引用網站](/guide/gemini-claude-citations)。本指南只談如何撰寫 robots.txt。robots.txt 決定爬蟲能否讀取你的網頁，但不保證你會出現在 AI 回答中，也不保證出現的位置。AI 回答會因日期與提問方式而改變。"
+  ],
+  "sections": [
+    {
+      "heading": "依目標快速解答",
+      "paragraphs": [
+        "以下是四種最常見目標的寫法。無論哪一種，搜尋引擎（Googlebot、Bingbot）都維持允許。Google 的 AI Overviews 與 AI Mode 是根據 Googlebot 讀過的網頁產生的，所以封鎖 Googlebot 也會讓你從一般搜尋結果中消失。"
+      ],
+      "table": {
+        "head": [
+          "目標",
+          "寫法",
+          "注意事項"
+        ],
+        "rows": [
+          [
+            "允許 AI 將網站用於搜尋與訓練",
+            "什麼都不寫。沒有 AI 名稱時，爬蟲會遵循你的「User-agent: *」規則",
+            "確認 * 群組沒有 Disallow /"
+          ],
+          [
+            "保留 AI 搜尋，封鎖訓練（最常見）",
+            "只對訓練用名稱寫 Disallow: /。搜尋用名稱不要列出；若要列出，就把 * 規則再寫一次",
+            "封鎖 Google-Extended 也會讓你不再成為 Gemini 應用程式的回答依據"
+          ],
+          [
+            "完全拒絕 AI",
+            "對搜尋、訓練與使用者擷取用名稱寫 Disallow: /",
+            "你將不會在 ChatGPT、Claude 或 Perplexity 的搜尋中被引用。部分使用者擷取程式不遵守 robots.txt"
+          ],
+          [
+            "不讓 AI 讀取部分頁面（例如會員專區）",
+            "在 * 群組與每個具名群組中寫 Disallow: /members/",
+            "robots.txt 不是鎖。私人頁面請用登入保護"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "AI 爬蟲一覽：訓練、搜尋與使用者擷取",
+      "paragraphs": [
+        "AI 公司的爬蟲分為三種用途：(1) 訓練，蒐集內容以建立模型；(2) 搜尋，為 AI 搜尋建立索引並在回答中引用網頁；(3) 使用者擷取，因使用者提問或分享連結而當場讀取網頁。如果只想阻止 (1)，就只列出 (1) 的名稱。"
+      ],
+      "table": {
+        "head": [
+          "公司",
+          "名稱",
+          "用途",
+          "robots.txt（依廠商說明）"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "訓練",
+            "設定 Disallow 表示內容不應用於訓練。各項設定彼此獨立"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "搜尋（ChatGPT 搜尋）",
+            "選擇退出的網站不會出現在 ChatGPT 搜尋的回答中。約 24 小時生效"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "使用者擷取",
+            "由使用者發起，因此 robots.txt 規則可能不適用。不用來決定是否收錄於搜尋"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "訓練",
+            "遵守 robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "搜尋（Claude 搜尋品質）",
+            "遵守 robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "使用者擷取",
+            "遵守 robots.txt。封鎖後可能降低在使用者發起之搜尋中的能見度"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "搜尋",
+            "明確表示不用於基礎模型訓練。最長 24 小時生效"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "使用者擷取",
+            "因為是使用者要求的擷取，通常會忽略 robots.txt"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "搜尋（包括 AI Overviews 與 AI Mode）",
+            "封鎖後會從 Google 搜尋本身消失"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "訓練與 Gemini 應用程式的回答依據（僅為權杖，沒有獨立的爬蟲）",
+            "不影響 Google 搜尋的收錄與排名"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "Siri、Spotlight 等的搜尋",
+            "若未指定 Applebot 但指定了 Googlebot，Applebot 會遵循 Googlebot 的規則"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "僅限訓練用途（不爬取）",
+            "內容在 Spotlight、Siri 與 Safari 中仍可被找到"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "訓練基礎模型或為產品建立索引",
+            "被列為應設定 Disallow 的爬蟲。最長 24 小時"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "使用者擷取",
+            "可能略過 robots.txt"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "任何人都能使用的公開爬取資料",
+            "以 User-agent: CCBot 加上 Disallow: / 即可選擇退出。有冒充的 CCBot 存在"
+          ]
+        ]
+      },
+      "after": [
+        "來源：[OpenAI](https://developers.openai.com/api/docs/bots)、[Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)、[Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)、[Google（2026 年 10 月 30 日更新）](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en)、[Apple（2026 年 9 月 4 日）](https://support.apple.com/en-us/119829)、[Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers)、[Common Crawl](https://commoncrawl.org/ccbot)。部分排名靠前的文章仍把 Anthropic 的舊名稱（anthropic-ai、Claude-Web）當成現行名稱，或把 Applebot-Extended 歸類為「應允許的搜尋爬蟲」。Apple 表示 Applebot-Extended 完全不爬取，只決定 Applebot 的資料能否用於訓練。"
+      ]
+    },
+    {
+      "heading": "最常見的錯誤：具名群組會讓你的 * 規則失效",
+      "paragraphs": [
+        "依照 robots.txt 標準（[RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) 第 2.2.1 節），爬蟲會尋找符合自己名稱的群組，只有找不到時才會改用「User-agent: *」。因此一旦你為 OAI-SearchBot 寫了群組，OAI-SearchBot 就不再讀取 * 群組，你在那裡寫的 /wp-admin/ 或會員專區規則對它也就不再適用。"
+      ],
+      "code": "# 常見錯誤：加入具名群組後，全站規則就不再適用於該爬蟲\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- OAI-SearchBot 現在只讀取這個群組，\n#    因此對它來說 /members/ 是允許的",
+      "after": [
+        "解決方法是在具名群組中重複相同的 Disallow 行。另一種方法是完全不列出搜尋爬蟲：沒有具名群組時，它們會繼續使用 * 規則，所以「只封鎖訓練」時，只列出訓練用名稱最安全。",
+        "同一份 RFC 第 2.2.2 節規定，比對路徑最長的那一行優先，長度相同時 Allow 優先；各行的順序無關緊要。有些排名靠前的文章說「Allow 優先於 Disallow」，但同一群組中若有「Disallow: /wp-admin/」與「Allow: /」，/wp-admin/ 是較長的比對，仍然會被封鎖。名稱比對不區分大小寫。"
+      ]
+    },
+    {
+      "heading": "範本：保留 AI 搜尋，封鎖訓練",
+      "paragraphs": [
+        "這是在 WordPress 預設 robots.txt 上加入搜尋群組與訓練群組的版本。六個搜尋用名稱共用一個群組（一個群組可以由多行 User-agent 開頭），並重複 * 規則。訓練用名稱共用一個群組，寫 Disallow: /。"
+      ],
+      "code": "# 目標：允許 AI 搜尋與回答讀取網站，不允許 AI 訓練。\n# （截至 2026-12-04。名稱與用途已對照各廠商頁面確認。）\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# 為 AI 搜尋讀取網頁並引用（重複 * 規則）\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# 訓練（各廠商表示封鎖這些不影響其搜尋）\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# Google-Extended 另外決定（見下文）\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "範本沒有包含 Google-Extended，因為根據 Google 的說明，它同時涵蓋 Gemini 訓練，以及 Gemini 應用程式與類似產品中的回答依據，無法只封鎖其中一項而保留另一項。如果你想成為 Gemini 應用程式的資訊來源，就維持允許；如果封鎖訓練更重要，就設定 Disallow。無論哪一種，Google 搜尋的 AI Overviews 與 AI Mode 都不受影響。",
+        "Meta 表示 meta-externalagent 除了訓練，也用於為其產品建立內容索引，所以請連同你希望在 Meta 服務中如何呈現一起考量。訓練用名稱還有很多。只列出已在廠商頁面確認過用途的名稱，可以避免誤擋搜尋爬蟲；從別處貼上一長串清單時，經常發生這種情況。"
+      ]
+    },
+    {
+      "heading": "robots.txt 做不到的事",
+      "list": [
+        "它不是鎖：RFC 9309 指出這些規則「不是一種存取授權形式」（[第 1 節](https://www.rfc-editor.org/rfc/rfc9309.html)）。是否遵守取決於爬蟲。",
+        "使用者擷取可能不會停止：各廠商表示，ChatGPT-User 的 robots.txt 規則可能不適用，Perplexity-User 通常會忽略 robots.txt，meta-externalfetcher 可能略過它。必須保密的頁面，請用登入或伺服器端限制來保護。",
+        "不會立即生效：OpenAI 表示約 24 小時，Perplexity 與 Meta 表示最長 24 小時。RFC 9309 也允許爬蟲將 robots.txt 快取最多 24 小時。",
+        "robots.txt 本身的錯誤很重要：404 等 4xx 表示爬蟲可以讀取任何內容；5xx 表示爬蟲必須假設全部禁止（RFC 9309 第 2.3.1.3 節與第 2.3.1.4 節）。伺服器在高負載時回傳 5xx，可能意外讓你從 AI 搜尋中消失。",
+        "它無法控制內容在回答中的使用方式：robots.txt 無法設定引用長度。在 Google 搜尋中，這要靠 nosnippet 等 meta 標記。"
+      ]
+    },
+    {
+      "heading": "新動向：共通的訓練信號（AIPREF）與 Cloudflare 的 Content-Signal",
+      "paragraphs": [
+        "IETF 正在討論一份草案（AIPREF），以共通方式而非各公司各自的方式表明訓練偏好。Google 計畫在 2027 年初支援這個共通信號（「user-agent: __usage_ai-training」），Anthropic 則表示已於 2026 年 10 月 30 日開始辨識該信號，且指定 ClaudeBot 的 robots.txt 規則優先（皆出自 2026 年 11 月 19 日閱讀的官方頁面）。它仍是草案，各公司的支援情況與時程也不同，所以目前請繼續依公司寫名稱，共通寫法頂多當作補充。",
+        "開啟 Cloudflare 的代管 robots.txt（[2026 年 11 月 2 日更新](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)）後，會在你自己的 robots.txt 前面加上一行「Content-signal: search=yes, ai-train=no」，以及針對 GPTBot、ClaudeBot、Google-Extended、Applebot-Extended、CCBot、meta-externalagent 等的 Disallow 群組。所有方案都能使用。Cloudflare 提醒，Search Console 可能會將 Content-Signal 行回報為「無法解讀的語法」。請檢查實際提供的 robots.txt，確認你自己的規則與 Cloudflare 加入的行沒有互相矛盾。"
+      ]
+    },
+    {
+      "heading": "WordPress 上的步驟",
+      "paragraphs": [
+        "伺服器上沒有 robots.txt 檔案時，WordPress 會在收到 /robots.txt 請求時即時產生一個（虛擬 robots.txt）。預設內容為「User-agent: *」「Disallow: /wp-admin/」與「Allow: /wp-admin/admin-ajax.php」，外掛與佈景主題可以透過 robots_txt 篩選器加入行（[do_robots()](https://developer.wordpress.org/reference/functions/do_robots/)、[robots_txt 篩選器](https://developer.wordpress.org/reference/hooks/robots_txt/)）。自 WordPress 5.3 起，勾選「阻止搜尋引擎索引這個網站」不再寫入「Disallow: /」，而是改用 robots meta 標記。",
+        "如果你在網站根目錄放了實體 robots.txt 檔案，標準的 WordPress 伺服器設定會原樣提供該檔案，虛擬 robots.txt 與外掛加入的行都不會被使用。有些 SEO 外掛的 robots.txt 編輯器會改寫實體檔案，有些則是在虛擬檔案中加入行。要確認哪一個在生效，最可靠的方法是用瀏覽器開啟 /robots.txt。"
+      ],
+      "list": [
+        "用瀏覽器開啟 /robots.txt，儲存目前提供的內容（修改前的快照）",
+        "確認是否有實體 robots.txt。若有，決定要直接編輯它，還是刪除後改用虛擬檔案",
+        "確認 SEO 外掛、資安外掛或 Cloudflare 是否會在 robots.txt 加入行",
+        "只封鎖訓練時，只對訓練用名稱寫 Disallow: /。若列出搜尋用名稱，就重複 * 規則",
+        "考量 Gemini 應用程式與 Meta 服務，決定 Google-Extended 與 meta-externalagent 的處理方式",
+        "用下列指令檢查實際提供的檔案與狀態碼",
+        "記下日期，一兩天後在存取記錄中尋找搜尋爬蟲"
+      ]
+    },
+    {
+      "heading": "如果你使用 Nurevo AEO",
+      "paragraphs": [
+        "免費的 WordPress 外掛 Nurevo AEO 會以與上述範本相同的方式，在虛擬 robots.txt 中加入行。它會為 AI 搜尋使用的六個爬蟲（OAI-SearchBot、ChatGPT-User、Claude-SearchBot、Claude-User、PerplexityBot、Perplexity-User）寫入帶有 Allow: / 的群組，並自動把你 * 群組中的 Allow 與 Disallow 行（如 /wp-admin/）複製進去，避免上文提到的具名群組錯誤。",
+        "訓練爬蟲（GPTBot、ClaudeBot、Google-Extended、Applebot-Extended、CCBot）預設不加入任何內容，由你自己的 robots.txt 決定。你可以在設定中一鍵允許或封鎖它們，封鎖不會降低你的 AEO 分數。封鎖對象包含 Google-Extended，所以如果你想繼續成為 Gemini 應用程式的資訊來源，請用下方的篩選器將它移除。你也可以加入搜尋爬蟲。"
+      ],
+      "code": "// 寫在 functions.php 或小型外掛中（Nurevo AEO 0.9.2）\n// 將 Google-Extended 排除在訓練「封鎖」之外\n// （希望成為 Gemini 應用程式的資訊來源，但封鎖其他訓練）\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// 在 AI 搜尋允許清單中加入其他爬蟲\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "當網站設定為阻止搜尋引擎索引，或有實體 robots.txt 時，Nurevo 不會加入任何行。免費的 AI 準備度檢查與外掛的診斷功能會取得你公開的 /robots.txt，確認 AI 搜尋爬蟲沒有被封鎖。"
+      ]
+    },
+    {
+      "heading": "檢查方法",
+      "paragraphs": [
+        "檢查五項：(1) 實際提供的 robots.txt，(2) 它的狀態碼，(3) 具名群組中是否重複了規則，(4) 以爬蟲的 user agent 發送請求時的回應，(5) 存取記錄。如果 (4) 回傳 403、503 或驗證頁面，擋下爬蟲的是 WAF 或資安設定，而不是 robots.txt（[稽核步驟](/guide/agency-ai-crawler-blocking-audit)）。"
+      ],
+      "code": "# 1) 目前實際提供的 robots.txt（要求快取回傳最新版本）\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) 狀態碼。200 或 404 可讀取；5xx 會被視為「全部禁止」\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) 每個具名群組中是否重複了 /wp-admin/ 等規則？\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) 用該 user agent 請求網頁是否回傳 200？（檢查 403 或 503）\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) 它們真的有來嗎？（記錄檔位置依伺服器而定）\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "Google Search Console 的 [robots.txt 報告](https://support.google.com/webmasters/answer/6062598?hl=en)會顯示 Google 上次擷取 robots.txt 的時間、回應以及有錯誤的行（有錯誤的行會被忽略）。它只涵蓋 Google 的爬蟲，所以 OpenAI、Anthropic 等的群組請依步驟 (1) 到 (5) 檢查。要確認記錄中的造訪是否真實，可與廠商公布的 IP 清單（OpenAI、Perplexity、Anthropic）或反向 DNS（Common Crawl）比對。"
+      ]
+    },
+    {
+      "heading": "檢查清單",
+      "list": [
+        "沒有封鎖 Googlebot 與 Bingbot",
+        "訓練用名稱（GPTBot、ClaudeBot、Applebot-Extended、CCBot 等）與搜尋用名稱（OAI-SearchBot、Claude-SearchBot、PerplexityBot 等）分開處理",
+        "具名群組中重複了 * 群組的 Disallow 行（/wp-admin/、會員頁面）",
+        "在了解對 Gemini 應用程式的影響後，決定了 Google-Extended 的處理方式",
+        "沒有只依賴舊名稱（anthropic-ai、Claude-Web）",
+        "robots.txt 回傳 200，絕不回傳 5xx",
+        "清楚是實體檔案、SEO 外掛還是 Cloudflare 決定了實際提供的內容",
+        "私人頁面以登入而非 robots.txt 保護",
+        "沒有 WAF 或資安外掛對搜尋爬蟲回傳 403",
+        "記錄了修改日期，並在 24 小時以上之後檢查記錄與回答"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "封鎖 GPTBot 後，我會從 ChatGPT 搜尋中消失嗎？",
+      "a": "OpenAI 表示 GPTBot 用於訓練，能否出現在 ChatGPT 搜尋中取決於 OAI-SearchBot，且各項設定彼此獨立。只要允許 OAI-SearchBot，封鎖 GPTBot 並不會阻止為搜尋而進行的讀取。"
+    },
+    {
+      "q": "如果「User-agent: *」允許全部內容，還需要列出 AI 爬蟲嗎？",
+      "a": "不需要。沒有具名群組時，爬蟲會遵循 * 群組。如果允許 AI 讀取全部內容，就不必列出它們。想封鎖訓練或對某個爬蟲另做處理時，再列出即可。"
+    },
+    {
+      "q": "封鎖 Google-Extended 會讓我從 AI Overviews 中消失嗎？",
+      "a": "Google 表示 Google-Extended 不影響 Google 搜尋的收錄與排名。AI Overviews 與 AI Mode 是根據 Googlebot 讀取的網頁產生的。Google-Extended 影響的是 Gemini 訓練，以及 Gemini 應用程式與類似產品中的回答依據。"
+    },
+    {
+      "q": "封鎖 Applebot-Extended 會讓我從 Siri 或 Spotlight 中消失嗎？",
+      "a": "Apple 表示 Applebot-Extended 不爬取，只決定 Applebot 蒐集的資料能否用於訓練。Apple 明確表示，你的內容在 Spotlight、Siri 與 Safari 中仍可被找到。"
+    },
+    {
+      "q": "robots.txt 能阻止 Perplexity-User 或 ChatGPT-User 嗎？",
+      "a": "Perplexity 表示 Perplexity-User 通常會忽略 robots.txt，OpenAI 表示 robots.txt 規則可能不適用於 ChatGPT-User，因為兩者都是應使用者要求擷取網頁。必須保密的頁面請用登入保護。"
+    },
+    {
+      "q": "robots.txt 的修改要多久才會生效？",
+      "a": "OpenAI 表示約 24 小時，Perplexity 與 Meta 表示最長 24 小時。RFC 9309 也建議快取最多 24 小時。是否出現在 AI 回答中由 AI 另外決定，所以請記下日期，幾天後再檢查。"
+    },
+    {
+      "q": "我在 WordPress 中修改了 robots.txt，但什麼都沒變。",
+      "a": "如果伺服器上有實體 robots.txt 檔案，虛擬 robots.txt 與外掛加入的行都不會被使用。Cloudflare 的代管 robots.txt 也可能加入行。請用瀏覽器開啟 /robots.txt，查看實際提供的內容。"
+    }
+  ],
+  "relatedHeading": "相關指南",
+  "cta": {
+    "heading": "確認你沒有封鎖 AI 爬蟲",
+    "body": "免費檢查不需註冊。輸入網址後，它會讀取你公開的 robots.txt，查看 AI 搜尋爬蟲是否被封鎖，同時檢查結構化資料與 llms.txt。在 WordPress 上，免費外掛會允許六個搜尋爬蟲（並複製你的 /wp-admin/ 規則），還能在同一處允許或封鎖訓練爬蟲。",
+    "label": "免費檢查 AI 準備度",
+    "href": "/check",
+    "secondary": {
+      "label": "試用免費的 WordPress 外掛",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT 是 OpenAI 的商標，Claude 是 Anthropic, PBC 的商標，Perplexity 是 Perplexity AI 的商標，Google、Gemini、Google 搜尋與 Search Console 是 Google LLC 的商標，Apple、Siri、Spotlight 與 Safari 是 Apple Inc. 的商標，Meta 是 Meta Platforms, Inc. 的商標，Cloudflare 是 Cloudflare, Inc. 的商標，Common Crawl 是 Common Crawl Foundation 的商標。WordPress 是 WordPress Foundation 的商標。Nurevo 與上述任何公司或組織皆無關聯，亦未獲其背書。"
+}

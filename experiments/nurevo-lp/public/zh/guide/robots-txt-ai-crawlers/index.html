@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 爬虫的 robots.txt：屏蔽训练，保留 AI 搜索 | Nurevo AIO</title>
+<meta name="description" content="AI 爬虫分为训练、搜索和用户抓取三类。按目标提供 robots.txt 模板，讲解让 * 规则失效的具名组陷阱、WordPress 步骤和检查方法。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://nurevo.jp/zh/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="ja" href="https://nurevo.jp/ja/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="en" href="https://nurevo.jp/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="ar" href="https://nurevo.jp/ar/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="bg" href="https://nurevo.jp/bg/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="ca" href="https://nurevo.jp/ca/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="cs" href="https://nurevo.jp/cs/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="da" href="https://nurevo.jp/da/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="de" href="https://nurevo.jp/de/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="el" href="https://nurevo.jp/el/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="es" href="https://nurevo.jp/es/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="et" href="https://nurevo.jp/et/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="fa" href="https://nurevo.jp/fa/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="fi" href="https://nurevo.jp/fi/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="fr" href="https://nurevo.jp/fr/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="fy" href="https://nurevo.jp/fy/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="gl" href="https://nurevo.jp/gl/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="gu" href="https://nurevo.jp/gu/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="he" href="https://nurevo.jp/he/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="hi" href="https://nurevo.jp/hi/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="hr" href="https://nurevo.jp/hr/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="hu" href="https://nurevo.jp/hu/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="id" href="https://nurevo.jp/id/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="it" href="https://nurevo.jp/it/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="ko" href="https://nurevo.jp/ko/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="lo" href="https://nurevo.jp/lo/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="nb" href="https://nurevo.jp/nb/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="nl" href="https://nurevo.jp/nl/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="pl" href="https://nurevo.jp/pl/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="pt-BR" href="https://nurevo.jp/pt-br/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="pt-PT" href="https://nurevo.jp/pt-pt/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="ro" href="https://nurevo.jp/ro/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="ru" href="https://nurevo.jp/ru/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="sk" href="https://nurevo.jp/sk/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="sl" href="https://nurevo.jp/sl/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="sr" href="https://nurevo.jp/sr/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="sv" href="https://nurevo.jp/sv/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="tr" href="https://nurevo.jp/tr/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="uk" href="https://nurevo.jp/uk/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="vi" href="https://nurevo.jp/vi/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="zh-Hans" href="https://nurevo.jp/zh/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="zh-Hant" href="https://nurevo.jp/zh-tw/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="de-AT" href="https://nurevo.jp/de/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="de-CH" href="https://nurevo.jp/de/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="en-GB" href="https://nurevo.jp/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="en-AU" href="https://nurevo.jp/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="en-CA" href="https://nurevo.jp/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="en-NZ" href="https://nurevo.jp/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="en-ZA" href="https://nurevo.jp/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="es-MX" href="https://nurevo.jp/es/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="es-AR" href="https://nurevo.jp/es/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="es-CL" href="https://nurevo.jp/es/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="es-CO" href="https://nurevo.jp/es/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="es-CR" href="https://nurevo.jp/es/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="es-EC" href="https://nurevo.jp/es/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="es-PE" href="https://nurevo.jp/es/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="es-VE" href="https://nurevo.jp/es/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="fr-BE" href="https://nurevo.jp/fr/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="fr-CA" href="https://nurevo.jp/fr/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="nl-BE" href="https://nurevo.jp/nl/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="zh-HK" href="https://nurevo.jp/zh-tw/guide/robots-txt-ai-crawlers/">
+<link rel="alternate" hreflang="x-default" href="https://nurevo.jp/ja/guide/robots-txt-ai-crawlers/">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6f4df6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nurevo AIO">
+<meta property="og:title" content="AI 爬虫的 robots.txt：屏蔽训练，保留 AI 搜索 | Nurevo AIO">
+<meta property="og:description" content="AI 爬虫分为训练、搜索和用户抓取三类。按目标提供 robots.txt 模板，讲解让 * 规则失效的具名组陷阱、WordPress 步骤和检查方法。">
+<meta property="og:url" content="https://nurevo.jp/zh/guide/robots-txt-ai-crawlers/">
+<meta property="og:image" content="https://nurevo.jp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="bg_BG">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="da_DK">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="el_GR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="et_EE">
+<meta property="og:locale:alternate" content="fa_IR">
+<meta property="og:locale:alternate" content="fi_FI">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="fy_NL">
+<meta property="og:locale:alternate" content="gl_ES">
+<meta property="og:locale:alternate" content="gu_IN">
+<meta property="og:locale:alternate" content="he_IL">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="hr_HR">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="lo_LA">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="sk_SK">
+<meta property="og:locale:alternate" content="sl_SI">
+<meta property="og:locale:alternate" content="sr_RS">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 爬虫的 robots.txt：屏蔽训练，保留 AI 搜索 | Nurevo AIO">
+<meta name="twitter:description" content="AI 爬虫分为训练、搜索和用户抓取三类。按目标提供 robots.txt 模板，讲解让 * 规则失效的具名组陷阱、WordPress 步骤和检查方法。">
+<meta name="twitter:image" content="https://nurevo.jp/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;display=swap"></noscript>
+<style>:root{color-scheme:light;--ink:#171423;--muted:#5c5768;--line:#eee6ef;--purple:#6f4df6;--purple-d:#4b31c6;--wash:#f2edff;--bg:#fff9f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP",ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--purple-d)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:clamp(20px,5vw,32px)}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;border:1px solid var(--purple);color:var(--purple-d);background:#fff}
+.btn.primary{background:var(--purple-d);border-color:var(--purple-d);color:#fff}
+.btn.lg{padding:14px 22px;font-size:16px}
+.crumbs{font-size:13px;color:var(--muted);margin:26px 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.18;letter-spacing:-.02em;margin:8px 0 14px}
+h2{font-size:clamp(20px,3.4vw,24px);line-height:1.3;margin:0 0 10px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+.qa p{margin:0 0 12px}.qa p:last-child{margin-bottom:0}
+.cta{background:var(--wash);border-radius:18px;padding:28px;margin:34px 0;text-align:center}
+.cta p{margin:0 0 18px;color:var(--muted)}
+.related{margin:0 0 44px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}
+.foot{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted);text-align:center}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.6}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.table-wrap thead th{background:var(--wash)}
+.table-wrap caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--muted);padding-top:8px}
+.cta .btn+.btn{margin:8px 0 0 10px}
+.foot .note{margin:0 0 10px;font-size:12px}
+.qa pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;margin:0 0 12px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}.qa pre.code code{font:inherit;color:inherit;background:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nurevo.jp/#organization","name":"Nurevo AIO","legalName":"Bestie.合同会社","alternateName":"Bestie.合同会社","brand":{"@type":"Brand","name":"Nurevo AIO"},"url":"https://nurevo.jp/","logo":{"@type":"ImageObject","url":"https://nurevo.jp/assets/logo.png","width":128,"height":128},"email":"info@nurevo.jp","foundingDate":"2025-05","founder":{"@type":"Person","name":"橋本 剛"},"address":{"@type":"PostalAddress","streetAddress":"神田三崎町3-2-6","addressLocality":"千代田区","addressRegion":"東京都","addressCountry":"JP"},"sameAs":["https://wordpress.org/plugins/nurevo-webmcp/"]},{"@type":"WebSite","@id":"https://nurevo.jp/#website","name":"Nurevo AIO","url":"https://nurevo.jp/","publisher":{"@id":"https://nurevo.jp/#organization"},"inLanguage":["ja","en","ar","bg","ca","cs","da","de","el","es","et","fa","fi","fr","fy","gl","gu","he","hi","hr","hu","id","it","ko","lo","nb","nl","pl","pt-BR","pt-PT","ro","ru","sk","sl","sr","sv","tr","uk","vi","zh-Hans","zh-Hant"]},{"@type":"WebPage","@id":"https://nurevo.jp/zh/guide/robots-txt-ai-crawlers/#webpage","url":"https://nurevo.jp/zh/guide/robots-txt-ai-crawlers/","name":"AI 爬虫的 robots.txt：屏蔽训练，保留 AI 搜索 | Nurevo AIO","description":"AI 爬虫分为训练、搜索和用户抓取三类。按目标提供 robots.txt 模板，讲解让 * 规则失效的具名组陷阱、WordPress 步骤和检查方法。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://nurevo.jp/#website"},"publisher":{"@id":"https://nurevo.jp/#organization"},"breadcrumb":{"@id":"https://nurevo.jp/zh/guide/robots-txt-ai-crawlers/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nurevo.jp/ogp.png","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://nurevo.jp/zh/guide/robots-txt-ai-crawlers/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nurevo.jp/zh/"},{"@type":"ListItem","position":2,"name":"AEO 指南","item":"https://nurevo.jp/zh/guide/"},{"@type":"ListItem","position":3,"name":"AI 爬虫的 robots.txt：逐个爬虫设置，屏蔽 AI 训练、保留 AI 搜索","item":"https://nurevo.jp/zh/guide/robots-txt-ai-crawlers/"}]},{"@type":"FAQPage","@id":"https://nurevo.jp/zh/guide/robots-txt-ai-crawlers/#faq","mainEntity":[{"@type":"Question","name":"屏蔽 GPTBot 后，我会从 ChatGPT 搜索中消失吗？","acceptedAnswer":{"@type":"Answer","text":"OpenAI 表示 GPTBot 用于训练，能否出现在 ChatGPT 搜索中取决于 OAI-SearchBot，而且各项设置相互独立。只要允许 OAI-SearchBot，屏蔽 GPTBot 就不会阻止为搜索而进行的读取。"}},{"@type":"Question","name":"如果“User-agent: *”允许全部内容，还需要列出 AI 爬虫吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。没有具名组时，爬虫遵循 * 组。如果允许 AI 读取全部内容，就无需列出它们。想屏蔽训练或对某个爬虫区别对待时再列出。"}},{"@type":"Question","name":"屏蔽 Google-Extended 会让我从 AI Overviews 中消失吗？","acceptedAnswer":{"@type":"Answer","text":"Google 表示 Google-Extended 不影响 Google 搜索中的收录和排名。AI Overviews 和 AI Mode 基于 Googlebot 读取的页面生成。Google-Extended 影响的是 Gemini 训练以及 Gemini 应用和类似产品中的回答依据。"}},{"@type":"Question","name":"屏蔽 Applebot-Extended 会让我从 Siri 或 Spotlight 中消失吗？","acceptedAnswer":{"@type":"Answer","text":"Apple 表示 Applebot-Extended 不抓取，它只决定 Applebot 收集的数据能否用于训练。Apple 明确说明，你的内容在 Spotlight、Siri 和 Safari 中仍可被发现。"}},{"@type":"Question","name":"robots.txt 能阻止 Perplexity-User 或 ChatGPT-User 吗？","acceptedAnswer":{"@type":"Answer","text":"Perplexity 表示 Perplexity-User 通常忽略 robots.txt，OpenAI 表示 robots.txt 规则可能不适用于 ChatGPT-User，因为两者都是应用户请求抓取页面。必须保密的页面请用登录保护。"}},{"@type":"Question","name":"robots.txt 的修改多久生效？","acceptedAnswer":{"@type":"Answer","text":"OpenAI 表示约 24 小时，Perplexity 和 Meta 表示最长 24 小时。RFC 9309 也建议缓存最多 24 小时。是否出现在 AI 回答中由 AI 另行决定，所以请记下日期，几天后再检查。"}},{"@type":"Question","name":"我在 WordPress 中修改了 robots.txt，但什么都没变。","acceptedAnswer":{"@type":"Answer","text":"如果服务器上存在实体 robots.txt 文件，虚拟 robots.txt 和插件添加的行都不会被使用。Cloudflare 的托管 robots.txt 也可能添加行。请在浏览器中打开 /robots.txt，查看实际提供的内容。"}}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/zh/"><img src="/assets/logo.png" alt="" width="28" height="28">Nurevo AIO</a>
+  <a class="btn primary" href="/check?lang=zh">免费检查 AI 就绪情况</a>
+</div></header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="面包屑导航"><a href="/zh/">首页</a> <span aria-hidden="true">›</span> <a href="/zh/guide/">AEO 指南</a> <span aria-hidden="true">›</span> <span>AI 爬虫的 robots.txt：逐个爬虫设置，屏蔽 AI 训练、保留 AI 搜索</span></nav>
+  <article>
+    <h1>AI 爬虫的 robots.txt：逐个爬虫设置，屏蔽 AI 训练、保留 AI 搜索</h1>
+    <p class="lead">可以做到。大多数 AI 公司给收集训练数据的爬虫和为搜索与回答读取页面的爬虫起了不同的名字，所以你可以只对训练用的名字（GPTBot、ClaudeBot、Applebot-Extended、CCBot 等）设置 Disallow，而不去动搜索用的名字（OAI-SearchBot、Claude-SearchBot、PerplexityBot 等）。最常见的错误是为某个具名爬虫创建了组，却忘了该爬虫从此不再遵循你的“User-agent: *”规则（例如 /wp-admin/），因此这些规则必须在具名组里再写一遍。例外是 Google-Extended：屏蔽它不仅会停止用于 Gemini 训练，也会停止用于 Gemini 应用中的回答依据（grounding）。</p>
+<p>撰写于 2026 年 12 月 4 日（JST）。爬虫名称和用途已对照各厂商自己的页面核实（OpenAI、Perplexity、Apple、Meta 和 Common Crawl 于 2026 年 12 月 4 日，Google 和 Anthropic 于 2026 年 11 月 19 日）。名称会增加和变更，修改任何设置前请先打开表格中的来源确认。</p>
+<p>如何确认 Cloudflare 或 WAF 没有拦截爬虫，请参阅<a href="/guide/agency-ai-crawler-blocking-audit/">面向代理商的审计步骤</a>；Gemini 和 Claude 的详细情况请参阅<a href="/guide/gemini-claude-citations/">Gemini 和 Claude 如何引用网站</a>。本指南只讲如何编写 robots.txt。robots.txt 决定爬虫能否读取你的页面，但并不保证你会出现在 AI 回答中，也不保证出现的位置。AI 回答会因日期和提问方式而变化。</p>
+<section class="qa"><h2>按目标快速回答</h2><p>以下是四种最常见目标的写法。无论哪种情况，搜索引擎（Googlebot、Bingbot）都保持允许。Google 的 AI Overviews 和 AI Mode 基于 Googlebot 读取过的页面生成，所以屏蔽 Googlebot 也会让你从普通搜索结果中消失。</p><div class="table-wrap"><table><thead><tr><th scope="col">目标</th><th scope="col">写法</th><th scope="col">注意事项</th></tr></thead><tbody><tr><th scope="row">允许 AI 将网站用于搜索和训练</th><td>什么都不写。没有 AI 名称时，爬虫遵循你的“User-agent: *”规则</td><td>确认 * 组没有 Disallow /</td></tr><tr><th scope="row">保留 AI 搜索，屏蔽训练（最常见）</th><td>只对训练用名称写 Disallow: /。搜索用名称不要列出；如果列出，就把 * 规则再写一遍</td><td>屏蔽 Google-Extended 也会让你不再作为 Gemini 应用的回答依据</td></tr><tr><th scope="row">完全拒绝 AI</th><td>对搜索、训练和用户抓取用名称写 Disallow: /</td><td>你将不会在 ChatGPT、Claude 或 Perplexity 的搜索中被引用。部分用户抓取程序不遵守 robots.txt</td></tr><tr><th scope="row">让 AI 不读取部分页面（如会员区）</th><td>在 * 组和每个具名组中写 Disallow: /members/</td><td>robots.txt 不是锁。私密页面请用登录保护</td></tr></tbody></table></div></section>
+<section class="qa"><h2>AI 爬虫一览：训练、搜索和用户抓取</h2><p>AI 公司的爬虫分为三种用途：(1) 训练，收集内容用于构建模型；(2) 搜索，为 AI 搜索建立索引并在回答中引用页面；(3) 用户抓取，因用户提问或分享链接而当场读取页面。如果只想阻止 (1)，就只列出 (1) 中的名称。</p><div class="table-wrap"><table><thead><tr><th scope="col">公司</th><th scope="col">名称</th><th scope="col">用途</th><th scope="col">robots.txt（按厂商说明）</th></tr></thead><tbody><tr><th scope="row">OpenAI</th><td>GPTBot</td><td>训练</td><td>设置 Disallow 表示内容不应被用于训练。各项设置相互独立</td></tr><tr><th scope="row">OpenAI</th><td>OAI-SearchBot</td><td>搜索（ChatGPT 搜索）</td><td>选择退出的网站不会出现在 ChatGPT 搜索的回答中。约 24 小时生效</td></tr><tr><th scope="row">OpenAI</th><td>ChatGPT-User</td><td>用户抓取</td><td>由用户发起，因此 robots.txt 规则可能不适用。不用于决定是否收录到搜索中</td></tr><tr><th scope="row">Anthropic</th><td>ClaudeBot</td><td>训练</td><td>遵守 robots.txt</td></tr><tr><th scope="row">Anthropic</th><td>Claude-SearchBot</td><td>搜索（Claude 搜索质量）</td><td>遵守 robots.txt</td></tr><tr><th scope="row">Anthropic</th><td>Claude-User</td><td>用户抓取</td><td>遵守 robots.txt。屏蔽后可能降低在用户发起的搜索中的可见度</td></tr><tr><th scope="row">Perplexity</th><td>PerplexityBot</td><td>搜索</td><td>明确表示不用于基础模型训练。最长 24 小时生效</td></tr><tr><th scope="row">Perplexity</th><td>Perplexity-User</td><td>用户抓取</td><td>因为是用户请求的抓取，通常忽略 robots.txt</td></tr><tr><th scope="row">Google</th><td>Googlebot</td><td>搜索（包括 AI Overviews 和 AI Mode）</td><td>屏蔽后会从 Google 搜索本身消失</td></tr><tr><th scope="row">Google</th><td>Google-Extended</td><td>训练和 Gemini 应用的回答依据（仅为令牌，没有独立的爬虫）</td><td>不影响 Google 搜索中的收录和排名</td></tr><tr><th scope="row">Apple</th><td>Applebot</td><td>Siri、Spotlight 等中的搜索</td><td>如果没有指定 Applebot 而指定了 Googlebot，Applebot 会遵循 Googlebot 的规则</td></tr><tr><th scope="row">Apple</th><td>Applebot-Extended</td><td>仅用于训练用途（不抓取）</td><td>内容在 Spotlight、Siri 和 Safari 中仍可被发现</td></tr><tr><th scope="row">Meta</th><td>meta-externalagent</td><td>训练基础模型或为产品建立索引</td><td>被列为应设置 Disallow 的爬虫。最长 24 小时</td></tr><tr><th scope="row">Meta</th><td>meta-externalfetcher</td><td>用户抓取</td><td>可能绕过 robots.txt</td></tr><tr><th scope="row">Common Crawl</th><td>CCBot</td><td>任何人都可使用的公开抓取数据</td><td>用 User-agent: CCBot 加 Disallow: / 即可选择退出。存在冒充的 CCBot</td></tr></tbody></table></div><p>来源：<a href="https://developers.openai.com/api/docs/bots">OpenAI</a>、<a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler">Anthropic</a>、<a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">Perplexity</a>、<a href="https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en">Google（2026 年 10 月 30 日更新）</a>、<a href="https://support.apple.com/en-us/119829">Apple（2026 年 9 月 4 日）</a>、<a href="https://developers.facebook.com/docs/sharing/webmasters/web-crawlers">Meta</a>、<a href="https://commoncrawl.org/ccbot">Common Crawl</a>。一些排名靠前的文章仍把 Anthropic 的旧名称（anthropic-ai、Claude-Web）当作现行名称，或把 Applebot-Extended 归入“应允许的搜索爬虫”。Apple 表示 Applebot-Extended 根本不抓取，它只决定 Applebot 的数据能否用于训练。</p></section>
+<section class="qa"><h2>最常见的错误：具名组会让你的 * 规则失效</h2><p>根据 robots.txt 标准（<a href="https://www.rfc-editor.org/rfc/rfc9309.html">RFC 9309</a> 第 2.2.1 节），爬虫会寻找与自己名称匹配的组，只有在找不到时才回退到“User-agent: *”。因此一旦你为 OAI-SearchBot 写了一个组，OAI-SearchBot 就不再读取 * 组，你在那里写的 /wp-admin/ 或会员区规则对它也就不再适用。</p><pre class="code" dir="ltr"><code># 常见错误：添加具名组后，全站规则不再适用于该爬虫
+User-agent: *
+Disallow: /wp-admin/
+Disallow: /members/
+
+User-agent: OAI-SearchBot
+Allow: /
+# &lt;- OAI-SearchBot 现在只读取这个组，
+#    因此对它来说 /members/ 是允许的</code></pre><p>解决办法是在具名组中重复同样的 Disallow 行。另一种办法是根本不列出搜索爬虫：没有具名组时，它们会继续使用 * 规则，所以“只屏蔽训练”时只列出训练用名称最安全。</p>
+<p>同一 RFC 第 2.2.2 节规定，匹配路径最长的那一行优先，长度相同时 Allow 优先；行的顺序无关紧要。有些排名靠前的文章说“Allow 优先于 Disallow”，但如果同一组中有“Disallow: /wp-admin/”和“Allow: /”，/wp-admin/ 是更长的匹配，仍然被屏蔽。名称匹配不区分大小写。</p></section>
+<section class="qa"><h2>模板：保留 AI 搜索，屏蔽训练</h2><p>这是在 WordPress 默认 robots.txt 的基础上加入搜索组和训练组的版本。六个搜索用名称共用一个组（一个组可以由多行 User-agent 开头），并重复 * 规则。训练用名称共用一个组，写 Disallow: /。</p><pre class="code" dir="ltr"><code># 目标：允许 AI 搜索和回答读取网站，不允许 AI 训练。
+# （截至 2026-12-04。名称和用途已对照各厂商页面核实。）
+
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+# 为 AI 搜索读取页面并引用（重复 * 规则）
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Allow: /
+
+# 训练（各厂商表示屏蔽这些不影响其搜索）
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Applebot-Extended
+User-agent: CCBot
+Disallow: /
+
+# Google-Extended 单独决定（见下文）
+Sitemap: https://example.com/sitemap.xml</code></pre><p>模板没有包含 Google-Extended，因为根据 Google 的说明，它同时涵盖 Gemini 训练以及 Gemini 应用和类似产品中的回答依据，无法只屏蔽其中一项而保留另一项。如果你想成为 Gemini 应用的信息来源，就保持允许；如果屏蔽训练更重要，就设置 Disallow。无论哪种情况，Google 搜索的 AI Overviews 和 AI Mode 都不受影响。</p>
+<p>Meta 表示 meta-externalagent 除了训练，还用于为其产品建立内容索引，所以请结合你希望在 Meta 服务中如何出现来决定。训练用名称还有很多。只列出已在厂商页面上核实过用途的名称，可以避免误屏蔽搜索爬虫，而从别处粘贴长列表时经常发生这种情况。</p></section>
+<section class="qa"><h2>robots.txt 做不到的事</h2><ol><li>它不是锁：RFC 9309 指出这些规则“不是一种访问授权形式”（<a href="https://www.rfc-editor.org/rfc/rfc9309.html">第 1 节</a>）。是否遵守取决于爬虫。</li><li>用户抓取可能不会停止：各厂商表示，ChatGPT-User 的 robots.txt 规则可能不适用，Perplexity-User 通常忽略 robots.txt，meta-externalfetcher 可能绕过它。必须保密的页面请用登录或服务器端限制来保护。</li><li>不会立即生效：OpenAI 表示约 24 小时，Perplexity 和 Meta 表示最长 24 小时。RFC 9309 也允许爬虫最多缓存 robots.txt 24 小时。</li><li>robots.txt 本身的错误很关键：404 等 4xx 表示爬虫可以读取任何内容；5xx 表示爬虫必须假定全部被禁止（RFC 9309 第 2.3.1.3 节和第 2.3.1.4 节）。服务器在高负载下返回 5xx，可能会意外让你从 AI 搜索中消失。</li><li>它无法控制内容在回答中的使用方式：robots.txt 不能设置引用长度。在 Google 搜索中，这要靠 nosnippet 等 meta 标签。</li></ol></section>
+<section class="qa"><h2>新动向：通用训练信号（AIPREF）和 Cloudflare 的 Content-Signal</h2><p>IETF 正在讨论一份草案（AIPREF），用统一方式而不是按公司分别声明训练偏好。Google 计划在 2027 年初支持这一通用信号（“user-agent: __usage_ai-training”），Anthropic 表示已于 2026 年 10 月 30 日开始识别该信号，且指定 ClaudeBot 的 robots.txt 规则优先（均来自 2026 年 11 月 19 日阅读的官方页面）。它仍是草案，各公司的支持情况和时间也不同，所以目前请继续按公司写名称，通用写法最多作为补充。</p>
+<p>开启 Cloudflare 的托管 robots.txt（<a href="https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/">2026 年 11 月 2 日更新</a>）后，会在你自己的 robots.txt 前面加上一行“Content-signal: search=yes, ai-train=no”，以及针对 GPTBot、ClaudeBot、Google-Extended、Applebot-Extended、CCBot、meta-externalagent 等的 Disallow 组。所有套餐均可使用。Cloudflare 提醒，Search Console 可能会把 Content-Signal 行报告为“无法理解的语法”。请检查实际提供的 robots.txt，确保你自己的规则和 Cloudflare 添加的行没有相互矛盾。</p></section>
+<section class="qa"><h2>WordPress 上的步骤</h2><p>服务器上没有 robots.txt 文件时，WordPress 会在收到 /robots.txt 请求时即时生成一个（虚拟 robots.txt）。默认内容为“User-agent: *”“Disallow: /wp-admin/”和“Allow: /wp-admin/admin-ajax.php”，插件和主题可以通过 robots_txt 过滤器添加行（<a href="https://developer.wordpress.org/reference/functions/do_robots/">do_robots()</a>、<a href="https://developer.wordpress.org/reference/hooks/robots_txt/">robots_txt 过滤器</a>）。自 WordPress 5.3 起，勾选“建议搜索引擎不索引本站点”不再写入“Disallow: /”，而是改用 robots meta 标签。</p>
+<p>如果你在网站根目录放置了实体 robots.txt 文件，标准的 WordPress 服务器配置会原样提供该文件，虚拟 robots.txt 和插件添加的行都不会被使用。有些 SEO 插件的 robots.txt 编辑器会改写实体文件，有些则向虚拟文件添加行。要确认哪一个在生效，最可靠的方法是在浏览器中打开 /robots.txt。</p><ol><li>在浏览器中打开 /robots.txt，保存当前提供的内容（修改前的快照）</li><li>确认是否存在实体 robots.txt。如果存在，决定是直接编辑它，还是删除它改用虚拟文件</li><li>确认 SEO 插件、安全插件或 Cloudflare 是否会向 robots.txt 添加行</li><li>只屏蔽训练时，只对训练用名称写 Disallow: /。如果列出搜索用名称，就重复 * 规则</li><li>结合 Gemini 应用和 Meta 服务的情况，决定 Google-Extended 和 meta-externalagent 的处理方式</li><li>用下面的命令检查实际提供的文件和状态码</li><li>记下日期，一两天后在访问日志中查找搜索爬虫</li></ol></section>
+<section class="qa"><h2>如果你使用 Nurevo AEO</h2><p>免费的 WordPress 插件 Nurevo AEO 会按照与上述模板相同的方式向虚拟 robots.txt 添加行。它为 AI 搜索使用的六个爬虫（OAI-SearchBot、ChatGPT-User、Claude-SearchBot、Claude-User、PerplexityBot、Perplexity-User）写入一个带 Allow: / 的组，并自动把你 * 组中的 Allow 和 Disallow 行（如 /wp-admin/）复制到其中，从而避免上文所说的具名组错误。</p>
+<p>训练爬虫（GPTBot、ClaudeBot、Google-Extended、Applebot-Extended、CCBot）默认不添加任何内容，由你自己的 robots.txt 决定。你可以在设置中一键允许或屏蔽它们，屏蔽不会降低你的 AEO 分数。屏蔽对象包含 Google-Extended，所以如果你想继续作为 Gemini 应用的信息来源，请用下面的过滤器将其移除。你也可以添加搜索爬虫。</p><pre class="code" dir="ltr"><code>// 写在 functions.php 或小型插件中（Nurevo AEO 0.9.2）
+// 将 Google-Extended 排除在训练“屏蔽”之外
+// （希望成为 Gemini 应用的信息来源，但屏蔽其他训练）
+add_filter('webmcp_canary_robots_training_agents', function (array $agents) {
+    return array_values(array_diff($agents, array('Google-Extended')));
+});
+
+// 向 AI 搜索允许列表添加其他爬虫
+add_filter('webmcp_canary_robots_search_agents', function (array $agents) {
+    $agents[] = 'MistralAI-User';
+    return $agents;
+});</code></pre><p>当网站设置为建议搜索引擎不索引，或存在实体 robots.txt 时，Nurevo 不会添加任何行。免费的 AI 就绪检查和插件的诊断功能会获取你公开的 /robots.txt，确认 AI 搜索爬虫没有被屏蔽。</p></section>
+<section class="qa"><h2>检查方法</h2><p>检查五项：(1) 实际提供的 robots.txt，(2) 它的状态码，(3) 具名组中是否重复了规则，(4) 使用爬虫 user agent 发送请求时的响应，(5) 访问日志。如果 (4) 返回 403、503 或验证页面，拦截爬虫的是 WAF 或安全设置，而不是 robots.txt（<a href="/guide/agency-ai-crawler-blocking-audit/">审计步骤</a>）。</p><pre class="code" dir="ltr"><code># 1) 当前实际提供的 robots.txt（要求缓存返回最新版本）
+curl -s -H "Cache-Control: no-cache" https://example.com/robots.txt
+
+# 2) 状态码。200 或 404 可读取；5xx 视为“全部禁止”
+curl -s -o /dev/null -w "%{http_code}\n" https://example.com/robots.txt
+
+# 3) 每个具名组中是否重复了 /wp-admin/ 等规则？
+curl -s https://example.com/robots.txt | grep -i -A6 "oai-searchbot"
+
+# 4) 使用该 user agent 请求页面是否返回 200？（检查 403 或 503）
+curl -s -o /dev/null -w "%{http_code}\n" -A "OAI-SearchBot" https://example.com/
+
+# 5) 它们真的来访了吗？（日志位置取决于你的服务器）
+grep -E "OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot" access.log | tail -20</code></pre><p>Google Search Console 的 <a href="https://support.google.com/webmasters/answer/6062598?hl=en">robots.txt 报告</a>会显示 Google 上次获取 robots.txt 的时间、响应以及有错误的行（有错误的行会被忽略）。它只涵盖 Google 的爬虫，所以 OpenAI、Anthropic 等的组请按步骤 (1) 到 (5) 检查。要确认日志中的访问是否真实，可与厂商公布的 IP 列表（OpenAI、Perplexity、Anthropic）或反向 DNS（Common Crawl）进行比对。</p></section>
+<section class="qa"><h2>检查清单</h2><ol><li>没有屏蔽 Googlebot 和 Bingbot</li><li>训练用名称（GPTBot、ClaudeBot、Applebot-Extended、CCBot 等）和搜索用名称（OAI-SearchBot、Claude-SearchBot、PerplexityBot 等）分开处理</li><li>具名组中重复了 * 组的 Disallow 行（/wp-admin/、会员页面）</li><li>在了解对 Gemini 应用影响的前提下决定了 Google-Extended 的处理</li><li>没有只依赖旧名称（anthropic-ai、Claude-Web）</li><li>robots.txt 返回 200，绝不返回 5xx</li><li>清楚是实体文件、SEO 插件还是 Cloudflare 决定了实际提供的内容</li><li>私密页面用登录而不是 robots.txt 保护</li><li>没有 WAF 或安全插件向搜索爬虫返回 403</li><li>记录了修改日期，并在 24 小时或更久之后检查日志和回答</li></ol></section>
+    <section class="qa"><h2>常见问题</h2><h3>屏蔽 GPTBot 后，我会从 ChatGPT 搜索中消失吗？</h3><p>OpenAI 表示 GPTBot 用于训练，能否出现在 ChatGPT 搜索中取决于 OAI-SearchBot，而且各项设置相互独立。只要允许 OAI-SearchBot，屏蔽 GPTBot 就不会阻止为搜索而进行的读取。</p>
+<h3>如果“User-agent: *”允许全部内容，还需要列出 AI 爬虫吗？</h3><p>不需要。没有具名组时，爬虫遵循 * 组。如果允许 AI 读取全部内容，就无需列出它们。想屏蔽训练或对某个爬虫区别对待时再列出。</p>
+<h3>屏蔽 Google-Extended 会让我从 AI Overviews 中消失吗？</h3><p>Google 表示 Google-Extended 不影响 Google 搜索中的收录和排名。AI Overviews 和 AI Mode 基于 Googlebot 读取的页面生成。Google-Extended 影响的是 Gemini 训练以及 Gemini 应用和类似产品中的回答依据。</p>
+<h3>屏蔽 Applebot-Extended 会让我从 Siri 或 Spotlight 中消失吗？</h3><p>Apple 表示 Applebot-Extended 不抓取，它只决定 Applebot 收集的数据能否用于训练。Apple 明确说明，你的内容在 Spotlight、Siri 和 Safari 中仍可被发现。</p>
+<h3>robots.txt 能阻止 Perplexity-User 或 ChatGPT-User 吗？</h3><p>Perplexity 表示 Perplexity-User 通常忽略 robots.txt，OpenAI 表示 robots.txt 规则可能不适用于 ChatGPT-User，因为两者都是应用户请求抓取页面。必须保密的页面请用登录保护。</p>
+<h3>robots.txt 的修改多久生效？</h3><p>OpenAI 表示约 24 小时，Perplexity 和 Meta 表示最长 24 小时。RFC 9309 也建议缓存最多 24 小时。是否出现在 AI 回答中由 AI 另行决定，所以请记下日期，几天后再检查。</p>
+<h3>我在 WordPress 中修改了 robots.txt，但什么都没变。</h3><p>如果服务器上存在实体 robots.txt 文件，虚拟 robots.txt 和插件添加的行都不会被使用。Cloudflare 的托管 robots.txt 也可能添加行。请在浏览器中打开 /robots.txt，查看实际提供的内容。</p></section>
+  </article>
+  <aside class="cta">
+    <h2>确认你没有屏蔽 AI 爬虫</h2>
+    <p>免费检查无需注册。输入网址后，它会读取你公开的 robots.txt，查看 AI 搜索爬虫是否被屏蔽，同时检查结构化数据和 llms.txt。在 WordPress 上，免费插件会允许六个搜索爬虫（并复制你的 /wp-admin/ 规则），还能在一处统一允许或屏蔽训练爬虫。</p>
+    <a class="btn primary lg" href="/check?lang=zh">免费检查 AI 就绪情况</a>
+    <a class="btn lg" href="https://wordpress.org/plugins/nurevo-webmcp/">试用免费的 WordPress 插件</a>
+  </aside>
+  <nav class="related" aria-label="相关指南"><h2>相关指南</h2><ul><li><a href="/zh/guide/llms-txt/">什么是 llms.txt？写法、关于效果的已知事实，以及在 WordPress 上的添加方法</a></li><li><a href="/zh/guide/ai-crawlers-javascript-rendering/">AI 爬虫会执行 JavaScript 吗？如何检查 ChatGPT 和 Perplexity 在你的网站上实际看到了什么</a></li></ul></nav>
+  <nav class="langs" aria-label="其他语言"><h2>其他语言</h2><ul><li><a href="/ja/guide/robots-txt-ai-crawlers/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/guide/robots-txt-ai-crawlers/" hreflang="en" lang="en">English</a></li><li><a href="/ar/guide/robots-txt-ai-crawlers/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/bg/guide/robots-txt-ai-crawlers/" hreflang="bg" lang="bg">Български</a></li><li><a href="/ca/guide/robots-txt-ai-crawlers/" hreflang="ca" lang="ca">Català</a></li><li><a href="/cs/guide/robots-txt-ai-crawlers/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/da/guide/robots-txt-ai-crawlers/" hreflang="da" lang="da">Dansk</a></li><li><a href="/de/guide/robots-txt-ai-crawlers/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/el/guide/robots-txt-ai-crawlers/" hreflang="el" lang="el">Ελληνικά</a></li><li><a href="/es/guide/robots-txt-ai-crawlers/" hreflang="es" lang="es">Español</a></li><li><a href="/et/guide/robots-txt-ai-crawlers/" hreflang="et" lang="et">Eesti</a></li><li><a href="/fa/guide/robots-txt-ai-crawlers/" hreflang="fa" lang="fa">فارسی</a></li><li><a href="/fi/guide/robots-txt-ai-crawlers/" hreflang="fi" lang="fi">Suomi</a></li><li><a href="/fr/guide/robots-txt-ai-crawlers/" hreflang="fr" lang="fr">Français</a></li><li><a href="/fy/guide/robots-txt-ai-crawlers/" hreflang="fy" lang="fy">Frysk</a></li><li><a href="/gl/guide/robots-txt-ai-crawlers/" hreflang="gl" lang="gl">Galego</a></li><li><a href="/gu/guide/robots-txt-ai-crawlers/" hreflang="gu" lang="gu">ગુજરાતી</a></li><li><a href="/he/guide/robots-txt-ai-crawlers/" hreflang="he" lang="he">עברית</a></li><li><a href="/hi/guide/robots-txt-ai-crawlers/" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/hr/guide/robots-txt-ai-crawlers/" hreflang="hr" lang="hr">Hrvatski</a></li><li><a href="/hu/guide/robots-txt-ai-crawlers/" hreflang="hu" lang="hu">Magyar</a></li><li><a href="/id/guide/robots-txt-ai-crawlers/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/it/guide/robots-txt-ai-crawlers/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ko/guide/robots-txt-ai-crawlers/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/lo/guide/robots-txt-ai-crawlers/" hreflang="lo" lang="lo">ລາວ</a></li><li><a href="/nb/guide/robots-txt-ai-crawlers/" hreflang="nb" lang="nb">Norsk bokmål</a></li><li><a href="/nl/guide/robots-txt-ai-crawlers/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/guide/robots-txt-ai-crawlers/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/pt-br/guide/robots-txt-ai-crawlers/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/pt-pt/guide/robots-txt-ai-crawlers/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a></li><li><a href="/ro/guide/robots-txt-ai-crawlers/" hreflang="ro" lang="ro">Română</a></li><li><a href="/ru/guide/robots-txt-ai-crawlers/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/sk/guide/robots-txt-ai-crawlers/" hreflang="sk" lang="sk">Slovenčina</a></li><li><a href="/sl/guide/robots-txt-ai-crawlers/" hreflang="sl" lang="sl">Slovenščina</a></li><li><a href="/sr/guide/robots-txt-ai-crawlers/" hreflang="sr" lang="sr">Српски</a></li><li><a href="/sv/guide/robots-txt-ai-crawlers/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/tr/guide/robots-txt-ai-crawlers/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/uk/guide/robots-txt-ai-crawlers/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/vi/guide/robots-txt-ai-crawlers/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/zh-tw/guide/robots-txt-ai-crawlers/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li></ul></nav>
+</main>
+<footer class="foot"><div class="wrap"><p class="note">ChatGPT 是 OpenAI 的商标，Claude 是 Anthropic, PBC 的商标，Perplexity 是 Perplexity AI 的商标，Google、Gemini、Google 搜索和 Search Console 是 Google LLC 的商标，Apple、Siri、Spotlight 和 Safari 是 Apple Inc. 的商标，Meta 是 Meta Platforms, Inc. 的商标，Cloudflare 是 Cloudflare, Inc. 的商标，Common Crawl 是 Common Crawl Foundation 的商标。WordPress 是 WordPress Foundation 的商标。Nurevo 与上述任何公司或组织均无关联，也未获得其认可。</p><a href="/zh/">Nurevo AIO</a> ・ <a href="/en/terms/" hreflang="en">服务条款 (English)</a> ・ <a href="/en/privacy/" hreflang="en">隐私政策 (English)</a></div></footer>
+<script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

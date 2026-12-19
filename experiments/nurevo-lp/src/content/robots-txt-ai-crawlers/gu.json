@@ -1,0 +1,289 @@
+{
+  "title": "AI બૉટ માટે robots.txt: ટ્રેનિંગ રોકો, AI સર્ચમાં રહો | Nurevo",
+  "description": "AI ક્રૉલર ટ્રેનિંગ, સર્ચ અને યુઝર ફેચરમાં વહેંચાય છે; લક્ષ્ય મુજબ robots.txt ટેમ્પ્લેટ, * નિયમો હટાવતી નામવાળા ગ્રુપની ભૂલ, WordPressનાં પગલાં અને ચકાસણી.",
+  "h1": "AI ક્રૉલર માટે robots.txt: AI ટ્રેનિંગ રોકો અને AI સર્ચમાં રહો, દરેક બૉટ મુજબ",
+  "lead": "હા, શક્ય છે. મોટાભાગની AI કંપનીઓ ટ્રેનિંગ ડેટા એકઠો કરતા ક્રૉલર અને સર્ચ તથા જવાબો માટે પેજ વાંચતા ક્રૉલર માટે જુદાં નામ વાપરે છે, તેથી તમે ફક્ત ટ્રેનિંગનાં નામો (GPTBot, ClaudeBot, Applebot-Extended, CCBot વગેરે)ને Disallow કરી શકો અને સર્ચનાં નામો (OAI-SearchBot, Claude-SearchBot, PerplexityBot વગેરે)ને એમ જ રહેવા દઈ શકો. સૌથી સામાન્ય ભૂલ એ છે કે કોઈ નામવાળા ક્રૉલર માટે ગ્રુપ બનાવવું અને ભૂલી જવું કે પછી તે તમારા \"User-agent: *\" નિયમો, જેમ કે /wp-admin/, અવગણે છે; તેથી એ નિયમો નામવાળા ગ્રુપની અંદર ફરી લખવા પડે. અપવાદ Google-Extended છે: તેને બ્લૉક કરવાથી Gemini ટ્રેનિંગમાં ઉપયોગ અને Gemini ઍપમાં જવાબોના ગ્રાઉન્ડિંગમાં ઉપયોગ, બંને અટકે છે.",
+  "intro": [
+    "4 ડિસેમ્બર 2026 (JST)ના રોજ લખાયેલ. ક્રૉલરનાં નામ અને ભૂમિકાઓ દરેક કંપનીના પોતાના પેજ સાથે ચકાસવામાં આવ્યાં (OpenAI, Perplexity, Apple, Meta અને Common Crawl 4 ડિસેમ્બર 2026ના રોજ; Google અને Anthropic 19 નવેમ્બર 2026ના રોજ). નામો ઉમેરાય અને બદલાય છે, તેથી કંઈ પણ બદલતાં પહેલાં કોષ્ટકના સ્રોત ખોલીને જુઓ.",
+    "Cloudflare કે WAF ક્રૉલરને બ્લૉક નથી કરતું તે કેવી રીતે ચકાસવું તે [એજન્સીઓ માટેનાં ઑડિટ પગલાં](/guide/agency-ai-crawler-blocking-audit)માં છે, અને Gemini તથા Claude વિગતે [Gemini અને Claude વેબસાઇટ્સને કેવી રીતે ટાંકે છે](/guide/gemini-claude-citations)માં. આ માર્ગદર્શિકા ફક્ત robots.txt લખવા વિશે છે. robots.txt નક્કી કરે છે કે ક્રૉલર તમારાં પેજ વાંચી શકે કે નહીં; તે ખાતરી નથી આપતું કે તમે AI જવાબોમાં દેખાશો કે ક્યાં દેખાશો. AI જવાબો દિવસે દિવસે અને સવાલ કેવી રીતે પૂછાય છે તે મુજબ બદલાય છે."
+  ],
+  "sections": [
+    {
+      "heading": "લક્ષ્ય મુજબ ઝડપી જવાબ",
+      "paragraphs": [
+        "ચાર સૌથી સામાન્ય લક્ષ્યો માટે શું લખવું તે અહીં છે. દરેક કિસ્સામાં સર્ચ એન્જિન (Googlebot, Bingbot) મંજૂર રહે છે. Google AI Overviews અને AI Mode એ પેજમાંથી બને છે જે Googlebotએ વાંચ્યાં હોય, તેથી Googlebotને બ્લૉક કરવાથી તમે સામાન્ય સર્ચ પરિણામોમાંથી પણ નીકળી જાઓ છો."
+      ],
+      "table": {
+        "head": [
+          "લક્ષ્ય",
+          "શું લખવું",
+          "શેનું ધ્યાન રાખવું"
+        ],
+        "rows": [
+          [
+            "AI સાઇટનો ઉપયોગ સર્ચ અને ટ્રેનિંગ બંને માટે કરી શકે",
+            "કંઈ નહીં. AI નામો વિના ક્રૉલર તમારા \"User-agent: *\" નિયમો અનુસરે છે",
+            "ખાતરી કરો કે * ગ્રુપ /ને Disallow ન કરતું હોય"
+          ],
+          [
+            "AI સર્ચમાં રહો, ટ્રેનિંગ રોકો (સૌથી સામાન્ય)",
+            "ફક્ત ટ્રેનિંગ નામો માટે Disallow: /. સર્ચ નામો ન લખો, અથવા લખો તો * નિયમો ફરી લખો",
+            "Google-Extended બ્લૉક કરવાથી તમે Gemini ઍપના ગ્રાઉન્ડિંગમાંથી પણ નીકળી જાઓ છો"
+          ],
+          [
+            "AIને સંપૂર્ણ દૂર રાખો",
+            "સર્ચ, ટ્રેનિંગ અને યુઝર-ફેચ નામો માટે Disallow: /",
+            "ChatGPT, Claude કે Perplexity સર્ચમાં તમને ટાંકવામાં નહીં આવે. કેટલાક યુઝર ફેચર robots.txt અનુસરતા નથી"
+          ],
+          [
+            "કેટલાંક પેજથી AIને દૂર રાખો (દા.ત. સભ્યો વિભાગ)",
+            "*માં અને દરેક નામવાળા ગ્રુપમાં Disallow: /members/",
+            "robots.txt તાળું નથી. ખાનગી પેજને લૉગિનથી સુરક્ષિત કરો"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "AI ક્રૉલર યાદી: ટ્રેનિંગ, સર્ચ અને યુઝર ફેચર",
+      "paragraphs": [
+        "AI કંપનીઓના ક્રૉલર ત્રણ ભૂમિકામાં આવે છે: (1) ટ્રેનિંગ, એટલે કે મૉડલ બનાવવા સામગ્રી એકઠી કરવી; (2) સર્ચ, એટલે કે AI સર્ચ માટે ઇન્ડેક્સ બનાવવો અને જવાબોમાં પેજ ટાંકવાં; અને (3) યુઝર ફેચર, એટલે કે કોઈ યુઝરે પૂછ્યું હોય કે લિંક શેર કરી હોય ત્યારે તરત પેજ વાંચવું. જો તમે ફક્ત (1) રોકવા માંગતા હો, તો ફક્ત (1)નાં નામો લખો."
+      ],
+      "table": {
+        "head": [
+          "કંપની",
+          "નામ",
+          "ભૂમિકા",
+          "robots.txt (કંપનીના વર્ણન મુજબ)"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "ટ્રેનિંગ",
+            "Disallow કરવું સંકેત આપે છે કે સામગ્રી ટ્રેનિંગમાં ન વપરાય. દરેક સેટિંગ સ્વતંત્ર છે"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "સર્ચ (ChatGPT સર્ચ)",
+            "ઑપ્ટ-આઉટ કરેલી સાઇટ્સ ChatGPT સર્ચ જવાબોમાં બતાવાતી નથી. અસર થવામાં આશરે 24 કલાક"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "યુઝર ફેચર",
+            "યુઝરની પહેલથી થાય છે, તેથી robots.txt નિયમો લાગુ ન પણ પડે. સર્ચમાં સમાવેશ નક્કી કરવા માટે વપરાતું નથી"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "ટ્રેનિંગ",
+            "robots.txt અનુસરે છે"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "સર્ચ (Claude સર્ચની ગુણવત્તા)",
+            "robots.txt અનુસરે છે"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "યુઝર ફેચર",
+            "robots.txt અનુસરે છે. બ્લૉક કરવાથી યુઝર-નિર્દેશિત સર્ચમાં દેખાવ ઘટી શકે"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "સર્ચ",
+            "સ્પષ્ટ રીતે ફાઉન્ડેશન મૉડલ ટ્રેનિંગ માટે વપરાતું નથી. અસર થવામાં 24 કલાક સુધી"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "યુઝર ફેચર",
+            "સામાન્ય રીતે robots.txt અવગણે છે કારણ કે ફેચ યુઝરે માગ્યું હતું"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "સર્ચ (AI Overviews અને AI Mode સહિત)",
+            "બ્લૉક કરવાથી તમે Google Searchમાંથી જ નીકળી જાઓ છો"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "ટ્રેનિંગ અને Gemini ઍપ ગ્રાઉન્ડિંગ (ફક્ત એક ટોકન, પોતાનો કોઈ ક્રૉલર નથી)",
+            "Google Searchમાં સમાવેશ કે રેન્કિંગ પર કોઈ અસર નહીં"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "Siri, Spotlight વગેરેમાં સર્ચ",
+            "જો Applebotનું નામ ન હોય પણ Googlebotનું હોય, તો Applebot, Googlebotના નિયમો અનુસરે છે"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "ફક્ત ટ્રેનિંગ ઉપયોગ (ક્રૉલ કરતું નથી)",
+            "સામગ્રી Spotlight, Siri અને Safariમાં શોધી શકાય તેવી રહે છે"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "ફાઉન્ડેશન મૉડલ ટ્રેનિંગ અથવા પ્રોડક્ટ્સ માટે ઇન્ડેક્સિંગ",
+            "Disallow કરવાના ક્રૉલર તરીકે જણાવાયું છે. 24 કલાક સુધી"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "યુઝર ફેચર",
+            "robots.txtને બાયપાસ કરી શકે"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "કોઈ પણ વાપરી શકે તેવો ખુલ્લો ક્રૉલ ડેટા",
+            "User-agent: CCBot સાથે Disallow: /થી ઑપ્ટ-આઉટ. નકલી CCBot પણ હોય છે"
+          ]
+        ]
+      },
+      "after": [
+        "સ્રોત: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google (30 ઑક્ટોબર 2026ના રોજ અપડેટ)](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en), [Apple (4 સપ્ટેમ્બર 2026)](https://support.apple.com/en-us/119829), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Common Crawl](https://commoncrawl.org/ccbot). કેટલાક ટોચના લેખો હજી પણ Anthropicનાં જૂનાં નામો (anthropic-ai, Claude-Web)ને વર્તમાન ગણાવે છે, અથવા Applebot-Extendedને \"મંજૂરી આપવાના સર્ચ ક્રૉલર\"માં મૂકે છે. Apple કહે છે કે Applebot-Extended ક્રૉલ કરતું જ નથી; તે ફક્ત નક્કી કરે છે કે Applebotનો ડેટા ટ્રેનિંગમાં વાપરી શકાય કે નહીં."
+      ]
+    },
+    {
+      "heading": "સૌથી સામાન્ય ભૂલ: નામવાળું ગ્રુપ તમારા * નિયમો છોડી દે છે",
+      "paragraphs": [
+        "robots.txt ધોરણ ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) વિભાગ 2.2.1) હેઠળ ક્રૉલર પોતાના નામ સાથે મેળ ખાતું ગ્રુપ શોધે છે અને કોઈ મેળ ન મળે ત્યારે જ \"User-agent: *\" પર જાય છે. તેથી જેવું તમે OAI-SearchBot માટે ગ્રુપ લખો, OAI-SearchBot * ગ્રુપ વાંચવાનું બંધ કરે છે, અને ત્યાં લખેલા /wp-admin/ કે સભ્યો વિભાગના નિયમો તેના પર લાગુ પડતા નથી."
+      ],
+      "code": "# સામાન્ય ભૂલ: નામવાળું ગ્રુપ ઉમેર્યા પછી સાઇટ-વ્યાપી નિયમો એ બૉટ પર લાગુ પડતા નથી\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- હવે OAI-SearchBot ફક્ત આ ગ્રુપ વાંચે છે,\n#    તેથી તેના માટે /members/ મંજૂર છે",
+      "after": [
+        "ઉકેલ એ છે કે એ જ Disallow લાઇનો નામવાળા ગ્રુપની અંદર ફરી લખવી. બીજો ઉકેલ એ છે કે સર્ચ ક્રૉલરનું નામ જ ન લખવું: નામવાળું ગ્રુપ ન હોય તો તેઓ * નિયમો અનુસરતા રહે છે, તેથી \"ફક્ત ટ્રેનિંગ રોકો\" માટે સૌથી સલામત રીત ફક્ત ટ્રેનિંગ નામો લખવાની છે.",
+        "એ જ RFCનો વિભાગ 2.2.2 કહે છે કે સૌથી લાંબા મેળ ખાતા પાથવાળી લાઇન જીતે છે, અને બરાબરી હોય તો Allow જીતે છે; લાઇનોનો ક્રમ મહત્વનો નથી. કેટલાક ટોચના લેખો કહે છે \"Allow, Disallow કરતાં ઉપર છે\", પણ એક જ ગ્રુપમાં \"Disallow: /wp-admin/\" અને \"Allow: /\" હોય તો /wp-admin/ લાંબો મેળ છે અને બ્લૉક રહે છે. નામોનો મેળ કેસ-ઇનસેન્સિટિવ રીતે થાય છે."
+      ]
+    },
+    {
+      "heading": "ટેમ્પ્લેટ: AI સર્ચમાં રહો, ટ્રેનિંગ રોકો",
+      "paragraphs": [
+        "આ WordPressનું ડિફૉલ્ટ robots.txt છે જેમાં એક સર્ચ ગ્રુપ અને એક ટ્રેનિંગ ગ્રુપ ઉમેરાયાં છે. છ સર્ચ નામો એક જ ગ્રુપમાં છે (ઘણી User-agent લાઇનો એક ગ્રુપ શરૂ કરી શકે) અને તેમાં * નિયમો ફરી લખાયા છે. ટ્રેનિંગ નામો Disallow: / સાથે એક ગ્રુપમાં છે."
+      ],
+      "code": "# લક્ષ્ય: AI સર્ચ અને જવાબો સાઇટ વાંચી શકે. AI ટ્રેનિંગ નહીં.\n# (2026-12-04 મુજબ. નામો અને ભૂમિકાઓ દરેક કંપનીના પેજ સાથે ચકાસેલ.)\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# AI સર્ચ માટે પેજ વાંચો અને ટાંકો (* નિયમો ફરી લખો)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# ટ્રેનિંગ (દરેક કંપની કહે છે કે આને બ્લૉક કરવાથી તેના સર્ચ પર અસર થતી નથી)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# Google-Extendedનો નિર્ણય અલગથી કરો (નીચે જુઓ)\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "Google-Extendedને બહાર રાખ્યું છે કારણ કે Google મુજબ તે Gemini ટ્રેનિંગ અને Gemini ઍપ તથા સમાન પ્રોડક્ટ્સમાં ગ્રાઉન્ડિંગ બંનેને સાથે આવરે છે; તમે એકને બ્લૉક કરીને બીજું રાખી શકતા નથી. જો તમે Gemini ઍપમાં સ્રોત બનવા માંગતા હો તો તેને મંજૂર રાખો; જો ટ્રેનિંગ રોકવું વધુ મહત્વનું હોય તો Disallow કરો. કોઈ પણ સ્થિતિમાં Google Searchનાં AI Overviews અને AI Modeને અસર થતી નથી.",
+        "Meta કહે છે કે meta-externalagent ટ્રેનિંગ ઉપરાંત તેની પ્રોડક્ટ્સ માટે સામગ્રી ઇન્ડેક્સ કરવામાં પણ વપરાય છે, તેથી Metaની સેવાઓમાં તમે કેવી રીતે દેખાવા માંગો છો તેની સાથે તેનો નિર્ણય કરો. બીજાં ઘણાં ટ્રેનિંગ નામો છે. ફક્ત એ જ નામો લખવાથી જેમની ભૂમિકા તમે કંપનીના પેજ પર ચકાસી છે, તમે ભૂલથી કોઈ સર્ચ ક્રૉલરને બ્લૉક કરવાથી બચો છો, જે બીજેથી લાંબી યાદી પેસ્ટ કરવાથી ઘણી વાર થાય છે."
+      ]
+    },
+    {
+      "heading": "robots.txt શું ન કરી શકે",
+      "list": [
+        "તે તાળું નથી: RFC 9309 કહે છે કે આ નિયમો \"ઍક્સેસ અધિકૃતિનું કોઈ સ્વરૂપ નથી\" ([વિભાગ 1](https://www.rfc-editor.org/rfc/rfc9309.html)). પાલન કરવું ક્રૉલર પર આધારિત છે.",
+        "યુઝર ફેચર કદાચ ન અટકે: કંપનીઓ કહે છે કે ChatGPT-User પર robots.txt નિયમો લાગુ ન પણ પડે, Perplexity-User સામાન્ય રીતે robots.txt અવગણે છે અને meta-externalfetcher તેને બાયપાસ કરી શકે. જે પેજ ખાનગી રહેવાં જોઈએ તેને લૉગિન કે સર્વર-સાઇડ પ્રતિબંધથી સુરક્ષિત કરો.",
+        "તે તરત નથી થતું: OpenAI આશરે 24 કલાક કહે છે, Perplexity અને Meta 24 કલાક સુધી. RFC 9309 પણ ક્રૉલરને robots.txt 24 કલાક સુધી કૅશ કરવા દે છે.",
+        "robots.txtની પોતાની ભૂલો મહત્વની છે: 404 જેવો 4xx એટલે ક્રૉલર બધું વાંચી શકે; 5xx એટલે તેમણે માનવું પડે કે બધું Disallow છે (RFC 9309 વિભાગ 2.3.1.3 અને 2.3.1.4). લોડ હેઠળ 5xx આપતું સર્વર અજાણતાં તમને AI સર્ચમાંથી બહાર કરી શકે.",
+        "જવાબોમાં સામગ્રી કેવી રીતે વપરાય તે નિયંત્રિત કરતું નથી: robots.txt ઉદ્ધરણની લંબાઈ નક્કી કરી શકતું નથી. Google Searchમાં એ કામ nosnippet અને સમાન મેટા ટૅગનું છે."
+      ]
+    },
+    {
+      "heading": "નવું શું છે: સહિયારો ટ્રેનિંગ સંકેત (AIPREF) અને Cloudflareનો Content-Signal",
+      "paragraphs": [
+        "IETF એક ડ્રાફ્ટ (AIPREF) પર ચર્ચા કરી રહ્યું છે જેથી ટ્રેનિંગ પસંદગીઓ દરેક કંપની માટે અલગ નહીં, પણ એક સહિયારી રીતે જણાવી શકાય. Google 2027ની શરૂઆતમાં સહિયારા સંકેત (\"user-agent: __usage_ai-training\")ને સપોર્ટ કરવાની યોજના ધરાવે છે, અને Anthropic કહે છે કે તેણે 30 ઑક્ટોબર 2026થી આ સંકેત ઓળખવાનું શરૂ કર્યું છે, અને ClaudeBotનું નામ લેતા robots.txt નિયમને અગ્રતા મળે છે (બંને 19 નવેમ્બર 2026ના રોજ વાંચેલાં સત્તાવાર પેજમાંથી). આ હજી ડ્રાફ્ટ છે અને સપોર્ટ તથા સમય કંપની મુજબ જુદાં છે, તેથી હાલ દરેક કંપનીનાં નામો લખતા રહો અને સહિયારા સ્વરૂપને વધુમાં વધુ એક વધારાની ચીજ ગણો.",
+        "Cloudflareનું મૅનેજ્ડ robots.txt ચાલુ કરવાથી ([2 નવેમ્બર 2026ના રોજ અપડેટ](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)) તમારા પોતાના robots.txtની શરૂઆતમાં એક \"Content-signal: search=yes, ai-train=no\" લાઇન અને GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent અને અન્ય માટે Disallow ગ્રુપ ઉમેરાય છે. તે બધા પ્લાન પર ઉપલબ્ધ છે. Cloudflare નોંધે છે કે Search Console, Content-Signal લાઇનોને \"Syntax not understood\" તરીકે બતાવી શકે. ખરેખર સર્વ થતું robots.txt ચકાસો જેથી તમારા પોતાના નિયમો અને Cloudflareની લાઇનો એકબીજાથી વિરોધાભાસી ન હોય."
+      ]
+    },
+    {
+      "heading": "WordPress પર પગલાં",
+      "paragraphs": [
+        "જ્યારે સર્વર પર કોઈ robots.txt ફાઇલ ન હોય, ત્યારે WordPress /robots.txtની વિનંતીઓ માટે તરત એક ફાઇલ બનાવે છે (વર્ચ્યુઅલ robots.txt). ડિફૉલ્ટ રીતે તેમાં \"User-agent: *\", \"Disallow: /wp-admin/\" અને \"Allow: /wp-admin/admin-ajax.php\" હોય છે, અને પ્લગઇન તથા થીમ robots_txt ફિલ્ટર દ્વારા લાઇનો ઉમેરી શકે ([do_robots()](https://developer.wordpress.org/reference/functions/do_robots/), [robots_txt ફિલ્ટર](https://developer.wordpress.org/reference/hooks/robots_txt/)). WordPress 5.3થી \"સર્ચ એન્જિનને આ સાઇટ ઇન્ડેક્સ કરતાં રોકો\" પસંદ કરવાથી હવે \"Disallow: /\" લખાતું નથી; તેના બદલે robots મેટા ટૅગ વપરાય છે.",
+        "જો તમે વેબ રૂટમાં ભૌતિક robots.txt ફાઇલ મૂકો, તો સામાન્ય WordPress સર્વર સેટઅપ એ જ ફાઇલ જેમ છે તેમ સર્વ કરે છે, અને વર્ચ્યુઅલ robots.txt કે પ્લગઇને ઉમેરેલી લાઇનો વપરાતી નથી. કેટલાક SEO પ્લગઇનના robots.txt એડિટર ભૌતિક ફાઇલ ફરી લખે છે અને કેટલાક વર્ચ્યુઅલ ફાઇલમાં લાઇનો ઉમેરે છે. કયું લાગુ છે તે જાણવાની ભરોસાપાત્ર રીત બ્રાઉઝરમાં /robots.txt ખોલવાની છે."
+      ],
+      "list": [
+        "બ્રાઉઝરમાં /robots.txt ખોલો અને હાલ જે સર્વ થાય છે તે સેવ કરો (તમારો \"પહેલાં\"નો સ્નૅપશૉટ)",
+        "ભૌતિક robots.txt છે કે નહીં તે ચકાસો. હોય તો નક્કી કરો કે તેને સીધું એડિટ કરવું કે કાઢી નાખીને વર્ચ્યુઅલ ફાઇલ વાપરવી",
+        "SEO કે સુરક્ષા પ્લગઇન, અથવા Cloudflare, robots.txtમાં લાઇનો ઉમેરે છે કે નહીં તે ચકાસો",
+        "ફક્ત ટ્રેનિંગ રોકવા માટે ફક્ત ટ્રેનિંગ નામો Disallow: / સાથે લખો. સર્ચ નામો લખો તો * નિયમો ફરી લખો",
+        "Google-Extended અને meta-externalagentનો નિર્ણય Gemini ઍપ અને Metaની સેવાઓને ધ્યાનમાં રાખીને કરો",
+        "નીચેના કમાન્ડથી સર્વ થતી ફાઇલ અને સ્ટેટસ કોડ ચકાસો",
+        "તારીખ નોંધો અને એક-બે દિવસ પછી તમારા ઍક્સેસ લૉગમાં સર્ચ ક્રૉલર શોધો"
+      ]
+    },
+    {
+      "heading": "જો તમે Nurevo AEO વાપરો છો",
+      "paragraphs": [
+        "Nurevo AEO, એક મફત WordPress પ્લગઇન, ઉપરના ટેમ્પ્લેટની જેમ જ વર્ચ્યુઅલ robots.txtમાં લાઇનો ઉમેરે છે. તે AI સર્ચ વાપરે છે તે છ ક્રૉલર (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) માટે Allow: / વાળું ગ્રુપ લખે છે અને તમારા * ગ્રુપની Allow અને Disallow લાઇનો, જેમ કે /wp-admin/, આપમેળે દરેકમાં કૉપી કરે છે, જેથી ઉપર જણાવેલી નામવાળા ગ્રુપની ભૂલ થતી નથી.",
+        "ટ્રેનિંગ ક્રૉલર (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot)ને ડિફૉલ્ટ રીતે કંઈ મળતું નથી, તેથી નિર્ણય તમારું પોતાનું robots.txt કરે છે. Settingsમાં તમે એક ક્લિકમાં તેમને મંજૂરી આપી કે બ્લૉક કરી શકો, અને બ્લૉક કરવાથી તમારો AEO સ્કોર ઘટતો નથી. બ્લૉકમાં Google-Extended સામેલ છે, તેથી જો તમે Gemini ઍપમાં સ્રોત રહેવા માંગતા હો, તો નીચેના ફિલ્ટરથી તેને દૂર કરો. તમે બીજા સર્ચ ક્રૉલર પણ ઉમેરી શકો."
+      ],
+      "code": "// functions.phpમાં અથવા નાના પ્લગઇનમાં (Nurevo AEO 0.9.2)\n// Google-Extendedને ટ્રેનિંગ \"બ્લૉક\"માંથી બહાર રાખો\n// (તમે Gemini ઍપમાં સ્રોત બનવા માંગો છો પણ બાકીની ટ્રેનિંગ રોકવા માંગો છો)\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// AI સર્ચની મંજૂરી યાદીમાં બીજો ક્રૉલર ઉમેરો\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "જ્યારે સાઇટ સર્ચ એન્જિનને રોકવા પર સેટ હોય અથવા ભૌતિક robots.txt હોય, ત્યારે Nurevo કોઈ લાઇન ઉમેરતું નથી. મફત AI તૈયારી ચકાસણી અને પ્લગઇનનું ડાયગ્નોસિસ તમારું જાહેર /robots.txt ફેચ કરીને ચકાસે છે કે AI સર્ચ ક્રૉલર બ્લૉક નથી."
+      ]
+    },
+    {
+      "heading": "કેવી રીતે ચકાસવું",
+      "paragraphs": [
+        "પાંચ બાબતો ચકાસો: (1) ખરેખર સર્વ થતું robots.txt, (2) તેનો સ્ટેટસ કોડ, (3) નામવાળાં ગ્રુપમાં નિયમો ફરી લખાયા છે કે નહીં, (4) ક્રૉલરના user agentથી કરેલી વિનંતીનો જવાબ, અને (5) તમારા ઍક્સેસ લૉગ. જો (4)માં 403, 503 કે ચૅલેન્જ પેજ આવે, તો ક્રૉલરને robots.txt નહીં પણ WAF કે કોઈ સુરક્ષા સેટિંગ બ્લૉક કરે છે ([ઑડિટ પગલાં](/guide/agency-ai-crawler-blocking-audit))."
+      ],
+      "code": "# 1) હાલ સર્વ થતું robots.txt (કૅશ પાસેથી તાજી નકલ માગો)\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) સ્ટેટસ કોડ. 200 કે 404 વાંચી શકાય; 5xxને \"બધું Disallow\" ગણાય છે\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) /wp-admin/ જેવા નિયમો દરેક નામવાળા ગ્રુપમાં ફરી લખાયા છે?\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) એ user agentવાળી વિનંતીને પેજ પર 200 મળે છે? (403 કે 503 ચકાસો)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) તેઓ ખરેખર આવે છે? (લૉગનું સ્થાન તમારા સર્વર પર આધારિત છે)\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "Google Search Consoleનો [robots.txt રિપોર્ટ](https://support.google.com/webmasters/answer/6062598?hl=en) બતાવે છે કે Googleએ છેલ્લે robots.txt ક્યારે ફેચ કર્યું, શું જવાબ મળ્યો અને કઈ લાઇનોમાં ભૂલ છે (ભૂલવાળી લાઇનો અવગણાય છે). તે ફક્ત Googleના ક્રૉલર આવરે છે, તેથી OpenAI, Anthropic અને અન્ય ગ્રુપ પગલાં (1)થી (5) વડે ચકાસો. લૉગમાં નોંધાયેલી મુલાકાત સાચી છે તેની પુષ્ટિ કરવા તેને કંપનીઓએ પ્રકાશિત કરેલી IP યાદીઓ (OpenAI, Perplexity, Anthropic) કે રિવર્સ DNS (Common Crawl) સાથે સરખાવો."
+      ]
+    },
+    {
+      "heading": "ચેકલિસ્ટ",
+      "list": [
+        "Googlebot અને Bingbot બ્લૉક નથી",
+        "ટ્રેનિંગ નામો (GPTBot, ClaudeBot, Applebot-Extended, CCBot વગેરે) અને સર્ચ નામો (OAI-SearchBot, Claude-SearchBot, PerplexityBot વગેરે) અલગ રીતે સંભાળ્યાં છે",
+        "નામવાળાં ગ્રુપ *ની Disallow લાઇનો ફરી લખે છે (/wp-admin/, સભ્યોનાં પેજ)",
+        "તમે Gemini ઍપ પરની અસર જાણીને Google-Extendedનો નિર્ણય કર્યો છે",
+        "તમે ફક્ત જૂનાં નામો (anthropic-ai, Claude-Web) પર આધાર રાખતા નથી",
+        "robots.txt 200 આપે છે, ક્યારેય 5xx નહીં",
+        "શું સર્વ થાય તે ભૌતિક ફાઇલ, SEO પ્લગઇન કે Cloudflareમાંથી કોણ નક્કી કરે છે તે તમે જાણો છો",
+        "ખાનગી પેજ robots.txtથી નહીં, લૉગિનથી સુરક્ષિત છે",
+        "કોઈ WAF કે સુરક્ષા પ્લગઇન સર્ચ ક્રૉલરને 403 આપતું નથી",
+        "તમે ફેરફારની તારીખ નોંધી છે અને 24 કલાક કે વધુ પછી લૉગ અને જવાબો ચકાસો છો"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "જો હું GPTBot બ્લૉક કરું, તો શું હું ChatGPT સર્ચમાંથી ગાયબ થઈ જઈશ?",
+      "a": "OpenAI કહે છે કે GPTBot ટ્રેનિંગ માટે છે, ChatGPT સર્ચમાં દેખાવું OAI-SearchBot પર આધારિત છે, અને દરેક સેટિંગ સ્વતંત્ર છે. જો OAI-SearchBot મંજૂર હોય, તો GPTBot બ્લૉક કરવાથી સર્ચ માટે વાંચવાનું અટકતું નથી."
+    },
+    {
+      "q": "જો \"User-agent: *\" બધું મંજૂર કરે, તો શું AI ક્રૉલરનાં નામ લખવાની જરૂર છે?",
+      "a": "ના. નામવાળું ગ્રુપ ન હોય તો ક્રૉલર * ગ્રુપ અનુસરે છે. જો AI બધું વાંચી શકે, તો તેમનાં નામ લખવાની જરૂર નથી. નામ ત્યારે લખો જ્યારે તમે ટ્રેનિંગ રોકવા માંગો અથવા કોઈ એક ક્રૉલર સાથે જુદો વ્યવહાર કરવા માંગો."
+    },
+    {
+      "q": "શું Google-Extended બ્લૉક કરવાથી હું AI Overviewsમાંથી નીકળી જઈશ?",
+      "a": "Google કહે છે કે Google-Extended, Google Searchમાં સમાવેશ કે રેન્કિંગને અસર કરતું નથી. AI Overviews અને AI Mode એ પેજમાંથી બને છે જે Googlebot વાંચે છે. Google-Extended, Gemini ટ્રેનિંગ અને Gemini ઍપ તથા સમાન પ્રોડક્ટ્સમાં ગ્રાઉન્ડિંગને અસર કરે છે."
+    },
+    {
+      "q": "શું Applebot-Extended બ્લૉક કરવાથી હું Siri કે Spotlightમાંથી નીકળી જઈશ?",
+      "a": "Apple કહે છે કે Applebot-Extended ક્રૉલ કરતું નથી; તે ફક્ત નક્કી કરે છે કે Applebotએ એકઠો કરેલો ડેટા ટ્રેનિંગમાં વાપરી શકાય કે નહીં. Apple જણાવે છે કે તમારી સામગ્રી Spotlight, Siri અને Safariમાં શોધી શકાય તેવી રહે છે."
+    },
+    {
+      "q": "શું robots.txt, Perplexity-User કે ChatGPT-Userને રોકી શકે?",
+      "a": "Perplexity કહે છે કે Perplexity-User સામાન્ય રીતે robots.txt અવગણે છે, અને OpenAI કહે છે કે ChatGPT-User પર robots.txt નિયમો લાગુ ન પણ પડે, કારણ કે બંને યુઝરની વિનંતી પર પેજ ફેચ કરે છે. જે પેજ ખાનગી રહેવાં જોઈએ તેને લૉગિનથી સુરક્ષિત કરો."
+    },
+    {
+      "q": "robots.txtના ફેરફારોમાં કેટલો સમય લાગે?",
+      "a": "OpenAI આશરે 24 કલાક કહે છે; Perplexity અને Meta 24 કલાક સુધી. RFC 9309 પણ વધુમાં વધુ 24 કલાક કૅશ કરવાનું સૂચવે છે. તમે AI જવાબોમાં દેખાશો કે નહીં તે AI અલગથી નક્કી કરે છે, તેથી તારીખ નોંધો અને થોડા દિવસ પછી ચકાસો."
+    },
+    {
+      "q": "મેં WordPressમાં robots.txt બદલ્યું પણ કંઈ બદલાયું નહીં.",
+      "a": "જો સર્વર પર ભૌતિક robots.txt ફાઇલ હોય, તો વર્ચ્યુઅલ robots.txt અને પ્લગઇને ઉમેરેલી લાઇનો વપરાતી નથી. Cloudflareનું મૅનેજ્ડ robots.txt પણ લાઇનો ઉમેરી શકે. ખરેખર શું સર્વ થાય છે તે જોવા બ્રાઉઝરમાં /robots.txt ખોલો."
+    }
+  ],
+  "relatedHeading": "સંબંધિત માર્ગદર્શિકાઓ",
+  "cta": {
+    "heading": "ચકાસો કે તમે AI ક્રૉલરને બ્લૉક નથી કરતા",
+    "body": "મફત ચકાસણી માટે સાઇન-અપની જરૂર નથી. એક URL દાખલ કરો અને તે તમારું જાહેર robots.txt વાંચીને જુએ છે કે AI સર્ચ ક્રૉલર બ્લૉક છે કે નહીં, સાથે તમારો સ્ટ્રક્ચર્ડ ડેટા અને llms.txt પણ. WordPress પર મફત પ્લગઇન છ સર્ચ ક્રૉલરને મંજૂરી આપે છે (તમારા /wp-admin/ નિયમો કૉપી કરીને) અને તમને એક જ જગ્યાએથી ટ્રેનિંગ ક્રૉલરને મંજૂરી આપવા કે બ્લૉક કરવા દે છે.",
+    "label": "તમારી AI તૈયારી મફતમાં ચકાસો",
+    "href": "/check",
+    "secondary": {
+      "label": "મફત WordPress પ્લગઇન અજમાવો",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT એ OpenAIનો ટ્રેડમાર્ક છે; Claude એ Anthropic, PBCનો; Perplexity એ Perplexity AIનો; Google, Gemini, Google Search અને Search Console એ Google LLCના; Apple, Siri, Spotlight અને Safari એ Apple Inc.ના; Meta એ Meta Platforms, Inc.નો; Cloudflare એ Cloudflare, Inc.નો અને Common Crawl એ Common Crawl Foundationનો. WordPress એ WordPress Foundationનો ટ્રેડમાર્ક છે. Nurevo આમાંની કોઈ કંપની કે સંસ્થા સાથે સંલગ્ન નથી કે તેમના દ્વારા સમર્થિત નથી."
+}

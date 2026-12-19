@@ -1,0 +1,289 @@
+{
+  "title": "robots.txt TI-robotitele: keela treenimine, jää TI-otsingusse | Nurevo",
+  "description": "TI-roomikud jagunevad treenimis-, otsingu- ja kasutajapäringu robotiteks: robots.txt-mallid eesmärgi järgi, nimelise grupi lõks, WordPressi sammud ja kontroll.",
+  "h1": "robots.txt TI-roomikutele: keela TI-treenimine ja jää TI-otsingusse, robot haaval",
+  "lead": "Jah, saab küll. Enamik TI-ettevõtteid kasutab eri nimesid roomikule, mis kogub treeningandmeid, ja roomikule, mis loeb lehti otsingu ja vastuste jaoks, nii et saate keelata ainult treenimisnimed (GPTBot, ClaudeBot, Applebot-Extended, CCBot jne) ja jätta otsingunimed (OAI-SearchBot, Claude-SearchBot, PerplexityBot jne) puutumata. Kõige levinum viga on luua nimelisele roomikule grupp ja unustada, et see eirab seejärel teie \"User-agent: *\" reegleid, näiteks /wp-admin/, mistõttu tuleb need reeglid nimelises grupis korrata. Erand on Google-Extended: selle blokeerimine peatab nii Gemini treenimise kui ka vastuste alusandmetena (grounding) kasutamise Gemini rakenduses.",
+  "intro": [
+    "Kirjutatud 4. detsembril 2026 (JST). Roomikute nimed ja rollid kontrolliti iga teenusepakkuja enda lehelt (OpenAI, Perplexity, Apple, Meta ja Common Crawl 4. detsembril 2026; Google ja Anthropic 19. novembril 2026). Nimesid lisandub ja need muutuvad, seega avage enne mis tahes muudatust tabelis toodud allikad.",
+    "Kuidas kontrollida, et Cloudflare või WAF roomikuid ei blokeeri, on kirjas juhendis [auditi sammud agentuuridele](/guide/agency-ai-crawler-blocking-audit), Gemini ja Claude üksikasjad aga juhendis [kuidas Gemini ja Claude veebisaitidele viitavad](/guide/gemini-claude-citations). See juhend käsitleb ainult robots.txt kirjutamist. robots.txt otsustab, kas roomikud võivad teie lehti lugeda; see ei taga, et ilmute TI-vastustes, ega seda, kus. TI-vastused muutuvad päevast päeva ja sõltuvad küsimuse sõnastusest."
+  ],
+  "sections": [
+    {
+      "heading": "Kiire vastus eesmärgi järgi",
+      "paragraphs": [
+        "Siin on, mida kirjutada nelja kõige levinuma eesmärgi puhul. Igal juhul jäävad otsingumootorid (Googlebot, Bingbot) lubatuks. Google'i TI-ülevaated (AI Overviews) ja AI-režiim põhinevad lehtedel, mille Googlebot on läbi lugenud, nii et Googleboti blokeerimine eemaldab teid ka tavalistest otsingutulemustest."
+      ],
+      "table": {
+        "head": [
+          "Eesmärk",
+          "Mida kirjutada",
+          "Millele tähelepanu pöörata"
+        ],
+        "rows": [
+          [
+            "TI võib saiti kasutada nii otsinguks kui ka treenimiseks",
+            "Mitte midagi. Ilma TI-nimedeta järgivad roomikud teie \"User-agent: *\" reegleid",
+            "Veenduge, et * grupp ei keela /"
+          ],
+          [
+            "Jää TI-otsingusse, keela treenimine (kõige levinum)",
+            "Disallow: / ainult treenimisnimedele. Jätke otsingunimed välja või korrake * reegleid, kui need loetlete",
+            "Google-Extendedi blokeerimine eemaldab teid ka Gemini rakenduse alusandmetest"
+          ],
+          [
+            "Hoia TI täielikult eemal",
+            "Disallow: / otsingu-, treenimis- ja kasutajapäringu nimedele",
+            "ChatGPT, Claude ja Perplexity otsing ei viita teile. Mõned kasutajapäringu robotid ei järgi robots.txt-d"
+          ],
+          [
+            "Hoia TI mõnelt lehelt eemal (nt liikmete ala)",
+            "Disallow: /members/ grupis * ja igas nimelises grupis",
+            "robots.txt ei ole lukk. Kaitske privaatseid lehti sisselogimisega"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "TI-roomikute nimekiri: treenimine, otsing ja kasutajapäringud",
+      "paragraphs": [
+        "TI-ettevõtete roomikud jagunevad kolme rolli: (1) treenimine ehk sisu kogumine mudelite loomiseks; (2) otsing ehk indeksi loomine TI-otsingu jaoks ja lehtedele viitamine vastustes; ning (3) kasutajapäringu robotid, mis loevad lehe kohe läbi, sest kasutaja seda palus või lingi jagas. Kui soovite peatada ainult punkti (1), loetlege ainult punkti (1) nimed."
+      ],
+      "table": {
+        "head": [
+          "Ettevõte",
+          "Nimi",
+          "Roll",
+          "robots.txt (teenusepakkuja kirjelduse järgi)"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "Treenimine",
+            "Keelamine annab märku, et sisu ei tohi treenimiseks kasutada. Iga seade on sõltumatu"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "Otsing (ChatGPT otsing)",
+            "Loobunud saite ChatGPT otsingu vastustes ei näidata. Jõustub umbes 24 tunniga"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "Kasutajapäring",
+            "Kasutaja algatatud, seega robots.txt reeglid ei pruugi kehtida. Ei kasutata otsingusse kaasamise otsustamiseks"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "Treenimine",
+            "Järgib robots.txt-d"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "Otsing (Claude'i otsingu kvaliteet)",
+            "Järgib robots.txt-d"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "Kasutajapäring",
+            "Järgib robots.txt-d. Blokeerimine võib vähendada nähtavust kasutaja suunatud otsingus"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "Otsing",
+            "Selgesõnaliselt ei kasutata alusmudelite treenimiseks. Jõustub kuni 24 tunniga"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "Kasutajapäring",
+            "Üldiselt eirab robots.txt-d, sest päringu tegi kasutaja"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "Otsing (sh TI-ülevaated ja AI-režiim)",
+            "Blokeerimine eemaldab teid Google'i otsingust endast"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "Treenimine ja Gemini rakenduse alusandmed (ainult märk, omaette roomikut pole)",
+            "Ei mõjuta Google'i otsingusse kaasamist ega järjestust"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "Otsing Siris, Spotlightis ja mujal",
+            "Kui Applebotit pole nimetatud, aga Googlebot on, järgib Applebot Googleboti reegleid"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "Ainult treenimiskasutus (ei roomi)",
+            "Sisu jääb Spotlightis, Siris ja Safaris leitavaks"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "Alusmudelite treenimine või toodete jaoks indekseerimine",
+            "Nimetatud keelatava roomikuna. Kuni 24 tundi"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "Kasutajapäring",
+            "Võib robots.txt-st mööda minna"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "Avatud roomimisandmed, mida igaüks saab kasutada",
+            "User-agent: CCBot koos Disallow: / reaga tähendab loobumist. Leidub võlts-CCBoteid"
+          ]
+        ]
+      },
+      "after": [
+        "Allikad: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google (uuendatud 30.10.2026)](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en), [Apple (04.09.2026)](https://support.apple.com/en-us/119829), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Common Crawl](https://commoncrawl.org/ccbot). Mõni kõrgel kohal olev artikkel loetleb endiselt Anthropicu vanu nimesid (anthropic-ai, Claude-Web) kehtivatena või paigutab Applebot-Extendedi \"lubatavate otsinguroomikute\" alla. Apple'i sõnul ei roomi Applebot-Extended üldse; see otsustab ainult, kas Appleboti andmeid tohib treenimiseks kasutada."
+      ]
+    },
+    {
+      "heading": "Kõige levinum viga: nimeline grupp jätab * reeglid kõrvale",
+      "paragraphs": [
+        "robots.txt standardi ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) jaotis 2.2.1) järgi otsib roomik oma nimele vastavat gruppi ja pöördub \"User-agent: *\" poole ainult siis, kui ükski ei sobi. Niipea kui kirjutate OAI-SearchBotile grupi, lõpetab OAI-SearchBot * grupi lugemise ning sinna kirjutatud /wp-admin/ või liikmete ala reeglid sellele enam ei kehti."
+      ],
+      "code": "# Levinud viga: pärast nimelise grupi lisamist ei kehti saidiülesed reeglid sellele robotile\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- OAI-SearchBot loeb nüüd ainult seda gruppi,\n#    nii et /members/ on sellele lubatud",
+      "after": [
+        "Lahendus on korrata samu Disallow ridu nimelises grupis. Teine lahendus on otsinguroomikuid üldse mitte nimetada: ilma nimelise grupita kasutavad nad edasi * reegleid, nii et \"ainult treenimise blokeerimine\" on kõige turvalisem, kui loetlete ainult treenimisnimed.",
+        "Sama RFC jaotise 2.2.2 järgi võidab rida, mille sobiv tee on kõige pikem, ja viigi korral võidab Allow; ridade järjekord ei loe. Mõni kõrgel kohal olev artikkel väidab, et \"Allow on Disallow'st tugevam\", kuid kui ühes grupis on \"Disallow: /wp-admin/\" ja \"Allow: /\", on /wp-admin/ pikem vaste ja jääb blokeerituks. Nimesid võrreldakse tõstutundetult."
+      ]
+    },
+    {
+      "heading": "Mall: jää TI-otsingusse, blokeeri treenimine",
+      "paragraphs": [
+        "See on WordPressi vaikimisi robots.txt, millele on lisatud otsingugrupp ja treenimisgrupp. Kuus otsingunime on ühes grupis (grupi võib alustada mitu User-agent rida) koos korratud * reeglitega. Treenimisnimed on ühes grupis koos reaga Disallow: /."
+      ],
+      "code": "# Eesmärk: TI-otsing ja -vastused võivad saiti lugeda. TI-treenimine ei tohi.\n# (Seisuga 04.12.2026. Nimed ja rollid kontrollitud iga pakkuja lehelt.)\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# Lehtede lugemine TI-otsingu jaoks ja neile viitamine (korrake * reegleid)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# Treenimine (iga pakkuja sõnul ei mõjuta nende blokeerimine tema otsingut)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# Google-Extendedi üle otsustage eraldi (vt allpool)\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "Google-Extended on välja jäetud, sest Google'i sõnul hõlmab see korraga nii Gemini treenimist kui ka alusandmeid Gemini rakenduses ja sarnastes toodetes; ühte ei saa blokeerida nii, et teine alles jääks. Kui soovite olla Gemini rakenduses allikas, jätke see lubatuks; kui treenimise blokeerimine on olulisem, keelake see. Kummalgi juhul ei mõjuta see Google'i otsingu TI-ülevaateid ega AI-režiimi.",
+        "Meta sõnul kasutatakse meta-externalagenti lisaks treenimisele ka sisu indekseerimiseks tema toodete jaoks, nii et otsustage selle üle koos sellega, kuidas soovite Meta teenustes ilmuda. Treenimisnimesid on palju teisigi. Kui loetlete ainult nimesid, mille rolli olete pakkuja lehelt kontrollinud, väldite otsinguroomiku kogemata blokeerimist, mis juhtub sageli mujalt kopeeritud pika nimekirja puhul."
+      ]
+    },
+    {
+      "heading": "Mida robots.txt teha ei suuda",
+      "list": [
+        "See ei ole lukk: RFC 9309 ütleb, et reeglid \"ei ole juurdepääsu autoriseerimise vorm\" ([jaotis 1](https://www.rfc-editor.org/rfc/rfc9309.html)). Järgimine sõltub roomikust.",
+        "Kasutajapäringu robotid ei pruugi peatuda: pakkujate sõnul ei pruugi ChatGPT-Useri puhul robots.txt reeglid kehtida, Perplexity-User eirab robots.txt-d üldiselt ja meta-externalfetcher võib sellest mööda minna. Kaitske privaatseks jäävaid lehti sisselogimise või serveripoolsete piirangutega.",
+        "See ei ole kohene: OpenAI sõnul umbes 24 tundi, Perplexity ja Meta sõnul kuni 24 tundi. RFC 9309 lubab roomikutel ka robots.txt-d kuni 24 tundi vahemälus hoida.",
+        "Vead robots.txt-l endal on olulised: 4xx, näiteks 404, tähendab, et roomikud võivad kõike lugeda; 5xx korral peavad nad eeldama, et kõik on keelatud (RFC 9309 jaotised 2.3.1.3 ja 2.3.1.4). Koormuse all 5xx tagastav server võib teid kogemata TI-otsingust välja jätta.",
+        "See ei kontrolli, kuidas sisu vastustes kasutatakse: robots.txt ei saa määrata tsitaadi pikkust. Google'i otsingus on selleks nosnippet ja sarnased metasildid."
+      ]
+    },
+    {
+      "heading": "Mis on uut: ühine treenimissignaal (AIPREF) ja Cloudflare'i Content-Signal",
+      "paragraphs": [
+        "IETF arutab mustandit (AIPREF), mis võimaldaks treenimiseelistusi väljendada ühtsel viisil, mitte iga ettevõtte jaoks eraldi. Google plaanib ühist signaali (\"user-agent: __usage_ai-training\") toetama hakata 2027. aasta alguses ja Anthropic teatab, et hakkas signaali tunnistama 30. oktoobril 2026, kusjuures ClaudeBotit nimetav robots.txt reegel on ülimuslik (mõlemad 19. novembril 2026 loetud ametlike lehtede järgi). See on alles mustand ning tugi ja ajastus erinevad ettevõtteti, nii et kirjutage praegu edasi ettevõttepõhiseid nimesid ja käsitlege ühist vormi kõige rohkem lisana.",
+        "Cloudflare'i hallatud robots.txt sisselülitamine ([uuendatud 02.11.2026](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)) lisab teie enda robots.txt algusesse rea \"Content-signal: search=yes, ai-train=no\" ning Disallow grupid GPTBotile, ClaudeBotile, Google-Extendedile, Applebot-Extendedile, CCBotile, meta-externalagentile ja teistele. See on saadaval kõigis pakettides. Cloudflare märgib, et Search Console võib Content-Signal ridu näidata kui \"Süntaksist ei saadud aru\". Kontrollige tegelikult serveeritavat robots.txt-d, et teie enda reeglid ja Cloudflare'i read üksteisele vastu ei räägiks."
+      ]
+    },
+    {
+      "heading": "Sammud WordPressis",
+      "paragraphs": [
+        "Kui serveris pole robots.txt faili, koostab WordPress /robots.txt päringutele faili jooksvalt (virtuaalne robots.txt). Vaikimisi sisaldab see ridu \"User-agent: *\", \"Disallow: /wp-admin/\" ja \"Allow: /wp-admin/admin-ajax.php\" ning pluginad ja teemad saavad ridu lisada filtri robots_txt kaudu ([do_robots()](https://developer.wordpress.org/reference/functions/do_robots/), [robots_txt filter](https://developer.wordpress.org/reference/hooks/robots_txt/)). Alates WordPress 5.3-st ei kirjuta valiku \"Keela otsingumootoritel selle saidi indekseerimine\" märkimine enam rida \"Disallow: /\"; selle asemel kasutatakse robots metasilti.",
+        "Kui panete füüsilise robots.txt faili veebijuurkausta, serveerib tavaline WordPressi serveriseadistus seda faili muutmata kujul ning ei virtuaalset robots.txt-d ega pluginate lisatud ridu kasutata. Mõne SEO-plugina robots.txt redaktor kirjutab füüsilise faili üle, teised lisavad ridu virtuaalsele. Usaldusväärne viis teada saada, kumb kehtib, on avada /robots.txt brauseris."
+      ],
+      "list": [
+        "Avage /robots.txt brauseris ja salvestage praegu serveeritav sisu (teie \"enne\" hetktõmmis)",
+        "Kontrollige, kas füüsiline robots.txt on olemas. Kui on, otsustage, kas muudate seda otse või kustutate ja kasutate virtuaalset",
+        "Kontrollige, kas SEO- või turvapluginad või Cloudflare lisavad robots.txt-sse ridu",
+        "Ainult treenimise blokeerimiseks loetlege ainult treenimisnimed koos reaga Disallow: /. Kui loetlete otsingunimesid, korrake * reegleid",
+        "Otsustage Google-Extendedi ja meta-externalagenti üle, pidades silmas Gemini rakendust ja Meta teenuseid",
+        "Kontrollige serveeritavat faili ja olekukoode allolevate käskudega",
+        "Märkige kuupäev üles ja otsige päeva-paari pärast otsinguroomikuid oma juurdepääsulogidest"
+      ]
+    },
+    {
+      "heading": "Kui kasutate Nurevo AEO-d",
+      "paragraphs": [
+        "Nurevo AEO, tasuta WordPressi plugin, lisab virtuaalsele robots.txt-le ridu samal viisil nagu ülaltoodud mall. See kirjutab grupi reaga Allow: / kuuele TI-otsingu kasutatavale roomikule (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) ja kopeerib teie * grupi Allow ja Disallow read, näiteks /wp-admin/, automaatselt igasse neist, mis hoiab ära eespool kirjeldatud nimelise grupi vea.",
+        "Treenimisroomikud (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) ei saa vaikimisi midagi, nii et otsustab teie enda robots.txt. Seadetes saate need ühe klõpsuga lubada või blokeerida ning blokeerimine ei langeta teie AEO skoori. Blokeering hõlmab ka Google-Extendedi, nii et kui soovite jääda Gemini rakenduses allikaks, eemaldage see alloleva filtriga. Saate lisada ka otsinguroomikuid."
+      ],
+      "code": "// Failis functions.php või väikeses pluginas (Nurevo AEO 0.9.2)\n// Jäta Google-Extended treenimise \"blokeeringust\" välja\n// (soovite olla Gemini rakenduses allikas, kuid blokeerida muu treenimise)\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// Lisa TI-otsingu lubade nimekirja veel üks roomik\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "Nurevo ei lisa ridu, kui sait on seadistatud otsingumootoreid eemale peletama või kui füüsiline robots.txt on olemas. Tasuta TI-valmiduse kontroll ja plugina diagnostika laadivad teie avaliku /robots.txt ja kontrollivad, et TI-otsinguroomikud pole blokeeritud."
+      ]
+    },
+    {
+      "heading": "Kuidas kontrollida",
+      "paragraphs": [
+        "Kontrollige viit asja: (1) tegelikult serveeritavat robots.txt-d, (2) selle olekukoodi, (3) kas reegleid korratakse nimelistes gruppides, (4) vastust päringule roomiku user agentiga ja (5) oma juurdepääsulogisid. Kui (4) tagastab 403, 503 või kontrolllehe (challenge), blokeerib roomikut WAF või turvaseade, mitte robots.txt ([auditi sammud](/guide/agency-ai-crawler-blocking-audit))."
+      ],
+      "code": "# 1) Praegu serveeritav robots.txt (palu vahemäludelt värsket koopiat)\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) Olekukood. 200 või 404 on loetav; 5xx tähendab \"kõik keelatud\"\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) Kas /wp-admin/ ja sarnased reeglid on igas nimelises grupis korratud?\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) Kas selle user agentiga päring saab lehelt 200? (kontrolli 403 või 503)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) Kas nad tegelikult külastavad? (logi asukoht sõltub serverist)\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "Google Search Console'i [robots.txt aruanne](https://support.google.com/webmasters/answer/6062598?hl=en) näitab, millal Google viimati robots.txt laadis, milline oli vastus ja millised read sisaldavad vigu (vigaseid ridu eiratakse). See katab ainult Google'i roomikuid, nii et kontrollige OpenAI, Anthropicu ja teisi gruppe sammudega (1) kuni (5). Et kinnitada, et logitud külastus on ehtne, võrrelge seda pakkujate avaldatud IP-nimekirjadega (OpenAI, Perplexity, Anthropic) või pöörd-DNS-iga (Common Crawl)."
+      ]
+    },
+    {
+      "heading": "Kontrollnimekiri",
+      "list": [
+        "Googlebot ja Bingbot ei ole blokeeritud",
+        "Treenimisnimesid (GPTBot, ClaudeBot, Applebot-Extended, CCBot jne) ja otsingunimesid (OAI-SearchBot, Claude-SearchBot, PerplexityBot jne) käsitletakse eraldi",
+        "Nimelised grupid kordavad * Disallow ridu (/wp-admin/, liikmete lehed)",
+        "Otsustasite Google-Extendedi üle, teades selle mõju Gemini rakendusele",
+        "Te ei looda ainult vanadele nimedele (anthropic-ai, Claude-Web)",
+        "robots.txt tagastab 200, mitte kunagi 5xx",
+        "Teate, kas serveeritavat sisu määrab füüsiline fail, SEO-plugin või Cloudflare",
+        "Privaatseid lehti kaitseb sisselogimine, mitte robots.txt",
+        "Ükski WAF ega turvaplugin ei tagasta otsinguroomikutele 403",
+        "Panite muudatuse kuupäeva kirja ja kontrollite logisid ning vastuseid vähemalt 24 tunni pärast"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Kui blokeerin GPTBoti, kas kaon ChatGPT otsingust?",
+      "a": "OpenAI sõnul on GPTBot treenimiseks, ChatGPT otsingus ilmumine sõltub OAI-SearchBotist ja iga seade on sõltumatu. Kui OAI-SearchBot on lubatud, ei peata GPTBoti blokeerimine otsingu jaoks lugemist."
+    },
+    {
+      "q": "Kui \"User-agent: *\" lubab kõike, kas pean TI-roomikuid üldse loetlema?",
+      "a": "Ei. Ilma nimelise grupita järgivad roomikud * gruppi. Kui TI võib kõike lugeda, pole vaja neid nimetada. Nimetage neid siis, kui soovite treenimist blokeerida või mõnda roomikut teisiti kohelda."
+    },
+    {
+      "q": "Kas Google-Extendedi blokeerimine eemaldab mind TI-ülevaadetest?",
+      "a": "Google'i sõnul ei mõjuta Google-Extended Google'i otsingusse kaasamist ega järjestust. TI-ülevaated ja AI-režiim põhinevad lehtedel, mida Googlebot loeb. Google-Extended mõjutab Gemini treenimist ning alusandmeid Gemini rakenduses ja sarnastes toodetes."
+    },
+    {
+      "q": "Kas Applebot-Extendedi blokeerimine eemaldab mind Sirist või Spotlightist?",
+      "a": "Apple'i sõnul Applebot-Extended ei roomi; see otsustab ainult, kas Appleboti kogutud andmeid tohib treenimiseks kasutada. Apple kinnitab, et teie sisu jääb Spotlightis, Siris ja Safaris leitavaks."
+    },
+    {
+      "q": "Kas robots.txt suudab peatada Perplexity-Useri või ChatGPT-Useri?",
+      "a": "Perplexity sõnul eirab Perplexity-User robots.txt-d üldiselt ja OpenAI sõnul ei pruugi robots.txt reeglid ChatGPT-Userile kehtida, sest mõlemad laadivad lehe kasutaja palvel. Kaitske privaatseks jäävaid lehti sisselogimisega."
+    },
+    {
+      "q": "Kui kaua robots.txt muudatused aega võtavad?",
+      "a": "OpenAI sõnul umbes 24 tundi; Perplexity ja Meta sõnul kuni 24 tundi. Ka RFC 9309 soovitab vahemälus hoida kõige rohkem 24 tundi. Kas ilmute TI-vastustes, otsustab TI eraldi, nii et märkige kuupäev üles ja kontrollige mõne päeva pärast."
+    },
+    {
+      "q": "Muutsin WordPressis robots.txt-d, aga midagi ei muutunud.",
+      "a": "Kui serveris on füüsiline robots.txt fail, ei kasutata virtuaalset robots.txt-d ega pluginate lisatud ridu. Ka Cloudflare'i hallatud robots.txt võib ridu lisada. Avage /robots.txt brauseris, et näha, mida tegelikult serveeritakse."
+    }
+  ],
+  "relatedHeading": "Seotud juhendid",
+  "cta": {
+    "heading": "Kontrollige, et te ei blokeeri TI-roomikuid",
+    "body": "Tasuta kontroll ei nõua registreerumist. Sisestage URL ja see loeb teie avalikku robots.txt-d, et näha, kas TI-otsinguroomikud on blokeeritud, ning kontrollib ka teie struktureeritud andmeid ja llms.txt-d. WordPressis lubab tasuta plugin kuut otsinguroomikut (teie /wp-admin/ reeglid sisse kopeerituna) ja võimaldab treenimisroomikuid ühes kohas lubada või blokeerida.",
+    "label": "Kontrollige oma TI-valmidust tasuta",
+    "href": "/check",
+    "secondary": {
+      "label": "Proovige tasuta WordPressi pluginat",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT on OpenAI, Claude ettevõtte Anthropic, PBC, Perplexity ettevõtte Perplexity AI, Google, Gemini, Google Search ja Search Console ettevõtte Google LLC, Apple, Siri, Spotlight ja Safari ettevõtte Apple Inc., Meta ettevõtte Meta Platforms, Inc., Cloudflare ettevõtte Cloudflare, Inc. ning Common Crawl organisatsiooni Common Crawl Foundation kaubamärk. WordPress on WordPress Foundationi kaubamärk. Nurevo ei ole ühegi nimetatud ettevõtte ega organisatsiooniga seotud ega nende poolt heaks kiidetud."
+}

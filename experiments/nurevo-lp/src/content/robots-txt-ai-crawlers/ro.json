@@ -1,0 +1,289 @@
+{
+  "title": "robots.txt pentru boți AI: fără antrenare, dar în căutarea AI | Nurevo",
+  "description": "Cele trei roluri ale crawlerelor AI, șabloane robots.txt pe obiective, capcana grupului cu nume care anulează regulile *, pași WordPress și verificare.",
+  "h1": "robots.txt pentru crawlerele AI: blocați antrenarea AI și rămâneți în căutarea AI, bot cu bot",
+  "lead": "Da, se poate. Majoritatea companiilor AI folosesc nume diferite pentru crawlerul care colectează date de antrenare și pentru cel care citește pagini pentru căutare și răspunsuri, așa că puteți interzice doar numele de antrenare (GPTBot, ClaudeBot, Applebot-Extended, CCBot etc.) și lăsa neatinse numele de căutare (OAI-SearchBot, Claude-SearchBot, PerplexityBot etc.). Cea mai frecventă greșeală este să creați un grup pentru un crawler anume și să uitați că acesta ignoră apoi regulile \"User-agent: *\", cum ar fi /wp-admin/, deci acele reguli trebuie repetate în grupul cu nume. Excepția este Google-Extended: blocarea lui oprește folosirea atât pentru antrenarea Gemini, cât și pentru fundamentarea (grounding) răspunsurilor în aplicația Gemini.",
+  "intro": [
+    "Scris pe 4 decembrie 2026 (JST). Numele și rolurile crawlerelor au fost verificate pe paginile fiecărei companii (OpenAI, Perplexity, Apple, Meta și Common Crawl pe 4 decembrie 2026; Google și Anthropic pe 19 noiembrie 2026). Numele se adaugă și se schimbă, așa că deschideți sursele din tabel înainte de a modifica ceva.",
+    "Cum verificați că Cloudflare sau un WAF nu blochează crawlerele este explicat în [pașii de audit pentru agenții](/guide/agency-ai-crawler-blocking-audit), iar Gemini și Claude pe larg în [cum citează Gemini și Claude site-urile](/guide/gemini-claude-citations). Acest ghid este doar despre scrierea robots.txt. robots.txt decide dacă crawlerele pot citi paginile; nu garantează că apăreți în răspunsurile AI și nici unde. Răspunsurile AI variază de la o zi la alta și în funcție de formularea întrebării."
+  ],
+  "sections": [
+    {
+      "heading": "Răspuns rapid în funcție de obiectiv",
+      "paragraphs": [
+        "Iată ce să scrieți pentru cele mai frecvente patru obiective. În toate cazurile, motoarele de căutare (Googlebot, Bingbot) rămân permise. Google AI Overviews și AI Mode sunt construite din pagini citite de Googlebot, așa că blocarea Googlebot vă scoate și din rezultatele obișnuite de căutare."
+      ],
+      "table": {
+        "head": [
+          "Obiectiv",
+          "Ce scrieți",
+          "Atenție la"
+        ],
+        "rows": [
+          [
+            "AI poate folosi site-ul pentru căutare și antrenare",
+            "Nimic. Fără nume AI, crawlerele urmează regulile \"User-agent: *\"",
+            "Asigurați-vă că grupul * nu interzice /"
+          ],
+          [
+            "Rămâneți în căutarea AI, blocați antrenarea (cel mai frecvent)",
+            "Disallow: / doar pentru numele de antrenare. Nu listați numele de căutare sau, dacă le listați, repetați regulile *",
+            "Blocarea Google-Extended vă scoate și din grounding în aplicația Gemini"
+          ],
+          [
+            "Țineți AI complet departe",
+            "Disallow: / pentru numele de căutare, antrenare și preluare la cererea utilizatorului",
+            "Nu veți fi citat în căutarea ChatGPT, Claude sau Perplexity. Unele crawlere de preluare la cerere nu respectă robots.txt"
+          ],
+          [
+            "Țineți AI departe de unele pagini (ex. zona de membri)",
+            "Disallow: /members/ în * și în fiecare grup cu nume",
+            "robots.txt nu este un lacăt. Protejați paginile private cu autentificare"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Lista crawlerelor AI: antrenare, căutare și preluare la cerere",
+      "paragraphs": [
+        "Crawlerele companiilor AI au trei roluri: (1) antrenare, colectarea de conținut pentru construirea modelelor; (2) căutare, construirea unui index pentru căutarea AI și citarea paginilor în răspunsuri; și (3) preluare la cererea utilizatorului, citirea unei pagini pe loc pentru că un utilizator a cerut-o sau a distribuit un link. Dacă vreți să opriți doar (1), listați doar numele din (1)."
+      ],
+      "table": {
+        "head": [
+          "Companie",
+          "Nume",
+          "Rol",
+          "robots.txt (după descrierea companiei)"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "Antrenare",
+            "Interzicerea semnalează că conținutul nu trebuie folosit la antrenare. Fiecare setare este independentă"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "Căutare (căutarea ChatGPT)",
+            "Site-urile care refuză nu apar în răspunsurile căutării ChatGPT. Intră în vigoare în circa 24 de ore"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "Preluare la cerere",
+            "Inițiat de utilizator, deci regulile robots.txt s-ar putea să nu se aplice. Nu e folosit pentru a decide includerea în căutare"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "Antrenare",
+            "Respectă robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "Căutare (calitatea căutării Claude)",
+            "Respectă robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "Preluare la cerere",
+            "Respectă robots.txt. Blocarea poate reduce vizibilitatea în căutările făcute la cererea utilizatorului"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "Căutare",
+            "Explicit nefolosit pentru antrenarea modelelor de bază. Intră în vigoare în până la 24 de ore"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "Preluare la cerere",
+            "În general ignoră robots.txt, deoarece preluarea a fost cerută de un utilizator"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "Căutare (inclusiv AI Overviews și AI Mode)",
+            "Blocarea vă scoate din Google Search însuși"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "Antrenare și grounding în aplicația Gemini (doar un token, fără crawler propriu)",
+            "Niciun efect asupra includerii sau clasării în Google Search"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "Căutare în Siri, Spotlight și altele",
+            "Dacă Applebot nu e numit, dar Googlebot este, Applebot urmează regulile pentru Googlebot"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "Doar utilizare pentru antrenare (nu accesează site-uri)",
+            "Conținutul rămâne vizibil în Spotlight, Siri și Safari"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "Antrenarea modelelor de bază sau indexare pentru produse",
+            "Indicat drept crawlerul de interzis. Până la 24 de ore"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "Preluare la cerere",
+            "Poate ocoli robots.txt"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "Date de crawling deschise, utilizabile de oricine",
+            "User-agent: CCBot cu Disallow: / înseamnă refuz. Există CCBot falși"
+          ]
+        ]
+      },
+      "after": [
+        "Surse: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google (actualizat pe 30.10.2026)](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en), [Apple (04.09.2026)](https://support.apple.com/en-us/119829), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Common Crawl](https://commoncrawl.org/ccbot). Unele articole de top încă prezintă vechile nume Anthropic (anthropic-ai, Claude-Web) ca fiind actuale sau pun Applebot-Extended la „crawlere de căutare de permis”. Apple spune că Applebot-Extended nu accesează deloc site-uri; doar decide dacă datele Applebot pot fi folosite pentru antrenare."
+      ]
+    },
+    {
+      "heading": "Cea mai frecventă greșeală: un grup cu nume anulează regulile *",
+      "paragraphs": [
+        "Conform standardului robots.txt ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html), secțiunea 2.2.1), un crawler caută un grup care se potrivește cu numele lui și revine la \"User-agent: *\" doar dacă nu găsește niciunul. Așa că, de îndată ce scrieți un grup pentru OAI-SearchBot, acesta nu mai citește grupul *, iar regulile pentru /wp-admin/ sau zona de membri scrise acolo nu i se mai aplică."
+      ],
+      "code": "# Greșeală frecventă: după adăugarea unui grup cu nume, regulile generale ale site-ului nu se mai aplică acelui bot\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- OAI-SearchBot citește acum doar acest grup,\n#    deci /members/ îi este permis",
+      "after": [
+        "Soluția este să repetați aceleași linii Disallow în grupul cu nume. Cealaltă soluție este să nu numiți deloc crawlerele de căutare: fără grup cu nume, ele continuă să folosească regulile *, deci „blocarea doar a antrenării” este cea mai sigură când listați doar numele de antrenare.",
+        "Secțiunea 2.2.2 a aceluiași RFC spune că linia cu cea mai lungă cale potrivită câștigă, iar la egalitate câștigă Allow; ordinea liniilor nu contează. Unele articole de top spun că „Allow bate Disallow”, dar cu \"Disallow: /wp-admin/\" și \"Allow: /\" în același grup, /wp-admin/ este potrivirea mai lungă și rămâne blocat. Numele sunt comparate fără a ține cont de majuscule."
+      ]
+    },
+    {
+      "heading": "Șablon: rămâneți în căutarea AI, blocați antrenarea",
+      "paragraphs": [
+        "Acesta este robots.txt-ul implicit WordPress, cu un grup de căutare și un grup de antrenare adăugate. Cele șase nume de căutare împart un grup (un grup poate începe cu mai multe linii User-agent), cu regulile * repetate. Numele de antrenare împart un grup cu Disallow: /."
+      ],
+      "code": "# Obiectiv: căutarea și răspunsurile AI pot citi site-ul. Antrenarea AI nu.\n# (La data de 04.12.2026. Nume și roluri verificate pe pagina fiecărei companii.)\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# Citesc pagini pentru căutarea AI și le citează (repetăm regulile *)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# Antrenare (fiecare companie spune că blocarea nu îi afectează căutarea)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# Decideți separat pentru Google-Extended (vezi mai jos)\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "Google-Extended este omis pentru că, potrivit Google, acoperă împreună antrenarea Gemini și grounding în aplicația Gemini și produse similare; nu puteți bloca una și păstra cealaltă. Dacă vreți să fiți sursă în aplicația Gemini, lăsați-l permis; dacă blocarea antrenării contează mai mult, interziceți-l. În ambele cazuri, AI Overviews și AI Mode din Google Search nu sunt afectate.",
+        "Meta spune că meta-externalagent este folosit și pentru indexarea conținutului pentru produsele sale, pe lângă antrenare, așa că decideți asupra lui împreună cu modul în care vreți să apăreți în serviciile Meta. Există multe alte nume de antrenare. Dacă listați doar nume al căror rol l-ați verificat pe pagina companiei, evitați blocarea din greșeală a unui crawler de căutare, lucru care se întâmplă des când lipiți o listă lungă luată de altundeva."
+      ]
+    },
+    {
+      "heading": "Ce nu poate face robots.txt",
+      "list": [
+        "Nu este un lacăt: RFC 9309 spune că regulile „nu sunt o formă de autorizare a accesului” ([secțiunea 1](https://www.rfc-editor.org/rfc/rfc9309.html)). Respectarea lor depinde de crawler.",
+        "Crawlerele de preluare la cerere s-ar putea să nu se oprească: companiile spun că regulile robots.txt s-ar putea să nu se aplice pentru ChatGPT-User, că Perplexity-User în general ignoră robots.txt și că meta-externalfetcher îl poate ocoli. Protejați paginile care trebuie să rămână private cu autentificare sau restricții pe server.",
+        "Nu este instantaneu: OpenAI spune circa 24 de ore, Perplexity și Meta până la 24 de ore. RFC 9309 permite și ca crawlerele să păstreze robots.txt în cache până la 24 de ore.",
+        "Erorile chiar ale fișierului robots.txt contează: un 4xx precum 404 înseamnă că crawlerele pot citi orice; un 5xx înseamnă că trebuie să presupună că totul e interzis (RFC 9309, secțiunile 2.3.1.3 și 2.3.1.4). Un server care returnează 5xx sub încărcare vă poate scoate accidental din căutarea AI.",
+        "Nu controlează cum e folosit conținutul în răspunsuri: robots.txt nu poate stabili lungimea citatelor. În Google Search, pentru asta există nosnippet și meta tag-uri similare."
+      ]
+    },
+    {
+      "heading": "Ce e nou: un semnal comun pentru antrenare (AIPREF) și Content-Signal de la Cloudflare",
+      "paragraphs": [
+        "IETF discută un proiect (AIPREF) pentru exprimarea preferințelor de antrenare într-un mod comun, nu pe fiecare companie în parte. Google plănuiește să susțină semnalul comun (\"user-agent: __usage_ai-training\") la începutul lui 2027, iar Anthropic spune că a început să recunoască semnalul pe 30 octombrie 2026, o regulă robots.txt care numește ClaudeBot având prioritate (ambele din pagini oficiale citite pe 19 noiembrie 2026). Este încă un proiect, iar suportul și calendarul diferă de la o companie la alta, așa că deocamdată continuați să scrieți numele pentru fiecare companie și tratați forma comună cel mult ca pe un supliment.",
+        "Activarea robots.txt-ului administrat de Cloudflare ([actualizat pe 02.11.2026](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)) adaugă la începutul propriului robots.txt o linie \"Content-signal: search=yes, ai-train=no\" și grupuri Disallow pentru GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent și altele. Este disponibil pe toate planurile. Cloudflare notează că Search Console poate raporta liniile Content-Signal ca „Sintaxă neînțeleasă”. Verificați robots.txt-ul servit efectiv, ca să vă asigurați că propriile reguli și liniile Cloudflare nu se contrazic."
+      ]
+    },
+    {
+      "heading": "Pași în WordPress",
+      "paragraphs": [
+        "Când pe server nu există un fișier robots.txt, WordPress generează unul din mers pentru cererile către /robots.txt (robots.txt virtual). Implicit conține \"User-agent: *\", \"Disallow: /wp-admin/\" și \"Allow: /wp-admin/admin-ajax.php\", iar pluginurile și temele pot adăuga linii prin filtrul robots_txt ([do_robots()](https://developer.wordpress.org/reference/functions/do_robots/), [filtrul robots_txt](https://developer.wordpress.org/reference/hooks/robots_txt/)). Începând cu WordPress 5.3, bifarea opțiunii „Descurajează motoarele de căutare să indexeze acest site” nu mai scrie \"Disallow: /\"; în schimb se folosește un meta tag robots.",
+        "Dacă puneți un fișier robots.txt fizic în rădăcina site-ului, o configurare standard de server WordPress servește acel fișier ca atare, iar nici robots.txt virtual, nici liniile adăugate de pluginuri nu mai sunt folosite. Editoarele robots.txt ale unor pluginuri SEO rescriu un fișier fizic, altele adaugă linii la cel virtual. Modul sigur de a afla ce este în vigoare este să deschideți /robots.txt în browser."
+      ],
+      "list": [
+        "Deschideți /robots.txt în browser și salvați ce se servește acum (instantaneul „înainte”)",
+        "Verificați dacă există un robots.txt fizic. Dacă da, decideți dacă îl editați direct sau îl ștergeți și folosiți varianta virtuală",
+        "Verificați dacă pluginuri SEO sau de securitate, ori Cloudflare, adaugă linii în robots.txt",
+        "Pentru a bloca doar antrenarea, listați doar numele de antrenare cu Disallow: /. Dacă listați nume de căutare, repetați regulile *",
+        "Decideți asupra Google-Extended și meta-externalagent ținând cont de aplicația Gemini și de serviciile Meta",
+        "Verificați fișierul servit și codurile de stare cu comenzile de mai jos",
+        "Notați data și, după o zi sau două, căutați crawlerele de căutare în jurnalele de acces"
+      ]
+    },
+    {
+      "heading": "Dacă folosiți Nurevo AEO",
+      "paragraphs": [
+        "Nurevo AEO, un plugin WordPress gratuit, adaugă linii în robots.txt virtual la fel ca șablonul de mai sus. Scrie un grup cu Allow: / pentru cele șase crawlere folosite de căutarea AI (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) și copiază automat în el liniile Allow și Disallow din grupul *, cum ar fi /wp-admin/, ceea ce previne greșeala cu grupul cu nume descrisă mai sus.",
+        "Crawlerele de antrenare (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) nu primesc nimic implicit, deci decide propriul robots.txt. În Setări le puteți permite sau bloca dintr-un clic, iar blocarea nu vă scade scorul AEO. Blocarea include Google-Extended, așa că, dacă vreți să rămâneți sursă în aplicația Gemini, eliminați-l cu filtrul de mai jos. Puteți adăuga și crawlere de căutare."
+      ],
+      "code": "// În functions.php sau într-un plugin mic (Nurevo AEO 0.9.2)\n// Excludeți Google-Extended din „blocarea” antrenării\n// (vreți să fiți sursă în aplicația Gemini, dar să blocați restul antrenării)\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// Adăugați un alt crawler în lista celor permise pentru căutarea AI\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "Nurevo nu adaugă linii când site-ul este setat să descurajeze motoarele de căutare sau când există un robots.txt fizic. Verificarea gratuită a pregătirii pentru AI și diagnosticul pluginului preiau /robots.txt-ul public și verifică dacă crawlerele de căutare AI nu sunt blocate."
+      ]
+    },
+    {
+      "heading": "Cum verificați",
+      "paragraphs": [
+        "Verificați cinci lucruri: (1) robots.txt-ul servit efectiv, (2) codul lui de stare, (3) dacă regulile sunt repetate în grupurile cu nume, (4) răspunsul la o cerere cu user agent-ul unui crawler și (5) jurnalele de acces. Dacă (4) returnează 403, 503 sau o pagină de verificare, crawlerul este blocat de un WAF sau de o setare de securitate, nu de robots.txt ([pașii de audit](/guide/agency-ai-crawler-blocking-audit))."
+      ],
+      "code": "# 1) robots.txt-ul servit chiar acum (cerem cache-urilor o copie proaspătă)\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) Codul de stare. 200 sau 404 se poate citi; un 5xx e tratat ca „interzice tot”\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) Sunt /wp-admin/ și regulile similare repetate în fiecare grup cu nume?\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) O cerere cu acel user agent primește 200 pe o pagină? (verificați 403 sau 503)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) Chiar vizitează? (locația jurnalului depinde de server)\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "[Raportul robots.txt](https://support.google.com/webmasters/answer/6062598?hl=en) din Google Search Console arată când a preluat Google ultima dată robots.txt, răspunsul și liniile cu erori (liniile cu erori sunt ignorate). Acoperă doar crawlerele Google, așa că verificați grupurile OpenAI, Anthropic și ale altora cu pașii (1)–(5). Pentru a confirma că o vizită din jurnal este autentică, comparați-o cu listele de IP-uri publicate de companii (OpenAI, Perplexity, Anthropic) sau cu DNS invers (Common Crawl)."
+      ]
+    },
+    {
+      "heading": "Listă de verificare",
+      "list": [
+        "Googlebot și Bingbot nu sunt blocați",
+        "Numele de antrenare (GPTBot, ClaudeBot, Applebot-Extended, CCBot etc.) și numele de căutare (OAI-SearchBot, Claude-SearchBot, PerplexityBot etc.) sunt tratate separat",
+        "Grupurile cu nume repetă liniile Disallow din * (/wp-admin/, paginile de membri)",
+        "Ați decis asupra Google-Extended știind ce efect are asupra aplicației Gemini",
+        "Nu vă bazați doar pe nume vechi (anthropic-ai, Claude-Web)",
+        "robots.txt returnează 200, niciodată 5xx",
+        "Știți dacă ce se servește e decis de un fișier fizic, un plugin SEO sau Cloudflare",
+        "Paginile private sunt protejate prin autentificare, nu prin robots.txt",
+        "Niciun WAF sau plugin de securitate nu returnează 403 crawlerelor de căutare",
+        "Ați notat data modificării și verificați jurnalele și răspunsurile după cel puțin 24 de ore"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Dacă blochez GPTBot, dispar din căutarea ChatGPT?",
+      "a": "OpenAI spune că GPTBot este pentru antrenare, apariția în căutarea ChatGPT depinde de OAI-SearchBot și fiecare setare este independentă. Dacă OAI-SearchBot este permis, blocarea GPTBot nu oprește citirea pentru căutare."
+    },
+    {
+      "q": "Dacă \"User-agent: *\" permite totul, mai trebuie să listez crawlerele AI?",
+      "a": "Nu. Fără grup cu nume, crawlerele urmează grupul *. Dacă AI poate citi totul, nu e nevoie să le numiți. Numiți-le când vreți să blocați antrenarea sau să tratați diferit un anumit crawler."
+    },
+    {
+      "q": "Blocarea Google-Extended mă scoate din AI Overviews?",
+      "a": "Google spune că Google-Extended nu afectează includerea sau clasarea în Google Search. AI Overviews și AI Mode sunt construite din pagini citite de Googlebot. Google-Extended afectează antrenarea Gemini și grounding în aplicația Gemini și produse similare."
+    },
+    {
+      "q": "Blocarea Applebot-Extended mă scoate din Siri sau Spotlight?",
+      "a": "Apple spune că Applebot-Extended nu accesează site-uri; doar decide dacă datele colectate de Applebot pot fi folosite pentru antrenare. Apple afirmă că conținutul rămâne vizibil în Spotlight, Siri și Safari."
+    },
+    {
+      "q": "Poate robots.txt să oprească Perplexity-User sau ChatGPT-User?",
+      "a": "Perplexity spune că Perplexity-User în general ignoră robots.txt, iar OpenAI spune că regulile robots.txt s-ar putea să nu se aplice pentru ChatGPT-User, deoarece ambele preiau o pagină la cererea unui utilizator. Protejați paginile care trebuie să rămână private cu autentificare."
+    },
+    {
+      "q": "Cât durează până au efect modificările din robots.txt?",
+      "a": "OpenAI spune circa 24 de ore; Perplexity și Meta spun până la 24 de ore. RFC 9309 sugerează și o memorare în cache de cel mult 24 de ore. Dacă apăreți în răspunsurile AI decide AI-ul separat, așa că notați data și verificați după câteva zile."
+    },
+    {
+      "q": "Am modificat robots.txt în WordPress, dar nu s-a schimbat nimic.",
+      "a": "Dacă pe server există un fișier robots.txt fizic, robots.txt virtual și liniile adăugate de pluginuri nu sunt folosite. Și robots.txt-ul administrat de Cloudflare poate adăuga linii. Deschideți /robots.txt în browser pentru a vedea ce se servește efectiv."
+    }
+  ],
+  "relatedHeading": "Ghiduri similare",
+  "cta": {
+    "heading": "Verificați că nu blocați crawlerele AI",
+    "body": "Verificarea gratuită nu necesită înregistrare. Introduceți un URL și aceasta citește robots.txt-ul public pentru a vedea dacă crawlerele de căutare AI sunt blocate, împreună cu datele structurate și llms.txt. Pe WordPress, pluginul gratuit permite cele șase crawlere de căutare (cu regulile /wp-admin/ copiate) și vă lasă să permiteți sau să blocați crawlerele de antrenare dintr-un singur loc.",
+    "label": "Verificați gratuit pregătirea pentru AI",
+    "href": "/check",
+    "secondary": {
+      "label": "Încercați pluginul WordPress gratuit",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT este marcă comercială a OpenAI, Claude a Anthropic, PBC, Perplexity a Perplexity AI, Google, Gemini, Google Search și Search Console ale Google LLC, Apple, Siri, Spotlight și Safari ale Apple Inc., Meta a Meta Platforms, Inc., Cloudflare a Cloudflare, Inc. și Common Crawl a Common Crawl Foundation. WordPress este marcă comercială a WordPress Foundation. Nurevo nu este afiliat cu și nici susținut de vreuna dintre aceste companii sau organizații."
+}

@@ -1,0 +1,289 @@
+{
+  "title": "robots.txt para IA: bloquear el entrenamiento, no la búsqueda | Nurevo",
+  "description": "Rastreadores de IA de entrenamiento, búsqueda y usuario, plantillas de robots.txt por objetivo, la trampa de los grupos con nombre, pasos en WordPress y cómo comprobarlo.",
+  "h1": "robots.txt para rastreadores de IA: bloquear el entrenamiento de la IA y seguir en la búsqueda con IA, bot por bot",
+  "lead": "Sí, se puede. La mayoría de las empresas de IA usan nombres distintos para el rastreador que recopila datos de entrenamiento y para el que lee páginas para la búsqueda y las respuestas, así que puede bloquear solo los nombres de entrenamiento (GPTBot, ClaudeBot, Applebot-Extended, CCBot, etc.) y dejar en paz los de búsqueda (OAI-SearchBot, Claude-SearchBot, PerplexityBot, etc.). El error más común es crear un grupo para un rastreador concreto y olvidar que entonces ignora sus reglas de «User-agent: *», como /wp-admin/, por lo que esas reglas deben repetirse dentro del grupo con nombre. La excepción es Google-Extended: bloquearlo impide su uso para entrenar Gemini y también para fundamentar (grounding) las respuestas en la app de Gemini.",
+  "intro": [
+    "Redactado el 4 de diciembre de 2026 (JST). Los nombres y funciones de los rastreadores se comprobaron en la página de cada proveedor (OpenAI, Perplexity, Apple, Meta y Common Crawl el 4 de diciembre de 2026; Google y Anthropic el 19 de noviembre de 2026). Los nombres se añaden y cambian, así que abra las fuentes de la tabla antes de modificar nada.",
+    "Cómo comprobar que Cloudflare o un WAF no bloquean a los rastreadores se explica en [los pasos de auditoría para agencias](/guide/agency-ai-crawler-blocking-audit), y Gemini y Claude en detalle en [cómo citan Gemini y Claude los sitios web](/guide/gemini-claude-citations). Esta guía trata solo de cómo escribir el robots.txt. El robots.txt decide si los rastreadores pueden leer sus páginas; no garantiza que aparezca en las respuestas de la IA ni en qué posición. Las respuestas de la IA varían según el día y la forma de preguntar."
+  ],
+  "sections": [
+    {
+      "heading": "Respuesta rápida según el objetivo",
+      "paragraphs": [
+        "Esto es lo que hay que escribir para los cuatro objetivos más habituales. En todos los casos, los buscadores (Googlebot, Bingbot) siguen permitidos. Las AI Overviews y el modo IA de Google se construyen a partir de las páginas que ha leído Googlebot, así que bloquear Googlebot le saca también de los resultados de búsqueda normales."
+      ],
+      "table": {
+        "head": [
+          "Objetivo",
+          "Qué escribir",
+          "Atención a"
+        ],
+        "rows": [
+          [
+            "La IA puede usar el sitio para búsqueda y entrenamiento",
+            "Nada. Sin nombres de IA, los rastreadores siguen sus reglas de «User-agent: *»",
+            "Compruebe que el grupo * no bloquea /"
+          ],
+          [
+            "Seguir en la búsqueda con IA, bloquear el entrenamiento (lo más habitual)",
+            "Disallow: / solo para los nombres de entrenamiento. Omita los de búsqueda o, si los incluye, repita las reglas de *",
+            "Bloquear Google-Extended también le saca de la fundamentación en la app de Gemini"
+          ],
+          [
+            "Dejar fuera a la IA por completo",
+            "Disallow: / para los nombres de búsqueda, entrenamiento y peticiones de usuario",
+            "No le citarán en la búsqueda de ChatGPT, Claude ni Perplexity. Algunos agentes de usuario no respetan el robots.txt"
+          ],
+          [
+            "Mantener a la IA fuera de algunas páginas (p. ej., área de socios)",
+            "Disallow: /members/ en * y en cada grupo con nombre",
+            "El robots.txt no es una cerradura. Proteja las páginas privadas con inicio de sesión"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Lista de rastreadores de IA: entrenamiento, búsqueda y peticiones de usuario",
+      "paragraphs": [
+        "Los rastreadores de las empresas de IA cumplen tres funciones: (1) entrenamiento, que recopila contenido para crear modelos; (2) búsqueda, que construye un índice para la búsqueda con IA y cita páginas en las respuestas; y (3) peticiones de usuario, que leen una página en el momento porque un usuario lo pidió o compartió un enlace. Si solo quiere frenar (1), incluya solo los nombres de (1)."
+      ],
+      "table": {
+        "head": [
+          "Empresa",
+          "Nombre",
+          "Función",
+          "robots.txt (según el proveedor)"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "Entrenamiento",
+            "Bloquearlo indica que el contenido no debe usarse para entrenar. Cada ajuste es independiente"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "Búsqueda (búsqueda de ChatGPT)",
+            "Los sitios excluidos no aparecen en las respuestas de la búsqueda de ChatGPT. Unas 24 horas en surtir efecto"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "Petición de usuario",
+            "Lo inicia el usuario, así que las reglas del robots.txt pueden no aplicarse. No se usa para decidir la inclusión en la búsqueda"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "Entrenamiento",
+            "Respeta el robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "Búsqueda (calidad de la búsqueda de Claude)",
+            "Respeta el robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "Petición de usuario",
+            "Respeta el robots.txt. Bloquearlo puede reducir la visibilidad en búsquedas iniciadas por usuarios"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "Búsqueda",
+            "Expresamente no se usa para entrenar modelos fundacionales. Hasta 24 horas en surtir efecto"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "Petición de usuario",
+            "Por lo general ignora el robots.txt porque la petición la hizo un usuario"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "Búsqueda (incluidas AI Overviews y el modo IA)",
+            "Bloquearlo le saca de la propia Búsqueda de Google"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "Entrenamiento y fundamentación en la app de Gemini (solo un token, sin rastreador propio)",
+            "Sin efecto en la inclusión ni en el posicionamiento en la Búsqueda de Google"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "Búsqueda en Siri, Spotlight y más",
+            "Si Applebot no aparece pero Googlebot sí, Applebot sigue las reglas de Googlebot"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "Solo uso para entrenamiento (no rastrea)",
+            "El contenido sigue siendo localizable en Spotlight, Siri y Safari"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "Entrenamiento de modelos fundacionales o indexación para productos",
+            "Indicado como el rastreador que hay que bloquear. Hasta 24 horas"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "Petición de usuario",
+            "Puede saltarse el robots.txt"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "Datos de rastreo abiertos que cualquiera puede usar",
+            "User-agent: CCBot con Disallow: / le excluye. Existen CCBot falsos"
+          ]
+        ]
+      },
+      "after": [
+        "Fuentes: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google (actualizado el 30/10/2026)](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en), [Apple (04/09/2026)](https://support.apple.com/en-us/119829), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Common Crawl](https://commoncrawl.org/ccbot). Algunos artículos bien posicionados todavía presentan como vigentes los nombres antiguos de Anthropic (anthropic-ai, Claude-Web) o sitúan Applebot-Extended entre los «rastreadores de búsqueda que conviene permitir». Según Apple, Applebot-Extended no rastrea en absoluto; solo decide si los datos de Applebot pueden usarse para entrenar."
+      ]
+    },
+    {
+      "heading": "El error más común: un grupo con nombre anula sus reglas de *",
+      "paragraphs": [
+        "Según el estándar robots.txt ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html), sección 2.2.1), un rastreador busca un grupo que coincida con su nombre y solo recurre a «User-agent: *» si no encuentra ninguno. Así que, en cuanto escribe un grupo para OAI-SearchBot, este deja de leer el grupo *, y las reglas de /wp-admin/ o del área de socios que puso allí ya no se le aplican."
+      ],
+      "code": "# Error común: tras añadir un grupo con nombre, las reglas de todo el sitio dejan de aplicarse a ese bot\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- OAI-SearchBot ahora solo lee este grupo,\n#    así que /members/ le está permitido",
+      "after": [
+        "La solución es repetir las mismas líneas Disallow dentro del grupo con nombre. La otra solución es no nombrar en absoluto a los rastreadores de búsqueda: sin grupo propio siguen usando las reglas de *, así que para «bloquear solo el entrenamiento» lo más seguro es incluir únicamente los nombres de entrenamiento.",
+        "La sección 2.2.2 del mismo RFC dice que gana la línea con la ruta coincidente más larga y que, en caso de empate, gana Allow; el orden de las líneas no importa. Algunos artículos bien posicionados afirman que «Allow gana a Disallow», pero con «Disallow: /wp-admin/» y «Allow: /» en un mismo grupo, /wp-admin/ es la coincidencia más larga y sigue bloqueado. Los nombres se comparan sin distinguir mayúsculas y minúsculas."
+      ]
+    },
+    {
+      "heading": "Plantilla: seguir en la búsqueda con IA, bloquear el entrenamiento",
+      "paragraphs": [
+        "Este es el robots.txt predeterminado de WordPress con un grupo de búsqueda y otro de entrenamiento añadidos. Los seis nombres de búsqueda comparten un grupo (varias líneas User-agent pueden iniciar un grupo) con las reglas de * repetidas. Los nombres de entrenamiento comparten un grupo con Disallow: /."
+      ],
+      "code": "# Objetivo: la búsqueda y las respuestas de IA pueden leer el sitio; el entrenamiento de IA, no.\n# (A 04/12/2026. Nombres y funciones comprobados en la página de cada proveedor.)\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# Leer páginas para la búsqueda con IA y citarlas (repetir las reglas de *)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# Entrenamiento (cada proveedor dice que bloquearlos no afecta a su búsqueda)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# Decidir aparte sobre Google-Extended (ver más abajo)\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "Google-Extended se ha dejado fuera porque, según Google, abarca a la vez el entrenamiento de Gemini y la fundamentación en la app de Gemini y productos similares; no se puede bloquear uno y mantener el otro. Si quiere ser fuente en la app de Gemini, déjelo permitido; si le importa más bloquear el entrenamiento, bloquéelo. En ambos casos, las AI Overviews y el modo IA de la Búsqueda de Google no se ven afectados.",
+        "Meta indica que meta-externalagent se usa tanto para entrenar como para indexar contenido para sus productos, así que decida sobre él junto con cómo quiere aparecer en los servicios de Meta. Hay muchos otros nombres de entrenamiento. Incluir solo los nombres cuya función haya comprobado en la página del proveedor evita bloquear por error un rastreador de búsqueda, algo que ocurre a menudo al pegar una lista larga sacada de otro sitio."
+      ]
+    },
+    {
+      "heading": "Lo que el robots.txt no puede hacer",
+      "list": [
+        "No es una cerradura: el RFC 9309 dice que las reglas «no son una forma de autorización de acceso» ([sección 1](https://www.rfc-editor.org/rfc/rfc9309.html)). Cumplirlas depende del rastreador.",
+        "Las peticiones de usuario pueden no detenerse: según los proveedores, las reglas del robots.txt pueden no aplicarse a ChatGPT-User, Perplexity-User suele ignorar el robots.txt y meta-externalfetcher puede saltárselo. Proteja las páginas que deban seguir privadas con inicio de sesión o restricciones en el servidor.",
+        "No es inmediato: OpenAI habla de unas 24 horas; Perplexity y Meta, de hasta 24 horas. El RFC 9309 también permite a los rastreadores guardar en caché el robots.txt hasta 24 horas.",
+        "Los errores del propio robots.txt cuentan: un 4xx como el 404 significa que los rastreadores pueden leerlo todo; un 5xx, que deben suponer que todo está bloqueado (RFC 9309, secciones 2.3.1.3 y 2.3.1.4). Un servidor que devuelve 5xx bajo carga puede sacarle de la búsqueda con IA sin querer.",
+        "No controla cómo se usa el contenido en las respuestas: el robots.txt no puede fijar la longitud de las citas. En la Búsqueda de Google, para eso están nosnippet y metaetiquetas similares."
+      ]
+    },
+    {
+      "heading": "Novedades: una señal de entrenamiento común (AIPREF) y el Content-Signal de Cloudflare",
+      "paragraphs": [
+        "El IETF está debatiendo un borrador (AIPREF) para expresar las preferencias de entrenamiento de una forma común en lugar de empresa por empresa. Google prevé admitir la señal común («user-agent: __usage_ai-training») a principios de 2027, y Anthropic afirma que empezó a reconocerla el 30 de octubre de 2026, con prioridad para una regla de robots.txt que nombre a ClaudeBot (ambas cosas según páginas oficiales leídas el 19 de noviembre de 2026). Sigue siendo un borrador y el soporte y los plazos varían según la empresa, así que, por ahora, siga escribiendo los nombres de cada empresa y trate la forma común, como mucho, como un añadido.",
+        "Activar el robots.txt gestionado de Cloudflare ([actualizado el 02/11/2026](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)) antepone a su propio robots.txt una línea «Content-signal: search=yes, ai-train=no» y grupos Disallow para GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent y otros. Está disponible en todos los planes. Cloudflare advierte de que Search Console puede marcar las líneas Content-Signal como «Sintaxis no reconocida». Revise el robots.txt que se sirve realmente para asegurarse de que sus propias reglas y las líneas de Cloudflare no se contradicen."
+      ]
+    },
+    {
+      "heading": "Pasos en WordPress",
+      "paragraphs": [
+        "Cuando no hay ningún archivo robots.txt en el servidor, WordPress genera uno al vuelo para las peticiones a /robots.txt (el robots.txt virtual). Por defecto contiene «User-agent: *», «Disallow: /wp-admin/» y «Allow: /wp-admin/admin-ajax.php», y los plugins y temas pueden añadir líneas mediante el filtro robots_txt ([do_robots()](https://developer.wordpress.org/reference/functions/do_robots/), [filtro robots_txt](https://developer.wordpress.org/reference/hooks/robots_txt/)). Desde WordPress 5.3, marcar «Disuadir a los motores de búsqueda de indexar este sitio» ya no escribe «Disallow: /»; en su lugar se usa una metaetiqueta robots.",
+        "Si coloca un archivo robots.txt físico en la raíz web, una configuración de servidor WordPress estándar sirve ese archivo tal cual, y no se usan ni el robots.txt virtual ni las líneas añadidas por plugins. Los editores de robots.txt de algunos plugins SEO reescriben un archivo físico y otros añaden líneas al virtual. La forma fiable de saber cuál está en vigor es abrir /robots.txt en el navegador."
+      ],
+      "list": [
+        "Abra /robots.txt en el navegador y guarde lo que se sirve ahora (su copia de «antes»)",
+        "Compruebe si existe un robots.txt físico. Si es así, decida si editarlo directamente o borrarlo y usar el virtual",
+        "Compruebe si algún plugin SEO o de seguridad, o Cloudflare, añade líneas al robots.txt",
+        "Para bloquear solo el entrenamiento, incluya solo los nombres de entrenamiento con Disallow: /. Si incluye nombres de búsqueda, repita las reglas de *",
+        "Decida sobre Google-Extended y meta-externalagent teniendo en cuenta la app de Gemini y los servicios de Meta",
+        "Compruebe el archivo servido y los códigos de estado con los comandos de abajo",
+        "Anote la fecha y, uno o dos días después, busque los rastreadores de búsqueda en sus registros de acceso"
+      ]
+    },
+    {
+      "heading": "Si usa Nurevo AEO",
+      "paragraphs": [
+        "Nurevo AEO, un plugin gratuito para WordPress, añade líneas al robots.txt virtual igual que la plantilla anterior. Escribe un grupo con Allow: / para los seis rastreadores que usa la búsqueda con IA (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) y copia automáticamente en cada uno las líneas Allow y Disallow de su grupo *, como /wp-admin/, lo que evita el error de los grupos con nombre descrito arriba.",
+        "Los rastreadores de entrenamiento (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) no reciben nada por defecto, así que decide su propio robots.txt. En Ajustes puede permitirlos o bloquearlos con un clic, y bloquearlos no reduce su puntuación AEO. El bloqueo incluye Google-Extended; si quiere seguir siendo fuente en la app de Gemini, quítelo con el filtro de abajo. También puede añadir rastreadores de búsqueda."
+      ],
+      "code": "// En functions.php o en un pequeño plugin (Nurevo AEO 0.9.2)\n// Excluir Google-Extended del «bloqueo» de entrenamiento\n// (quiere ser fuente en la app de Gemini pero bloquear el resto del entrenamiento)\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// Añadir otro rastreador a la lista de permitidos de la búsqueda con IA\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "Nurevo no añade líneas cuando el sitio está configurado para disuadir a los motores de búsqueda o cuando existe un robots.txt físico. La comprobación gratuita de preparación para la IA y el diagnóstico del plugin leen su /robots.txt público y verifican que los rastreadores de búsqueda con IA no estén bloqueados."
+      ]
+    },
+    {
+      "heading": "Cómo comprobarlo",
+      "paragraphs": [
+        "Compruebe cinco cosas: (1) el robots.txt que se sirve realmente, (2) su código de estado, (3) si las reglas se repiten en los grupos con nombre, (4) la respuesta a una petición con el user-agent de un rastreador y (5) sus registros de acceso. Si (4) devuelve 403, 503 o una página de verificación, lo que bloquea al rastreador es un WAF o un ajuste de seguridad, no el robots.txt ([pasos de auditoría](/guide/agency-ai-crawler-blocking-audit))."
+      ],
+      "code": "# 1) El robots.txt que se sirve ahora mismo (pedir a las cachés una copia nueva)\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) Código de estado. 200 o 404 se puede leer; un 5xx se trata como «bloquear todo»\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) ¿Se repiten /wp-admin/ y reglas similares dentro de cada grupo con nombre?\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) ¿Una petición con ese user-agent obtiene un 200 en una página? (vigilar 403 o 503)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) ¿Visitan realmente el sitio? (la ubicación del registro depende del servidor)\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "El [informe de robots.txt](https://support.google.com/webmasters/answer/6062598?hl=en) de Google Search Console muestra cuándo obtuvo Google el robots.txt por última vez, la respuesta y las líneas con errores (que se ignoran). Solo cubre los rastreadores de Google, así que revise los grupos de OpenAI, Anthropic y otros con los pasos (1) a (5). Para confirmar que una visita registrada es auténtica, compárela con las listas de IP que publican los proveedores (OpenAI, Perplexity, Anthropic) o use DNS inverso (Common Crawl)."
+      ]
+    },
+    {
+      "heading": "Lista de comprobación",
+      "list": [
+        "Googlebot y Bingbot no están bloqueados",
+        "Los nombres de entrenamiento (GPTBot, ClaudeBot, Applebot-Extended, CCBot, etc.) y los de búsqueda (OAI-SearchBot, Claude-SearchBot, PerplexityBot, etc.) se tratan por separado",
+        "Los grupos con nombre repiten las líneas Disallow de * (/wp-admin/, páginas de socios)",
+        "Ha decidido sobre Google-Extended sabiendo cómo afecta a la app de Gemini",
+        "No depende solo de nombres antiguos (anthropic-ai, Claude-Web)",
+        "El robots.txt devuelve 200, nunca un 5xx",
+        "Sabe si lo que se sirve lo decide un archivo físico, un plugin SEO o Cloudflare",
+        "Las páginas privadas están protegidas con inicio de sesión, no con robots.txt",
+        "Ningún WAF ni plugin de seguridad devuelve 403 a los rastreadores de búsqueda",
+        "Ha anotado la fecha del cambio y revisa registros y respuestas pasadas al menos 24 horas"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Si bloqueo GPTBot, ¿desapareceré de la búsqueda de ChatGPT?",
+      "a": "Según OpenAI, GPTBot es para entrenamiento, aparecer en la búsqueda de ChatGPT depende de OAI-SearchBot y cada ajuste es independiente. Si OAI-SearchBot está permitido, bloquear GPTBot no impide la lectura para la búsqueda."
+    },
+    {
+      "q": "Si «User-agent: *» lo permite todo, ¿hace falta incluir los rastreadores de IA?",
+      "a": "No. Sin grupo con nombre, los rastreadores siguen el grupo *. Si la IA puede leerlo todo, no necesita nombrarlos. Nómbrelos cuando quiera bloquear el entrenamiento o tratar a un rastreador de forma distinta."
+    },
+    {
+      "q": "¿Bloquear Google-Extended me saca de las AI Overviews?",
+      "a": "Google afirma que Google-Extended no afecta a la inclusión ni al posicionamiento en la Búsqueda de Google. Las AI Overviews y el modo IA se construyen con las páginas que lee Googlebot. Google-Extended afecta al entrenamiento de Gemini y a la fundamentación en la app de Gemini y productos similares."
+    },
+    {
+      "q": "¿Bloquear Applebot-Extended me saca de Siri o Spotlight?",
+      "a": "Según Apple, Applebot-Extended no rastrea; solo decide si los datos recopilados por Applebot pueden usarse para entrenar. Apple asegura que su contenido sigue siendo localizable en Spotlight, Siri y Safari."
+    },
+    {
+      "q": "¿Puede el robots.txt frenar a Perplexity-User o ChatGPT-User?",
+      "a": "Perplexity dice que Perplexity-User suele ignorar el robots.txt, y OpenAI que sus reglas pueden no aplicarse a ChatGPT-User, porque ambos obtienen una página a petición de un usuario. Proteja con inicio de sesión las páginas que deban seguir privadas."
+    },
+    {
+      "q": "¿Cuánto tardan en aplicarse los cambios del robots.txt?",
+      "a": "OpenAI habla de unas 24 horas; Perplexity y Meta, de hasta 24 horas. El RFC 9309 también sugiere guardar en caché como máximo 24 horas. Que aparezca en las respuestas de la IA lo decide la IA por separado, así que anote la fecha y compruébelo unos días después."
+    },
+    {
+      "q": "He cambiado el robots.txt en WordPress, pero no ha cambiado nada.",
+      "a": "Si existe un archivo robots.txt físico en el servidor, no se usan ni el robots.txt virtual ni las líneas añadidas por plugins. El robots.txt gestionado de Cloudflare también puede añadir líneas. Abra /robots.txt en el navegador para ver lo que se sirve realmente."
+    }
+  ],
+  "relatedHeading": "Guías relacionadas",
+  "cta": {
+    "heading": "Compruebe que no está bloqueando a los rastreadores de IA",
+    "body": "La comprobación gratuita no requiere registro. Introduzca una URL y leerá su robots.txt público para ver si los rastreadores de búsqueda con IA están bloqueados, además de revisar sus datos estructurados y su llms.txt. En WordPress, el plugin gratuito permite los seis rastreadores de búsqueda (con sus reglas de /wp-admin/ copiadas) y le deja permitir o bloquear los de entrenamiento en un solo lugar.",
+    "label": "Compruebe gratis su preparación para la IA",
+    "href": "/check",
+    "secondary": {
+      "label": "Pruebe el plugin gratuito para WordPress",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT es una marca de OpenAI; Claude, de Anthropic, PBC; Perplexity, de Perplexity AI; Google, Gemini, Google Search y Search Console, de Google LLC; Apple, Siri, Spotlight y Safari, de Apple Inc.; Meta, de Meta Platforms, Inc.; Cloudflare, de Cloudflare, Inc.; y Common Crawl, de la Common Crawl Foundation. WordPress es una marca de la WordPress Foundation. Nurevo no está afiliado a ninguna de estas empresas u organizaciones ni cuenta con su respaldo."
+}
