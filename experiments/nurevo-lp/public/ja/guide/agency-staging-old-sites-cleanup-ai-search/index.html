@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公開されたままのテストサイト・旧サイトを閉じる手順（制作会社向け） | Nurevo AIO</title>
+<meta name="description" content="お客様のテストサイトや旧サイトが公開されたままだと、GoogleやAI検索がダミーの文章や古い料金を答えることがあります。見つけ方、401・404・301の選び方、削除ツール、WordPressでの手順、保守契約に入れる点検。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://nurevo.jp/ja/guide/agency-staging-old-sites-cleanup-ai-search/">
+<link rel="alternate" hreflang="ja" href="https://nurevo.jp/ja/guide/agency-staging-old-sites-cleanup-ai-search/">
+<link rel="alternate" hreflang="en" href="https://nurevo.jp/guide/agency-staging-old-sites-cleanup-ai-search/">
+<link rel="alternate" hreflang="en-GB" href="https://nurevo.jp/guide/agency-staging-old-sites-cleanup-ai-search/">
+<link rel="alternate" hreflang="en-AU" href="https://nurevo.jp/guide/agency-staging-old-sites-cleanup-ai-search/">
+<link rel="alternate" hreflang="en-CA" href="https://nurevo.jp/guide/agency-staging-old-sites-cleanup-ai-search/">
+<link rel="alternate" hreflang="en-NZ" href="https://nurevo.jp/guide/agency-staging-old-sites-cleanup-ai-search/">
+<link rel="alternate" hreflang="en-ZA" href="https://nurevo.jp/guide/agency-staging-old-sites-cleanup-ai-search/">
+<link rel="alternate" hreflang="x-default" href="https://nurevo.jp/ja/guide/agency-staging-old-sites-cleanup-ai-search/">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#6f4df6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nurevo AIO">
+<meta property="og:title" content="公開されたままのテストサイト・旧サイトを閉じる手順（制作会社向け） | Nurevo AIO">
+<meta property="og:description" content="お客様のテストサイトや旧サイトが公開されたままだと、GoogleやAI検索がダミーの文章や古い料金を答えることがあります。見つけ方、401・404・301の選び方、削除ツール、WordPressでの手順、保守契約に入れる点検。">
+<meta property="og:url" content="https://nurevo.jp/ja/guide/agency-staging-old-sites-cleanup-ai-search/">
+<meta property="og:image" content="https://nurevo.jp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="公開されたままのテストサイト・旧サイトを閉じる手順（制作会社向け） | Nurevo AIO">
+<meta name="twitter:description" content="お客様のテストサイトや旧サイトが公開されたままだと、GoogleやAI検索がダミーの文章や古い料金を答えることがあります。見つけ方、401・404・301の選び方、削除ツール、WordPressでの手順、保守契約に入れる点検。">
+<meta name="twitter:image" content="https://nurevo.jp/ogp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap"></noscript>
+<style>:root{color-scheme:light;--ink:#171423;--muted:#5c5768;--line:#eee6ef;--purple:#6f4df6;--purple-d:#4b31c6;--wash:#f2edff;--bg:#fff9f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP",ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--purple-d)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:clamp(20px,5vw,32px)}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;border:1px solid var(--purple);color:var(--purple-d);background:#fff}
+.btn.primary{background:var(--purple-d);border-color:var(--purple-d);color:#fff}
+.btn.lg{padding:14px 22px;font-size:16px}
+.crumbs{font-size:13px;color:var(--muted);margin:26px 0 6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.18;letter-spacing:-.02em;margin:8px 0 14px}
+h2{font-size:clamp(20px,3.4vw,24px);line-height:1.3;margin:0 0 10px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+.qa p{margin:0 0 12px}.qa p:last-child{margin-bottom:0}
+.cta{background:var(--wash);border-radius:18px;padding:28px;margin:34px 0;text-align:center}
+.cta p{margin:0 0 18px;color:var(--muted)}
+.related{margin:0 0 44px}.related ul{margin:0;padding-left:20px}.related li{margin:6px 0}
+.foot{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted);text-align:center}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.6}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.table-wrap thead th{background:var(--wash)}
+.table-wrap caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--muted);padding-top:8px}
+.cta .btn+.btn{margin:8px 0 0 10px}
+.foot .note{margin:0 0 10px;font-size:12px}
+.qa pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;margin:0 0 12px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}.qa pre.code code{font:inherit;color:inherit;background:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nurevo.jp/#organization","name":"Nurevo AIO","legalName":"Bestie.合同会社","alternateName":"Bestie.合同会社","brand":{"@type":"Brand","name":"Nurevo AIO"},"url":"https://nurevo.jp/","logo":{"@type":"ImageObject","url":"https://nurevo.jp/assets/logo.png","width":128,"height":128},"email":"info@nurevo.jp","foundingDate":"2025-05","founder":{"@type":"Person","name":"橋本 剛"},"address":{"@type":"PostalAddress","streetAddress":"神田三崎町3-2-6","addressLocality":"千代田区","addressRegion":"東京都","addressCountry":"JP"},"sameAs":["https://wordpress.org/plugins/nurevo-webmcp/"]},{"@type":"WebSite","@id":"https://nurevo.jp/#website","name":"Nurevo AIO","url":"https://nurevo.jp/","publisher":{"@id":"https://nurevo.jp/#organization"},"inLanguage":["ja","en","ar","bg","ca","cs","da","de","el","es","et","fa","fi","fr","fy","gl","gu","he","hi","hr","hu","id","it","ko","lo","nb","nl","pl","pt-BR","pt-PT","ro","ru","sk","sl","sr","sv","tr","uk","vi","zh-Hans","zh-Hant"]},{"@type":"WebPage","@id":"https://nurevo.jp/ja/guide/agency-staging-old-sites-cleanup-ai-search/#webpage","url":"https://nurevo.jp/ja/guide/agency-staging-old-sites-cleanup-ai-search/","name":"公開されたままのテストサイト・旧サイトを閉じる手順（制作会社向け） | Nurevo AIO","description":"お客様のテストサイトや旧サイトが公開されたままだと、GoogleやAI検索がダミーの文章や古い料金を答えることがあります。見つけ方、401・404・301の選び方、削除ツール、WordPressでの手順、保守契約に入れる点検。","inLanguage":"ja","isPartOf":{"@id":"https://nurevo.jp/#website"},"publisher":{"@id":"https://nurevo.jp/#organization"},"breadcrumb":{"@id":"https://nurevo.jp/ja/guide/agency-staging-old-sites-cleanup-ai-search/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nurevo.jp/ogp.png","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://nurevo.jp/ja/guide/agency-staging-old-sites-cleanup-ai-search/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nurevo.jp/"},{"@type":"ListItem","position":2,"name":"AEOガイド","item":"https://nurevo.jp/ja/guide/"},{"@type":"ListItem","position":3,"name":"公開されたままのテストサイト・旧サイトを見つけて閉じる：制作会社のための手順","item":"https://nurevo.jp/ja/guide/agency-staging-old-sites-cleanup-ai-search/"}]},{"@type":"FAQPage","@id":"https://nurevo.jp/ja/guide/agency-staging-old-sites-cleanup-ai-search/#faq","mainEntity":[{"@type":"Question","name":"テストサイトは robots.txt で Disallow にしておけば大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。robots.txt はクローラーへのお願いで、守るかどうかはクローラー次第です。Googleも、リンクがあればブロックしたページが検索に出ることがあり、削除の目的で robots.txt を使わないよう書いています。Basic認証などで閉じてください。"}},{"@type":"Question","name":"WordPressの「検索エンジンがインデックスしないようにする」だけでは足りませんか？","acceptedAnswer":{"@type":"Answer","text":"足りません。この設定は noindex の meta を出すだけで、人もAIのボットもページを読めます。利用者の操作で取りに来るボットには、robots.txt や noindex が当てはまらない場合もあります。サーバー側の認証と組み合わせてください。"}},{"@type":"Question","name":"削除ツールを使えば、ずっと検索から消えますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。削除ツールで隠れるのは約6か月です。その間に、認証で閉じる、404・410を返す、本番へ転送する、のどれかを済ませないと、また出てくることがあります。"}},{"@type":"Question","name":"ChatGPTやPerplexityにも削除の依頼を出せますか？","acceptedAnswer":{"@type":"Answer","text":"Googleの削除ツールに当たる、ページを指定して回答から外す仕組みは公開されていません。テストサイトを閉じ、本番の情報を正しくしたうえで、AIの回答を毎月確かめていくのが現実的です。"}},{"@type":"Question","name":"旧サイトは消してしまっていいですか？","acceptedAnswer":{"@type":"Answer","text":"外からリンクされていたり、名刺やチラシにURLが載っていたりするなら、消すより本番の同じ内容のページへ 301 で転送してください。対応するページがないものだけ 404・410 にします。"}},{"@type":"Question","name":"制作会社の自社サーバーにあるデモ環境も対象ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。お客様のドメインでなくても、お客様の名前と料金が載ったページは、検索やAIからはお客様の情報として読まれえます。台帳に入れ、同じように閉じてください。"}},{"@type":"Question","name":"閉じれば、AIの回答から古い情報はすぐ消えますか？","acceptedAnswer":{"@type":"Answer","text":"すぐとは限りません。AIの各社は、閉じたページが回答に使われなくなるまでの期間を公表していません。閉じることは、古い情報が読まれ続ける原因を取り除く作業で、回答の内容を保証するものではありません。"}}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="28" height="28">Nurevo AIO</a>
+  <a class="btn primary" href="/check">AIの読みやすさを無料で確かめる</a>
+</div></header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト"><a href="/">ホーム</a> <span aria-hidden="true">›</span> <a href="/ja/guide/">AEOガイド</a> <span aria-hidden="true">›</span> <span>公開されたままのテストサイト・旧サイトを見つけて閉じる：制作会社のための手順</span></nav>
+  <article>
+    <h1>公開されたままのテストサイト・旧サイトを見つけて閉じる：制作会社のための手順</h1>
+    <p class="lead">お客様のテストサイト（ステージング）は、noindex や robots.txt ではなく、Basic認証などのパスワードで閉じるのが基本です。もう使わないテストサイトは消して 404・410 を返し、お客様がリンクされている旧サイトや旧ドメインは、本番の同じ内容のページへ 301 で転送します。すでに検索に出ているものは、Search Console の削除ツールで約6か月だけ隠し、その間に恒久的な対処を済ませます。この記事では、お客様ごとにホスト名の台帳を作るところから、確かめ方、毎月の点検までをまとめます。</p>
+<p>作成日：2026年12月19日（JST）。対象は、お客様のサイトを作る・保守する制作会社、WordPressの保守会社、フリーランスの方です。新しく作るサイトで公開前に防ぐ手順は<a href="/ja/guide/agency-new-site-build-ai-search/">新規サイト制作のAI検索対策</a>、リニューアルでURLが変わるときは<a href="/ja/guide/site-renewal-ai-search/">サイトリニューアルのAI検索対策</a>にまとめています。この記事は、すでに抱えているお客様のサイトの「後片付け」に絞ります。</p>
+<p>AIの回答は日や聞き方によって変わり、閉じたページがAIの回答からいつ消えるかを各社は公表していません。この記事の手順は、古い情報が読まれ続ける原因を取り除くためのもので、回答の内容を保証するものではありません。</p>
+<section class="qa"><h2>よく読まれている記事と、足りないこと</h2><p>「テストサイト 検索 消す」「ステージング インデックス」「staging site indexed」などで上位に出る日本語6本・英語8本を、2026年12月19日に読みました。日本語では、ロケットボーイズの事故の解説（2026年6月11日）、Wixのヘルプ2本、CrowdWorksの相談（2019年）、WPBeginner日本語版（2026年8月31日更新）、AdobeのAEMのヘルプ（12月12日更新）。英語では、Search Engine Journal（2019年）、NerdPress（2022年更新）、Search Engine Land（Patrick Stox）、Conductor（2024年10月24日）、NameSilo（2026年11月20日）、DevOpsCube（2025年3月更新）、Search Engine Roundtable（2017年）、WordPressのプラグインのページです。</p>
+<p>「robots.txt より認証で閉じる」「すでに出ているなら削除ツール」という点は、古い記事でもほぼ一致していました。一方で、次の点はどの記事にもありませんでした。</p><div class="table-wrap"><table><caption>「テストサイトの◯%が検索に出ている」といった信頼できる統計は見つからなかったので、数字は書いていません。</caption><thead><tr><th scope="col">足りない点</th><th scope="col">この記事で書いていること</th></tr></thead><tbody><tr><th scope="row">AIのクローラー（ChatGPT・Perplexityなど）に一言も触れていない</th><td>AIのクローラーにとっての違いと、robots.txt が当てにならないボットがあること</td></tr><tr><th scope="row">テストサイトだけを扱い、旧サイト・旧ドメイン・キャンペーンのドメイン・制作会社のデモ環境を扱わない</th><td>ホスト名の台帳と、種類ごとの閉じ方（401・404/410・301）の表</td></tr><tr><th scope="row">本番側にテストサイトのURLが混ざる（canonical・構造化データ・llms.txt）点を確かめる方法がない</th><td>curl で本番を調べるコマンドと、WordPressで混ざる場所</td></tr><tr><th scope="row">2017〜2019年の情報のまま（削除ツールの期間が今のヘルプと違う記事もある）</th><td>2026年12月に読んだGoogleのヘルプの内容と確認日</td></tr><tr><th scope="row">一度片付けて終わり。お客様が増えるたびに同じことが起きる</th><td>保守契約に入れる毎月の点検と、お客様への報告の項目</td></tr></tbody></table></div></section>
+<section class="qa"><h2>なぜAI検索で問題になるのか</h2><p>テストサイトは本番の複製なので、中身は本番とほぼ同じです。違うのは、作りかけの料金、ダミーの文章、終わったキャンペーン、まだ発表していないサービスが混ざっていることです。旧サイトには、何年も前の営業時間や担当者の名前が残っています。検索やAIのクローラーから見ると、これらは「お客様の名前で書かれた、もう1つの公式らしいページ」です。</p>
+<p>実際の事故として、制作会社が作った病院のテストサイトが2025年6月ごろから公開状態になり、2026年4月21日に見つかって、4月25日に検索から消えたことを確かめた例が報告されています。対応は、テスト用ページの削除、Googleへの削除の依頼、パスワードと noindex の設定、運用手順を文書にすることでした（<a href="https://rocket-boys.co.jp/security-measures-lab/zenshukai-hospital-test-site-exposed/">ロケットボーイズ</a>、2026年6月11日）。</p><ol><li>AIの回答に、テストサイトの料金やダミーの文章がそのまま出る。</li><li>AIが、本番ではなくテストサイトや旧ドメインのURLを出典として示す（本番の canonical や構造化データがテストサイトを指していると起きやすい。<a href="https://www.namesilo.com/questions/websites-and-ai/google-shows-the-staging-domain-for-a-page-we-already-launched-what-should-we-check-on-the-live-and-staging-sites">NameSilo</a>）。</li><li>同じ内容のページが2つあるので、どちらが本物かの判断がぶれる。</li><li>発表前のサービスや、お客様の社内向けの情報が外に出る。</li></ol></section>
+<section class="qa"><h2>手順1：お客様ごとのホスト名の台帳を作る</h2><p>最初にやるのは、閉じる作業ではなく、お客様1社ごとに「外から見えている可能性のある場所」を書き出すことです。担当者の記憶に頼ると、辞めた人が作ったテストサイトや、昔のキャンペーンのドメインが抜けます。</p><div class="table-wrap"><table><caption>Search Console は、DNSで確認するドメインプロパティにすると、サブドメインもまとめて1つのプロパティで見られます。お客様のアカウントの権限は、お客様の名義で受け取ってください。</caption><thead><tr><th scope="col">種類</th><th scope="col">例</th><th scope="col">どこで見つけるか</th></tr></thead><tbody><tr><th scope="row">テストサイト（サブドメイン）</th><td>stg.example.com、dev.example.com、test.example.com</td><td>お客様のドメインのDNSの設定、サーバーの管理画面のサブドメインの一覧</td></tr><tr><th scope="row">テストサイト（制作会社のサーバー）</th><td>client-a.制作会社のドメイン、サーバー会社の初期ドメイン</td><td>自社のサーバーの一覧、過去の見積もり・納品メール</td></tr><tr><th scope="row">テストサイト（サブディレクトリ）</th><td>example.com/new/、example.com/test/</td><td>本番のサーバーのファイルの一覧</td></tr><tr><th scope="row">旧サイト・旧ドメイン</th><td>リニューアル前のドメイン、社名変更前のドメイン</td><td>お客様への聞き取り、ドメインの契約の一覧</td></tr><tr><th scope="row">キャンペーン・採用などの別ドメイン</th><td>終わったキャンペーンや採用の特設サイト</td><td>お客様への聞き取り、過去の制作物の一覧</td></tr><tr><th scope="row">WordPressの複製・バックアップの公開場所</th><td>ホスティングのステージング機能、移転の作業用URL</td><td>ホスティングの管理画面、WordPressのステージング・移行プラグインの設定</td></tr></tbody></table></div><p>見つける手がかりとしては、Googleで「site:example.com -www」や「site:stg.example.com」と検索する、Search Console のドメインプロパティの検索パフォーマンスやページのレポートで、本番以外のホスト名のURLがないかを見る、お客様の社名と特徴的な言葉（料金表の一文など）で検索して本番以外のURLが出ないかを見る、の3つが手軽です。ChatGPTやPerplexityで「お客様の名前 料金」などと聞き、出典に本番以外のURLが出ていないかも確かめます。</p></section>
+<section class="qa"><h2>手順2：閉じ方を選ぶ（401・404/410・301）</h2><p>閉じ方は、そのホストを今後も使うかと、外からリンクされているかで決めます。どの方法が何に効くかは次のとおりです。</p><div class="table-wrap"><table><caption>Googleは、削除の目的で robots.txt を使わないように、また noindex は他の方法に比べて安全性が低いと書いています（Googleの非表示ツールのヘルプ）。</caption><thead><tr><th scope="col">方法</th><th scope="col">Googleの検索結果</th><th scope="col">AIのクローラー</th><th scope="col">人</th><th scope="col">向いている場面</th></tr></thead><tbody><tr><th scope="row">Basic認証・IP制限（401・403）</th><td>載らない。載っているものはいずれ外れる（<a href="https://developers.google.com/search/docs/crawling-indexing/control-what-you-share?hl=ja">Google</a>）</td><td>読めない</td><td>パスワードを知る人だけ</td><td>今後も使うテストサイト</td></tr><tr><th scope="row">削除して 404・410</th><td>恒久的な削除の方法の1つ（<a href="https://support.google.com/webmasters/answer/9689846?hl=ja">Google</a>）</td><td>読めない</td><td>見られない</td><td>もう使わないテストサイト、旧サイトでリンクのないもの</td></tr><tr><th scope="row">本番へ 301 で転送</th><td>本番のURLに置き換わっていく</td><td>本番を読む</td><td>本番に着く</td><td>旧サイト・旧ドメイン・終わった特設サイト</td></tr><tr><th scope="row">noindex（meta・X-Robots-Tag）</th><td>載らない（クロールできることが条件。<a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing?hl=ja">Google</a>）</td><td>従うかはクローラーによる</td><td>見られる</td><td>認証をかけられない場合の補助</td></tr><tr><th scope="row">robots.txt の Disallow</th><td>外されない。リンクがあれば載ることがある</td><td>守るかはクローラー次第</td><td>見られる</td><td>閉じる方法としては使わない</td></tr><tr><th scope="row">WordPressの「検索エンジンがインデックスしないようにする」</th><td>noindex と同じ扱い</td><td>従うかはクローラーによる</td><td>見られる</td><td>認証の補助</td></tr></tbody></table></div><p>AIのクローラーにとって大事なのは、robots.txt や noindex が「お願い」だという点です。OpenAIは、ChatGPT-User（利用者の操作でページを取りに来るもの）には robots.txt のルールが当てはまらない場合があると説明しています（<a href="https://developers.openai.com/api/docs/bots">OpenAI：クローラー</a>、2026年12月4日に確認）。誰かがテストサイトのURLをChatGPTに貼れば、読まれる可能性があるということです。人にもボットにも見せたくないページは、認証で閉じるか、消すしかありません。</p>
+<p>noindex と robots.txt の Disallow を同時に使うと、クローラーが noindex を読めなくなり、かえって外れません（<a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing?hl=ja">Google</a>）。Basic認証をかけた場合も、Googleの「パスワードで保護する」に当たるので、robots.txt で止める必要はありません。</p></section>
+<section class="qa"><h2>手順3：すでに出ているものを検索から外す</h2><p>テストサイトや旧サイトがすでに検索に出ているときは、次の順で進めます。</p><ol><li>そのホストを Search Console で確認する（ドメインプロパティならサブドメインも含まれる）。削除ツールは、自分が所有するプロパティのURLにしか使えません（<a href="https://support.google.com/webmasters/answer/9689846?hl=ja">Google</a>）。</li><li>削除ツールで「このプレフィックスで始まるURLをすべて非表示」を選び、ホストの先頭（https://stg.example.com/ など）を指定する。通常は1日ほどで検索結果から隠れます。ディレクトリの指定はサブドメインには及ばないので、サブドメインごとに出します。</li><li>隠れている期間は約6か月で、その間にクロールは止まりません（<a href="https://support.google.com/webmasters/answer/9689846?hl=ja">Google</a>）。期限までに、手順2の恒久的な方法（認証・404/410・301）を済ませる。</li><li>同じページの別のURL（http と https、www の有無、末尾のスラッシュなど）もまとめて閉じる（<a href="https://developers.google.com/search/docs/crawling-indexing/remove-information?hl=ja">Google</a>）。</li><li>Bing Webmaster Tools にも、確認したサイトのURLを検索結果から止める機能があります。お客様のサイトを登録している場合は同じように出しておきます（期間などはBingのヘルプで確かめてください）。</li><li>1〜2週間後に「site:stg.example.com」で検索し、出なくなったことと、ログで認証や404を返していることを確かめる。</li></ol><p>削除ツールを使ってから、noindex を読ませようとして認証を外すのは逆効果です。認証をかけたままでも、パスワードで保護されたページは検索結果からいずれ外れます（<a href="https://developers.google.com/search/docs/crawling-indexing/control-what-you-share?hl=ja">Google</a>）。一方、ChatGPTやPerplexityには、Googleの削除ツールに当たる仕組みは公開されていません。閉じたあとは、AIの回答にテストサイトのURLや古い料金が出ていないかを、毎月の点検で見ていきます。</p></section>
+<section class="qa"><h2>手順4：本番にテストサイトのURLが混ざっていないか確かめる</h2><p>テストサイトから本番へ移したときに、canonical、og:url、構造化データの url、サイトマップ、llms.txt にテストサイトのURLが残ることがあります。本番がテストサイトを指していると、閉じたはずのテストサイトのURLが、出典として扱われ続けるおそれがあります。次のコマンドで、本番の主なファイルにテストサイトのホスト名が出てこないかを数えます。</p><pre class="code" dir="ltr"><code># お客様の本番サイトに、テストサイトのホスト名が混ざっていないか
+PROD="https://example.com"
+STG="stg.example.com"   # テストサイトのホスト名（複数あれば1つずつ）
+for P in / /llms.txt /robots.txt /wp-sitemap.xml; do
+  printf '%-16s ' "$P"
+  curl -s "$PROD$P" | grep -c "$STG"
+done
+# 0 以外なら、canonical・og:url・構造化データ・サイトマップ・llms.txt の
+# どこかにテストサイトのURLが入っています。
+
+# テストサイトの応答（ログインしていない状態で）
+curl -sI "https://$STG/" | grep -iE '^(HTTP|x-robots-tag|www-authenticate|location):'
+# 期待する結果：HTTP/... 401 と www-authenticate（閉じた）、
+# または 404・410（消した）、301 と location（本番へ移した）。</code></pre><p>WordPressでは、記事の本文に貼った画像やリンク、テーマのカスタマイザー、ウィジェット、SEOプラグインの設定にテストサイトのURLが残りやすいので、出てきた場合は WP-CLI の search-replace（必ず --dry-run で先に確かめる）で直します。</p></section>
+<section class="qa"><h2>WordPressでの手順</h2><p>WordPressの「設定」→「表示設定」の「検索エンジンがサイトをインデックスしないようにする」は、WordPress 5.3 以降、ページに noindex, nofollow の meta を出し、robots.txt に Disallow は書かなくなりました（<a href="https://make.wordpress.org/core/2019/09/02/changes-to-prevent-search-engines-indexing-sites/">WordPress.org</a>）。テストサイトでオンにしておくのは良いことですが、これだけでは人もAIのボットもページを読めます。必ずサーバー側の認証と組み合わせます。</p><ol><li>テストサイトを作るたびに、サーバーの管理画面かこの .htaccess で Basic認証をかける。サーバー会社のステージング機能なら、その機能のアクセス制限の設定を確かめる。</li><li>X-Robots-Tag の noindex は、HTML以外のPDFや画像にも効きます（<a href="https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag?hl=ja">Google</a>）。認証が外れたときの保険として入れておく。</li><li>本番からテストサイトへ複製したら、すぐに「表示設定」と home・siteurl を確かめる（下の WP-CLI）。複製の作業中だけ本番の設定のまま公開されている時間を作らない。</li><li><a href="https://wordpress.org/plugins/nurevo-webmcp/">Nurevo AEO（無料のプラグイン）</a>を入れている場合：「インデックスしない」がオンのあいだは、robots.txt にAIのクローラーのグループを足さず、Nurevo の構造化データも出しません。ただし /llms.txt はプラグインの「llms.txt を出す」の設定だけで決まるので、テストサイトでも出ます。テストサイトでは llms.txt をオフにするか、認証で閉じてください。llms.txt の URL の行は、事業者情報のURLが空ならそのサイトの home の URL になります。</li><li>`wp nurevo status` か、管理者だけが読める /wp-json/nurevo/v1/status で、出力の状態（llms.txt を出しているか、検索エンジンを許可しているか）を確かめられます。テストサイトを何件も抱える場合に便利です。</li><li>もう使わないテストサイトは、データベースとファイルを削除し、DNSのサブドメインの設定も外す。残す場合は台帳に「誰が・いつまで使うか」を書く。</li></ol><pre class="code" dir="ltr"><code># テストサイトの .htaccess（Apache）：Basic認証で閉じる
+AuthType Basic
+AuthName "Staging"
+AuthUserFile /home/xxxx/.htpasswd
+Require valid-user
+
+# 認証の手前で何かの理由で開いてしまったときの保険（HTMLもPDFも）
+Header set X-Robots-Tag "noindex, nofollow"</code></pre></section>
+<section class="qa"><h2>WP-CLIでの確認</h2><p>テストサイトの状態は、管理画面を開かなくても次のコマンドで確かめられます。</p><pre class="code" dir="ltr"><code># テストサイトで（WP-CLI）
+wp option get blog_public        # 0 なら「インデックスしない」がオン
+wp option get home               # テストサイトのURLになっているか
+wp nurevo status                 # Nurevo AEO：outputs.llms_txt と search_engines_allowed
+
+# 本番からテストへ複製した直後に、本番のURLが残っていないか
+wp search-replace 'https://example.com' 'https://stg.example.com' --dry-run</code></pre></section>
+<section class="qa"><h2>旧サイト・旧ドメインの扱い</h2><p>旧サイトは、テストサイトと違って、外からリンクされていたり、お客様の名刺やチラシに載っていたりします。消して 404 にすると、そのリンクから来た人もクローラーも行き先を失います。旧サイトのページごとに、本番の同じ内容のページへ 301 で転送するのが基本です。対応するページがないものだけ 404・410 にします。</p>
+<p>旧ドメインの契約を切ると、そのドメインを第三者が取得し、お客様の名前で別の内容を載せることもありえます。転送のために旧ドメインを何年持つか、費用を誰が負担するかを、お客様と決めて台帳に書いておきます。リニューアルのときの転送表の作り方は<a href="/ja/guide/site-renewal-ai-search/">サイトリニューアルのAI検索対策</a>を見てください。</p></section>
+<section class="qa"><h2>保守契約に入れる毎月の点検</h2><p>テストサイトは、お客様の新しい依頼のたびに増えます。1回片付けて終わりにせず、毎月の保守に次の点検を入れておくと、事故の前に見つけられます。<a href="/ja/guide/agency-aeo-monthly-service/">AI検索対策を月額サービスにする方法</a>と組み合わせて報告できます。</p><div class="table-wrap"><table><thead><tr><th scope="col">点検の項目</th><th scope="col">見るところ</th><th scope="col">報告に書くこと</th></tr></thead><tbody><tr><th scope="row">台帳にないホストが増えていないか</th><td>DNSの設定、サーバーのサブドメイン、Search Console のホスト名</td><td>新しく見つけたホストと、閉じたかどうか</td></tr><tr><th scope="row">テストサイトが閉じているか</th><td>ログインしない状態での応答（401・404・301）</td><td>ホストごとの応答コード</td></tr><tr><th scope="row">検索に出ていないか</th><td>site: 検索、Search Console</td><td>出ていたURLと、削除ツールを出した日（約6か月の期限）</td></tr><tr><th scope="row">本番にテストサイトのURLが混ざっていないか</th><td>手順4のコマンド</td><td>見つけた場所と直したこと</td></tr><tr><th scope="row">AIの回答に本番以外のURLや古い料金が出ていないか</th><td>ChatGPT・Perplexityで決まった質問を聞く</td><td>出典のURLと、答えの中の古い情報</td></tr></tbody></table></div><p>制作会社としてAI検索の点検を月額にまとめる場合は、<a href="https://nurevo.jp/partner/">パートナー制度</a>も参考にしてください。</p></section>
+<section class="qa"><h2>チェックリスト</h2><ol><li>お客様ごとに、テストサイト・旧サイト・別ドメインのホスト名の台帳がある。</li><li>使っているテストサイトは、すべて Basic認証かIP制限で閉じている。</li><li>使わないテストサイトは消して 404・410 を返し、DNSの設定も外した。</li><li>旧サイト・旧ドメインは、本番の同じ内容のページへ 301 で転送している。</li><li>閉じる目的で robots.txt の Disallow だけに頼っていない。</li><li>検索に出ていたものは削除ツールで隠し、約6か月の期限を台帳に書いた。</li><li>本番の canonical・構造化データ・サイトマップ・llms.txt にテストサイトのURLがない。</li><li>テストサイトの WordPress は「インデックスしない」がオンで、Nurevo AEO の llms.txt はオフか認証の内側。</li><li>ChatGPT・Perplexityで聞いたとき、出典に本番以外のURLが出ていない。</li><li>毎月の保守の報告に、この点検の結果を入れている。</li></ol></section>
+    <section class="qa"><h2>よくある質問</h2><h3>テストサイトは robots.txt で Disallow にしておけば大丈夫ですか？</h3><p>いいえ。robots.txt はクローラーへのお願いで、守るかどうかはクローラー次第です。Googleも、リンクがあればブロックしたページが検索に出ることがあり、削除の目的で robots.txt を使わないよう書いています。Basic認証などで閉じてください。</p>
+<h3>WordPressの「検索エンジンがインデックスしないようにする」だけでは足りませんか？</h3><p>足りません。この設定は noindex の meta を出すだけで、人もAIのボットもページを読めます。利用者の操作で取りに来るボットには、robots.txt や noindex が当てはまらない場合もあります。サーバー側の認証と組み合わせてください。</p>
+<h3>削除ツールを使えば、ずっと検索から消えますか？</h3><p>いいえ。削除ツールで隠れるのは約6か月です。その間に、認証で閉じる、404・410を返す、本番へ転送する、のどれかを済ませないと、また出てくることがあります。</p>
+<h3>ChatGPTやPerplexityにも削除の依頼を出せますか？</h3><p>Googleの削除ツールに当たる、ページを指定して回答から外す仕組みは公開されていません。テストサイトを閉じ、本番の情報を正しくしたうえで、AIの回答を毎月確かめていくのが現実的です。</p>
+<h3>旧サイトは消してしまっていいですか？</h3><p>外からリンクされていたり、名刺やチラシにURLが載っていたりするなら、消すより本番の同じ内容のページへ 301 で転送してください。対応するページがないものだけ 404・410 にします。</p>
+<h3>制作会社の自社サーバーにあるデモ環境も対象ですか？</h3><p>はい。お客様のドメインでなくても、お客様の名前と料金が載ったページは、検索やAIからはお客様の情報として読まれえます。台帳に入れ、同じように閉じてください。</p>
+<h3>閉じれば、AIの回答から古い情報はすぐ消えますか？</h3><p>すぐとは限りません。AIの各社は、閉じたページが回答に使われなくなるまでの期間を公表していません。閉じることは、古い情報が読まれ続ける原因を取り除く作業で、回答の内容を保証するものではありません。</p></section>
+  </article>
+  <aside class="cta">
+    <h2>お客様の本番サイトがAIにどう読まれているか確かめる</h2>
+    <p>無料の診断は登録不要です。URLを入れると、構造化データ・llms.txt・AIのクローラーの扱いの状態がわかります。テストサイトを閉じたあとの本番の確認に使ってください。</p>
+    <a class="btn primary lg" href="/check">AIの読みやすさを無料で確かめる</a>
+    <a class="btn lg" href="https://nurevo.jp/partner/">パートナー制度を見る</a>
+  </aside>
+  <nav class="related" aria-label="あわせて読みたい"><h2>あわせて読みたい</h2><ul><li><a href="/ja/guide/agency-new-site-build-ai-search/">新規サイト制作にAI検索対策を最初から入れる手順：ヒアリングから公開後の測定まで</a></li><li><a href="/ja/guide/site-renewal-ai-search/">サイトリニューアルでAI検索の出典を失わない手順：制作会社が公開前・公開日・公開後にやること</a></li><li><a href="/ja/guide/agency-ai-crawler-blocking-audit/">CloudflareやWAFがAIのクローラーを止めていないか：制作会社のための確かめ方と設定の手順</a></li><li><a href="/ja/guide/agency-aeo-monthly-service/">制作会社がAI検索対策（AEO）を月額サービスにする方法：作業範囲・レポート・価格の決め方</a></li><li><a href="/ja/guide/ai-visibility-drop-causes/">AIでの登場率が下がったときの原因の切り分け：制作会社がお客様に報告するまでの手順</a></li></ul></nav>
+  <nav class="langs" aria-label="他の言語"><h2>他の言語</h2><ul><li><a href="/guide/agency-staging-old-sites-cleanup-ai-search/" hreflang="en" lang="en">English</a></li></ul></nav>
+</main>
+<footer class="foot"><div class="wrap"><p class="note">ChatGPT・ChatGPT-UserはOpenAI、PerplexityはPerplexity AI、GoogleはGoogle LLC、BingはMicrosoft Corporationの商標です。WordPressは WordPress Foundation の商標です。Nurevoはこれらの企業と提携・承認の関係にありません。</p><a href="/">Nurevo AIO</a> ・ <a href="/terms">利用規約</a> ・ <a href="/privacy">プライバシーポリシー</a></div></footer>
+<script src="/assets/ai-referral.js" defer></script>
+</body>
+</html>

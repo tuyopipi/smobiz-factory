@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-19 14時 | agency-staging-old-sites-cleanup-ai-search | 公開されたままのテストサイト・旧サイトを見つけて閉じる手順（制作会社向け。agency-new-site-build-ai-search〔新規制作の公開前の予防〕・site-renewal-ai-search〔リニューアルのURL移行〕・agency-ai-crawler-blocking-audit〔本番のCDN/WAF〕・未マージ #284〔本番の中の古いページ〕・未マージ #288〔ドメインの名義〕とは分け、既存のお客様のテストサイト・旧サイト・旧ドメイン・デモ環境の後片付けに絞る）：上位記事の抜け5行、AI検索で困ること4つ（ロケットボーイズの病院テストサイトの事例 2025-06頃〜2026-04-21発見〜04-25消えた）、ホスト名の台帳6種類、閉じ方の比較表6行（401/404・410/301/noindex/robots.txt/WP表示設定 × Google・AIのクローラー・人）、ChatGPT-User は robots.txt が当てはまらない場合あり（OpenAI、2026-12-04確認）、削除ツール（所有プロパティ・プレフィックス・約1日・約6か月・クロールは止まらない・サブドメインはディレクトリ指定の対象外・URLの別形）、本番にテストサイトのURLが混ざっていないか調べる curl、.htaccess の Basic認証＋X-Robots-Tag、WP 5.3 の表示設定、Nurevo〔blog_public オフでAIのグループ・構造化データなし、llms.txt は出る、URL行は事業者URLか home、wp nurevo status〕、WP-CLI、旧ドメインの扱い、毎月の点検の表5行、チェックリスト10、FAQ 7問。上位記事14本を読んだ〔ロケットボーイズ（2026-06-11）・Wix×2・CrowdWorks（2019）・WPBeginner ja（2026-08-31更新）・Adobe（12-12更新）／SEJ（2019）・NerdPress（2022更新）・SEL Stox・Conductor（2024-10-24）・NameSilo（2026-11-20）・DevOpsCube（2025-03更新）・SER（2017）・Staging Bot Block〕。ja/en のみ | 制作会社向け | content/daily-20261219-14 |
+メモ：2026-12-19 14時の回は、OpenAI・Perplexity のクローラーのページ、Bing の URL ブロックのヘルプ、HubSpot のヘルプが取得の許可待ちで読めなかった。OpenAI は robots-txt-ai-crawlers（2026-12-04）の確認を日付つきで使用。Bing の期間、AIの回答から消えるまでの期間、テストサイトの流出の割合、作業の料金は書いていない。全PRが plugin-check（readme.txt の Tested up to 7.1）で止まっているため、main は 12-08 のまま。今日は8時・11時が業種別、14時が制作会社向け。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（agency-staging-old-sites-cleanup-ai-search を追加、ja/en のみ）
+次の候補：
+1. 基幹相談支援センター・地域包括支援センターなど公的な相談窓口の情報をAIに正しく読ませる【業種別】
+2. マンション管理会社（分譲・管理組合向け）のAI検索対策（賃貸管理 #293 とは分け、管理組合・区分所有者の質問に絞る）【業種別】
+3. 制作会社向け：お客様の代表者・社員のnote・LinkedIn発信を自社サイトとつなぐ月額サービス（#290 は店主向け、こちらは代行の作業と契約）【制作会社向け】
+4. 動画・YouTubeの説明欄と自社サイトの事実をそろえる手順（images-video-ai-search とは分け、説明欄・字幕・チャプターに絞る）【全業種】
+5. 次の月曜（12-21）の書き直し候補：llms-txt（llms.txtの書き方）
