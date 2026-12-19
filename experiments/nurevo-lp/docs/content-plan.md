@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-19 20時 | authorized-dealer-brands-page-ai-search | 取扱いブランド・正規取扱店のページのAI検索対策：「◯◯を買える店は？」にAIが答えられる形にする手順（全業種・販売店向け。online-shop-ai-search〔店全体〕・ec-product-variants-specs-ai-search〔仕様〕・未マージ #295 certifications-awards-page-ai-search〔認証・受賞〕・fix-business-listings-ai-search〔掲載先全般〕とは分け、他社ブランドを扱う店の「取扱い」の書き方に絞る）：質問の型5行、調査〔Lightspeed 委託（SEL・Entrepreneur 2026-11-18）：2万問・検索なし大手63〜70%/個人店約10%・検索あり大手が一番46〜58%・商品名指定で小さな店約3分の1→約10%・「independent」で約5分の4近く／Yext 2026-04-28：26万5,000件超・小売の出典の約87%が自分で管理できる場所〕、正規の意味（セイコー 2026-09-14 正規販売店ご利用のお願い・一覧は網羅でない／パナソニック 正規取扱店の認定マーク）、並行輸入の3要件（特許庁Q&A 2024-02-14更新・最高裁 2003-02-27・知財高裁 2018-02-07要旨）、MTG（偽物・改造品は保証対象外）、区分4行の表、7項目の表、ページ構成5つ、構造化データ（Organization.brand は自社のブランドの意味→取扱いは makesOffer の Offer の Product.brand、schema-dts 2.1.0）、WooCommerce ブランド（9.4 本体・9.6 全員に有効・商品>ブランド・商品ブランドベース・[product_brand_list]）、Nurevo（ネットショップ型で OfferCatalog 30件・product_brand から brand・商品ページは重複させない／webmcp_canary_business_node で makesOffer／llms_txt_lines）、やってはいけない6つ、確かめ方（「地元の」「個人店の」を付けた質問とくらべる）、チェックリスト10、FAQ 7問。上位記事8本を読んだ〔StoreRocket（日付なし）・One Firefly（2025-09-23）・SEL・Entrepreneur（2026-11-18）・Yext（2026-04-28）・Crutchfield・SEJ（2022-02-07）・Retail TouchPoints（2026-07-27）〕。日本語の上位記事はこの質問に直接答えるものが見つからず。ja/en のみ | 全業種（販売店） | content/daily-20261219-20 |
+メモ：2026-12-19 20時の回は、Google の merchant-listing（Product.brand の扱い）が取得の許可待ちで読めず、Google の一般的な構造化データのガイドラインだけを出典にした。XPRICE の偽サイトの注意ページは取得できず使っていない。WooCommerce が自分の商品 JSON-LD に brand を出すか、商品ブランドベースの既定値、ロゴ使用の法的な扱い、日本語の質問での大手の割合は書いていない。文言チェック（卸・wholesale・resell 禁止）に合わせ、英語は trade supplier と書いた。全PRが plugin-check（readme.txt の Tested up to 7.1）で止まっているため main は 12-08 のまま。今日は8時・11時が業種別、14時が制作会社向け、17時・20時が全業種。
+翻訳の残り（8時台で補完）：ja/en のみの記事から順に（authorized-dealer-brands-page-ai-search を追加、ja/en のみ）
+次の候補：
+1. マンション管理会社（分譲・管理組合向け）のAI検索対策（賃貸管理 #293 とは分け、管理組合・区分所有者の質問に絞る）【業種別】
+2. 制作会社向け：お客様の代表者・社員のnote・LinkedIn発信を自社サイトとつなぐ月額サービス【制作会社向け】
+3. 修理店（時計・カメラ・楽器など）のメーカー修理との違いを書く：AIに「どこで直せる？」と聞かれたとき【業種別】
+4. 自転車店・バイク販売店のAI検索対策（取扱いメーカー・防犯登録・整備の料金）【業種別】
+5. 次の月曜（12-21）の書き直し候補：llms-txt（llms.txtの書き方）
