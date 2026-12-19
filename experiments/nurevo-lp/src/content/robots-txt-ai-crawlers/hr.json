@@ -1,0 +1,289 @@
+{
+  "title": "robots.txt za AI botove: blokirajte učenje, ostanite u AI | Nurevo",
+  "description": "AI botovi za učenje, pretraživanje i na zahtjev korisnika, predlošci robots.txt po cilju, zamka imenovane grupe, koraci u WordPressu i provjera.",
+  "h1": "robots.txt za AI pretraživačke botove: blokirajte AI učenje i ostanite u AI pretraživanju, bot po bot",
+  "lead": "Da, može. Većina AI tvrtki koristi jedno ime za bota koji prikuplja podatke za učenje, a drugo za bota koji čita stranice za pretraživanje i odgovore. Zato možete zabraniti samo imena za učenje (GPTBot, ClaudeBot, Applebot-Extended, CCBot i druga), a imena za pretraživanje (OAI-SearchBot, Claude-SearchBot, PerplexityBot i druga) ostaviti na miru. Najčešća pogreška je napraviti grupu za imenovanog bota i zaboraviti da on tada zanemaruje vaša pravila „User-agent: *“, primjerice /wp-admin/, pa ta pravila treba ponoviti i u imenovanoj grupi. Iznimka je Google-Extended: njegovim blokiranjem zaustavljate korištenje za učenje Geminija, ali i za utemeljivanje odgovora u aplikaciji Gemini.",
+  "intro": [
+    "Napisano 4. prosinca 2026. (JST). Imena i uloge botova provjerili smo na stranicama samih tvrtki (OpenAI, Perplexity, Apple, Meta i Common Crawl 4. prosinca 2026.; Google i Anthropic 19. studenoga 2026.). Imena se dodaju i mijenjaju, zato prije bilo kakve promjene otvorite izvore iz tablice.",
+    "Kako provjeriti da botove ne blokira Cloudflare ili WAF opisuju [koraci revizije za agencije](/guide/agency-ai-crawler-blocking-audit), a Gemini i Claude detaljno obrađuje članak [kako Gemini i Claude citiraju web-stranice](/guide/gemini-claude-citations). Ovaj vodič govori samo o pisanju datoteke robots.txt. robots.txt određuje smiju li botovi čitati vaše stranice; ne jamči da ćete se pojaviti u AI odgovorima, niti na kojem mjestu. AI odgovori razlikuju se iz dana u dan i ovisno o tome kako je pitanje postavljeno."
+  ],
+  "sections": [
+    {
+      "heading": "Brzi odgovor prema cilju",
+      "paragraphs": [
+        "Ovo napišite za četiri najčešća cilja. U svim slučajevima tražilice (Googlebot, Bingbot) ostaju dopuštene. Google AI Overviews i AI Mode nastaju iz stranica koje je pročitao Googlebot, pa blokiranjem Googlebota nestajete i iz uobičajenih rezultata pretraživanja."
+      ],
+      "table": {
+        "head": [
+          "Cilj",
+          "Što napisati",
+          "Na što paziti"
+        ],
+        "rows": [
+          [
+            "AI smije koristiti stranicu za pretraživanje i učenje",
+            "Ništa. Bez AI imena botovi slijede vaša pravila „User-agent: *“",
+            "Provjerite da grupa * ne zabranjuje /"
+          ],
+          [
+            "Ostati u AI pretraživanju, blokirati učenje (najčešće)",
+            "Disallow: / samo za imena za učenje. Imena za pretraživanje ne navodite ili, ako ih navedete, ponovite pravila *",
+            "Blokiranje Google-Extended isključuje vas i iz utemeljivanja u aplikaciji Gemini"
+          ],
+          [
+            "Potpuno isključiti AI",
+            "Disallow: / za imena za pretraživanje, učenje i dohvat na zahtjev korisnika",
+            "Nećete biti citirani u pretraživanju ChatGPT-a, Claudea ni Perplexityja. Neki dohvatnici na zahtjev korisnika ne poštuju robots.txt"
+          ],
+          [
+            "Zabraniti AI-ju samo neke stranice (npr. dio za članove)",
+            "Disallow: /members/ u * i u svakoj imenovanoj grupi",
+            "robots.txt nije brava. Privatne stranice zaštitite prijavom"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Popis AI botova: učenje, pretraživanje i dohvat na zahtjev korisnika",
+      "paragraphs": [
+        "Botovi AI tvrtki imaju tri uloge: (1) učenje, tj. prikupljanje sadržaja za izradu modela; (2) pretraživanje, tj. izgradnju indeksa za AI pretraživanje i citiranje stranica u odgovorima; i (3) dohvatnike na zahtjev korisnika, koji stranicu čitaju odmah jer je korisnik to zatražio ili podijelio poveznicu. Ako želite zaustaviti samo (1), navedite samo imena iz (1)."
+      ],
+      "table": {
+        "head": [
+          "Tvrtka",
+          "Ime",
+          "Uloga",
+          "robots.txt (kako ga opisuje tvrtka)"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "Učenje",
+            "Zabrana signalizira da se sadržaj ne smije koristiti za učenje. Svaka postavka je neovisna"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "Pretraživanje (pretraživanje ChatGPT-a)",
+            "Stranice koje se isključe ne prikazuju se u odgovorima pretraživanja ChatGPT-a. Učinak za otprilike 24 sata"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "Dohvatnik na zahtjev korisnika",
+            "Pokreće ga korisnik, pa se pravila robots.txt možda ne primjenjuju. Ne koristi se za odlučivanje o uključivanju u pretraživanje"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "Učenje",
+            "Poštuje robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "Pretraživanje (kvaliteta pretraživanja Claudea)",
+            "Poštuje robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "Dohvatnik na zahtjev korisnika",
+            "Poštuje robots.txt. Blokiranje može smanjiti vidljivost u pretraživanju koje usmjerava korisnik"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "Pretraživanje",
+            "Izričito se ne koristi za učenje temeljnih modela. Učinak u roku od 24 sata"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "Dohvatnik na zahtjev korisnika",
+            "Uglavnom zanemaruje robots.txt jer je dohvat zatražio korisnik"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "Pretraživanje (uključujući AI Overviews i AI Mode)",
+            "Blokiranje vas isključuje iz samog Google pretraživanja"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "Učenje i utemeljivanje u aplikaciji Gemini (samo token, bez vlastitog bota)",
+            "Ne utječe na uključivanje ni rangiranje u Google pretraživanju"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "Pretraživanje u Siriju, Spotlightu i drugdje",
+            "Ako Applebot nije naveden, a Googlebot jest, Applebot slijedi pravila za Googlebot"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "Samo korištenje za učenje (ne pretražuje web)",
+            "Sadržaj ostaje dostupan u Spotlightu, Siriju i Safariju"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "Učenje temeljnih modela ili indeksiranje za proizvode",
+            "Naveden kao bot koji treba zabraniti. U roku od 24 sata"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "Dohvatnik na zahtjev korisnika",
+            "Može zaobići robots.txt"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "Otvoreni podaci pretraživanja weba koje svatko može koristiti",
+            "User-agent: CCBot uz Disallow: / znači isključivanje. Postoje lažni CCBotovi"
+          ]
+        ]
+      },
+      "after": [
+        "Izvori: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google (ažurirano 30. 10. 2026.)](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en), [Apple (4. 9. 2026.)](https://support.apple.com/en-us/119829), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Common Crawl](https://commoncrawl.org/ccbot). Neki najbolje rangirani članci i dalje navode stara imena Anthropica (anthropic-ai, Claude-Web) kao aktualna ili Applebot-Extended svrstavaju među „botove za pretraživanje koje treba dopustiti“. Apple navodi da Applebot-Extended uopće ne pretražuje web; samo određuje smiju li se podaci Applebota koristiti za učenje."
+      ]
+    },
+    {
+      "heading": "Najčešća pogreška: imenovana grupa odbacuje vaša pravila *",
+      "paragraphs": [
+        "Prema standardu robots.txt ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html), odjeljak 2.2.1) bot traži grupu koja odgovara njegovu imenu i na „User-agent: *“ vraća se samo ako takvu ne pronađe. Čim napišete grupu za OAI-SearchBot, OAI-SearchBot prestaje čitati grupu *, a pravila za /wp-admin/ ili dio za članove koja ste ondje napisali na njega se više ne odnose."
+      ],
+      "code": "# Česta pogreška: nakon dodavanja imenovane grupe pravila za cijelu stranicu više se ne odnose na tog bota\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- OAI-SearchBot sada čita samo ovu grupu,\n#    pa mu je /members/ dopušten",
+      "after": [
+        "Rješenje je ponoviti iste retke Disallow u imenovanoj grupi. Drugo je rješenje botove za pretraživanje uopće ne imenovati: bez imenovane grupe i dalje slijede pravila *, pa je „blokiraj samo učenje“ najsigurnije kada navedete samo imena za učenje.",
+        "Odjeljak 2.2.2 istog RFC-a kaže da pobjeđuje redak s najduljom podudarnom putanjom, a pri izjednačenju pobjeđuje Allow; redoslijed redaka nije važan. Neki vodeći članci tvrde da „Allow nadjačava Disallow“, ali uz „Disallow: /wp-admin/“ i „Allow: /“ u istoj grupi /wp-admin/ je dulje podudaranje i ostaje blokiran. Imena se uspoređuju bez obzira na velika i mala slova."
+      ]
+    },
+    {
+      "heading": "Predložak: ostati u AI pretraživanju, blokirati učenje",
+      "paragraphs": [
+        "Ovo je zadani robots.txt iz WordPressa s dodanom grupom za pretraživanje i grupom za učenje. Šest imena za pretraživanje dijeli jednu grupu (grupu može započeti više redaka User-agent) s ponovljenim pravilima *. Imena za učenje dijele jednu grupu s Disallow: /."
+      ],
+      "code": "# Cilj: AI pretraživanje i odgovori smiju čitati stranicu. AI učenje ne smije.\n# (Stanje 4. 12. 2026. Imena i uloge provjereni na stranici svake tvrtke.)\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# Čitaju stranice za AI pretraživanje i citiraju ih (ponovite pravila *)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# Učenje (svaka tvrtka navodi da njihovo blokiranje ne utječe na njezino pretraživanje)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# O Google-Extended odlučite zasebno (vidi niže)\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "Google-Extended je izostavljen jer prema Googleu istodobno pokriva učenje Geminija i utemeljivanje u aplikaciji Gemini i sličnim proizvodima; ne možete blokirati jedno, a zadržati drugo. Ako želite biti izvor u aplikaciji Gemini, ostavite ga dopuštenim; ako vam je važnije blokirati učenje, zabranite ga. U oba slučaja to ne utječe na AI Overviews i AI Mode u Google pretraživanju.",
+        "Meta navodi da se meta-externalagent osim za učenje koristi i za indeksiranje sadržaja za njezine proizvode, pa o njemu odlučite zajedno s time kako se želite prikazivati u Metinim uslugama. Imena za učenje ima još mnogo. Ako navedete samo imena čiju ste ulogu provjerili na stranici tvrtke, izbjeći ćete slučajno blokiranje bota za pretraživanje, što se često događa kad se dugi popisi kopiraju s drugih mjesta."
+      ]
+    },
+    {
+      "heading": "Što robots.txt ne može",
+      "list": [
+        "Nije brava: RFC 9309 kaže da pravila „nisu oblik autorizacije pristupa“ ([odjeljak 1](https://www.rfc-editor.org/rfc/rfc9309.html)). Poštivanje ovisi o botu.",
+        "Dohvatnici na zahtjev korisnika možda se neće zaustaviti: tvrtke navode da se pravila robots.txt možda ne primjenjuju na ChatGPT-User, da Perplexity-User uglavnom zanemaruje robots.txt i da ga meta-externalfetcher može zaobići. Stranice koje moraju ostati privatne zaštitite prijavom ili ograničenjima na poslužitelju.",
+        "Nije trenutačno: OpenAI navodi otprilike 24 sata, Perplexity i Meta do 24 sata. RFC 9309 botovima dopušta i da robots.txt drže u predmemoriji do 24 sata.",
+        "Pogreške same datoteke robots.txt su važne: 4xx, primjerice 404, znači da botovi smiju čitati sve; 5xx znači da moraju pretpostaviti da je sve zabranjeno (RFC 9309, odjeljci 2.3.1.3 i 2.3.1.4). Poslužitelj koji pod opterećenjem vraća 5xx može vas slučajno izbaciti iz AI pretraživanja.",
+        "Ne određuje kako se sadržaj koristi u odgovorima: robots.txt ne može postaviti duljinu citata. U Google pretraživanju za to služe nosnippet i slične meta oznake."
+      ]
+    },
+    {
+      "heading": "Novosti: zajednički signal za učenje (AIPREF) i Cloudflareov Content-Signal",
+      "paragraphs": [
+        "IETF raspravlja o nacrtu (AIPREF) kojim bi se preferencije o učenju izražavale na jedan zajednički način umjesto zasebno za svaku tvrtku. Google planira podržati zajednički signal („user-agent: __usage_ai-training“) početkom 2027., a Anthropic navodi da ga je počeo prepoznavati 30. listopada 2026., pri čemu prednost ima pravilo robots.txt koje imenuje ClaudeBot (oboje sa službenih stranica pročitanih 19. studenoga 2026.). Riječ je još uvijek o nacrtu, a podrška i vremenski okvir razlikuju se od tvrtke do tvrtke, pa zasad i dalje pišite imena pojedinih tvrtki, a zajednički oblik smatrajte najviše dodatkom.",
+        "Uključivanjem Cloudflareova upravljanog robots.txt ([ažurirano 2. 11. 2026.](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)) na početak vašeg robots.txt dodaje se redak „Content-signal: search=yes, ai-train=no“ i grupe Disallow za GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent i druge. Dostupno je u svim paketima. Cloudflare napominje da Search Console retke Content-Signal može prijaviti kao „Syntax not understood“. Provjerite robots.txt koji se stvarno isporučuje kako si vaša pravila i Cloudflareovi retci ne bi proturječili."
+      ]
+    },
+    {
+      "heading": "Koraci u WordPressu",
+      "paragraphs": [
+        "Kada na poslužitelju nema datoteke robots.txt, WordPress na zahtjev za /robots.txt sadržaj stvara u hodu (virtualni robots.txt). Prema zadanim postavkama sadrži „User-agent: *“, „Disallow: /wp-admin/“ i „Allow: /wp-admin/admin-ajax.php“, a dodaci i teme mogu dodavati retke putem filtra robots_txt ([do_robots()](https://developer.wordpress.org/reference/functions/do_robots/), [filtar robots_txt](https://developer.wordpress.org/reference/hooks/robots_txt/)). Od WordPressa 5.3 označavanje opcije „Obeshrabri tražilice od indeksiranja ove stranice“ više ne upisuje „Disallow: /“; umjesto toga koristi se meta oznaka robots.",
+        "Ako u korijensku mapu weba stavite fizičku datoteku robots.txt, standardna poslužiteljska postavka za WordPress isporučuje tu datoteku kakva jest, a ne koriste se ni virtualni robots.txt ni retci koje dodaju dodaci. Uređivači robots.txt u nekim SEO dodacima prepisuju fizičku datoteku, a drugi dodaju retke u virtualnu. Pouzdano ćete saznati što vrijedi ako otvorite /robots.txt u pregledniku."
+      ],
+      "list": [
+        "Otvorite /robots.txt u pregledniku i spremite ono što se trenutačno isporučuje (snimka stanja prije)",
+        "Provjerite postoji li fizički robots.txt. Ako postoji, odlučite hoćete li ga uređivati izravno ili ga izbrisati i koristiti virtualni",
+        "Provjerite dodaju li SEO ili sigurnosni dodaci, odnosno Cloudflare, retke u robots.txt",
+        "Ako želite blokirati samo učenje, uz Disallow: / navedite samo imena za učenje. Ako navedete imena za pretraživanje, ponovite pravila *",
+        "O Google-Extended i meta-externalagent odlučite imajući na umu aplikaciju Gemini i Metine usluge",
+        "Isporučenu datoteku i statusne kodove provjerite naredbama u nastavku",
+        "Zabilježite datum i nakon dan-dva potražite botove za pretraživanje u zapisnicima pristupa"
+      ]
+    },
+    {
+      "heading": "Ako koristite Nurevo AEO",
+      "paragraphs": [
+        "Nurevo AEO, besplatni dodatak za WordPress, dodaje retke u virtualni robots.txt na isti način kao gornji predložak. Upisuje grupu s Allow: / za šest botova koje koristi AI pretraživanje (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) i u svaku automatski kopira retke Allow i Disallow iz vaše grupe *, primjerice /wp-admin/, čime sprječava gore opisanu pogrešku s imenovanom grupom.",
+        "Botovi za učenje (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) prema zadanim postavkama ne dobivaju ništa, pa odlučuje vaš vlastiti robots.txt. U Postavkama ih možete jednim klikom dopustiti ili blokirati, a blokiranje ne snižava vašu AEO ocjenu. Blokiranje uključuje Google-Extended, pa ga, ako želite ostati izvor u aplikaciji Gemini, uklonite filtrom u nastavku. Možete dodati i botove za pretraživanje."
+      ],
+      "code": "// U functions.php ili malom dodatku (Nurevo AEO 0.9.2)\n// Izostavite Google-Extended iz „blokiranja“ učenja\n// (želite biti izvor u aplikaciji Gemini, ali blokirati ostalo učenje)\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// Dodajte još jednog bota na popis dopuštenih za AI pretraživanje\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "Nurevo ne dodaje nikakve retke kada je stranica postavljena tako da obeshrabruje tražilice ili kada postoji fizički robots.txt. Besplatna provjera spremnosti za AI i dijagnostika dodatka dohvaćaju vaš javni /robots.txt i provjeravaju da botovi za AI pretraživanje nisu blokirani."
+      ]
+    },
+    {
+      "heading": "Kako provjeriti",
+      "paragraphs": [
+        "Provjerite pet stvari: (1) robots.txt koji se stvarno isporučuje, (2) njegov statusni kod, (3) jesu li pravila ponovljena u imenovanim grupama, (4) odgovor na zahtjev s korisničkim agentom bota i (5) zapisnike pristupa. Ako (4) vrati 403, 503 ili stranicu s izazovom (challenge), bota blokira WAF ili sigurnosna postavka, a ne robots.txt ([koraci revizije](/guide/agency-ai-crawler-blocking-audit))."
+      ],
+      "code": "# 1) robots.txt koji se upravo isporučuje (zatražite svježu kopiju od predmemorija)\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) Statusni kod. 200 ili 404 je čitljivo; 5xx se tretira kao „zabrani sve“\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) Jesu li /wp-admin/ i slična pravila ponovljena u svakoj imenovanoj grupi?\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) Dobiva li zahtjev s tim korisničkim agentom 200 na stranici? (provjerite 403 ili 503)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) Dolaze li stvarno? (mjesto zapisnika ovisi o poslužitelju)\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "[Izvješće o datoteci robots.txt](https://support.google.com/webmasters/answer/6062598?hl=en) u Google Search Consoleu pokazuje kada je Google zadnji put dohvatio robots.txt, odgovor i retke s pogreškama (retci s pogreškama se zanemaruju). Obuhvaća samo Googleove botove, pa grupe za OpenAI, Anthropic i druge provjerite koracima od (1) do (5). Je li posjet u zapisniku stvaran, potvrdite usporedbom s popisima IP adresa koje tvrtke objavljuju (OpenAI, Perplexity, Anthropic) ili obrnutim DNS-om (Common Crawl)."
+      ]
+    },
+    {
+      "heading": "Kontrolni popis",
+      "list": [
+        "Googlebot i Bingbot nisu blokirani",
+        "Imena za učenje (GPTBot, ClaudeBot, Applebot-Extended, CCBot i druga) i imena za pretraživanje (OAI-SearchBot, Claude-SearchBot, PerplexityBot i druga) obrađena su odvojeno",
+        "Imenovane grupe ponavljaju retke Disallow iz grupe * (/wp-admin/, stranice za članove)",
+        "O Google-Extended odlučili ste znajući kako utječe na aplikaciju Gemini",
+        "Ne oslanjate se samo na stara imena (anthropic-ai, Claude-Web)",
+        "robots.txt vraća 200, nikada 5xx",
+        "Znate odlučuje li o isporučenom sadržaju fizička datoteka, SEO dodatak ili Cloudflare",
+        "Privatne stranice štiti prijava, a ne robots.txt",
+        "Nijedan WAF ili sigurnosni dodatak botovima za pretraživanje ne vraća 403",
+        "Zabilježili ste datum promjene i zapisnike i odgovore provjeravate nakon 24 sata ili više"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Ako blokiram GPTBot, hoću li nestati iz pretraživanja ChatGPT-a?",
+      "a": "OpenAI navodi da je GPTBot za učenje, da prikazivanje u pretraživanju ChatGPT-a ovisi o OAI-SearchBotu i da je svaka postavka neovisna. Ako je OAI-SearchBot dopušten, blokiranje GPTBota ne zaustavlja čitanje za pretraživanje."
+    },
+    {
+      "q": "Ako „User-agent: *“ dopušta sve, moram li uopće navoditi AI botove?",
+      "a": "Ne. Bez imenovane grupe botovi slijede grupu *. Ako AI smije čitati sve, ne morate ih imenovati. Imenujte ih kada želite blokirati učenje ili se prema nekom botu odnositi drukčije."
+    },
+    {
+      "q": "Hoće li me blokiranje Google-Extended izbaciti iz AI Overviews?",
+      "a": "Google navodi da Google-Extended ne utječe na uključivanje ni rangiranje u Google pretraživanju. AI Overviews i AI Mode nastaju iz stranica koje čita Googlebot. Google-Extended utječe na učenje Geminija i utemeljivanje u aplikaciji Gemini i sličnim proizvodima."
+    },
+    {
+      "q": "Hoće li me blokiranje Applebot-Extended izbaciti iz Sirija ili Spotlighta?",
+      "a": "Apple navodi da Applebot-Extended ne pretražuje web; samo određuje smiju li se podaci koje je prikupio Applebot koristiti za učenje. Apple navodi da vaš sadržaj ostaje dostupan u Spotlightu, Siriju i Safariju."
+    },
+    {
+      "q": "Može li robots.txt zaustaviti Perplexity-User ili ChatGPT-User?",
+      "a": "Perplexity navodi da Perplexity-User uglavnom zanemaruje robots.txt, a OpenAI da se pravila robots.txt možda ne primjenjuju na ChatGPT-User, jer oba dohvaćaju stranicu na zahtjev korisnika. Stranice koje moraju ostati privatne zaštitite prijavom."
+    },
+    {
+      "q": "Koliko traju promjene robots.txt?",
+      "a": "OpenAI navodi otprilike 24 sata; Perplexity i Meta do 24 sata. RFC 9309 također predlaže predmemoriranje najdulje 24 sata. Hoćete li se pojaviti u AI odgovorima, AI odlučuje zasebno, pa zabilježite datum i provjerite za nekoliko dana."
+    },
+    {
+      "q": "Promijenio sam robots.txt u WordPressu, ali ništa se nije promijenilo.",
+      "a": "Ako na poslužitelju postoji fizička datoteka robots.txt, ne koriste se ni virtualni robots.txt ni retci koje dodaju dodaci. Retke može dodati i Cloudflareov upravljani robots.txt. Otvorite /robots.txt u pregledniku i pogledajte što se stvarno isporučuje."
+    }
+  ],
+  "relatedHeading": "Povezani vodiči",
+  "cta": {
+    "heading": "Provjerite da ne blokirate AI botove",
+    "body": "Besplatna provjera ne zahtijeva registraciju. Unesite URL i alat će pročitati vaš javni robots.txt kako bi utvrdio jesu li botovi za AI pretraživanje blokirani, a provjerit će i vaše strukturirane podatke i llms.txt. U WordPressu besplatni dodatak dopušta šest botova za pretraživanje (s kopiranim pravilima za /wp-admin/) i omogućuje vam da botove za učenje dopustite ili blokirate na jednom mjestu.",
+    "label": "Besplatno provjerite spremnost za AI",
+    "href": "/check",
+    "secondary": {
+      "label": "Isprobajte besplatni dodatak za WordPress",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT je zaštitni znak tvrtke OpenAI, Claude tvrtke Anthropic, PBC, Perplexity tvrtke Perplexity AI, Google, Gemini, Google Search i Search Console tvrtke Google LLC, Apple, Siri, Spotlight i Safari tvrtke Apple Inc., Meta tvrtke Meta Platforms, Inc., Cloudflare tvrtke Cloudflare, Inc., a Common Crawl organizacije Common Crawl Foundation. WordPress je zaštitni znak zaklade WordPress Foundation. Nurevo nije povezan ni s jednom od ovih tvrtki ili organizacija niti ga one podupiru."
+}

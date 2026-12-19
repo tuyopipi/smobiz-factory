@@ -1,0 +1,289 @@
+{
+  "title": "robots.txt für KI-Bots: Training sperren, in KI-Suche bleiben | Nurevo",
+  "description": "KI-Crawler für Training, Suche und Nutzerabrufe, robots.txt-Vorlagen je Ziel, die Falle benannter Gruppen ohne *-Regeln, WordPress-Schritte und Prüfung.",
+  "h1": "robots.txt für KI-Crawler: KI-Training sperren und in der KI-Suche bleiben, Bot für Bot",
+  "lead": "Ja, das geht. Die meisten KI-Unternehmen verwenden für den Crawler, der Trainingsdaten sammelt, einen anderen Namen als für den Crawler, der Seiten für Suche und Antworten liest. Sie können also nur die Trainingsnamen sperren (GPTBot, ClaudeBot, Applebot-Extended, CCBot usw.) und die Suchnamen (OAI-SearchBot, Claude-SearchBot, PerplexityBot usw.) in Ruhe lassen. Der häufigste Fehler: Man legt eine Gruppe für einen benannten Crawler an und vergisst, dass dieser dann Ihre „User-agent: *“-Regeln wie /wp-admin/ ignoriert. Diese Regeln müssen deshalb in der benannten Gruppe wiederholt werden. Die Ausnahme ist Google-Extended: Wer es sperrt, verhindert die Nutzung für das Gemini-Training und zugleich für das Grounding von Antworten in der Gemini-App.",
+  "intro": [
+    "Verfasst am 4. Dezember 2026 (JST). Namen und Rollen der Crawler wurden auf den Seiten der jeweiligen Anbieter geprüft (OpenAI, Perplexity, Apple, Meta und Common Crawl am 4. Dezember 2026; Google und Anthropic am 19. November 2026). Namen kommen hinzu und ändern sich, öffnen Sie daher die Quellen in der Tabelle, bevor Sie etwas ändern.",
+    "Wie Sie prüfen, ob Cloudflare oder eine WAF Crawler blockiert, steht in [den Prüfschritten für Agenturen](/guide/agency-ai-crawler-blocking-audit), Gemini und Claude im Detail in [wie Gemini und Claude Websites zitieren](/guide/gemini-claude-citations). Dieser Leitfaden behandelt nur das Schreiben der robots.txt. Die robots.txt legt fest, ob Crawler Ihre Seiten lesen dürfen; sie garantiert nicht, dass oder wo Sie in KI-Antworten erscheinen. KI-Antworten schwanken von Tag zu Tag und je nach Formulierung der Frage."
+  ],
+  "sections": [
+    {
+      "heading": "Kurze Antwort je nach Ziel",
+      "paragraphs": [
+        "So sieht die robots.txt für die vier häufigsten Ziele aus. In allen Fällen bleiben Suchmaschinen (Googlebot, Bingbot) erlaubt. Googles AI Overviews und der KI-Modus entstehen aus Seiten, die Googlebot gelesen hat. Wer Googlebot sperrt, verschwindet also auch aus den normalen Suchergebnissen."
+      ],
+      "table": {
+        "head": [
+          "Ziel",
+          "Was Sie schreiben",
+          "Worauf Sie achten sollten"
+        ],
+        "rows": [
+          [
+            "KI darf die Website für Suche und Training nutzen",
+            "Nichts. Ohne KI-Namen folgen Crawler Ihren „User-agent: *“-Regeln",
+            "Achten Sie darauf, dass die *-Gruppe nicht / sperrt"
+          ],
+          [
+            "In der KI-Suche bleiben, Training sperren (am häufigsten)",
+            "Disallow: / nur für die Trainingsnamen. Suchnamen weglassen oder, wenn Sie sie auflisten, die *-Regeln wiederholen",
+            "Wer Google-Extended sperrt, fällt auch aus dem Grounding in der Gemini-App heraus"
+          ],
+          [
+            "KI komplett aussperren",
+            "Disallow: / für Such-, Trainings- und Nutzerabruf-Namen",
+            "Sie werden in der Suche von ChatGPT, Claude oder Perplexity nicht zitiert. Manche Nutzerabrufer halten sich nicht an robots.txt"
+          ],
+          [
+            "KI von einzelnen Seiten fernhalten (z. B. Mitgliederbereich)",
+            "Disallow: /members/ in * und in jeder benannten Gruppe",
+            "robots.txt ist kein Schloss. Schützen Sie private Seiten mit einem Login"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Liste der KI-Crawler: Training, Suche und Nutzerabrufe",
+      "paragraphs": [
+        "Die Crawler der KI-Unternehmen haben drei Rollen: (1) Training, also Inhalte zum Aufbau von Modellen sammeln; (2) Suche, also einen Index für die KI-Suche aufbauen und Seiten in Antworten zitieren; und (3) Nutzerabrufe, also eine Seite sofort lesen, weil ein Nutzer darum gebeten oder einen Link geteilt hat. Wenn Sie nur (1) stoppen wollen, listen Sie nur die Namen aus (1) auf."
+      ],
+      "table": {
+        "head": [
+          "Unternehmen",
+          "Name",
+          "Rolle",
+          "robots.txt (laut Anbieter)"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "Training",
+            "Eine Sperre signalisiert, dass Inhalte nicht fürs Training genutzt werden sollen. Jede Einstellung ist unabhängig"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "Suche (ChatGPT-Suche)",
+            "Ausgeschlossene Websites erscheinen nicht in Antworten der ChatGPT-Suche. Wirkt nach etwa 24 Stunden"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "Nutzerabruf",
+            "Vom Nutzer ausgelöst, daher gelten robots.txt-Regeln eventuell nicht. Wird nicht zur Entscheidung über die Aufnahme in die Suche genutzt"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "Training",
+            "Befolgt robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "Suche (Qualität der Claude-Suche)",
+            "Befolgt robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "Nutzerabruf",
+            "Befolgt robots.txt. Eine Sperre kann die Sichtbarkeit in nutzergesteuerter Suche verringern"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "Suche",
+            "Ausdrücklich nicht fürs Training von Foundation-Modellen genutzt. Wirkt nach bis zu 24 Stunden"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "Nutzerabruf",
+            "Ignoriert robots.txt in der Regel, weil ein Nutzer den Abruf angefordert hat"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "Suche (einschließlich AI Overviews und KI-Modus)",
+            "Eine Sperre entfernt Sie aus der Google Suche selbst"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "Training und Grounding in der Gemini-App (nur ein Token, kein eigener Crawler)",
+            "Kein Einfluss auf Aufnahme oder Ranking in der Google Suche"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "Suche in Siri, Spotlight und mehr",
+            "Ist Applebot nicht genannt, Googlebot aber schon, folgt Applebot den Googlebot-Regeln"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "Nur Trainingsnutzung (crawlt nicht)",
+            "Inhalte bleiben in Spotlight, Siri und Safari auffindbar"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "Training von Foundation-Modellen oder Indexierung für Produkte",
+            "Wird als der zu sperrende Crawler genannt. Bis zu 24 Stunden"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "Nutzerabruf",
+            "Kann robots.txt umgehen"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "Offene Crawl-Daten, die jeder nutzen kann",
+            "User-agent: CCBot mit Disallow: / schließt aus. Es gibt gefälschte CCBots"
+          ]
+        ]
+      },
+      "after": [
+        "Quellen: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google (aktualisiert am 30.10.2026)](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en), [Apple (04.09.2026)](https://support.apple.com/en-us/119829), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Common Crawl](https://commoncrawl.org/ccbot). Einige gut platzierte Artikel führen noch die alten Anthropic-Namen (anthropic-ai, Claude-Web) als aktuell oder ordnen Applebot-Extended unter „zu erlaubende Such-Crawler“ ein. Laut Apple crawlt Applebot-Extended überhaupt nicht; es entscheidet nur, ob die Daten von Applebot fürs Training genutzt werden dürfen."
+      ]
+    },
+    {
+      "heading": "Der häufigste Fehler: Eine benannte Gruppe hebelt Ihre *-Regeln aus",
+      "paragraphs": [
+        "Nach dem robots.txt-Standard ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html), Abschnitt 2.2.1) sucht ein Crawler nach einer Gruppe mit seinem Namen und greift nur dann auf „User-agent: *“ zurück, wenn keine passt. Sobald Sie also eine Gruppe für OAI-SearchBot schreiben, liest OAI-SearchBot die *-Gruppe nicht mehr, und die dort notierten Regeln für /wp-admin/ oder den Mitgliederbereich gelten für ihn nicht mehr."
+      ],
+      "code": "# Häufiger Fehler: Nach dem Hinzufügen einer benannten Gruppe gelten die Regeln für die ganze Website nicht mehr für diesen Bot\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- OAI-SearchBot liest jetzt nur noch diese Gruppe,\n#    /members/ ist für ihn also erlaubt",
+      "after": [
+        "Die Lösung: Wiederholen Sie dieselben Disallow-Zeilen in der benannten Gruppe. Die andere Lösung ist, die Such-Crawler gar nicht zu nennen: Ohne benannte Gruppe nutzen sie weiter die *-Regeln. Für „nur Training sperren“ ist es daher am sichersten, nur die Trainingsnamen aufzulisten.",
+        "Abschnitt 2.2.2 desselben RFC besagt, dass die Zeile mit dem längsten passenden Pfad gewinnt und Allow bei Gleichstand gewinnt; die Reihenfolge der Zeilen spielt keine Rolle. Manche gut platzierte Artikel behaupten „Allow schlägt Disallow“, aber mit „Disallow: /wp-admin/“ und „Allow: /“ in einer Gruppe ist /wp-admin/ der längere Treffer und bleibt gesperrt. Namen werden ohne Beachtung der Groß- und Kleinschreibung abgeglichen."
+      ]
+    },
+    {
+      "heading": "Vorlage: in der KI-Suche bleiben, Training sperren",
+      "paragraphs": [
+        "Das ist die Standard-robots.txt von WordPress, ergänzt um eine Such- und eine Trainingsgruppe. Die sechs Suchnamen teilen sich eine Gruppe (mehrere User-agent-Zeilen dürfen eine Gruppe beginnen), in der die *-Regeln wiederholt werden. Die Trainingsnamen teilen sich eine Gruppe mit Disallow: /."
+      ],
+      "code": "# Ziel: KI-Suche und -Antworten dürfen die Website lesen, KI-Training nicht.\n# (Stand 04.12.2026. Namen und Rollen auf der Seite jedes Anbieters geprüft.)\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# Seiten für die KI-Suche lesen und zitieren (die *-Regeln wiederholen)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# Training (laut jedem Anbieter beeinflusst eine Sperre seine Suche nicht)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# Über Google-Extended separat entscheiden (siehe unten)\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "Google-Extended fehlt, weil es laut Google das Gemini-Training und das Grounding in der Gemini-App und ähnlichen Produkten gemeinsam abdeckt; man kann nicht das eine sperren und das andere behalten. Wenn Sie in der Gemini-App als Quelle dienen wollen, lassen Sie es erlaubt; ist Ihnen die Trainingssperre wichtiger, sperren Sie es. In beiden Fällen sind AI Overviews und der KI-Modus der Google Suche nicht betroffen.",
+        "Laut Meta dient meta-externalagent neben dem Training auch der Indexierung von Inhalten für Meta-Produkte. Entscheiden Sie darüber also zusammen mit der Frage, wie Sie in Metas Diensten erscheinen wollen. Es gibt viele weitere Trainingsnamen. Wer nur Namen auflistet, deren Rolle er auf der Anbieterseite geprüft hat, sperrt nicht versehentlich einen Such-Crawler, was beim Einfügen langer Listen von anderswo oft passiert."
+      ]
+    },
+    {
+      "heading": "Was robots.txt nicht kann",
+      "list": [
+        "Sie ist kein Schloss: Laut RFC 9309 sind die Regeln „keine Form der Zugriffsautorisierung“ ([Abschnitt 1](https://www.rfc-editor.org/rfc/rfc9309.html)). Ob sie befolgt werden, liegt beim Crawler.",
+        "Nutzerabrufer halten nicht unbedingt an: Laut den Anbietern gelten die robots.txt-Regeln für ChatGPT-User eventuell nicht, Perplexity-User ignoriert robots.txt in der Regel und meta-externalfetcher kann sie umgehen. Schützen Sie Seiten, die privat bleiben müssen, mit einem Login oder serverseitigen Beschränkungen.",
+        "Sie wirkt nicht sofort: OpenAI nennt etwa 24 Stunden, Perplexity und Meta bis zu 24 Stunden. RFC 9309 erlaubt Crawlern außerdem, robots.txt bis zu 24 Stunden zwischenzuspeichern.",
+        "Fehler bei der robots.txt selbst zählen: Ein 4xx wie 404 bedeutet, dass Crawler alles lesen dürfen; ein 5xx bedeutet, dass sie annehmen müssen, alles sei gesperrt (RFC 9309, Abschnitte 2.3.1.3 und 2.3.1.4). Ein Server, der unter Last 5xx liefert, kann Sie versehentlich aus der KI-Suche werfen.",
+        "Sie steuert nicht, wie Inhalte in Antworten verwendet werden: Mit robots.txt lassen sich keine Zitatlängen festlegen. In der Google Suche sind dafür nosnippet und ähnliche Meta-Tags da."
+      ]
+    },
+    {
+      "heading": "Neu: ein gemeinsames Trainingssignal (AIPREF) und Cloudflares Content-Signal",
+      "paragraphs": [
+        "Die IETF diskutiert einen Entwurf (AIPREF), mit dem sich Trainingspräferenzen einheitlich statt pro Unternehmen angeben lassen. Google plant, das gemeinsame Signal („user-agent: __usage_ai-training“) Anfang 2027 zu unterstützen, und Anthropic gibt an, das Signal seit dem 30. Oktober 2026 zu erkennen, wobei eine robots.txt-Regel mit dem Namen ClaudeBot Vorrang hat (beides laut offiziellen Seiten, gelesen am 19. November 2026). Es ist noch ein Entwurf, und Unterstützung und Zeitplan unterscheiden sich je Unternehmen. Schreiben Sie also vorerst weiter die Namen pro Unternehmen und betrachten Sie die gemeinsame Form höchstens als Ergänzung.",
+        "Wenn Sie Cloudflares verwaltete robots.txt aktivieren ([aktualisiert am 02.11.2026](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)), wird Ihrer eigenen robots.txt eine Zeile „Content-signal: search=yes, ai-train=no“ sowie Disallow-Gruppen für GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent und weitere vorangestellt. Die Funktion ist in allen Tarifen verfügbar. Cloudflare weist darauf hin, dass die Search Console die Content-Signal-Zeilen als „Syntax nicht verstanden“ melden kann. Prüfen Sie die tatsächlich ausgelieferte robots.txt, damit sich Ihre eigenen Regeln und Cloudflares Zeilen nicht widersprechen."
+      ]
+    },
+    {
+      "heading": "Schritte unter WordPress",
+      "paragraphs": [
+        "Gibt es auf dem Server keine robots.txt-Datei, erzeugt WordPress für Anfragen an /robots.txt spontan eine (die virtuelle robots.txt). Standardmäßig enthält sie „User-agent: *“, „Disallow: /wp-admin/“ und „Allow: /wp-admin/admin-ajax.php“, und Plugins und Themes können über den Filter robots_txt Zeilen hinzufügen ([do_robots()](https://developer.wordpress.org/reference/functions/do_robots/), [Filter robots_txt](https://developer.wordpress.org/reference/hooks/robots_txt/)). Seit WordPress 5.3 schreibt die Option „Suchmaschinen davon abhalten, diese Website zu indexieren“ kein „Disallow: /“ mehr; stattdessen wird ein robots-Meta-Tag verwendet.",
+        "Legen Sie eine physische robots.txt-Datei ins Web-Root, liefert ein normal eingerichteter WordPress-Server diese Datei unverändert aus; weder die virtuelle robots.txt noch von Plugins hinzugefügte Zeilen werden dann verwendet. Die robots.txt-Editoren mancher SEO-Plugins schreiben eine physische Datei um, andere ergänzen die virtuelle. Welche Variante gilt, erfahren Sie zuverlässig, indem Sie /robots.txt im Browser öffnen."
+      ],
+      "list": [
+        "/robots.txt im Browser öffnen und den aktuellen Inhalt speichern (Ihr Vorher-Stand)",
+        "Prüfen, ob eine physische robots.txt existiert. Falls ja, entscheiden, ob Sie sie direkt bearbeiten oder löschen und die virtuelle nutzen",
+        "Prüfen, ob SEO- oder Sicherheits-Plugins oder Cloudflare Zeilen zur robots.txt hinzufügen",
+        "Um nur Training zu sperren, nur die Trainingsnamen mit Disallow: / auflisten. Wenn Sie Suchnamen auflisten, die *-Regeln wiederholen",
+        "Über Google-Extended und meta-externalagent mit Blick auf die Gemini-App und Metas Dienste entscheiden",
+        "Ausgelieferte Datei und Statuscodes mit den Befehlen unten prüfen",
+        "Datum notieren und ein, zwei Tage später in den Zugriffsprotokollen nach Such-Crawlern suchen"
+      ]
+    },
+    {
+      "heading": "Wenn Sie Nurevo AEO nutzen",
+      "paragraphs": [
+        "Nurevo AEO, ein kostenloses WordPress-Plugin, ergänzt die virtuelle robots.txt auf dieselbe Weise wie die Vorlage oben. Es schreibt eine Gruppe mit Allow: / für die sechs Crawler der KI-Suche (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) und kopiert die Allow- und Disallow-Zeilen Ihrer *-Gruppe, etwa /wp-admin/, automatisch in jede davon. Das verhindert den oben beschriebenen Fehler mit benannten Gruppen.",
+        "Für Trainings-Crawler (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) schreibt es standardmäßig nichts, Ihre eigene robots.txt entscheidet also. In den Einstellungen können Sie sie mit einem Klick erlauben oder sperren, und eine Sperre senkt Ihren AEO-Score nicht. Die Sperre umfasst Google-Extended; wenn Sie Quelle in der Gemini-App bleiben wollen, entfernen Sie es mit dem Filter unten. Sie können auch Such-Crawler hinzufügen."
+      ],
+      "code": "// In functions.php oder einem kleinen Plugin (Nurevo AEO 0.9.2)\n// Google-Extended von der Trainings-„Sperre“ ausnehmen\n// (Sie wollen Quelle in der Gemini-App sein, anderes Training aber sperren)\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// Einen weiteren Crawler zur Erlaubnisliste der KI-Suche hinzufügen\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "Nurevo fügt keine Zeilen hinzu, wenn die Website Suchmaschinen von der Indexierung abhalten soll oder eine physische robots.txt existiert. Der kostenlose KI-Bereitschaftscheck und die Diagnose des Plugins rufen Ihre öffentliche /robots.txt ab und prüfen, ob Such-Crawler der KI gesperrt sind."
+      ]
+    },
+    {
+      "heading": "So prüfen Sie es",
+      "paragraphs": [
+        "Prüfen Sie fünf Dinge: (1) die tatsächlich ausgelieferte robots.txt, (2) ihren Statuscode, (3) ob Regeln in benannten Gruppen wiederholt werden, (4) die Antwort auf eine Anfrage mit dem User-Agent eines Crawlers und (5) Ihre Zugriffsprotokolle. Liefert (4) 403, 503 oder eine Challenge-Seite, blockiert eine WAF oder Sicherheitseinstellung den Crawler, nicht die robots.txt ([Prüfschritte](/guide/agency-ai-crawler-blocking-audit))."
+      ],
+      "code": "# 1) Die aktuell ausgelieferte robots.txt (Caches um eine frische Kopie bitten)\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) Statuscode. 200 oder 404 ist lesbar; ein 5xx gilt als „alles sperren“\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) Stehen /wp-admin/ und ähnliche Regeln in jeder benannten Gruppe?\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) Bekommt eine Anfrage mit diesem User-Agent auf einer Seite 200? (auf 403 oder 503 achten)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) Kommen sie tatsächlich vorbei? (der Speicherort des Logs hängt vom Server ab)\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "Der [robots.txt-Bericht](https://support.google.com/webmasters/answer/6062598?hl=en) der Google Search Console zeigt, wann Google die robots.txt zuletzt abgerufen hat, die Antwort und fehlerhafte Zeilen (fehlerhafte Zeilen werden ignoriert). Er deckt nur Googles Crawler ab; prüfen Sie die Gruppen für OpenAI, Anthropic und andere daher mit den Schritten (1) bis (5). Um zu bestätigen, dass ein protokollierter Besuch echt ist, gleichen Sie ihn mit den IP-Listen der Anbieter (OpenAI, Perplexity, Anthropic) oder per Reverse-DNS (Common Crawl) ab."
+      ]
+    },
+    {
+      "heading": "Checkliste",
+      "list": [
+        "Googlebot und Bingbot sind nicht gesperrt",
+        "Trainingsnamen (GPTBot, ClaudeBot, Applebot-Extended, CCBot usw.) und Suchnamen (OAI-SearchBot, Claude-SearchBot, PerplexityBot usw.) werden getrennt behandelt",
+        "Benannte Gruppen wiederholen die *-Disallow-Zeilen (/wp-admin/, Mitgliederseiten)",
+        "Sie haben über Google-Extended in Kenntnis seiner Wirkung auf die Gemini-App entschieden",
+        "Sie verlassen sich nicht nur auf alte Namen (anthropic-ai, Claude-Web)",
+        "robots.txt liefert 200, niemals 5xx",
+        "Sie wissen, ob eine physische Datei, ein SEO-Plugin oder Cloudflare bestimmt, was ausgeliefert wird",
+        "Private Seiten sind per Login geschützt, nicht per robots.txt",
+        "Keine WAF und kein Sicherheits-Plugin liefert Such-Crawlern 403",
+        "Sie haben das Änderungsdatum notiert und prüfen Logs und Antworten nach frühestens 24 Stunden"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Verschwinde ich aus der ChatGPT-Suche, wenn ich GPTBot sperre?",
+      "a": "Laut OpenAI dient GPTBot dem Training, das Erscheinen in der ChatGPT-Suche hängt von OAI-SearchBot ab, und jede Einstellung ist unabhängig. Ist OAI-SearchBot erlaubt, verhindert eine GPTBot-Sperre das Lesen für die Suche nicht."
+    },
+    {
+      "q": "Wenn „User-agent: *“ alles erlaubt, muss ich KI-Crawler dann überhaupt auflisten?",
+      "a": "Nein. Ohne benannte Gruppe folgen Crawler der *-Gruppe. Darf KI alles lesen, müssen Sie sie nicht nennen. Nennen Sie sie, wenn Sie Training sperren oder einen Crawler anders behandeln wollen."
+    },
+    {
+      "q": "Verschwinde ich aus den AI Overviews, wenn ich Google-Extended sperre?",
+      "a": "Laut Google hat Google-Extended keinen Einfluss auf Aufnahme oder Ranking in der Google Suche. AI Overviews und der KI-Modus entstehen aus Seiten, die Googlebot liest. Google-Extended betrifft das Gemini-Training und das Grounding in der Gemini-App und ähnlichen Produkten."
+    },
+    {
+      "q": "Verschwinde ich aus Siri oder Spotlight, wenn ich Applebot-Extended sperre?",
+      "a": "Laut Apple crawlt Applebot-Extended nicht; es entscheidet nur, ob von Applebot gesammelte Daten fürs Training genutzt werden dürfen. Apple erklärt, dass Ihre Inhalte in Spotlight, Siri und Safari auffindbar bleiben."
+    },
+    {
+      "q": "Kann robots.txt Perplexity-User oder ChatGPT-User stoppen?",
+      "a": "Laut Perplexity ignoriert Perplexity-User robots.txt in der Regel, und laut OpenAI gelten robots.txt-Regeln für ChatGPT-User eventuell nicht, weil beide eine Seite auf Anfrage eines Nutzers abrufen. Schützen Sie Seiten, die privat bleiben müssen, mit einem Login."
+    },
+    {
+      "q": "Wie lange dauert es, bis Änderungen an der robots.txt wirken?",
+      "a": "OpenAI nennt etwa 24 Stunden, Perplexity und Meta bis zu 24 Stunden. RFC 9309 empfiehlt außerdem eine Zwischenspeicherung von höchstens 24 Stunden. Ob Sie in KI-Antworten erscheinen, entscheidet die KI gesondert. Notieren Sie also das Datum und prüfen Sie ein paar Tage später."
+    },
+    {
+      "q": "Ich habe die robots.txt in WordPress geändert, aber nichts hat sich getan.",
+      "a": "Existiert eine physische robots.txt-Datei auf dem Server, werden die virtuelle robots.txt und von Plugins hinzugefügte Zeilen nicht verwendet. Auch Cloudflares verwaltete robots.txt kann Zeilen hinzufügen. Öffnen Sie /robots.txt im Browser, um zu sehen, was tatsächlich ausgeliefert wird."
+    }
+  ],
+  "relatedHeading": "Weitere Leitfäden",
+  "cta": {
+    "heading": "Prüfen Sie, dass Sie keine KI-Crawler aussperren",
+    "body": "Der kostenlose Check braucht keine Registrierung. Geben Sie eine URL ein, und er liest Ihre öffentliche robots.txt, um zu sehen, ob Such-Crawler der KI gesperrt sind, und prüft zugleich Ihre strukturierten Daten und llms.txt. Unter WordPress erlaubt das kostenlose Plugin die sechs Such-Crawler (mit übernommenen /wp-admin/-Regeln) und lässt Sie Trainings-Crawler an einer Stelle erlauben oder sperren.",
+    "label": "KI-Bereitschaft kostenlos prüfen",
+    "href": "/check",
+    "secondary": {
+      "label": "Kostenloses WordPress-Plugin testen",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT ist eine Marke von OpenAI, Claude von Anthropic, PBC, Perplexity von Perplexity AI, Google, Gemini, Google Search und Search Console von Google LLC, Apple, Siri, Spotlight und Safari von Apple Inc., Meta von Meta Platforms, Inc., Cloudflare von Cloudflare, Inc. und Common Crawl der Common Crawl Foundation. WordPress ist eine Marke der WordPress Foundation. Nurevo ist mit keinem dieser Unternehmen oder keiner dieser Organisationen verbunden und wird von ihnen nicht unterstützt."
+}

@@ -1,0 +1,289 @@
+{
+  "title": "robots.txt Bot AI: Blokir Pelatihan, Tetap di Pencarian AI | Nurevo",
+  "description": "Crawler AI terbagi jadi pelatihan, pencarian, dan pengambil atas permintaan pengguna. Template robots.txt per tujuan, jebakan grup bernama, langkah WordPress, cara cek.",
+  "h1": "robots.txt untuk crawler AI: blokir pelatihan AI dan tetap muncul di pencarian AI, bot demi bot",
+  "lead": "Ya, bisa. Sebagian besar perusahaan AI memakai nama berbeda untuk crawler yang mengumpulkan data pelatihan dan crawler yang membaca halaman untuk pencarian dan jawaban, jadi Anda bisa menolak (Disallow) hanya nama-nama pelatihan (GPTBot, ClaudeBot, Applebot-Extended, CCBot, dan sebagainya) dan membiarkan nama-nama pencarian (OAI-SearchBot, Claude-SearchBot, PerplexityBot, dan sebagainya). Kesalahan paling umum adalah membuat grup untuk crawler bernama lalu lupa bahwa crawler itu kemudian mengabaikan aturan \"User-agent: *\" Anda, seperti /wp-admin/, sehingga aturan tersebut harus diulang di dalam grup bernama. Pengecualiannya adalah Google-Extended: memblokirnya menghentikan penggunaan untuk pelatihan Gemini sekaligus untuk dasar jawaban (grounding) di aplikasi Gemini.",
+  "intro": [
+    "Ditulis 4 Desember 2026 (JST). Nama dan peran crawler diperiksa di halaman resmi masing-masing vendor (OpenAI, Perplexity, Apple, Meta, dan Common Crawl pada 4 Desember 2026; Google dan Anthropic pada 19 November 2026). Nama bisa bertambah dan berubah, jadi buka sumber di tabel sebelum Anda mengubah apa pun.",
+    "Cara memastikan Cloudflare atau WAF tidak memblokir crawler dibahas di [langkah audit untuk agensi](/guide/agency-ai-crawler-blocking-audit), dan Gemini serta Claude dibahas rinci di [cara Gemini dan Claude mengutip situs web](/guide/gemini-claude-citations). Panduan ini hanya membahas penulisan robots.txt. robots.txt menentukan apakah crawler boleh membaca halaman Anda; file ini tidak menjamin Anda muncul di jawaban AI atau di posisi mana. Jawaban AI berubah dari hari ke hari dan tergantung cara pertanyaan diajukan."
+  ],
+  "sections": [
+    {
+      "heading": "Jawaban cepat berdasarkan tujuan",
+      "paragraphs": [
+        "Berikut yang perlu ditulis untuk empat tujuan paling umum. Dalam setiap kasus, mesin pencari (Googlebot, Bingbot) tetap diizinkan. AI Overviews dan AI Mode Google dibangun dari halaman yang telah dibaca Googlebot, jadi memblokir Googlebot juga menghapus Anda dari hasil pencarian biasa."
+      ],
+      "table": {
+        "head": [
+          "Tujuan",
+          "Yang ditulis",
+          "Perhatikan"
+        ],
+        "rows": [
+          [
+            "AI boleh memakai situs untuk pencarian dan pelatihan",
+            "Tidak perlu apa-apa. Tanpa nama AI, crawler mengikuti aturan \"User-agent: *\" Anda",
+            "Pastikan grup * tidak menolak /"
+          ],
+          [
+            "Tetap di pencarian AI, blokir pelatihan (paling umum)",
+            "Disallow: / hanya untuk nama-nama pelatihan. Jangan cantumkan nama pencarian, atau ulangi aturan * jika Anda mencantumkannya",
+            "Memblokir Google-Extended juga mengeluarkan Anda dari grounding di aplikasi Gemini"
+          ],
+          [
+            "Menolak AI sepenuhnya",
+            "Disallow: / untuk nama pencarian, pelatihan, dan pengambil atas permintaan pengguna",
+            "Anda tidak akan dikutip di pencarian ChatGPT, Claude, atau Perplexity. Sebagian pengambil atas permintaan pengguna tidak mematuhi robots.txt"
+          ],
+          [
+            "Menjauhkan AI dari sebagian halaman (mis. area anggota)",
+            "Disallow: /members/ di grup * dan di setiap grup bernama",
+            "robots.txt bukan kunci. Lindungi halaman privat dengan login"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Daftar crawler AI: pelatihan, pencarian, dan pengambil atas permintaan pengguna",
+      "paragraphs": [
+        "Crawler perusahaan AI terbagi ke dalam tiga peran: (1) pelatihan, mengumpulkan konten untuk membangun model; (2) pencarian, membangun indeks untuk pencarian AI dan mengutip halaman dalam jawaban; dan (3) pengambil atas permintaan pengguna, membaca halaman saat itu juga karena pengguna bertanya atau membagikan tautan. Jika Anda hanya ingin menghentikan (1), cantumkan hanya nama-nama di (1)."
+      ],
+      "table": {
+        "head": [
+          "Perusahaan",
+          "Nama",
+          "Peran",
+          "robots.txt (menurut penjelasan vendor)"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "Pelatihan",
+            "Menolaknya menandakan bahwa konten tidak boleh dipakai untuk pelatihan. Setiap pengaturan berdiri sendiri"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "Pencarian (pencarian ChatGPT)",
+            "Situs yang memilih keluar tidak ditampilkan dalam jawaban pencarian ChatGPT. Butuh sekitar 24 jam untuk berlaku"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "Pengambil atas permintaan pengguna",
+            "Dimulai oleh pengguna, jadi aturan robots.txt mungkin tidak berlaku. Tidak dipakai untuk menentukan penyertaan di pencarian"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "Pelatihan",
+            "Mematuhi robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "Pencarian (kualitas pencarian Claude)",
+            "Mematuhi robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "Pengambil atas permintaan pengguna",
+            "Mematuhi robots.txt. Memblokirnya dapat mengurangi visibilitas dalam pencarian yang diarahkan pengguna"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "Pencarian",
+            "Secara tegas tidak dipakai untuk pelatihan model dasar. Butuh hingga 24 jam untuk berlaku"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "Pengambil atas permintaan pengguna",
+            "Umumnya mengabaikan robots.txt karena pengambilan diminta oleh pengguna"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "Pencarian (termasuk AI Overviews dan AI Mode)",
+            "Memblokirnya menghapus Anda dari Google Search itu sendiri"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "Pelatihan dan grounding di aplikasi Gemini (hanya token, tanpa crawler sendiri)",
+            "Tidak berpengaruh pada penyertaan atau peringkat di Google Search"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "Pencarian di Siri, Spotlight, dan lainnya",
+            "Jika Applebot tidak disebut tetapi Googlebot disebut, Applebot mengikuti aturan Googlebot"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "Hanya penggunaan untuk pelatihan (tidak merayapi)",
+            "Konten tetap dapat ditemukan di Spotlight, Siri, dan Safari"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "Melatih model dasar atau mengindeks untuk produk",
+            "Disebut sebagai crawler yang perlu ditolak. Hingga 24 jam"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "Pengambil atas permintaan pengguna",
+            "Dapat melewati robots.txt"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "Data crawl terbuka yang bisa dipakai siapa saja",
+            "User-agent: CCBot dengan Disallow: / berarti memilih keluar. Ada CCBot palsu"
+          ]
+        ]
+      },
+      "after": [
+        "Sumber: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google (diperbarui 30-10-2026)](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en), [Apple (04-09-2026)](https://support.apple.com/en-us/119829), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Common Crawl](https://commoncrawl.org/ccbot). Beberapa artikel peringkat atas masih mencantumkan nama lama Anthropic (anthropic-ai, Claude-Web) seolah masih berlaku, atau memasukkan Applebot-Extended ke dalam \"crawler pencarian yang perlu diizinkan\". Apple menyatakan Applebot-Extended sama sekali tidak merayapi; ia hanya menentukan apakah data Applebot boleh dipakai untuk pelatihan."
+      ]
+    },
+    {
+      "heading": "Kesalahan paling umum: grup bernama membuat aturan * Anda tidak berlaku",
+      "paragraphs": [
+        "Menurut standar robots.txt ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) bagian 2.2.1), crawler mencari grup yang cocok dengan namanya dan baru memakai \"User-agent: *\" jika tidak ada yang cocok. Jadi begitu Anda menulis grup untuk OAI-SearchBot, OAI-SearchBot berhenti membaca grup *, dan aturan /wp-admin/ atau area anggota yang Anda tulis di sana tidak lagi berlaku baginya."
+      ],
+      "code": "# Kesalahan umum: setelah grup bernama ditambahkan, aturan seluruh situs tidak lagi berlaku untuk bot itu\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- OAI-SearchBot kini hanya membaca grup ini,\n#    jadi /members/ diizinkan baginya",
+      "after": [
+        "Perbaikannya adalah mengulang baris Disallow yang sama di dalam grup bernama. Cara lainnya adalah tidak menyebut crawler pencarian sama sekali: tanpa grup bernama, mereka tetap memakai aturan *, sehingga untuk \"blokir pelatihan saja\" paling aman hanya mencantumkan nama-nama pelatihan.",
+        "Bagian 2.2.2 RFC yang sama menyatakan baris dengan path cocok terpanjang yang menang, dan Allow menang jika sama panjang; urutan baris tidak berpengaruh. Beberapa artikel teratas mengatakan \"Allow mengalahkan Disallow\", tetapi jika ada \"Disallow: /wp-admin/\" dan \"Allow: /\" dalam satu grup, /wp-admin/ adalah kecocokan yang lebih panjang dan tetap diblokir. Nama dicocokkan tanpa membedakan huruf besar dan kecil."
+      ]
+    },
+    {
+      "heading": "Template: tetap di pencarian AI, blokir pelatihan",
+      "paragraphs": [
+        "Ini adalah robots.txt bawaan WordPress dengan tambahan grup pencarian dan grup pelatihan. Keenam nama pencarian berbagi satu grup (satu grup boleh diawali beberapa baris User-agent) dengan aturan * diulang. Nama-nama pelatihan berbagi satu grup dengan Disallow: /."
+      ],
+      "code": "# Tujuan: pencarian dan jawaban AI boleh membaca situs. Pelatihan AI tidak boleh.\n# (Per 2026-12-04. Nama dan peran diperiksa di halaman masing-masing vendor.)\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# Membaca halaman untuk pencarian AI dan mengutipnya (ulangi aturan *)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# Pelatihan (tiap vendor menyatakan memblokir ini tidak memengaruhi pencariannya)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# Putuskan Google-Extended secara terpisah (lihat di bawah)\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "Google-Extended tidak disertakan karena, menurut Google, token ini mencakup pelatihan Gemini sekaligus grounding di aplikasi Gemini dan produk serupa; Anda tidak bisa memblokir satu dan mempertahankan yang lain. Jika Anda ingin menjadi sumber di aplikasi Gemini, biarkan diizinkan; jika memblokir pelatihan lebih penting, tolak. Bagaimanapun, AI Overviews dan AI Mode di Google Search tidak terpengaruh.",
+        "Meta menyatakan meta-externalagent dipakai untuk mengindeks konten bagi produknya selain untuk pelatihan, jadi putuskan bersama dengan bagaimana Anda ingin tampil di layanan Meta. Masih banyak nama pelatihan lainnya. Dengan hanya mencantumkan nama yang perannya sudah Anda periksa di halaman vendor, Anda terhindar dari memblokir crawler pencarian secara tidak sengaja, yang sering terjadi saat menempelkan daftar panjang dari tempat lain."
+      ]
+    },
+    {
+      "heading": "Yang tidak bisa dilakukan robots.txt",
+      "list": [
+        "Bukan kunci: RFC 9309 menyatakan aturan ini \"bukan bentuk otorisasi akses\" ([bagian 1](https://www.rfc-editor.org/rfc/rfc9309.html)). Kepatuhan tergantung pada crawler.",
+        "Pengambil atas permintaan pengguna mungkin tidak berhenti: vendor menyatakan aturan robots.txt mungkin tidak berlaku untuk ChatGPT-User, Perplexity-User umumnya mengabaikan robots.txt, dan meta-externalfetcher dapat melewatinya. Lindungi halaman yang harus tetap privat dengan login atau pembatasan di sisi server.",
+        "Tidak langsung berlaku: OpenAI menyebut sekitar 24 jam, Perplexity dan Meta hingga 24 jam. RFC 9309 juga mengizinkan crawler menyimpan cache robots.txt hingga 24 jam.",
+        "Kesalahan pada robots.txt itu sendiri berdampak: 4xx seperti 404 berarti crawler boleh membaca apa saja; 5xx berarti crawler harus menganggap semuanya ditolak (RFC 9309 bagian 2.3.1.3 dan 2.3.1.4). Server yang mengembalikan 5xx saat beban tinggi bisa membuat Anda hilang dari pencarian AI tanpa sengaja.",
+        "Tidak mengatur cara konten dipakai dalam jawaban: robots.txt tidak bisa menetapkan panjang kutipan. Di Google Search, itulah fungsi nosnippet dan meta tag serupa."
+      ]
+    },
+    {
+      "heading": "Yang baru: sinyal pelatihan bersama (AIPREF) dan Content-Signal dari Cloudflare",
+      "paragraphs": [
+        "IETF sedang membahas draf (AIPREF) untuk menyatakan preferensi pelatihan dengan satu cara bersama, bukan per perusahaan. Google berencana mendukung sinyal bersama ini (\"user-agent: __usage_ai-training\") pada awal 2027, dan Anthropic menyatakan mulai mengenali sinyal tersebut pada 30 Oktober 2026, dengan aturan robots.txt yang menyebut ClaudeBot lebih diutamakan (keduanya dari halaman resmi yang dibaca pada 19 November 2026). Ini masih draf, dan dukungan serta waktunya berbeda per perusahaan, jadi untuk saat ini tetap tulis nama per perusahaan dan anggap bentuk bersama paling-paling sebagai tambahan.",
+        "Mengaktifkan robots.txt terkelola Cloudflare ([diperbarui 02-11-2026](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)) akan menambahkan baris \"Content-signal: search=yes, ai-train=no\" serta grup Disallow untuk GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent, dan lainnya di awal robots.txt Anda. Fitur ini tersedia di semua paket. Cloudflare mencatat bahwa Search Console mungkin melaporkan baris Content-Signal sebagai \"Sintaksis tidak dipahami\". Periksa robots.txt yang benar-benar disajikan untuk memastikan aturan Anda dan baris dari Cloudflare tidak saling bertentangan."
+      ]
+    },
+    {
+      "heading": "Langkah-langkah di WordPress",
+      "paragraphs": [
+        "Jika tidak ada file robots.txt di server, WordPress membuatnya secara langsung untuk setiap permintaan /robots.txt (robots.txt virtual). Secara bawaan isinya \"User-agent: *\", \"Disallow: /wp-admin/\", dan \"Allow: /wp-admin/admin-ajax.php\", dan plugin serta tema dapat menambahkan baris melalui filter robots_txt ([do_robots()](https://developer.wordpress.org/reference/functions/do_robots/), [filter robots_txt](https://developer.wordpress.org/reference/hooks/robots_txt/)). Sejak WordPress 5.3, mencentang \"Minta mesin pencari untuk tidak mengindeks situs ini\" tidak lagi menulis \"Disallow: /\"; sebagai gantinya dipakai meta tag robots.",
+        "Jika Anda meletakkan file robots.txt fisik di root web, konfigurasi server WordPress standar akan menyajikan file itu apa adanya, dan baik robots.txt virtual maupun baris yang ditambahkan plugin tidak dipakai. Editor robots.txt di sebagian plugin SEO menulis ulang file fisik, sementara yang lain menambahkan baris ke file virtual. Cara yang andal untuk mengetahui mana yang berlaku adalah membuka /robots.txt di browser."
+      ],
+      "list": [
+        "Buka /robots.txt di browser dan simpan apa yang disajikan saat ini (snapshot sebelum perubahan)",
+        "Periksa apakah ada robots.txt fisik. Jika ada, putuskan apakah akan mengeditnya langsung atau menghapusnya dan memakai yang virtual",
+        "Periksa apakah plugin SEO atau keamanan, atau Cloudflare, menambahkan baris ke robots.txt",
+        "Untuk memblokir pelatihan saja, cantumkan hanya nama pelatihan dengan Disallow: /. Jika mencantumkan nama pencarian, ulangi aturan *",
+        "Putuskan Google-Extended dan meta-externalagent dengan mempertimbangkan aplikasi Gemini dan layanan Meta",
+        "Periksa file yang disajikan dan kode statusnya dengan perintah di bawah",
+        "Catat tanggalnya dan, satu atau dua hari kemudian, cari crawler pencarian di log akses Anda"
+      ]
+    },
+    {
+      "heading": "Jika Anda memakai Nurevo AEO",
+      "paragraphs": [
+        "Nurevo AEO, plugin WordPress gratis, menambahkan baris ke robots.txt virtual dengan cara yang sama seperti template di atas. Plugin ini menulis grup dengan Allow: / untuk enam crawler yang dipakai pencarian AI (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) dan otomatis menyalin baris Allow dan Disallow dari grup * Anda, seperti /wp-admin/, ke masing-masing grup, sehingga mencegah kesalahan grup bernama yang dijelaskan di atas.",
+        "Crawler pelatihan (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) secara bawaan tidak diberi apa-apa, jadi robots.txt Anda sendiri yang menentukan. Di Pengaturan Anda bisa mengizinkan atau memblokirnya dengan satu klik, dan memblokir tidak menurunkan Skor AEO Anda. Pemblokiran ini mencakup Google-Extended, jadi jika Anda ingin tetap menjadi sumber di aplikasi Gemini, keluarkan dengan filter di bawah. Anda juga bisa menambahkan crawler pencarian."
+      ],
+      "code": "// Di functions.php atau plugin kecil (Nurevo AEO 0.9.2)\n// Keluarkan Google-Extended dari \"blokir\" pelatihan\n// (Anda ingin menjadi sumber di aplikasi Gemini tetapi memblokir pelatihan lain)\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// Tambahkan crawler lain ke daftar izin pencarian AI\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "Nurevo tidak menambahkan baris apa pun jika situs diatur untuk meminta mesin pencari tidak mengindeks atau jika ada robots.txt fisik. Pemeriksaan kesiapan AI gratis dan diagnosis plugin mengambil /robots.txt publik Anda dan memastikan crawler pencarian AI tidak diblokir."
+      ]
+    },
+    {
+      "heading": "Cara memeriksa",
+      "paragraphs": [
+        "Periksa lima hal: (1) robots.txt yang benar-benar disajikan, (2) kode statusnya, (3) apakah aturan diulang di grup bernama, (4) respons terhadap permintaan dengan user agent crawler, dan (5) log akses Anda. Jika (4) mengembalikan 403, 503, atau halaman tantangan, yang memblokir crawler adalah WAF atau pengaturan keamanan, bukan robots.txt ([langkah audit](/guide/agency-ai-crawler-blocking-audit))."
+      ],
+      "code": "# 1) robots.txt yang disajikan saat ini (minta salinan baru dari cache)\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) Kode status. 200 atau 404 bisa dibaca; 5xx dianggap \"tolak semuanya\"\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) Apakah /wp-admin/ dan aturan serupa diulang di setiap grup bernama?\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) Apakah permintaan dengan user agent itu mendapat 200 di sebuah halaman? (cek 403 atau 503)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) Apakah mereka benar-benar berkunjung? (lokasi log tergantung server Anda)\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "[Laporan robots.txt](https://support.google.com/webmasters/answer/6062598?hl=en) di Google Search Console menampilkan kapan Google terakhir mengambil robots.txt, responsnya, dan baris yang berisi kesalahan (baris dengan kesalahan diabaikan). Laporan ini hanya mencakup crawler Google, jadi periksa grup OpenAI, Anthropic, dan lainnya dengan langkah (1) sampai (5). Untuk memastikan kunjungan di log itu asli, bandingkan dengan daftar IP yang diterbitkan vendor (OpenAI, Perplexity, Anthropic) atau reverse DNS (Common Crawl)."
+      ]
+    },
+    {
+      "heading": "Daftar periksa",
+      "list": [
+        "Googlebot dan Bingbot tidak diblokir",
+        "Nama pelatihan (GPTBot, ClaudeBot, Applebot-Extended, CCBot, dan sebagainya) dan nama pencarian (OAI-SearchBot, Claude-SearchBot, PerplexityBot, dan sebagainya) ditangani terpisah",
+        "Grup bernama mengulang baris Disallow dari grup * (/wp-admin/, halaman anggota)",
+        "Anda memutuskan soal Google-Extended dengan memahami dampaknya pada aplikasi Gemini",
+        "Anda tidak hanya mengandalkan nama lama (anthropic-ai, Claude-Web)",
+        "robots.txt mengembalikan 200, tidak pernah 5xx",
+        "Anda tahu apakah file fisik, plugin SEO, atau Cloudflare yang menentukan apa yang disajikan",
+        "Halaman privat dilindungi login, bukan robots.txt",
+        "Tidak ada WAF atau plugin keamanan yang mengembalikan 403 ke crawler pencarian",
+        "Anda mencatat tanggal perubahan dan memeriksa log serta jawaban setelah 24 jam atau lebih"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Jika saya memblokir GPTBot, apakah saya akan hilang dari pencarian ChatGPT?",
+      "a": "OpenAI menyatakan GPTBot untuk pelatihan, kemunculan di pencarian ChatGPT tergantung pada OAI-SearchBot, dan setiap pengaturan berdiri sendiri. Jika OAI-SearchBot diizinkan, memblokir GPTBot tidak menghentikan pembacaan untuk pencarian."
+    },
+    {
+      "q": "Jika \"User-agent: *\" mengizinkan semuanya, apakah saya tetap perlu mencantumkan crawler AI?",
+      "a": "Tidak. Tanpa grup bernama, crawler mengikuti grup *. Jika AI boleh membaca semuanya, Anda tidak perlu menyebut namanya. Sebutkan nama jika Anda ingin memblokir pelatihan atau memperlakukan satu crawler secara berbeda."
+    },
+    {
+      "q": "Apakah memblokir Google-Extended akan mengeluarkan saya dari AI Overviews?",
+      "a": "Google menyatakan Google-Extended tidak memengaruhi penyertaan atau peringkat di Google Search. AI Overviews dan AI Mode dibangun dari halaman yang dibaca Googlebot. Google-Extended memengaruhi pelatihan Gemini serta grounding di aplikasi Gemini dan produk serupa."
+    },
+    {
+      "q": "Apakah memblokir Applebot-Extended akan mengeluarkan saya dari Siri atau Spotlight?",
+      "a": "Apple menyatakan Applebot-Extended tidak merayapi; ia hanya menentukan apakah data yang dikumpulkan Applebot boleh dipakai untuk pelatihan. Apple menegaskan bahwa konten Anda tetap dapat ditemukan di Spotlight, Siri, dan Safari."
+    },
+    {
+      "q": "Bisakah robots.txt menghentikan Perplexity-User atau ChatGPT-User?",
+      "a": "Perplexity menyatakan Perplexity-User umumnya mengabaikan robots.txt, dan OpenAI menyatakan aturan robots.txt mungkin tidak berlaku untuk ChatGPT-User, karena keduanya mengambil halaman atas permintaan pengguna. Lindungi halaman yang harus tetap privat dengan login."
+    },
+    {
+      "q": "Berapa lama perubahan robots.txt berlaku?",
+      "a": "OpenAI menyebut sekitar 24 jam; Perplexity dan Meta menyebut hingga 24 jam. RFC 9309 juga menyarankan cache paling lama 24 jam. Apakah Anda muncul di jawaban AI diputuskan AI secara terpisah, jadi catat tanggalnya dan periksa beberapa hari kemudian."
+    },
+    {
+      "q": "Saya sudah mengubah robots.txt di WordPress, tetapi tidak ada yang berubah.",
+      "a": "Jika ada file robots.txt fisik di server, robots.txt virtual dan baris yang ditambahkan plugin tidak dipakai. robots.txt terkelola Cloudflare juga dapat menambahkan baris. Buka /robots.txt di browser untuk melihat apa yang benar-benar disajikan."
+    }
+  ],
+  "relatedHeading": "Panduan terkait",
+  "cta": {
+    "heading": "Pastikan Anda tidak memblokir crawler AI",
+    "body": "Pemeriksaan gratis tanpa perlu mendaftar. Masukkan URL dan alat ini membaca robots.txt publik Anda untuk melihat apakah crawler pencarian AI diblokir, sekaligus memeriksa data terstruktur dan llms.txt Anda. Di WordPress, plugin gratis mengizinkan enam crawler pencarian (dengan aturan /wp-admin/ Anda ikut disalin) dan memungkinkan Anda mengizinkan atau memblokir crawler pelatihan di satu tempat.",
+    "label": "Periksa kesiapan AI Anda secara gratis",
+    "href": "/check",
+    "secondary": {
+      "label": "Coba plugin WordPress gratis",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT adalah merek dagang OpenAI, Claude milik Anthropic, PBC, Perplexity milik Perplexity AI, Google, Gemini, Google Search, dan Search Console milik Google LLC, Apple, Siri, Spotlight, dan Safari milik Apple Inc., Meta milik Meta Platforms, Inc., Cloudflare milik Cloudflare, Inc., dan Common Crawl milik Common Crawl Foundation. WordPress adalah merek dagang WordPress Foundation. Nurevo tidak berafiliasi dengan maupun didukung oleh perusahaan atau organisasi mana pun di atas."
+}

@@ -1,0 +1,289 @@
+{
+  "title": "robots.txt AI-robotokhoz: tanítás tiltva, AI-keresés marad | Nurevo",
+  "description": "Tanító, kereső és felhasználói AI-robotok, robots.txt-sablonok cél szerint, a * szabályokat elnyelő névvel jelölt csoport, WordPress-lépések és ellenőrzés.",
+  "h1": "robots.txt AI-robotokhoz: az AI-tanítás tiltása úgy, hogy az AI-keresésben maradjon, robotonként",
+  "lead": "Igen, lehetséges. A legtöbb AI-cég más nevet használ a tanítóadatokat gyűjtő robotra és arra, amelyik keresés és válaszadás céljából olvassa az oldalakat, így csak a tanító neveket (GPTBot, ClaudeBot, Applebot-Extended, CCBot stb.) tilthatja le, a kereső neveket (OAI-SearchBot, Claude-SearchBot, PerplexityBot stb.) pedig békén hagyhatja. A leggyakoribb hiba, hogy valaki csoportot hoz létre egy névvel jelölt robotnak, és elfelejti, hogy az ettől kezdve figyelmen kívül hagyja a \"User-agent: *\" szabályokat, például a /wp-admin/ tiltását, ezért ezeket a szabályokat a névvel jelölt csoportban meg kell ismételni. A kivétel a Google-Extended: ennek tiltása a Gemini tanítását és a Gemini alkalmazás válaszainak megalapozását (grounding) is leállítja.",
+  "intro": [
+    "Írva: 2026. december 4. (JST). A robotok nevét és szerepét az egyes szolgáltatók saját oldalán ellenőriztük (OpenAI, Perplexity, Apple, Meta és Common Crawl: 2026. december 4.; Google és Anthropic: 2026. november 19.). A nevek bővülnek és változnak, ezért bármilyen módosítás előtt nyissa meg a táblázatban szereplő forrásokat.",
+    "Azt, hogyan ellenőrizze, hogy a Cloudflare vagy egy WAF nem blokkolja-e a robotokat, [az ügynökségeknek szóló auditlépések](/guide/agency-ai-crawler-blocking-audit) tárgyalják, a Gemini és a Claude részleteit pedig a [hogyan hivatkozik a Gemini és a Claude weboldalakra](/guide/gemini-claude-citations) című útmutató. Ez az útmutató csak a robots.txt megírásáról szól. A robots.txt azt dönti el, hogy a robotok olvashatják-e az oldalait; azt nem garantálja, hogy megjelenik-e az AI-válaszokban, vagy hol. Az AI-válaszok naponta és a kérdés megfogalmazásától függően is változnak."
+  ],
+  "sections": [
+    {
+      "heading": "Gyors válasz cél szerint",
+      "paragraphs": [
+        "Íme, mit írjon a négy leggyakoribb célhoz. A keresőmotorok (Googlebot, Bingbot) minden esetben engedélyezve maradnak. A Google AI-áttekintései (AI Overviews) és az AI mód a Googlebot által beolvasott oldalakból épülnek, így a Googlebot tiltásával a hagyományos találatok közül is kiesik."
+      ],
+      "table": {
+        "head": [
+          "Cél",
+          "Mit írjon",
+          "Mire figyeljen"
+        ],
+        "rows": [
+          [
+            "Az AI használhatja az oldalt keresésre és tanításra is",
+            "Semmit. AI-nevek nélkül a robotok a \"User-agent: *\" szabályait követik",
+            "Ellenőrizze, hogy a * csoport nem tiltja-e a / útvonalat"
+          ],
+          [
+            "Maradjon az AI-keresésben, a tanítás legyen tiltva (a leggyakoribb)",
+            "Disallow: / csak a tanító nevekhez. A kereső neveket hagyja ki, vagy ha felsorolja őket, ismételje meg a * szabályokat",
+            "A Google-Extended tiltása a Gemini alkalmazás megalapozásából is kizárja"
+          ],
+          [
+            "Az AI egyáltalán ne férjen hozzá",
+            "Disallow: / a kereső, a tanító és a felhasználói lekérő nevekhez",
+            "A ChatGPT, a Claude és a Perplexity keresése nem fog hivatkozni Önre. Egyes felhasználói lekérők nem követik a robots.txt-t"
+          ],
+          [
+            "Az AI ne férjen hozzá egyes oldalakhoz (pl. tagoknak szóló rész)",
+            "Disallow: /members/ a * csoportban és minden névvel jelölt csoportban",
+            "A robots.txt nem zár. A privát oldalakat bejelentkezéssel védje"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "AI-robotok listája: tanító, kereső és felhasználói lekérők",
+      "paragraphs": [
+        "Az AI-cégek robotjai három szerepbe sorolhatók: (1) tanítás, vagyis tartalomgyűjtés modellek építéséhez; (2) keresés, vagyis index építése az AI-kereséshez és oldalak idézése a válaszokban; valamint (3) felhasználói lekérők, amelyek azonnal beolvasnak egy oldalt, mert egy felhasználó kérte vagy linket osztott meg. Ha csak az (1)-et szeretné leállítani, csak az (1) neveit sorolja fel."
+      ],
+      "table": {
+        "head": [
+          "Cég",
+          "Név",
+          "Szerep",
+          "robots.txt (a szolgáltató leírása szerint)"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "Tanítás",
+            "A tiltás azt jelzi, hogy a tartalom nem használható tanításra. Minden beállítás független"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "Keresés (ChatGPT keresés)",
+            "A kizárt oldalak nem jelennek meg a ChatGPT keresés válaszaiban. Kb. 24 óra, mire érvénybe lép"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "Felhasználói lekérő",
+            "Felhasználó indítja, ezért a robots.txt szabályai nem feltétlenül érvényesek rá. Nem ez dönt a keresésbe kerülésről"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "Tanítás",
+            "Követi a robots.txt-t"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "Keresés (a Claude keresési minősége)",
+            "Követi a robots.txt-t"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "Felhasználói lekérő",
+            "Követi a robots.txt-t. Tiltása csökkentheti a láthatóságot a felhasználó által irányított keresésben"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "Keresés",
+            "Kifejezetten nem használják alapmodellek tanítására. Legfeljebb 24 óra, mire érvénybe lép"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "Felhasználói lekérő",
+            "Általában figyelmen kívül hagyja a robots.txt-t, mert a lekérést egy felhasználó kérte"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "Keresés (az AI-áttekintésekkel és az AI móddal együtt)",
+            "Tiltása magából a Google Keresőből zárja ki"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "Tanítás és a Gemini alkalmazás megalapozása (csak token, nincs saját robotja)",
+            "Nincs hatása a Google Keresőbe kerülésre vagy a rangsorolásra"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "Keresés a Siriben, a Spotlightban és máshol",
+            "Ha az Applebot nincs megnevezve, de a Googlebot igen, az Applebot a Googlebot szabályait követi"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "Csak tanítási felhasználás (nem pásztáz)",
+            "A tartalom továbbra is megtalálható a Spotlightban, a Siriben és a Safariban"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "Alapmodellek tanítása vagy indexelés termékekhez",
+            "Ezt nevezik meg tiltandó robotként. Legfeljebb 24 óra"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "Felhasználói lekérő",
+            "Megkerülheti a robots.txt-t"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "Bárki által használható nyílt pásztázási adatok",
+            "A User-agent: CCBot és a Disallow: / kizárja. Léteznek hamis CCBotok"
+          ]
+        ]
+      },
+      "after": [
+        "Források: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google (frissítve: 2026-10-30)](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en), [Apple (2026-09-04)](https://support.apple.com/en-us/119829), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Common Crawl](https://commoncrawl.org/ccbot). Néhány élen álló cikk még mindig aktuálisként sorolja fel az Anthropic régi neveit (anthropic-ai, Claude-Web), vagy az Applebot-Extendedet az \"engedélyezendő kereső robotok\" közé teszi. Az Apple szerint az Applebot-Extended egyáltalán nem pásztáz; csak azt dönti el, hogy az Applebot adatai felhasználhatók-e tanításra."
+      ]
+    },
+    {
+      "heading": "A leggyakoribb hiba: a névvel jelölt csoport elnyeli a * szabályokat",
+      "paragraphs": [
+        "A robots.txt szabvány ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html), 2.2.1. szakasz) szerint a robot a nevével egyező csoportot keresi, és csak akkor tér vissza a \"User-agent: *\" csoporthoz, ha nincs egyezés. Amint tehát csoportot ír az OAI-SearchBotnak, az OAI-SearchBot többé nem olvassa a * csoportot, és az ott megadott /wp-admin/ vagy tagoknak szóló szabályok rá már nem vonatkoznak."
+      ],
+      "code": "# Gyakori hiba: névvel jelölt csoport után a webhelyszintű szabályok nem vonatkoznak arra a robotra\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- Az OAI-SearchBot mostantól csak ezt a csoportot olvassa,\n#    így számára a /members/ engedélyezett",
+      "after": [
+        "A megoldás, hogy ugyanazokat a Disallow sorokat megismétli a névvel jelölt csoportban. A másik megoldás, hogy a kereső robotokat egyáltalán nem nevezi meg: névvel jelölt csoport nélkül továbbra is a * szabályokat használják, így \"csak a tanítás tiltása\" akkor a legbiztonságosabb, ha csak a tanító neveket sorolja fel.",
+        "Ugyanennek az RFC-nek a 2.2.2. szakasza szerint a leghosszabb egyező útvonalú sor nyer, egyenlőség esetén pedig az Allow; a sorok sorrendje nem számít. Egyes élen álló cikkek azt írják, hogy \"az Allow felülírja a Disallow-t\", de ha egy csoportban \"Disallow: /wp-admin/\" és \"Allow: /\" szerepel, a /wp-admin/ a hosszabb egyezés, így tiltva marad. A neveket kis- és nagybetűtől függetlenül illesztik."
+      ]
+    },
+    {
+      "heading": "Sablon: maradjon az AI-keresésben, tiltsa a tanítást",
+      "paragraphs": [
+        "Ez a WordPress alapértelmezett robots.txt-je egy kereső és egy tanító csoporttal kiegészítve. A hat kereső név egy közös csoportban van (egy csoportot több User-agent sor is kezdhet), a * szabályok megismétlésével. A tanító nevek egy közös csoportban vannak Disallow: / sorral."
+      ],
+      "code": "# Cél: az AI-keresés és -válaszok olvashatják az oldalt, az AI-tanítás nem.\n# (2026-12-04-i állapot. A neveket és szerepeket a szolgáltatók oldalán ellenőriztük.)\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# Oldalak olvasása az AI-kereséshez és idézésük (a * szabályok megismétlése)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# Tanítás (minden szolgáltató szerint ezek tiltása nem érinti a keresését)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# A Google-Extendedről külön döntsön (lásd lent)\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "A Google-Extended azért maradt ki, mert a Google szerint egyszerre fedi le a Gemini tanítását és a Gemini alkalmazás, illetve hasonló termékek megalapozását; az egyiket nem tilthatja úgy, hogy a másik megmaradjon. Ha forrás szeretne lenni a Gemini alkalmazásban, hagyja engedélyezve; ha a tanítás tiltása fontosabb, tiltsa le. A Google Kereső AI-áttekintéseit és AI módját egyik esetben sem érinti.",
+        "A Meta szerint a meta-externalagent a tanítás mellett a termékeihez való tartalomindexelésre is szolgál, ezért erről annak tudatában döntsön, hogyan szeretne megjelenni a Meta szolgáltatásaiban. Sok más tanító név is létezik. Ha csak olyan neveket sorol fel, amelyek szerepét a szolgáltató oldalán ellenőrizte, elkerülheti, hogy véletlenül kereső robotot tiltson le, ami egy máshonnan bemásolt hosszú lista esetén gyakran megtörténik."
+      ]
+    },
+    {
+      "heading": "Mire nem képes a robots.txt",
+      "list": [
+        "Nem zár: az RFC 9309 szerint a szabályok \"nem a hozzáférés-engedélyezés egy formái\" ([1. szakasz](https://www.rfc-editor.org/rfc/rfc9309.html)). A betartásuk a roboton múlik.",
+        "A felhasználói lekérők nem feltétlenül állnak le: a szolgáltatók szerint a ChatGPT-User esetén a robots.txt szabályai nem feltétlenül érvényesek, a Perplexity-User általában figyelmen kívül hagyja a robots.txt-t, a meta-externalfetcher pedig megkerülheti. A privát oldalakat bejelentkezéssel vagy szerveroldali korlátozással védje.",
+        "Nem azonnali: az OpenAI kb. 24 órát, a Perplexity és a Meta legfeljebb 24 órát ad meg. Az RFC 9309 azt is megengedi, hogy a robotok legfeljebb 24 óráig gyorsítótárazzák a robots.txt-t.",
+        "Magának a robots.txt-nek a hibái is számítanak: egy 4xx, például 404 azt jelenti, hogy a robotok bármit olvashatnak; egy 5xx esetén mindent tiltottnak kell tekinteniük (RFC 9309, 2.3.1.3. és 2.3.1.4. szakasz). Egy terhelés alatt 5xx-et adó szerver véletlenül kiejtheti az AI-keresésből.",
+        "Nem szabályozza, hogyan használják a tartalmat a válaszokban: a robots.txt nem állíthat be idézethosszt. A Google Keresőben erre a nosnippet és hasonló metacímkék szolgálnak."
+      ]
+    },
+    {
+      "heading": "Újdonságok: közös tanítási jelzés (AIPREF) és a Cloudflare Content-Signalja",
+      "paragraphs": [
+        "Az IETF egy tervezetet (AIPREF) tárgyal, amely a tanítási preferenciákat cégenként külön helyett egységes módon fejezné ki. A Google 2027 elején tervezi támogatni a közös jelzést (\"user-agent: __usage_ai-training\"), az Anthropic pedig azt közölte, hogy 2026. október 30-án kezdte felismerni a jelzést, és a ClaudeBotot megnevező robots.txt-szabály élvez elsőbbséget (mindkettő a 2026. november 19-én olvasott hivatalos oldalak szerint). Ez még tervezet, a támogatás és az időzítés cégenként eltér, ezért egyelőre továbbra is cégenkénti neveket írjon, a közös formát pedig legfeljebb kiegészítésnek tekintse.",
+        "A Cloudflare kezelt robots.txt-jének bekapcsolása ([frissítve: 2026-11-02](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)) a saját robots.txt-je elé beszúr egy \"Content-signal: search=yes, ai-train=no\" sort, valamint Disallow csoportokat a GPTBot, a ClaudeBot, a Google-Extended, az Applebot-Extended, a CCBot, a meta-externalagent és mások számára. Minden csomagban elérhető. A Cloudflare megjegyzi, hogy a Search Console a Content-Signal sorokat \"Nem értelmezhető szintaxis\" hibaként jelezheti. Ellenőrizze a ténylegesen kiszolgált robots.txt-t, hogy a saját szabályai és a Cloudflare sorai ne mondjanak ellent egymásnak."
+      ]
+    },
+    {
+      "heading": "Lépések WordPressben",
+      "paragraphs": [
+        "Ha a szerveren nincs robots.txt fájl, a WordPress menet közben állít elő egyet a /robots.txt kérésekre (virtuális robots.txt). Alapértelmezés szerint ez a \"User-agent: *\", a \"Disallow: /wp-admin/\" és az \"Allow: /wp-admin/admin-ajax.php\" sorokat tartalmazza, a bővítmények és sablonok pedig a robots_txt szűrőn keresztül adhatnak hozzá sorokat ([do_robots()](https://developer.wordpress.org/reference/functions/do_robots/), [robots_txt szűrő](https://developer.wordpress.org/reference/hooks/robots_txt/)). A WordPress 5.3 óta a \"Keresőmotorok eltiltása a honlap indexelésétől\" bejelölése már nem ír \"Disallow: /\" sort; helyette robots metacímkét használ.",
+        "Ha fizikai robots.txt fájlt tesz a webgyökérbe, a szokásos WordPress-szerverbeállítás azt a fájlt szolgálja ki változatlanul, és sem a virtuális robots.txt, sem a bővítmények által hozzáadott sorok nem érvényesülnek. Egyes SEO-bővítmények robots.txt-szerkesztői fizikai fájlt írnak át, mások a virtuálishoz adnak sorokat. Azt, hogy melyik van érvényben, megbízhatóan úgy tudhatja meg, ha böngészőben megnyitja a /robots.txt-t."
+      ],
+      "list": [
+        "Nyissa meg a /robots.txt-t böngészőben, és mentse el a jelenleg kiszolgált tartalmat (ez az előtte állapot)",
+        "Ellenőrizze, létezik-e fizikai robots.txt. Ha igen, döntse el, hogy közvetlenül szerkeszti, vagy törli és a virtuálisat használja",
+        "Ellenőrizze, hogy SEO- vagy biztonsági bővítmények, illetve a Cloudflare adnak-e sorokat a robots.txt-hez",
+        "Ha csak a tanítást tiltja, csak a tanító neveket sorolja fel Disallow: / sorral. Ha kereső neveket is felsorol, ismételje meg a * szabályokat",
+        "A Google-Extendedről és a meta-externalagentről a Gemini alkalmazást és a Meta szolgáltatásait szem előtt tartva döntsön",
+        "Ellenőrizze a kiszolgált fájlt és az állapotkódokat az alábbi parancsokkal",
+        "Jegyezze fel a dátumot, és egy-két nap múlva keresse a kereső robotokat a hozzáférési naplókban"
+      ]
+    },
+    {
+      "heading": "Ha a Nurevo AEO-t használja",
+      "paragraphs": [
+        "A Nurevo AEO, egy ingyenes WordPress-bővítmény, a fenti sablonhoz hasonló módon ad sorokat a virtuális robots.txt-hez. Allow: / csoportot ír az AI-keresés által használt hat robotnak (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User), és a * csoport Allow és Disallow sorait, például a /wp-admin/ sort, automatikusan átmásolja mindegyikbe, ami megelőzi a fent leírt, névvel jelölt csoporttal kapcsolatos hibát.",
+        "A tanító robotok (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) alapértelmezés szerint semmit sem kapnak, így a saját robots.txt-je dönt. A Beállításokban egy kattintással engedélyezheti vagy tilthatja őket, és a tiltás nem csökkenti az AEO-pontszámot. A tiltás a Google-Extendedet is tartalmazza, ezért ha forrás szeretne maradni a Gemini alkalmazásban, vegye ki az alábbi szűrővel. Kereső robotokat is hozzáadhat."
+      ],
+      "code": "// A functions.php-ban vagy egy kis bővítményben (Nurevo AEO 0.9.2)\n// A Google-Extended kihagyása a tanítási \"tiltásból\"\n// (forrás szeretne lenni a Gemini alkalmazásban, de a többi tanítást tiltja)\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// Újabb robot hozzáadása az AI-keresés engedélyezési listájához\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "A Nurevo nem ad hozzá sorokat, ha a webhely a keresőmotorok eltiltására van állítva, vagy ha létezik fizikai robots.txt. Az ingyenes AI-készültségi ellenőrzés és a bővítmény diagnosztikája lekéri a nyilvános /robots.txt-t, és ellenőrzi, hogy az AI-kereső robotok nincsenek-e letiltva."
+      ]
+    },
+    {
+      "heading": "Hogyan ellenőrizze",
+      "paragraphs": [
+        "Öt dolgot ellenőrizzen: (1) a ténylegesen kiszolgált robots.txt-t, (2) az állapotkódját, (3) hogy a szabályok meg vannak-e ismételve a névvel jelölt csoportokban, (4) a választ egy robot user agentjével küldött kérésre, és (5) a hozzáférési naplókat. Ha a (4) 403-at, 503-at vagy ellenőrző (challenge) oldalt ad vissza, akkor egy WAF vagy biztonsági beállítás blokkolja a robotot, nem a robots.txt ([auditlépések](/guide/agency-ai-crawler-blocking-audit))."
+      ],
+      "code": "# 1) A jelenleg kiszolgált robots.txt (friss példány kérése a gyorsítótáraktól)\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) Állapotkód. A 200 vagy 404 olvasható; az 5xx \"minden tiltva\" értelmű\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) Meg vannak ismételve a /wp-admin/ és hasonló szabályok minden névvel jelölt csoportban?\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) Az adott user agenttel küldött kérés 200-at kap egy oldalra? (403 vagy 503 ellenőrzése)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) Valóban látogatnak? (a napló helye a szervertől függ)\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "A Google Search Console [robots.txt-jelentése](https://support.google.com/webmasters/answer/6062598?hl=en) megmutatja, mikor kérte le a Google utoljára a robots.txt-t, mi volt a válasz, és mely sorok hibásak (a hibás sorokat figyelmen kívül hagyják). Ez csak a Google robotjaira vonatkozik, ezért az OpenAI, az Anthropic és a többi csoportot az (1)–(5) lépésekkel ellenőrizze. Annak megerősítésére, hogy egy naplózott látogatás valódi, vesse össze a szolgáltatók által közzétett IP-listákkal (OpenAI, Perplexity, Anthropic) vagy fordított DNS-sel (Common Crawl)."
+      ]
+    },
+    {
+      "heading": "Ellenőrzőlista",
+      "list": [
+        "A Googlebot és a Bingbot nincs letiltva",
+        "A tanító nevek (GPTBot, ClaudeBot, Applebot-Extended, CCBot stb.) és a kereső nevek (OAI-SearchBot, Claude-SearchBot, PerplexityBot stb.) külön vannak kezelve",
+        "A névvel jelölt csoportok megismétlik a * Disallow sorait (/wp-admin/, tagoknak szóló oldalak)",
+        "A Google-Extendedről a Gemini alkalmazásra gyakorolt hatás ismeretében döntött",
+        "Nem csak régi nevekre (anthropic-ai, Claude-Web) támaszkodik",
+        "A robots.txt 200-at ad vissza, soha nem 5xx-et",
+        "Tudja, hogy fizikai fájl, SEO-bővítmény vagy a Cloudflare határozza meg a kiszolgált tartalmat",
+        "A privát oldalakat bejelentkezés védi, nem a robots.txt",
+        "Egyetlen WAF vagy biztonsági bővítmény sem ad 403-at a kereső robotoknak",
+        "Feljegyezte a módosítás dátumát, és legalább 24 óra elteltével ellenőrzi a naplókat és a válaszokat"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Ha letiltom a GPTBotot, eltűnök a ChatGPT keresésből?",
+      "a": "Az OpenAI szerint a GPTBot a tanításra szolgál, a ChatGPT keresésben való megjelenés az OAI-SearchBottól függ, és minden beállítás független. Ha az OAI-SearchBot engedélyezett, a GPTBot tiltása nem állítja le a keresés céljából történő olvasást."
+    },
+    {
+      "q": "Ha a \"User-agent: *\" mindent engedélyez, egyáltalán fel kell sorolnom az AI-robotokat?",
+      "a": "Nem. Névvel jelölt csoport nélkül a robotok a * csoportot követik. Ha az AI mindent olvashat, nem kell megneveznie őket. Akkor nevezze meg őket, ha a tanítást szeretné tiltani, vagy egy robotot másként szeretne kezelni."
+    },
+    {
+      "q": "A Google-Extended tiltása kizár az AI-áttekintésekből?",
+      "a": "A Google szerint a Google-Extended nem befolyásolja a Google Keresőbe kerülést vagy a rangsorolást. Az AI-áttekintések és az AI mód a Googlebot által olvasott oldalakból épülnek. A Google-Extended a Gemini tanítását és a Gemini alkalmazás, illetve hasonló termékek megalapozását érinti."
+    },
+    {
+      "q": "Az Applebot-Extended tiltása kizár a Siriből vagy a Spotlightból?",
+      "a": "Az Apple szerint az Applebot-Extended nem pásztáz; csak azt dönti el, hogy az Applebot által gyűjtött adatok felhasználhatók-e tanításra. Az Apple kijelenti, hogy a tartalma továbbra is megtalálható marad a Spotlightban, a Siriben és a Safariban."
+    },
+    {
+      "q": "Meg tudja állítani a robots.txt a Perplexity-Usert vagy a ChatGPT-Usert?",
+      "a": "A Perplexity szerint a Perplexity-User általában figyelmen kívül hagyja a robots.txt-t, az OpenAI szerint pedig a robots.txt szabályai nem feltétlenül érvényesek a ChatGPT-Userre, mert mindkettő felhasználói kérésre kér le egy oldalt. A privát oldalakat bejelentkezéssel védje."
+    },
+    {
+      "q": "Mennyi idő alatt lépnek érvénybe a robots.txt módosításai?",
+      "a": "Az OpenAI szerint kb. 24 óra, a Perplexity és a Meta szerint legfeljebb 24 óra. Az RFC 9309 is legfeljebb 24 órás gyorsítótárazást javasol. Azt, hogy megjelenik-e az AI-válaszokban, az AI külön dönti el, ezért jegyezze fel a dátumot, és néhány nap múlva ellenőrizze."
+    },
+    {
+      "q": "Módosítottam a robots.txt-t a WordPressben, de semmi sem változott.",
+      "a": "Ha a szerveren létezik fizikai robots.txt fájl, a virtuális robots.txt és a bővítmények által hozzáadott sorok nem érvényesülnek. A Cloudflare kezelt robots.txt-je is adhat hozzá sorokat. Nyissa meg a /robots.txt-t böngészőben, hogy lássa, mit szolgál ki ténylegesen a szerver."
+    }
+  ],
+  "relatedHeading": "Kapcsolódó útmutatók",
+  "cta": {
+    "heading": "Ellenőrizze, hogy nem blokkolja-e az AI-robotokat",
+    "body": "Az ingyenes ellenőrzéshez nem kell regisztrálni. Adjon meg egy URL-t, és az eszköz beolvassa a nyilvános robots.txt-t, hogy lássa, blokkolva vannak-e az AI-kereső robotok, a strukturált adatok és az llms.txt mellett. WordPressben az ingyenes bővítmény engedélyezi a hat kereső robotot (a /wp-admin/ szabályok átmásolásával), és egy helyen engedélyezheti vagy tilthatja a tanító robotokat.",
+    "label": "Ellenőrizze ingyen az AI-készültséget",
+    "href": "/check",
+    "secondary": {
+      "label": "Próbálja ki az ingyenes WordPress-bővítményt",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "A ChatGPT az OpenAI, a Claude az Anthropic, PBC, a Perplexity a Perplexity AI, a Google, a Gemini, a Google Kereső és a Search Console a Google LLC, az Apple, a Siri, a Spotlight és a Safari az Apple Inc., a Meta a Meta Platforms, Inc., a Cloudflare a Cloudflare, Inc., a Common Crawl pedig a Common Crawl Foundation védjegye. A WordPress a WordPress Foundation védjegye. A Nurevo nem áll kapcsolatban ezekkel a cégekkel vagy szervezetekkel, és azok nem támogatják."
+}

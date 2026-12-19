@@ -1,0 +1,289 @@
+{
+  "title": "robots.txt til AI-bots: bloker træning, bliv i AI-søgning | Nurevo",
+  "description": "AI-crawlere til træning, søgning og brugerhentning, robots.txt-skabeloner efter mål, fælden med navngivne grupper, trin i WordPress og sådan tjekker du.",
+  "h1": "robots.txt til AI-crawlere: bloker AI-træning og bliv i AI-søgning, bot for bot",
+  "lead": "Ja, det kan du. De fleste AI-virksomheder bruger forskellige navne til den crawler, der indsamler træningsdata, og den crawler, der læser sider til søgning og svar, så du kan nøjes med at sætte Disallow på træningsnavnene (GPTBot, ClaudeBot, Applebot-Extended, CCBot osv.) og lade søgenavnene (OAI-SearchBot, Claude-SearchBot, PerplexityBot osv.) være. Den hyppigste fejl er at oprette en gruppe til en navngiven crawler og glemme, at den så ignorerer dine \"User-agent: *\"-regler, f.eks. /wp-admin/, så de regler skal gentages i den navngivne gruppe. Undtagelsen er Google-Extended: Blokerer du den, stopper du brugen til Gemini-træning og også til at underbygge svar i Gemini-appen.",
+  "intro": [
+    "Skrevet 4. december 2026 (JST). Crawlernavne og -roller er tjekket mod hver leverandørs egen side (OpenAI, Perplexity, Apple, Meta og Common Crawl den 4. december 2026; Google og Anthropic den 19. november 2026). Navne bliver tilføjet og ændret, så åbn kilderne i tabellen, før du ændrer noget.",
+    "Hvordan du tjekker, at Cloudflare eller en WAF ikke blokerer crawlere, står i [auditguiden til bureauer](/guide/agency-ai-crawler-blocking-audit), og Gemini og Claude i detaljer i [sådan citerer Gemini og Claude websites](/guide/gemini-claude-citations). Denne guide handler kun om at skrive robots.txt. robots.txt afgør, om crawlere må læse dine sider; den garanterer ikke, at du vises i AI-svar, eller hvor. AI-svar varierer fra dag til dag og efter, hvordan spørgsmålet stilles."
+  ],
+  "sections": [
+    {
+      "heading": "Hurtigt svar efter mål",
+      "paragraphs": [
+        "Her er, hvad du skal skrive til de fire mest almindelige mål. I alle tilfælde forbliver søgemaskiner (Googlebot, Bingbot) tilladt. Googles AI Overviews og AI Mode bygger på sider, som Googlebot har læst, så blokerer du Googlebot, forsvinder du også fra de almindelige søgeresultater."
+      ],
+      "table": {
+        "head": [
+          "Mål",
+          "Hvad du skriver",
+          "Vær opmærksom på"
+        ],
+        "rows": [
+          [
+            "AI må bruge sitet til søgning og træning",
+            "Ingenting. Uden AI-navne følger crawlerne dine \"User-agent: *\"-regler",
+            "Sørg for, at *-gruppen ikke har Disallow: /"
+          ],
+          [
+            "Bliv i AI-søgning, bloker træning (mest almindeligt)",
+            "Disallow: / kun for træningsnavnene. Udelad søgenavnene, eller gentag *-reglerne, hvis du nævner dem",
+            "Blokerer du Google-Extended, mister du også underbygning i Gemini-appen"
+          ],
+          [
+            "Hold AI helt ude",
+            "Disallow: / for søge-, trænings- og brugerhentningsnavnene",
+            "Du bliver ikke citeret i ChatGPT-, Claude- eller Perplexity-søgning. Nogle brugerhentere følger ikke robots.txt"
+          ],
+          [
+            "Hold AI væk fra visse sider (f.eks. medlemsområde)",
+            "Disallow: /members/ i * og i alle navngivne grupper",
+            "robots.txt er ikke en lås. Beskyt private sider med login"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Liste over AI-crawlere: træning, søgning og brugerhentning",
+      "paragraphs": [
+        "AI-virksomheders crawlere falder i tre roller: (1) træning, der indsamler indhold til at bygge modeller; (2) søgning, der opbygger et indeks til AI-søgning og citerer sider i svar; og (3) brugerhentere, der læser en side på stedet, fordi en bruger bad om det eller delte et link. Vil du kun stoppe (1), så nævn kun navnene i (1)."
+      ],
+      "table": {
+        "head": [
+          "Virksomhed",
+          "Navn",
+          "Rolle",
+          "robots.txt (som leverandøren beskriver det)"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "Træning",
+            "Disallow signalerer, at indholdet ikke må bruges til træning. Hver indstilling er uafhængig"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "Søgning (ChatGPT-søgning)",
+            "Fravalgte sites vises ikke i svar fra ChatGPT-søgning. Ca. 24 timer, før det virker"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "Brugerhenter",
+            "Startes af brugeren, så robots.txt-regler gælder måske ikke. Bruges ikke til at afgøre, hvad der kommer med i søgning"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "Træning",
+            "Følger robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "Søgning (kvaliteten af Claudes søgning)",
+            "Følger robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "Brugerhenter",
+            "Følger robots.txt. Blokering kan mindske synligheden i brugerstyret søgning"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "Søgning",
+            "Bruges udtrykkeligt ikke til træning af grundmodeller. Op til 24 timer, før det virker"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "Brugerhenter",
+            "Ignorerer generelt robots.txt, fordi en bruger bad om hentningen"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "Søgning (inkl. AI Overviews og AI Mode)",
+            "Blokering fjerner dig fra selve Google Søgning"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "Træning og underbygning i Gemini-appen (kun et token, ingen egen crawler)",
+            "Ingen effekt på medtagelse eller placering i Google Søgning"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "Søgning i Siri, Spotlight m.m.",
+            "Hvis Applebot ikke er nævnt, men Googlebot er, følger Applebot Googlebots regler"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "Kun brug til træning (crawler ikke)",
+            "Indholdet kan stadig findes i Spotlight, Siri og Safari"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "Træning af grundmodeller eller indeksering til produkter",
+            "Angivet som den crawler, du skal blokere. Op til 24 timer"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "Brugerhenter",
+            "Kan omgå robots.txt"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "Åbne crawldata, som alle kan bruge",
+            "User-agent: CCBot med Disallow: / fravælger. Der findes falske CCBots"
+          ]
+        ]
+      },
+      "after": [
+        "Kilder: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google (opdateret 30.10.2026)](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en), [Apple (04.09.2026)](https://support.apple.com/en-us/119829), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Common Crawl](https://commoncrawl.org/ccbot). Nogle højt placerede artikler angiver stadig Anthropics gamle navne (anthropic-ai, Claude-Web) som aktuelle eller placerer Applebot-Extended under \"søgecrawlere, du skal tillade\". Apple siger, at Applebot-Extended slet ikke crawler; den afgør kun, om Applebots data må bruges til træning."
+      ]
+    },
+    {
+      "heading": "Den hyppigste fejl: en navngiven gruppe dropper dine *-regler",
+      "paragraphs": [
+        "Ifølge robots.txt-standarden ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) afsnit 2.2.1) leder en crawler efter en gruppe, der matcher dens navn, og falder kun tilbage på \"User-agent: *\", hvis ingen matcher. Så snart du skriver en gruppe til OAI-SearchBot, holder OAI-SearchBot op med at læse *-gruppen, og de regler for /wp-admin/ eller medlemsområdet, du skrev der, gælder ikke længere for den."
+      ],
+      "code": "# Almindelig fejl: efter en navngiven gruppe er tilføjet, gælder de generelle regler ikke længere for den bot\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- OAI-SearchBot læser nu kun denne gruppe,\n#    så /members/ er tilladt for den",
+      "after": [
+        "Løsningen er at gentage de samme Disallow-linjer i den navngivne gruppe. Den anden løsning er slet ikke at nævne søgecrawlerne: uden en navngiven gruppe bruger de fortsat *-reglerne, så \"bloker kun træning\" er sikrest, når du kun nævner træningsnavnene.",
+        "Afsnit 2.2.2 i samme RFC siger, at linjen med den længste matchende sti vinder, og at Allow vinder ved uafgjort; linjernes rækkefølge er ligegyldig. Nogle topartikler skriver, at \"Allow slår Disallow\", men med \"Disallow: /wp-admin/\" og \"Allow: /\" i samme gruppe er /wp-admin/ det længste match og forbliver blokeret. Navne matches uden hensyn til store og små bogstaver."
+      ]
+    },
+    {
+      "heading": "Skabelon: bliv i AI-søgning, bloker træning",
+      "paragraphs": [
+        "Dette er WordPress' standard-robots.txt med en søgegruppe og en træningsgruppe tilføjet. De seks søgenavne deler én gruppe (flere User-agent-linjer kan starte en gruppe) med *-reglerne gentaget. Træningsnavnene deler én gruppe med Disallow: /."
+      ],
+      "code": "# Mål: AI-søgning og -svar må læse sitet. AI-træning må ikke.\n# (Pr. 04.12.2026. Navne og roller tjekket mod hver leverandørs side.)\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# Læs sider til AI-søgning og citér dem (gentag *-reglerne)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# Træning (hver leverandør siger, at blokering af disse ikke påvirker deres søgning)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# Tag stilling til Google-Extended separat (se nedenfor)\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "Google-Extended er udeladt, fordi den ifølge Google dækker både Gemini-træning og underbygning i Gemini-appen og lignende produkter; du kan ikke blokere det ene og beholde det andet. Vil du være kilde i Gemini-appen, så lad den være tilladt; er det vigtigere at blokere træning, så sæt Disallow på den. Uanset hvad påvirkes AI Overviews og AI Mode i Google Søgning ikke.",
+        "Meta siger, at meta-externalagent bruges til at indeksere indhold til deres produkter såvel som til træning, så tag stilling til den sammen med, hvordan du vil optræde i Metas tjenester. Der findes mange andre træningsnavne. Nævner du kun navne, hvis rolle du har tjekket på leverandørens side, undgår du at blokere en søgecrawler ved en fejl, hvilket ofte sker, når man kopierer en lang liste fra et andet sted."
+      ]
+    },
+    {
+      "heading": "Hvad robots.txt ikke kan",
+      "list": [
+        "Den er ikke en lås: RFC 9309 siger, at reglerne \"are not a form of access authorization\" (ikke er en form for adgangsautorisation) ([afsnit 1](https://www.rfc-editor.org/rfc/rfc9309.html)). Det er op til crawleren at overholde dem.",
+        "Brugerhentere stopper måske ikke: leverandørerne siger, at robots.txt-regler måske ikke gælder for ChatGPT-User, at Perplexity-User generelt ignorerer robots.txt, og at meta-externalfetcher kan omgå den. Beskyt sider, der skal forblive private, med login eller begrænsninger på serveren.",
+        "Den virker ikke med det samme: OpenAI siger ca. 24 timer, Perplexity og Meta op til 24 timer. RFC 9309 tillader også crawlere at cache robots.txt i op til 24 timer.",
+        "Fejl på selve robots.txt betyder noget: en 4xx som 404 betyder, at crawlere må læse alt; en 5xx betyder, at de skal antage, at alt er forbudt (RFC 9309 afsnit 2.3.1.3 og 2.3.1.4). En server, der returnerer 5xx under belastning, kan ved et uheld få dig til at forsvinde fra AI-søgning.",
+        "Den styrer ikke, hvordan indholdet bruges i svar: robots.txt kan ikke fastsætte citatlængder. I Google Søgning er det det, nosnippet og lignende metatags er til."
+      ]
+    },
+    {
+      "heading": "Nyt: et fælles træningssignal (AIPREF) og Cloudflares Content-Signal",
+      "paragraphs": [
+        "IETF drøfter et udkast (AIPREF) til at angive træningspræferencer på én fælles måde i stedet for virksomhed for virksomhed. Google planlægger at understøtte det fælles signal (\"user-agent: __usage_ai-training\") i starten af 2027, og Anthropic siger, at de begyndte at genkende signalet den 30. oktober 2026, hvor en robots.txt-regel, der nævner ClaudeBot, har forrang (begge fra officielle sider læst den 19. november 2026). Det er stadig et udkast, og understøttelse og tidsplan varierer fra virksomhed til virksomhed, så bliv indtil videre ved med at skrive navnene for hver virksomhed og betragt den fælles form som højst et supplement.",
+        "Slår du Cloudflares administrerede robots.txt til ([opdateret 02.11.2026](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)), indsættes en linje \"Content-signal: search=yes, ai-train=no\" og Disallow-grupper for GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent og andre øverst i din egen robots.txt. Funktionen findes på alle abonnementer. Cloudflare bemærker, at Search Console kan rapportere Content-Signal-linjerne som \"Syntaks ikke forstået\". Tjek den robots.txt, der faktisk serveres, så dine egne regler og Cloudflares linjer ikke modsiger hinanden."
+      ]
+    },
+    {
+      "heading": "Trin i WordPress",
+      "paragraphs": [
+        "Når der ikke ligger en robots.txt-fil på serveren, genererer WordPress en i farten ved forespørgsler på /robots.txt (den virtuelle robots.txt). Som standard indeholder den \"User-agent: *\", \"Disallow: /wp-admin/\" og \"Allow: /wp-admin/admin-ajax.php\", og plugins og temaer kan tilføje linjer via filteret robots_txt ([do_robots()](https://developer.wordpress.org/reference/functions/do_robots/), [robots_txt-filteret](https://developer.wordpress.org/reference/hooks/robots_txt/)). Siden WordPress 5.3 skriver afkrydsningen \"Fraråd søgemaskiner at indeksere dette websted\" ikke længere \"Disallow: /\"; i stedet bruges et robots-metatag.",
+        "Lægger du en fysisk robots.txt-fil i webroden, serverer en almindelig WordPress-serveropsætning den fil, som den er, og hverken den virtuelle robots.txt eller linjer tilføjet af plugins bruges. Nogle SEO-plugins' robots.txt-editorer omskriver en fysisk fil, andre tilføjer linjer til den virtuelle. Den sikre måde at vide, hvilken der gælder, er at åbne /robots.txt i en browser."
+      ],
+      "list": [
+        "Åbn /robots.txt i en browser og gem det, der serveres nu (dit før-billede)",
+        "Tjek, om der findes en fysisk robots.txt. Hvis ja, så beslut, om du vil redigere den direkte eller slette den og bruge den virtuelle",
+        "Tjek, om SEO- eller sikkerhedsplugins eller Cloudflare tilføjer linjer til robots.txt",
+        "For kun at blokere træning skal du kun nævne træningsnavnene med Disallow: /. Nævner du søgenavne, så gentag *-reglerne",
+        "Tag stilling til Google-Extended og meta-externalagent med Gemini-appen og Metas tjenester for øje",
+        "Tjek den serverede fil og statuskoderne med kommandoerne nedenfor",
+        "Notér datoen, og kig efter en dag eller to efter søgecrawlere i dine adgangslogs"
+      ]
+    },
+    {
+      "heading": "Hvis du bruger Nurevo AEO",
+      "paragraphs": [
+        "Nurevo AEO, et gratis WordPress-plugin, tilføjer linjer til den virtuelle robots.txt på samme måde som skabelonen ovenfor. Det skriver en gruppe med Allow: / for de seks crawlere, AI-søgning bruger (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User), og kopierer automatisk Allow- og Disallow-linjerne fra din *-gruppe, f.eks. /wp-admin/, ind i hver af dem, hvilket forhindrer fejlen med navngivne grupper beskrevet ovenfor.",
+        "Træningscrawlere (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) får som standard ingenting, så din egen robots.txt bestemmer. Under Indstillinger kan du tillade eller blokere dem med ét klik, og blokering sænker ikke din AEO-score. Blokeringen omfatter Google-Extended, så vil du forblive kilde i Gemini-appen, skal du fjerne den med filteret nedenfor. Du kan også tilføje søgecrawlere."
+      ],
+      "code": "// I functions.php eller et lille plugin (Nurevo AEO 0.9.2)\n// Hold Google-Extended uden for træningsblokeringen\n// (du vil være kilde i Gemini-appen, men blokere anden træning)\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// Tilføj endnu en crawler til tilladelseslisten for AI-søgning\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "Nurevo tilføjer ingen linjer, når sitet er sat til at fraråde søgemaskiner, eller når der findes en fysisk robots.txt. Det gratis AI-parathedstjek og pluginets diagnose henter din offentlige /robots.txt og tjekker, at AI-søgecrawlere ikke er blokeret."
+      ]
+    },
+    {
+      "heading": "Sådan tjekker du",
+      "paragraphs": [
+        "Tjek fem ting: (1) den robots.txt, der faktisk serveres, (2) dens statuskode, (3) om reglerne er gentaget i navngivne grupper, (4) svaret på en forespørgsel med en crawlers user agent og (5) dine adgangslogs. Hvis (4) returnerer 403, 503 eller en udfordringsside, er det en WAF eller en sikkerhedsindstilling, der blokerer crawleren, ikke robots.txt ([audittrin](/guide/agency-ai-crawler-blocking-audit))."
+      ],
+      "code": "# 1) Den robots.txt, der serveres lige nu (bed caches om en frisk kopi)\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) Statuskode. 200 eller 404 kan læses; en 5xx behandles som \"forbyd alt\"\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) Er /wp-admin/ og lignende regler gentaget i hver navngiven gruppe?\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) Får en forespørgsel med den user agent 200 på en side? (tjek for 403 eller 503)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) Kommer de faktisk forbi? (logplaceringen afhænger af din server)\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "Google Search Consoles [robots.txt-rapport](https://support.google.com/webmasters/answer/6062598?hl=en) viser, hvornår Google sidst hentede robots.txt, svaret og eventuelle linjer med fejl (linjer med fejl ignoreres). Den dækker kun Googles crawlere, så tjek OpenAI-, Anthropic- og andre grupper med trin (1) til (5). For at bekræfte, at et logget besøg er ægte, kan du sammenligne med de IP-lister, leverandørerne offentliggør (OpenAI, Perplexity, Anthropic), eller bruge reverse DNS (Common Crawl)."
+      ]
+    },
+    {
+      "heading": "Tjekliste",
+      "list": [
+        "Googlebot og Bingbot er ikke blokeret",
+        "Træningsnavne (GPTBot, ClaudeBot, Applebot-Extended, CCBot osv.) og søgenavne (OAI-SearchBot, Claude-SearchBot, PerplexityBot osv.) håndteres hver for sig",
+        "Navngivne grupper gentager *-gruppens Disallow-linjer (/wp-admin/, medlemssider)",
+        "Du har taget stilling til Google-Extended med viden om effekten på Gemini-appen",
+        "Du er ikke kun afhængig af gamle navne (anthropic-ai, Claude-Web)",
+        "robots.txt returnerer 200, aldrig en 5xx",
+        "Du ved, om en fysisk fil, et SEO-plugin eller Cloudflare bestemmer, hvad der serveres",
+        "Private sider er beskyttet af login, ikke af robots.txt",
+        "Ingen WAF eller sikkerhedsplugin returnerer 403 til søgecrawlere",
+        "Du har noteret datoen for ændringen og tjekker logs og svar efter 24 timer eller mere"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Forsvinder jeg fra ChatGPT-søgning, hvis jeg blokerer GPTBot?",
+      "a": "OpenAI siger, at GPTBot er til træning, at visning i ChatGPT-søgning afhænger af OAI-SearchBot, og at hver indstilling er uafhængig. Er OAI-SearchBot tilladt, forhindrer en blokering af GPTBot ikke læsning til søgning."
+    },
+    {
+      "q": "Hvis \"User-agent: *\" tillader alt, skal jeg så overhovedet nævne AI-crawlere?",
+      "a": "Nej. Uden en navngiven gruppe følger crawlerne *-gruppen. Må AI læse alt, behøver du ikke nævne dem. Nævn dem, når du vil blokere træning eller behandle én crawler anderledes."
+    },
+    {
+      "q": "Fjerner en blokering af Google-Extended mig fra AI Overviews?",
+      "a": "Google siger, at Google-Extended ikke påvirker medtagelse eller placering i Google Søgning. AI Overviews og AI Mode bygger på sider, som Googlebot læser. Google-Extended påvirker Gemini-træning og underbygning i Gemini-appen og lignende produkter."
+    },
+    {
+      "q": "Fjerner en blokering af Applebot-Extended mig fra Siri eller Spotlight?",
+      "a": "Apple siger, at Applebot-Extended ikke crawler; den afgør kun, om data, som Applebot har indsamlet, må bruges til træning. Apple oplyser, at dit indhold stadig kan findes i Spotlight, Siri og Safari."
+    },
+    {
+      "q": "Kan robots.txt stoppe Perplexity-User eller ChatGPT-User?",
+      "a": "Perplexity siger, at Perplexity-User generelt ignorerer robots.txt, og OpenAI siger, at robots.txt-regler måske ikke gælder for ChatGPT-User, fordi begge henter en side på en brugers anmodning. Beskyt sider, der skal forblive private, med login."
+    },
+    {
+      "q": "Hvor lang tid tager ændringer i robots.txt?",
+      "a": "OpenAI siger ca. 24 timer; Perplexity og Meta siger op til 24 timer. RFC 9309 foreslår også caching i højst 24 timer. Om du vises i AI-svar, afgør AI'en separat, så notér datoen og tjek igen et par dage senere."
+    },
+    {
+      "q": "Jeg har ændret robots.txt i WordPress, men intet er ændret.",
+      "a": "Findes der en fysisk robots.txt-fil på serveren, bruges den virtuelle robots.txt og linjer tilføjet af plugins ikke. Cloudflares administrerede robots.txt kan også tilføje linjer. Åbn /robots.txt i en browser for at se, hvad der faktisk serveres."
+    }
+  ],
+  "relatedHeading": "Relaterede guides",
+  "cta": {
+    "heading": "Tjek, at du ikke blokerer AI-crawlere",
+    "body": "Det gratis tjek kræver ingen tilmelding. Indtast en URL, så læser det din offentlige robots.txt for at se, om AI-søgecrawlere er blokeret, sammen med dine strukturerede data og llms.txt. På WordPress tillader det gratis plugin de seks søgecrawlere (med dine /wp-admin/-regler kopieret ind) og lader dig tillade eller blokere træningscrawlere ét sted.",
+    "label": "Tjek din AI-parathed gratis",
+    "href": "/check",
+    "secondary": {
+      "label": "Prøv det gratis WordPress-plugin",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT er et varemærke tilhørende OpenAI, Claude tilhørende Anthropic, PBC, Perplexity tilhørende Perplexity AI, Google, Gemini, Google Search og Search Console tilhørende Google LLC, Apple, Siri, Spotlight og Safari tilhørende Apple Inc., Meta tilhørende Meta Platforms, Inc., Cloudflare tilhørende Cloudflare, Inc. og Common Crawl tilhørende Common Crawl Foundation. WordPress er et varemærke tilhørende WordPress Foundation. Nurevo er ikke tilknyttet eller godkendt af nogen af disse virksomheder eller organisationer."
+}

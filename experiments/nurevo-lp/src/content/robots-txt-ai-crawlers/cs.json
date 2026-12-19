@@ -1,0 +1,289 @@
+{
+  "title": "robots.txt pro AI: zakažte trénink, zůstaňte v AI vyhledávání | Nurevo",
+  "description": "AI crawlery se dělí na tréninkové, vyhledávací a uživatelské. Šablony robots.txt podle cíle, past pojmenovaných skupin, postup ve WordPressu a kontrola.",
+  "h1": "robots.txt pro AI crawlery: zablokujte trénink AI a zůstaňte v AI vyhledávání, bot po botu",
+  "lead": "Ano, jde to. Většina AI firem používá jiný název pro crawler, který sbírá tréninková data, a jiný pro crawler, který čte stránky pro vyhledávání a odpovědi. Můžete tedy zakázat jen tréninkové názvy (GPTBot, ClaudeBot, Applebot-Extended, CCBot a další) a vyhledávací názvy (OAI-SearchBot, Claude-SearchBot, PerplexityBot a další) nechat být. Nejčastější chybou je vytvořit skupinu pro pojmenovaný crawler a zapomenout, že ten pak ignoruje vaše pravidla „User-agent: *“, například /wp-admin/, takže je musíte v pojmenované skupině zopakovat. Výjimkou je Google-Extended: jeho zablokování zastaví použití pro trénink Gemini a zároveň i pro podklady odpovědí v aplikaci Gemini.",
+  "intro": [
+    "Napsáno 4. prosince 2026 (JST). Názvy a role crawlerů jsme ověřili na vlastních stránkách jednotlivých poskytovatelů (OpenAI, Perplexity, Apple, Meta a Common Crawl 4. prosince 2026; Google a Anthropic 19. listopadu 2026). Názvy přibývají a mění se, proto si před jakoukoli změnou otevřete zdroje uvedené v tabulce.",
+    "Jak ověřit, že crawlery neblokuje Cloudflare nebo WAF, popisuje [postup auditu pro agentury](/guide/agency-ai-crawler-blocking-audit), Gemini a Claude podrobně rozebírá článek [jak Gemini a Claude citují weby](/guide/gemini-claude-citations). Tento návod se týká pouze psaní robots.txt. robots.txt rozhoduje o tom, zda crawlery smějí číst vaše stránky; nezaručuje, že se objevíte v odpovědích AI, ani na jakém místě. Odpovědi AI se liší den ode dne a podle toho, jak je otázka položena."
+  ],
+  "sections": [
+    {
+      "heading": "Rychlá odpověď podle cíle",
+      "paragraphs": [
+        "Takto napsat robots.txt pro čtyři nejčastější cíle. Ve všech případech zůstávají vyhledávače (Googlebot, Bingbot) povolené. AI Overviews a AI Mode od Googlu vycházejí ze stránek, které přečetl Googlebot, takže zablokováním Googlebotu zmizíte i z běžných výsledků vyhledávání."
+      ],
+      "table": {
+        "head": [
+          "Cíl",
+          "Co napsat",
+          "Na co si dát pozor"
+        ],
+        "rows": [
+          [
+            "AI smí web používat pro vyhledávání i trénink",
+            "Nic. Bez AI názvů se crawlery řídí vašimi pravidly „User-agent: *“",
+            "Ujistěte se, že skupina * nezakazuje /"
+          ],
+          [
+            "Zůstat v AI vyhledávání, zablokovat trénink (nejčastější)",
+            "Disallow: / jen pro tréninkové názvy. Vyhledávací názvy vynechte, nebo pokud je uvádíte, zopakujte pravidla *",
+            "Zablokování Google-Extended vás vyřadí i z podkladů odpovědí v aplikaci Gemini"
+          ],
+          [
+            "Úplně vyloučit AI",
+            "Disallow: / pro vyhledávací, tréninkové i uživatelské názvy",
+            "Nebudete citováni ve vyhledávání ChatGPT, Claude ani Perplexity. Někteří uživatelští stahovači robots.txt nedodržují"
+          ],
+          [
+            "Vyloučit AI z některých stránek (např. členské sekce)",
+            "Disallow: /members/ ve skupině * i v každé pojmenované skupině",
+            "robots.txt není zámek. Soukromé stránky chraňte přihlášením"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "Seznam AI crawlerů: tréninkové, vyhledávací a uživatelské",
+      "paragraphs": [
+        "Crawlery AI firem mají tři role: (1) trénink, tedy sběr obsahu pro tvorbu modelů; (2) vyhledávání, tedy budování indexu pro AI vyhledávání a citování stránek v odpovědích; a (3) uživatelské stahování, kdy se stránka načte okamžitě, protože o to uživatel požádal nebo sdílel odkaz. Chcete-li zastavit jen (1), uveďte jen názvy ze skupiny (1)."
+      ],
+      "table": {
+        "head": [
+          "Firma",
+          "Název",
+          "Role",
+          "robots.txt (podle popisu poskytovatele)"
+        ],
+        "rows": [
+          [
+            "OpenAI",
+            "GPTBot",
+            "Trénink",
+            "Zákaz signalizuje, že obsah se nemá používat k tréninku. Každé nastavení je nezávislé"
+          ],
+          [
+            "OpenAI",
+            "OAI-SearchBot",
+            "Vyhledávání (vyhledávání v ChatGPT)",
+            "Weby, které se odhlásily, se v odpovědích vyhledávání ChatGPT nezobrazují. Projeví se zhruba za 24 hodin"
+          ],
+          [
+            "OpenAI",
+            "ChatGPT-User",
+            "Uživatelský stahovač",
+            "Spouští ho uživatel, takže pravidla robots.txt nemusí platit. Nepoužívá se k rozhodování o zařazení do vyhledávání"
+          ],
+          [
+            "Anthropic",
+            "ClaudeBot",
+            "Trénink",
+            "Dodržuje robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-SearchBot",
+            "Vyhledávání (kvalita vyhledávání Claude)",
+            "Dodržuje robots.txt"
+          ],
+          [
+            "Anthropic",
+            "Claude-User",
+            "Uživatelský stahovač",
+            "Dodržuje robots.txt. Zablokování může snížit viditelnost ve vyhledávání řízeném uživatelem"
+          ],
+          [
+            "Perplexity",
+            "PerplexityBot",
+            "Vyhledávání",
+            "Výslovně se nepoužívá k tréninku základních modelů. Projeví se do 24 hodin"
+          ],
+          [
+            "Perplexity",
+            "Perplexity-User",
+            "Uživatelský stahovač",
+            "Obecně ignoruje robots.txt, protože načtení vyžádal uživatel"
+          ],
+          [
+            "Google",
+            "Googlebot",
+            "Vyhledávání (včetně AI Overviews a AI Mode)",
+            "Zablokování vás vyřadí ze samotného Vyhledávání Google"
+          ],
+          [
+            "Google",
+            "Google-Extended",
+            "Trénink a podklady odpovědí v aplikaci Gemini (jen token, bez vlastního crawleru)",
+            "Bez vlivu na zařazení a pořadí ve Vyhledávání Google"
+          ],
+          [
+            "Apple",
+            "Applebot",
+            "Vyhledávání v Siri, Spotlightu a dalších",
+            "Pokud Applebot není uveden, ale Googlebot ano, řídí se Applebot pravidly pro Googlebot"
+          ],
+          [
+            "Apple",
+            "Applebot-Extended",
+            "Jen použití pro trénink (neprochází web)",
+            "Obsah zůstává dohledatelný ve Spotlightu, Siri a Safari"
+          ],
+          [
+            "Meta",
+            "meta-externalagent",
+            "Trénink základních modelů nebo indexování pro produkty",
+            "Uváděn jako crawler k zakázání. Do 24 hodin"
+          ],
+          [
+            "Meta",
+            "meta-externalfetcher",
+            "Uživatelský stahovač",
+            "Může robots.txt obcházet"
+          ],
+          [
+            "Common Crawl",
+            "CCBot",
+            "Otevřená data z procházení webu, která může použít kdokoli",
+            "User-agent: CCBot s Disallow: / znamená odhlášení. Existují falešné CCBoty"
+          ]
+        ]
+      },
+      "after": [
+        "Zdroje: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Google (aktualizováno 30. 10. 2026)](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en), [Apple (4. 9. 2026)](https://support.apple.com/en-us/119829), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Common Crawl](https://commoncrawl.org/ccbot). Některé dobře umístěné články stále uvádějí staré názvy Anthropicu (anthropic-ai, Claude-Web) jako aktuální nebo řadí Applebot-Extended mezi „vyhledávací crawlery, které je třeba povolit“. Apple uvádí, že Applebot-Extended web vůbec neprochází; jen rozhoduje, zda smějí být data Applebotu použita k tréninku."
+      ]
+    },
+    {
+      "heading": "Nejčastější chyba: pojmenovaná skupina vyřadí vaše pravidla *",
+      "paragraphs": [
+        "Podle standardu robots.txt ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html), oddíl 2.2.1) hledá crawler skupinu odpovídající jeho názvu a ke skupině „User-agent: *“ se vrací, jen když žádná neodpovídá. Jakmile tedy napíšete skupinu pro OAI-SearchBot, OAI-SearchBot přestane číst skupinu * a pravidla pro /wp-admin/ nebo členskou sekci, která jste tam uvedli, se na něj už nevztahují."
+      ],
+      "code": "# Častá chyba: po přidání pojmenované skupiny přestanou pro tohoto bota platit pravidla celého webu\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /members/\n\nUser-agent: OAI-SearchBot\nAllow: /\n# <- OAI-SearchBot teď čte jen tuto skupinu,\n#    takže /members/ má povolené",
+      "after": [
+        "Řešením je zopakovat stejné řádky Disallow v pojmenované skupině. Druhým řešením je vyhledávací crawlery vůbec nejmenovat: bez pojmenované skupiny se dál řídí pravidly *, takže varianta „blokovat jen trénink“ je nejbezpečnější, když uvedete pouze tréninkové názvy.",
+        "Oddíl 2.2.2 téhož RFC říká, že vyhrává řádek s nejdelší odpovídající cestou a při shodě vyhrává Allow; na pořadí řádků nezáleží. Některé přední články tvrdí, že „Allow má přednost před Disallow“, ale když jsou v jedné skupině „Disallow: /wp-admin/“ a „Allow: /“, je /wp-admin/ delší shoda a zůstává zablokované. Názvy se porovnávají bez ohledu na velikost písmen."
+      ]
+    },
+    {
+      "heading": "Šablona: zůstat v AI vyhledávání, zablokovat trénink",
+      "paragraphs": [
+        "Toto je výchozí robots.txt WordPressu s přidanou vyhledávací a tréninkovou skupinou. Šest vyhledávacích názvů sdílí jednu skupinu (skupinu může začínat více řádků User-agent) se zopakovanými pravidly *. Tréninkové názvy sdílejí jednu skupinu s Disallow: /."
+      ],
+      "code": "# Cíl: AI vyhledávání a odpovědi smějí web číst. Trénink AI ne.\n# (Stav k 4. 12. 2026. Názvy a role ověřeny na stránkách poskytovatelů.)\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n# Čtou stránky pro AI vyhledávání a citují je (zopakujte pravidla *)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /\n\n# Trénink (podle poskytovatelů jejich zablokování neovlivní jejich vyhledávání)\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nDisallow: /\n\n# O Google-Extended rozhodněte zvlášť (viz níže)\nSitemap: https://example.com/sitemap.xml",
+      "after": [
+        "Google-Extended je vynechán, protože podle Googlu pokrývá společně trénink Gemini i podklady odpovědí v aplikaci Gemini a podobných produktech; nelze zablokovat jedno a ponechat druhé. Chcete-li být zdrojem v aplikaci Gemini, nechte ho povolený; je-li pro vás důležitější zablokovat trénink, zakažte ho. AI Overviews a AI Mode ve Vyhledávání Google to v žádném případě neovlivní.",
+        "Meta uvádí, že meta-externalagent slouží kromě tréninku i k indexování obsahu pro její produkty, takže o něm rozhodněte společně s tím, jak chcete být vidět ve službách Meta. Tréninkových názvů existuje mnohem víc. Když uvedete jen názvy, jejichž roli jste ověřili na stránce poskytovatele, vyhnete se omylem zablokovanému vyhledávacímu crawleru, což se při vkládání dlouhého seznamu odjinud stává často."
+      ]
+    },
+    {
+      "heading": "Co robots.txt nedokáže",
+      "list": [
+        "Není to zámek: RFC 9309 uvádí, že pravidla „nejsou formou autorizace přístupu“ ([oddíl 1](https://www.rfc-editor.org/rfc/rfc9309.html)). Dodržování je na crawleru.",
+        "Uživatelské stahovače se nemusí zastavit: podle poskytovatelů nemusí pravidla robots.txt platit pro ChatGPT-User, Perplexity-User robots.txt obecně ignoruje a meta-externalfetcher ho může obcházet. Stránky, které musí zůstat soukromé, chraňte přihlášením nebo omezením na straně serveru.",
+        "Nepůsobí okamžitě: OpenAI uvádí zhruba 24 hodin, Perplexity a Meta až 24 hodin. RFC 9309 navíc crawlerům dovoluje držet robots.txt v mezipaměti až 24 hodin.",
+        "Záleží na chybách samotného robots.txt: odpověď 4xx, například 404, znamená, že crawlery smějí číst cokoli; 5xx znamená, že musí předpokládat zákaz všeho (RFC 9309, oddíly 2.3.1.3 a 2.3.1.4). Server, který pod zátěží vrací 5xx, vás může nechtěně vyřadit z AI vyhledávání.",
+        "Neřídí, jak se obsah v odpovědích použije: robots.txt neumí nastavit délku citací. Ve Vyhledávání Google k tomu slouží nosnippet a podobné meta tagy."
+      ]
+    },
+    {
+      "heading": "Novinky: společný tréninkový signál (AIPREF) a Content-Signal od Cloudflare",
+      "paragraphs": [
+        "IETF projednává návrh (AIPREF), jak vyjádřit preference ohledně tréninku jedním společným způsobem místo zvlášť pro každou firmu. Google plánuje společný signál („user-agent: __usage_ai-training“) podporovat začátkem roku 2027 a Anthropic uvádí, že ho začal rozpoznávat 30. října 2026, přičemž přednost má pravidlo robots.txt jmenující ClaudeBot (obojí z oficiálních stránek čtených 19. listopadu 2026). Jde stále o návrh a podpora i načasování se mezi firmami liší, proto zatím dál pište názvy jednotlivých firem a společnou formu berte nanejvýš jako doplněk.",
+        "Zapnutí spravovaného robots.txt od Cloudflare ([aktualizováno 2. 11. 2026](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)) přidá na začátek vašeho vlastního robots.txt řádek „Content-signal: search=yes, ai-train=no“ a skupiny Disallow mimo jiné pro GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot a meta-externalagent. Je k dispozici ve všech tarifech. Cloudflare upozorňuje, že Search Console může řádky Content-Signal hlásit jako „Syntax not understood“. Zkontrolujte skutečně servírovaný robots.txt, abyste měli jistotu, že si vaše pravidla a řádky Cloudflare neodporují."
+      ]
+    },
+    {
+      "heading": "Postup ve WordPressu",
+      "paragraphs": [
+        "Když na serveru není soubor robots.txt, WordPress ho pro požadavky na /robots.txt sestaví za běhu (virtuální robots.txt). Ve výchozím stavu obsahuje „User-agent: *“, „Disallow: /wp-admin/“ a „Allow: /wp-admin/admin-ajax.php“ a pluginy i šablony mohou přidávat řádky přes filtr robots_txt ([do_robots()](https://developer.wordpress.org/reference/functions/do_robots/), [filtr robots_txt](https://developer.wordpress.org/reference/hooks/robots_txt/)). Od WordPressu 5.3 už zaškrtnutí „Požádat vyhledávače, aby neindexovaly tento web“ nezapisuje „Disallow: /“; místo toho se použije meta tag robots.",
+        "Pokud do kořene webu umístíte fyzický soubor robots.txt, standardní nastavení serveru pro WordPress ho servíruje tak, jak je, a nepoužije se virtuální robots.txt ani řádky přidané pluginy. Editory robots.txt v některých SEO pluginech přepisují fyzický soubor, jiné přidávají řádky do virtuálního. Spolehlivě zjistíte, co platí, když otevřete /robots.txt v prohlížeči."
+      ],
+      "list": [
+        "Otevřete /robots.txt v prohlížeči a uložte si, co se nyní servíruje (stav „před“)",
+        "Zkontrolujte, zda existuje fyzický robots.txt. Pokud ano, rozhodněte, zda ho budete upravovat přímo, nebo ho smažete a použijete virtuální",
+        "Zkontrolujte, zda SEO či bezpečnostní pluginy nebo Cloudflare přidávají do robots.txt řádky",
+        "Chcete-li blokovat jen trénink, uveďte jen tréninkové názvy s Disallow: /. Pokud uvádíte vyhledávací názvy, zopakujte pravidla *",
+        "O Google-Extended a meta-externalagent rozhodněte s ohledem na aplikaci Gemini a služby Meta",
+        "Servírovaný soubor a stavové kódy ověřte níže uvedenými příkazy",
+        "Poznamenejte si datum a po dni či dvou hledejte vyhledávací crawlery v přístupových logách"
+      ]
+    },
+    {
+      "heading": "Pokud používáte Nurevo AEO",
+      "paragraphs": [
+        "Nurevo AEO, bezplatný plugin pro WordPress, přidává řádky do virtuálního robots.txt stejně jako šablona výše. Zapíše skupinu s Allow: / pro šest crawlerů, které používá AI vyhledávání (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User), a do každé z nich automaticky zkopíruje řádky Allow a Disallow z vaší skupiny *, například /wp-admin/, čímž předchází výše popsané chybě s pojmenovanou skupinou.",
+        "Tréninkové crawlery (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) ve výchozím stavu nedostanou nic, takže rozhoduje váš vlastní robots.txt. V Nastavení je můžete jedním kliknutím povolit nebo zablokovat a zablokování nesnižuje vaše skóre AEO. Blokace zahrnuje Google-Extended, takže pokud chcete zůstat zdrojem v aplikaci Gemini, odeberte ho filtrem níže. Můžete také přidat vyhledávací crawlery."
+      ],
+      "code": "// Do functions.php nebo malého pluginu (Nurevo AEO 0.9.2)\n// Vyřadit Google-Extended z tréninkové \"blokace\"\n// (chcete být zdrojem v aplikaci Gemini, ale ostatní trénink blokovat)\nadd_filter('webmcp_canary_robots_training_agents', function (array $agents) {\n    return array_values(array_diff($agents, array('Google-Extended')));\n});\n\n// Přidat další crawler na seznam povolených pro AI vyhledávání\nadd_filter('webmcp_canary_robots_search_agents', function (array $agents) {\n    $agents[] = 'MistralAI-User';\n    return $agents;\n});",
+      "after": [
+        "Nurevo nepřidává žádné řádky, když je web nastaven tak, aby odrazoval vyhledávače, nebo když existuje fyzický robots.txt. Bezplatná kontrola připravenosti na AI i diagnostika v pluginu načtou váš veřejný /robots.txt a ověří, že crawlery AI vyhledávání nejsou blokované."
+      ]
+    },
+    {
+      "heading": "Jak to ověřit",
+      "paragraphs": [
+        "Zkontrolujte pět věcí: (1) skutečně servírovaný robots.txt, (2) jeho stavový kód, (3) zda jsou pravidla zopakována v pojmenovaných skupinách, (4) odpověď na požadavek s user agentem crawleru a (5) přístupové logy. Pokud (4) vrátí 403, 503 nebo stránku s ověřením, crawler blokuje WAF nebo bezpečnostní nastavení, ne robots.txt ([postup auditu](/guide/agency-ai-crawler-blocking-audit))."
+      ],
+      "code": "# 1) robots.txt servírovaný právě teď (požádejte mezipaměti o čerstvou kopii)\ncurl -s -H \"Cache-Control: no-cache\" https://example.com/robots.txt\n\n# 2) Stavový kód. 200 nebo 404 lze číst; 5xx se bere jako \"zakázat vše\"\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com/robots.txt\n\n# 3) Jsou /wp-admin/ a podobná pravidla zopakována v každé pojmenované skupině?\ncurl -s https://example.com/robots.txt | grep -i -A6 \"oai-searchbot\"\n\n# 4) Dostane požadavek s tímto user agentem na stránce 200? (hledejte 403 nebo 503)\ncurl -s -o /dev/null -w \"%{http_code}\\n\" -A \"OAI-SearchBot\" https://example.com/\n\n# 5) Opravdu web navštěvují? (umístění logu závisí na serveru)\ngrep -E \"OAI-SearchBot|ChatGPT-User|Claude-SearchBot|PerplexityBot|GPTBot|ClaudeBot\" access.log | tail -20",
+      "after": [
+        "[Přehled robots.txt](https://support.google.com/webmasters/answer/6062598?hl=en) v Google Search Console ukazuje, kdy Google naposledy načetl robots.txt, jakou dostal odpověď a které řádky obsahují chyby (chybné řádky se ignorují). Pokrývá jen crawlery Googlu, takže skupiny pro OpenAI, Anthropic a další ověřte kroky (1) až (5). Chcete-li potvrdit, že návštěva v logu je skutečná, porovnejte ji se seznamy IP adres, které poskytovatelé zveřejňují (OpenAI, Perplexity, Anthropic), nebo s reverzním DNS (Common Crawl)."
+      ]
+    },
+    {
+      "heading": "Kontrolní seznam",
+      "list": [
+        "Googlebot a Bingbot nejsou blokované",
+        "Tréninkové názvy (GPTBot, ClaudeBot, Applebot-Extended, CCBot a další) a vyhledávací názvy (OAI-SearchBot, Claude-SearchBot, PerplexityBot a další) jsou řešeny zvlášť",
+        "Pojmenované skupiny opakují řádky Disallow ze skupiny * (/wp-admin/, členské stránky)",
+        "O Google-Extended jste rozhodli s vědomím jeho vlivu na aplikaci Gemini",
+        "Nespoléháte jen na staré názvy (anthropic-ai, Claude-Web)",
+        "robots.txt vrací 200, nikdy 5xx",
+        "Víte, zda o servírovaném obsahu rozhoduje fyzický soubor, SEO plugin nebo Cloudflare",
+        "Soukromé stránky chrání přihlášení, ne robots.txt",
+        "Žádný WAF ani bezpečnostní plugin nevrací vyhledávacím crawlerům 403",
+        "Zaznamenali jste datum změny a logy i odpovědi kontrolujete nejdříve po 24 hodinách"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Když zablokuji GPTBot, zmizím z vyhledávání v ChatGPT?",
+      "a": "OpenAI uvádí, že GPTBot slouží k tréninku, zobrazení ve vyhledávání ChatGPT závisí na OAI-SearchBot a každé nastavení je nezávislé. Pokud je OAI-SearchBot povolený, zablokování GPTBot čtení pro vyhledávání nezastaví."
+    },
+    {
+      "q": "Když „User-agent: *“ povoluje vše, musím AI crawlery vůbec uvádět?",
+      "a": "Ne. Bez pojmenované skupiny se crawlery řídí skupinou *. Pokud AI smí číst vše, nemusíte je jmenovat. Jmenujte je, když chcete zablokovat trénink nebo s jedním crawlerem zacházet jinak."
+    },
+    {
+      "q": "Vyřadí mě zablokování Google-Extended z AI Overviews?",
+      "a": "Google uvádí, že Google-Extended neovlivňuje zařazení ani pořadí ve Vyhledávání Google. AI Overviews a AI Mode vycházejí ze stránek, které čte Googlebot. Google-Extended ovlivňuje trénink Gemini a podklady odpovědí v aplikaci Gemini a podobných produktech."
+    },
+    {
+      "q": "Vyřadí mě zablokování Applebot-Extended ze Siri nebo Spotlightu?",
+      "a": "Apple uvádí, že Applebot-Extended web neprochází; jen rozhoduje, zda smějí být data nasbíraná Applebotem použita k tréninku. Apple uvádí, že váš obsah zůstává dohledatelný ve Spotlightu, Siri a Safari."
+    },
+    {
+      "q": "Dokáže robots.txt zastavit Perplexity-User nebo ChatGPT-User?",
+      "a": "Perplexity uvádí, že Perplexity-User robots.txt obecně ignoruje, a OpenAI, že pravidla robots.txt nemusí pro ChatGPT-User platit, protože oba načítají stránku na žádost uživatele. Stránky, které musí zůstat soukromé, chraňte přihlášením."
+    },
+    {
+      "q": "Jak dlouho trvá, než se změny robots.txt projeví?",
+      "a": "OpenAI uvádí zhruba 24 hodin; Perplexity a Meta až 24 hodin. RFC 9309 také doporučuje mezipaměť nejvýše na 24 hodin. O tom, zda se objevíte v odpovědích AI, rozhoduje AI samostatně, takže si poznamenejte datum a za pár dní to zkontrolujte."
+    },
+    {
+      "q": "Změnil jsem robots.txt ve WordPressu, ale nic se nezměnilo.",
+      "a": "Pokud na serveru existuje fyzický soubor robots.txt, virtuální robots.txt ani řádky přidané pluginy se nepoužijí. Řádky může přidávat i spravovaný robots.txt od Cloudflare. Otevřete /robots.txt v prohlížeči a uvidíte, co se skutečně servíruje."
+    }
+  ],
+  "relatedHeading": "Související návody",
+  "cta": {
+    "heading": "Ověřte, že neblokujete AI crawlery",
+    "body": "Bezplatná kontrola nevyžaduje registraci. Zadejte URL a nástroj přečte váš veřejný robots.txt, zjistí, zda nejsou blokované crawlery AI vyhledávání, a zkontroluje i vaše strukturovaná data a llms.txt. Ve WordPressu bezplatný plugin povolí šest vyhledávacích crawlerů (se zkopírovanými pravidly /wp-admin/) a umožní na jednom místě povolit nebo zablokovat tréninkové crawlery.",
+    "label": "Zkontrolujte připravenost na AI zdarma",
+    "href": "/check",
+    "secondary": {
+      "label": "Vyzkoušejte bezplatný plugin pro WordPress",
+      "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+    }
+  },
+  "footnote": "ChatGPT je ochranná známka společnosti OpenAI, Claude společnosti Anthropic, PBC, Perplexity společnosti Perplexity AI, Google, Gemini, Google Search a Search Console společnosti Google LLC, Apple, Siri, Spotlight a Safari společnosti Apple Inc., Meta společnosti Meta Platforms, Inc., Cloudflare společnosti Cloudflare, Inc. a Common Crawl organizace Common Crawl Foundation. WordPress je ochranná známka WordPress Foundation. Nurevo není s žádnou z těchto společností či organizací spojeno ani jimi podporováno."
+}
