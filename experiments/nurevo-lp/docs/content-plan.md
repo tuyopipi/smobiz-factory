@@ -1120,3 +1120,12 @@
 3. 制作会社向け：お客様のサイトのフォームと予約の通り道をAIエージェントで点検する月次の作業【制作会社向け】
 4. ネットショップの店主向け：Shopify の agents.md・llms.txt・AI の販売チャネルの設定を確かめる手順【全業種】
 5. 次の月曜（12-14）の書き直し候補：what-is-aeo（AEOとは、初期版。aeo-vs-seo-vs-geo と役割を分ける）
+| 2026-12-20 8時 | smartphone-repair-shop-ai-search | スマホ修理店のAI検索対策：登録修理業者・部品・データ・保証をAIに正しく読ませる手順（業種別。online-shop-ai-search〔EC〕・local-business-schema-seo-plugins〔構造化データ全般〕・pricing-page-ai-search〔料金ページ全般〕・未マージ auto-repair-shop-ai-search〔自動車〕とは分け、修理の前に聞かれる不安の質問に絞る）：質問の型6行、Google広告のポリシー（第三者の消費者向けテクニカルサポート＝ハードウェアの修理は不可）→サイトとプロフィールが入口、総務省 登録修理業者制度（平成26年法律第63号・2015-04-01施行・登録は「受けることができる」・登録のない修理は制度に基づかない修理・性能が変わると再認定等まで接続不可・同一の表示・登録情報の掲載）と書き方3つ（「認定」と書かない）、Apple 部品と修理の履歴（iOS 15.2+・iPhone 12以降/11の対象部品・Genuine/Unknown/Used/Unverified、2026-10-22版）と部品3種の表、純正ディスプレイ（True Tone・下取り）、保証（IRPの修理はAppleの保証・AppleCareの対象外、IRPの申し込みは米国の事業者のみ、FTC 2022-07-07）、データの扱い4項目、料金表「機種×修理内容×部品×時間×保証」、GBP、構造化データ（修理の専用の型なし：schema-dts 2.1.0 で AutoRepair・MotorcycleRepair のみ→MobilePhoneStore か LocalBusiness＋修理ごとの Service/Offer）、WordPress 7手順（小売店カード・業種欄・サービス20件・webmcp_canary_business_node）、チェックリスト10、FAQ 7問。en は Apple の3つの区分（正規・IRP・独立）と FTC。上位記事12本を読んだ〔uravation（2026-09-01）・口コミロボ PR（09-18、TV東京版は同じキャンペーン）・All About（2025-06-07）・アプリオ（2019-05-28）・GMO（2026-11-26更新）／Texta（2025-03）・Ranktracker（2025-06-17）・RankAI（2026-10-16）・Webtonic（10-09更新）・RepairDesk（2024-12-06）・Sagnik Bhattacharya（10-28）・Jobber（12-11更新）〕。41言語 | 業種別 | content/daily-20261220-08 |
+メモ：2026-12-20 8時の回は、総務省の電波法の登録修理業者のページ（tele.soumu.go.jp）・登録情報のPDF・Appleの日本語のサポートページが取得の許可待ちで読めず、登録が機種ごとか、一覧の列、iPhoneの日本語の表示名は書いていない（英語版の表示名と「設定の一般の情報画面」で書いた）。FTC の 2024-07 のプレスリリースは robots.txt で取得できず使っていない。登録の手数料（uravation が記載）は一次情報で確かめられず書いていない。全PRが plugin-check（readme.txt の Tested up to 7.1 < 7.2）で止まっているため main は 12-08 のまま。readme.txt の表示名は「Nurevo AIO」だが、記事本文は従来どおり Nurevo AEO と書いた。
+翻訳の残り（8時台で補完）：business-hours-holidays-ai-search を39言語に翻訳（41言語に）。次は main の ja/en のみの記事から activity-tour-operator-ai-search・bing-webmaster-ai-performance など（未マージPRで補ったものを除く）。
+次の候補：
+1. マンション管理会社（分譲・管理組合向け）のAI検索対策（賃貸管理 #293 とは分け、管理組合・区分所有者の質問に絞る）【業種別】
+2. 制作会社向け：お客様の代表者・社員のnote・LinkedIn発信を自社サイトとつなぐ月額サービス【制作会社向け】
+3. パソコン修理・データ復旧業者のAI検索対策（今回のスマホ修理とは分け、復旧の成功率・料金の書き方に絞る）【業種別】
+4. 自転車店・バイク販売店のAI検索対策（取扱いメーカー・防犯登録・整備の料金）【業種別】
+5. 次の月曜（12-21）の書き直し候補：llms-txt（llms.txtの書き方）

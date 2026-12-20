@@ -1,0 +1,385 @@
+{
+ "title": "如何为 AI 发布营业时间和节假日休业 | Nurevo",
+ "description": "AI 为何会说错您的营业时间以及如何修正：在网站、商家资料和 schema 中写好休息日、公共假日、节假日和临时休业。",
+ "h1": "营业时间、休息日、节假日与临时休业：如何让 AI 正确回答",
+ "lead": "要让 AI 正确说出您的营业时间，请把常规营业时间、休息日以及公共假日的安排，以 HTML 文字的形式集中写在网站的一个地方。每一次节假日休业或临时休业都要写明确切日期（“12 月 24 日至 12 月 26 日休业”或变更后的营业时间），并在同一天更新网站、Google 商家资料和结构化数据。如果要休业七天或以上，或者还不知道何时恢复营业，请在 Google 商家资料中使用“暂停营业”，而不是特殊营业时间。休业结束后，删除公告或标注为已结束，以免旧日期残留。",
+ "intro": [
+  "本文撰写于 2026 年 11 月 20 日（日本时间）。价格的写法请参阅[如何写出 AI 能正确读懂的价格页面](/guide/pricing-page-ai-search)。本指南适用于所有顾客需要到访的商家，例如店铺、诊所、工作室和事务所，并只聚焦一件事：告诉 AI 您是否营业、营业到几点。内容写得可以让您在节假日季节之前就着手处理。",
+  "AI 的回答会随日期、提问方式和服务而变化。这些步骤能让 AI 更难误读您的营业时间，并告诉您如何检查回答。它们不能保证您会出现在回答中，也不能保证回答一定正确。"
+ ],
+ "sections": [
+  {
+   "heading": "简要结论：AI 说错营业时间的五个原因及修正方法",
+   "table": {
+    "head": [
+     "原因",
+     "AI 回答中会出现的情况",
+     "修正方法"
+    ],
+    "rows": [
+     [
+      "营业时间只存在于图片、PDF 或页脚的小字中",
+      "AI 无法说出您的营业时间，或引用其他网站上的旧信息",
+      "在门店页面上以 HTML 文字写出；图片只作补充"
+     ],
+     [
+      "没有提到公共假日",
+      "AI 会猜测您在公共假日是否营业",
+      "用一行写清楚：“公共假日照常营业，即使假日落在周二也营业”"
+     ],
+     [
+      "节假日和临时休业只以图片或社交媒体发布",
+      "AI 在您休业的日子说您营业",
+      "在网站上发布带日期的文字公告，并在 Google 商家资料中设置特殊营业时间"
+     ],
+     [
+      "过期公告和旧营业时间仍然留在网上",
+      "AI 引用去年的节假日休业，或变更前的营业时间",
+      "删除公告或标注为已结束；查找旧 PDF、传单和博客文章"
+     ],
+     [
+      "网站、Google 商家资料和各平台信息不一致",
+      "AI 会选其中一个，而您无法知道是哪一个",
+      "以网站为基准，并在同一天更新其他所有平台信息"
+     ]
+    ]
+   },
+   "after": [
+    "AI 回答中的营业时间出错很常见。Search Engine Journal（2026 年 7 月 20 日）报道了 AI 可见度公司 Searchable 的一项测试：64% 的英国商业街零售商在 AI 回答中至少有一条错误事实，并特别指出营业时间错误和门店“被报告为已关闭”是应最先修正的错误（[Search Engine Journal](https://www.searchenginejournal.com/ai-answers-about-your-locations-are-often-wrong-check-before-customers-do/582205/)；该文所报道的供应商测试，范围为英国）。",
+    "Google 商家资料正确，并不能排除旧来源的影响。在一个本地搜索论坛上，一位商家表示，他们的商家资料和 Google 搜索显示的营业时间都正确，而 Google 的 AI Overview 却引用了可追溯至 2023 年的电子表格文件中的旧营业时间（[Local Search Forum, October 2026](https://localsearchforum.com/threads/g-ai-overview-sourcing-old-hoo.63434/post-203933)；帖子中没有给出解决办法）。您自己网站上和其他地方的旧文件，也属于需要清理的内容。"
+   ]
+  },
+  {
+   "heading": "排名靠前的文章写了什么，又漏了什么",
+   "paragraphs": [
+    "我们阅读了“AI wrong business hours”“holiday hours schema”等查询及其日文对应查询的日文和英文靠前结果（2026 年 11 月 20 日）。它们都认为网站和 Google 商家资料应保持一致。但几乎没有一篇说明如何为公共假日、节假日休业或跨午夜的营业时间编写标记，解释特殊营业时间与“暂停营业”之间的七天界限，给出 WordPress 步骤，或说明修正后如何检查回答。"
+   ],
+   "table": {
+    "head": [
+     "文章",
+     "优点",
+     "不足"
+    ],
+    "rows": [
+     [
+      "[Search Engine Journal (2026-07-20)](https://www.searchenginejournal.com/ai-answers-about-your-locations-are-often-wrong-check-before-customers-do/582205/)",
+      "测试 AI 回答的方法：固定问题清单、多次运行、检查引用来源",
+      "没有特殊营业时间或暂停营业的设置方法，没有 schema 示例"
+     ],
+     [
+      "[Cloutly (2026-09-06)](https://cloutly.com/blog/when-ai-gets-your-business-details-wrong/)",
+      "被显示为永久停业后的恢复方法；每月一次的事实核查",
+      "没有节假日营业时间的设置方法，没有 schema 示例，带有推销内容"
+     ],
+     [
+      "[PushLeads (updated 2026-10-27)](https://pushleads.com/how-to-fix-business-info-in-ai-search-results-before-wrong-data-costs-you-custom/)",
+      "让商家资料和网站的节假日营业时间一致；几周后重新测试",
+      "许多数字没有明确来源；没有 schema 示例"
+     ],
+     [
+      "[Uravation (Japanese, updated 2026-09-05)](https://uravation.com/llmo/local-business-aio-taisaku/)",
+      "临时休业、节假日和最晚入场时间应写进商家资料；不要只写“不定期休息”",
+      "没有节假日季节的示例，没有 schema 代码，没有 WordPress 步骤"
+     ],
+     [
+      "[Alejandro Rioja (2026-10-23)](https://alejandrorioja.com/ja/geo-for-local-business-getting-a-brick-and-mortar-cited-by-ai-search/)",
+      "JSON-LD 的 openingHoursSpecification 示例",
+      "没有节假日或休业的示例"
+     ]
+    ]
+   },
+   "after": [
+    "大多数英文文章同时也在推销平台信息管理或审核工具。我们没有找到任何一篇能同时在三个地方处理节假日：网站文字、Google 商家资料和结构化数据。本指南就是为了补上这一空白。"
+   ]
+  },
+  {
+   "heading": "网站上：营业时间区块需要包含的六项内容",
+   "paragraphs": [
+    "当被问到“周日营业吗？”或“现在能去吗？”时，AI 会从您的页面中提取营业时间部分。如果例外情况写在别处，往往会被忽略。请把以下六项内容集中放在您的门店页面（联系方式或关于我们页面）上。"
+   ],
+   "table": {
+    "head": [
+     "要写的内容",
+     "示例",
+     "缺少时会发生什么"
+    ],
+    "rows": [
+     [
+      "每天的营业时间",
+      "周一、周三至周五 10:00–19:00；周六至周日 9:00–18:00",
+      "工作日的营业时间被套用到周末"
+     ],
+     [
+      "休息日",
+      "每周二休息",
+      "AI 在您的休息日说您营业"
+     ],
+     [
+      "公共假日",
+      "公共假日照常营业（如假日落在周二，则当天营业、次日休息）",
+      "AI 只能猜测"
+     ],
+     [
+      "最晚入场或最后点单时间",
+      "最晚预约 18:00",
+      "顾客被告知可以在打烊前一刻到店"
+     ],
+     [
+      "午休和分段营业",
+      "13:00–14:00 休息",
+      "AI 在您午休时说您营业"
+     ],
+     [
+      "跨午夜的营业时间",
+      "周五至周六 18:00–02:00（次日）",
+      "被理解为凌晨 2 点开门"
+     ]
+    ]
+   },
+   "after": [
+    "不好的写法：“10 点开始营业，不定期休息。”好的写法：“营业时间：周一及周三至周五 10:00–19:00，周六至周日 9:00–18:00（最晚预约为打烊前一小时）。每周二休息。公共假日照常营业；如假日落在周二，则当天营业、周三休息。临时休业会在本页的“最新消息”中注明日期发布。”",
+    "如果您不定期休息，请说明是如何决定的：“每月两次，于前一个月 25 日前在本页公布。”告诉人们去哪里查看，也有助于 AI 把人们引导到您的网站。如果营业时间以图片显示，请再以文字写出相同内容。"
+   ]
+  },
+  {
+   "heading": "如何写节假日和临时休业公告",
+   "paragraphs": [
+    "对于有开始和结束日期的休业，请写出日期、星期几，以及是休业还是营业时间变更，每项一行。“节假日期间我们会休息”会让 AI 无法说出具体时间。"
+   ],
+   "list": [
+    "放在哪里：门店页面上营业时间区块的旁边，以及一篇新闻公告中。不要只以首页横幅图片的形式发布",
+    "怎么写：“2026 年 12 月 24 日（周四）至 12 月 26 日（周六）休业。12 月 27 日（周日）起照常营业。12 月 23 日（周三）17:00 打烊。”",
+    "写上年份：只写“12/24–12/26”无法与去年的公告区分开",
+    "结束之后：当天删除公告，或在顶部加上“本次休业已结束”。在营业时间区块旁添加的说明也要一并删除",
+    "突然休业：简短说明原因即可，但要写明日期和恢复营业的日期。如果还不确定，就写“恢复营业日期将在本页公布”",
+    "长期休业或搬迁：写明期间、新地址和联系方式。搬迁后不要保留写有旧地址的页面"
+   ],
+   "after": [
+    "每年改写同一个“节假日营业时间”页面，比每年新建一篇文章留下的过期页面更少。如果您确实新建了一篇，请在去年的文章上标注“本公告为 2025 年的内容”，并链接到当前的公告。"
+   ]
+  },
+  {
+   "heading": "Google 商家资料：特殊营业时间还是“暂停营业”",
+   "paragraphs": [
+    "Google 的 AI Overviews 和 AI Mode 如何使用 Google 商家资料并未公开。但商家资料会直接提供 Google 地图和搜索中的商家详情，所以请在更新网站的同一天更新它。Google 的帮助页面是这样划分的（[Special hours](https://support.google.com/business/answer/6303076?hl=en)、[Mark your business as closed](https://support.google.com/business/answer/15300196?hl=en)，2026 年 11 月 20 日核实）。"
+   ],
+   "table": {
+    "head": [
+     "情况",
+     "设置",
+     "帮助页面的说明"
+    ],
+    "rows": [
+     [
+      "因节假日或活动而变更营业时间或休业，最多连续六天",
+      "特殊营业时间",
+      "即使与平时相同，Google 也建议确认法定节假日的营业时间"
+     ],
+     [
+      "休业七天或以上、淡季休业，或没有恢复营业日期",
+      "暂停营业",
+      "在宽泛的搜索中，暂停营业的商家可能排在营业中的商家之后"
+     ],
+     [
+      "跨午夜的特殊营业时间",
+      "拆分到两个日期（19:00–24:00 和次日 00:00–）",
+      "这样次日的常规营业时间会被忽略，所以要重新输入"
+     ],
+     [
+      "恢复营业",
+      "切换回“营业，显示主要营业时间”",
+      "“暂停营业”标签会消失"
+     ]
+    ]
+   },
+   "after": [
+    "两个帮助页面对七天界限的措辞略有不同：特殊营业时间页面说七天或以上应使用“暂停营业”，休业页面说超过七天。对于恰好七天的休业，设置特殊营业时间并在网站上发布带日期的公告，可以同时满足两种理解。",
+    "特殊营业时间的设置步骤：在 business.google.com 选择“编辑商家资料”，然后选择“营业时间”，再编辑“特殊营业时间”。查看建议的日期或添加日期，勾选“休息”或输入营业时间，然后保存。只有当商家资料设置为“营业，显示主要营业时间”时，特殊营业时间才会显示。Google 的[节假日列表](https://support.google.com/business/answer/6333474?hl=en)按国家列出了商家资料会显示“营业时间可能不同”提示的日子。",
+    "对于多个门店，Search Engine Roundtable 报道了一项可将特殊营业时间从一个门店复制到其他门店的功能；它会覆盖原有设置，也会复制旧的特殊营业时间（[Search Engine Roundtable, 2025-01-28](https://www.seroundtable.com/bulk-manage-special-hours-google-business-profiles-38801.html)）。门店管理请参阅[多门店商家的 AI 搜索](/guide/multi-location-business-ai-search)。"
+   ]
+  },
+  {
+   "heading": "结构化数据：休息日、跨午夜营业时间和节假日休业",
+   "paragraphs": [
+    "结构化数据以机器可读的形式重述页面上的营业时间。它不能取代页面文字，而且必须与之一致。在 Google 的 [LocalBusiness 结构化数据文档](https://developers.google.com/search/docs/appearance/structured-data/local-business)（2026 年 9 月更新）中，openingHoursSpecification 是推荐属性，其示例中有以下几种写法。"
+   ],
+   "table": {
+    "head": [
+     "想表达的内容",
+     "写法（来自 Google 的示例）"
+    ],
+    "rows": [
+     [
+      "常规营业时间",
+      "日期写在 dayOfWeek 中，时间写在 opens 和 closes 中（10:00）；营业时间相同的一组日期写成一条"
+     ],
+     [
+      "休息日",
+      "不写该日，或将其 opens 和 closes 设为 00:00"
+     ],
+     [
+      "24 小时营业",
+      "opens 00:00，closes 23:59"
+     ],
+     [
+      "跨午夜",
+      "一条记录：周六，opens 18:00，closes 03:00，表示周六下午 6 点至周日凌晨 3 点"
+     ],
+     [
+      "节假日休业",
+      "日期写在 validFrom 和 validThrough 中，opens 和 closes 为 00:00"
+     ]
+    ]
+   },
+   "code": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"HairSalon\",\n  \"@id\": \"https://example.com/#business\",\n  \"name\": \"Example Hair Studio\",\n  \"openingHoursSpecification\": [\n    {\n      \"@type\": \"OpeningHoursSpecification\",\n      \"dayOfWeek\": [\"Monday\", \"Wednesday\", \"Thursday\", \"Friday\"],\n      \"opens\": \"10:00\",\n      \"closes\": \"19:00\"\n    },\n    {\n      \"@type\": \"OpeningHoursSpecification\",\n      \"dayOfWeek\": [\"Saturday\", \"Sunday\"],\n      \"opens\": \"09:00\",\n      \"closes\": \"18:00\"\n    },\n    {\n      \"@type\": \"OpeningHoursSpecification\",\n      \"opens\": \"00:00\",\n      \"closes\": \"00:00\",\n      \"validFrom\": \"2026-12-24\",\n      \"validThrough\": \"2026-12-26\"\n    }\n  ]\n}\n</script>\n<!-- 不写周二 = 休息。第三条是节假日休业，写法与\n     Google 自己的示例相同。请使用与页面公告相同的日期，\n     日期过后将其删除 -->",
+   "after": [
+    "schema.org 还有 specialOpeningHoursSpecification，用于覆盖常规营业时间（[schema.org](https://schema.org/specialOpeningHoursSpecification)）。Google 的文档没有提到它，Google 自己的节假日示例使用的是上面的 validFrom 和 validThrough。schema.org 还把一个地点描述为“如果指定了 opens 属性则为营业，否则为休息”，这与 Google 用 00:00–00:00 表示休息的写法不同（[OpeningHoursSpecification](https://schema.org/OpeningHoursSpecification)）。拿不准时，请按照 Google 的示例。",
+    "日期值中包含 PublicHolidays，但 schema.org 没有说明它指的是哪个国家的公共假日，Google 的示例中也没有使用。如果您在公共假日的营业时间不同，请为每个假日单独写一条带日期的记录，或在页面文字中说明。可以用[富媒体搜索结果测试](https://search.google.com/test/rich-results)或 [Schema Markup Validator](https://validator.schema.org/) 检查语法。在我们的调研中，没有找到 ChatGPT 或 Perplexity 使用营业时间结构化数据的官方说明。"
+   ]
+  },
+  {
+   "heading": "WordPress 步骤（使用 Nurevo AIO）",
+   "paragraphs": [
+    "在 [Nurevo AIO（免费，原名 Nurevo AEO）](https://wordpress.org/plugins/nurevo-webmcp/)中，您在“营业时间”设置中输入的内容会发布到商家的结构化数据中，以及 llms.txt 的“Hours”行中。请按以下顺序操作。"
+   ],
+   "list": [
+    "先按照上面的六项内容修正页面文字（先页面文字，后结构化数据）",
+    "在“营业时间”中只输入每周的固定模式和休息日（“Mon, Wed-Fri 10:00-19:00 / Sat-Sun 9:00-18:00, closed Tuesdays”）。常见的英文和日文写法会以按日拆分的 openingHoursSpecification 发布",
+    "如果加入公共假日、“第二个周二”或最后点单的说明，插件不会冒误读的风险：它会按输入原样发布文字（作为 openingHours 字符串），绝不会自行编造营业时间。把例外情况放在页面文字中，并让该字段保持每周格式，就能得到按日拆分的输出",
+    "“Until 24:00”会发布为 23:59，“18:00-02:00”会发布为跨午夜营业。像“9-5”这样没有标明上午/下午的模糊范围会按原样发布；请改写为“9:00-17:00”或“9am-5pm”",
+    "要把节假日休业写进结构化数据，可以用开发者过滤器 webmcp_canary_business_node 按 Google 的格式添加一条记录（代码见下）。日期过后请将其删除",
+    "如果您的 SEO 插件或主题已经发布了商家的名称、地址、电话和营业时间，Nurevo 不会再发布第二个商家实体，因此该过滤器不会生效；请改在该插件或主题中修改营业时间。Nurevo 可与 Yoast SEO、Rank Math、All in One SEO 和 Slim SEO 共存而不重复，从 0.9.1 起也可与 SEO SIMPLE PACK 和 VK All in One Expansion Unit 共存",
+    "设置为网店或 B2B 的网站不会在结构化数据或 llms.txt 中发布营业时间，因为没有可到访的地点"
+   ],
+   "code": "add_filter('webmcp_canary_business_node', function ($org, $settings) {\n    // 节假日休业。使用与页面公告相同的日期；日期过后删除\n    if (!empty($org['openingHoursSpecification']) && is_array($org['openingHoursSpecification'])) {\n        $org['openingHoursSpecification'][] = array(\n            '@type'        => 'OpeningHoursSpecification',\n            'opens'        => '00:00',\n            'closes'       => '00:00',\n            'validFrom'    => '2026-12-24',\n            'validThrough' => '2026-12-26',\n        );\n    }\n    return $org;\n}, 10, 2);",
+   "after": [
+    "把它添加到子主题的 functions.php 或代码片段插件中。然后查看页面源代码或用富媒体搜索结果测试，确认休业记录出现在您的商家信息中。llms.txt 的“Hours”行会按原样重复“营业时间”字段，所以如果您在该字段中添加了节假日说明，过期后也要在那里删除。",
+    "维护客户网站的代理机构，可以把“询问节假日日期、更新网站、商家资料和结构化数据、结束后恢复原状”作为每个节假日季节前的标准任务。Nurevo 为提供月度支持的代理机构设有[合作伙伴计划](https://nurevo.jp/partner/)。"
+   ]
+  },
+  {
+   "heading": "节假日季节的时间表",
+   "table": {
+    "head": [
+     "时间",
+     "要做的事"
+    ],
+    "rows": [
+     [
+      "日期一确定",
+      "在营业时间区块和新闻公告中加入带日期的文字；在 Google 商家资料中设置特殊营业时间"
+     ],
+     [
+      "同一天",
+      "更新预约网站、商家目录和社交媒体资料；如果使用结构化数据，加入休业记录"
+     ],
+     [
+      "休业前几天",
+      "向 AI 提出同样的问题，记录它对休业日的说法（见下文）"
+     ],
+     [
+      "休业结束后的第二天",
+      "删除公告或标注为已结束；删除结构化数据中的记录以及营业时间字段中的说明"
+     ],
+     [
+      "一到两周后",
+      "再次提问，确认 AI 不再引用旧的休业信息"
+     ]
+    ]
+   },
+   "after": [
+    "没有任何 AI 服务公开它需要多久才能获取新的营业时间。前一天才做的修正可能来不及反映，所以日期一确定就请立即更新。"
+   ]
+  },
+  {
+   "heading": "如何检查：固定问题并做好记录",
+   "paragraphs": [
+    "在不同的日子向同一个 AI 提出相同的问题，并记录回答。不要根据一次回答下结论。"
+   ],
+   "table": {
+    "head": [
+     "示例问题",
+     "要确认的内容"
+    ],
+    "rows": [
+     [
+      "“（商家名）几点关门？”",
+      "每天的营业时间和最晚入场时间是否正确"
+     ],
+     [
+      "“（商家名）公共假日营业吗？”",
+      "是复述了您写的内容，而不是猜测"
+     ],
+     [
+      "“（商家名）的节假日营业时间是怎样的？”",
+      "给出的是今年的日期，而不是去年的"
+     ],
+     [
+      "“（地区）有哪家（业态）周日晚上营业？”",
+      "在带时间条件、不含店名的问题中您是否出现"
+     ]
+    ]
+   },
+   "after": [
+    "记录日期、AI 服务、问题、回答和引用的 URL。如果来源是旧 PDF、商家目录或去年的公告，就修正那个页面。在 Nurevo 的 Free 和 Standard 方案中，Nurevo 服务每月一次向 Perplexity 提出三个根据您的商家类型和地区生成、不含店名的问题，并显示您的名称是否出现、网站是否被引用。Pro（测试版，USD 99/月起）在 Perplexity 上追踪最多 20 个问题（ChatGPT 将在设置完成后支持）。营业时间相关的问题请手动记录。请参阅[如何测量 AI 可见度](/guide/measure-ai-visibility)。"
+   ]
+  },
+  {
+   "heading": "发布前检查清单",
+   "list": [
+    "营业时间、休息日和公共假日安排以 HTML 文字集中写在门店页面的一处",
+    "已写明最晚入场时间、午休和跨午夜的营业时间",
+    "如果不定期休息，页面写明了如何决定以及在哪里公布",
+    "节假日和临时休业公告包含年份、日期、星期几和恢复营业日期",
+    "PDF、传单或文章中没有残留过期公告或旧营业时间",
+    "Google 商家资料的常规和特殊营业时间与网站一致",
+    "休业七天或以上、或没有恢复营业日期时使用了“暂停营业”，并在恢复营业时切换回来",
+    "结构化数据中的营业时间与页面一致；已计划好何时删除休业记录",
+    "预约网站、商家目录和社交媒体资料与网站一致",
+    "已选定要向 AI 提出的问题，并记录了休业前后的回答"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "q": "修正了 Google 商家资料，ChatGPT 和 Perplexity 也会随之修正吗？",
+   "a": "不一定。ChatGPT 和 Perplexity 如何使用 Google 商家资料并未公开。请在同一天更新网站、商家目录和社交媒体资料，并检查被引用为来源的页面。"
+  },
+  {
+   "q": "如何在结构化数据中标注休息日？",
+   "a": "不写该日，或将其 opens 和 closes 设为 00:00。Google 的文档中两种写法都有。同时也请在页面文字中写明“每周二休息”。"
+  },
+  {
+   "q": "我们公共假日的营业时间不同。结构化数据能表达这一点吗？",
+   "a": "有一个 PublicHolidays 日期值，但 schema.org 没有说明它涵盖哪个国家的公共假日，Google 的示例中也没有使用。请为每个假日用 validFrom 和 validThrough 单独写一条带日期的记录，或在页面文字中说明。在 Google 商家资料中，为每个假日设置特殊营业时间。"
+  },
+  {
+   "q": "“暂停营业”会影响我们的搜索表现吗？",
+   "a": "Google 的帮助说明，在宽泛的搜索中，暂停营业的商家可能排在营业中的商家之后。最多六天的休业请使用特殊营业时间，并在恢复营业后立即切换回“营业，显示主要营业时间”。"
+  },
+  {
+   "q": "AI 一直引用去年的节假日休业信息。",
+   "a": "查看它显示的来源 URL。如果是去年的公告，请删除或标注为已结束，如果没写年份就补上。更新需要多长时间并未公开，所以请在几天到几周后再问一次同样的问题。"
+  },
+  {
+   "q": "我们的营业时间是以图片显示的。这有问题吗？",
+   "a": "图片能否被读取因 AI 服务而异，而且并未公开。图片可以保留，但请以 HTML 文字再写一遍相同的内容。"
+  },
+  {
+   "q": "可以在 Nurevo 的“营业时间”字段中填写公共假日吗？",
+   "a": "可以，但这样为了避免误读，该字段会按输入原样发布，而不是按日拆分。让该字段只包含每周营业时间和休息日，把节假日和休业写在页面文字中，就能得到按日拆分的输出。"
+  }
+ ],
+ "relatedHeading": "相关指南",
+ "cta": {
+  "heading": "看看 AI 能否读懂您的网站",
+  "body": "免费检测无需注册：输入 URL，即可查看 AI 爬虫访问、结构化数据和 llms.txt 的状态。在 WordPress 上，这款免费插件会把您的营业时间、地址和电话发布到结构化数据和 llms.txt 中，并且不会与您的 SEO 插件输出重复。",
+  "label": "免费检测 AI 就绪度",
+  "href": "/check",
+  "secondary": {
+   "label": "试用免费的 WordPress 插件",
+   "href": "https://wordpress.org/plugins/nurevo-webmcp/"
+  }
+ },
+ "footnote": "Google、Google 搜索、Google 地图和 Gemini 是 Google LLC 的商标，ChatGPT 是 OpenAI 的商标，Perplexity 是 Perplexity AI 的商标。WordPress、Yoast SEO、Rank Math、All in One SEO、Slim SEO、SEO SIMPLE PACK、VK All in One Expansion Unit 以及本指南中引用的公司名称是其各自所有者的商标或注册商标。Nurevo 与上述任何公司均无关联，也未获得其认可。"
+}
